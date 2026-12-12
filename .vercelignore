@@ -1,0 +1,13 @@
+# nada disto vai para produção: é material de teste e auditoria
+node_modules/
+tests/
+docs/
+test-results/
+playwright-report/
+blob-report/
+package-lock.json
+playwright.config.ts
+.github/
+README.md
+.gitignore
+.vercelignore
