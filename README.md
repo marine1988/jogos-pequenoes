@@ -32,7 +32,7 @@ assets/
   favicon.svg           ícone em SVG (fonte dos PNG)
   icon-192.png          ícone PWA 192x192
   icon-512.png          ícone PWA 512x512
-docs/audit/             capturas de ecrã de verificação (390x844, 768x1024, 1440x900)
+docs/audit/             capturas de ecrã e relatórios do axe (320, 390, 844 e 1440 de largura)
 ```
 
 Os ícones PNG geram-se a partir do SVG:
@@ -49,6 +49,29 @@ As definições e o progresso de cada jogador são guardados em **localStorage**
 seja, **só neste browser e neste aparelho**. Não há contas, não há servidor, não
 sai nada do dispositivo. Limpar os dados do site (ou o botão *Apagar progresso* no
 painel dos pais) apaga o progresso; noutro aparelho começa-se do zero.
+
+## Acessibilidade
+
+O jogo é usado por crianças pequenas e por pais, muitas vezes em tablets, por isso a
+interface segue as WCAG 2.2 AA no que o axe consegue verificar automaticamente
+(`docs/audit/axe-depois.json`: **0 violações** nas 8 páginas testadas; o estado
+anterior está em `axe-antes.json`).
+
+- **Estrutura**: um `<main>` com os ecrãs, `<h1>` em todas as telas (nas de jogo é
+  só para leitores de ecrã, com o nome do jogo), `lang` a acompanhar o idioma.
+- **Anúncios**: uma única região `aria-live="polite"` (`#vivo`) recebe a pergunta
+  atual, o "muito bem" e os erros; a legenda à vista mostra o mesmo texto.
+- **Modais** (demonstração, nível e painel dos pais): foco preso dentro do diálogo,
+  `Escape` fecha e o foco volta ao botão que abriu; o resto da página fica `inert`.
+- **Teclado**: todos os controlos são botões e ligações nativos, com foco visível
+  (`:focus-visible`); os botões de "manter premido" abrem com `Enter` ou `Espaço`.
+- **Toque**: alvos com pelo menos 44x44 px (incluindo as bolinhas do nível e os
+  botões só com ícone, que têm nome acessível).
+- **Ecrã**: `env(safe-area-inset-*)` respeitado, sem scroll horizontal a 320 px de
+  largura nem a 200% de zoom, e jogável em landscape 844x390.
+- **Movimento**: `prefers-reduced-motion` desliga animações e transições (CSS) e a
+  chuva de confetes (JS).
+- Sem pedidos externos: tipos de letra do sistema, ícones e imagens todos locais.
 
 ## Publicar
 

@@ -1,7 +1,7 @@
 /* Service worker dos Jogos Pequenões — cache-first.
    Objetivo: o jogo abre e funciona sem rede, tal como em file://.
    Ao mudar ficheiros, subir a versão em CACHE para os clientes apanharem a nova cópia. */
-const CACHE = 'jogos-pequenoes-v1';
+const CACHE = 'jogos-pequenoes-v2';
 const ASSETS = [
   './',
   './index.html',
