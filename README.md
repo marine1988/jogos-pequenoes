@@ -20,6 +20,21 @@ Não é preciso build nem dependências: é HTML, CSS e JavaScript simples. O se
 worker só se regista por `http(s)`; abrir o `index.html` diretamente por `file://`
 também funciona, mas sem instalação como app.
 
+## Testes
+
+End-to-end com Playwright (chromium) em três viewports: mobile 390×844, tablet
+768×1024 e desktop 1440×900. A config serve a própria pasta em 4173 (`webServer`),
+por isso os testes correm contra os ficheiros reais, sem build.
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+O log da última execução completa fica em `docs/audit/playwright.log` e os
+relatórios do axe em `docs/audit/axe-playwright-*.json`.
+
 ## Estrutura
 
 ```
@@ -32,6 +47,8 @@ assets/
   favicon.svg           ícone em SVG (fonte dos PNG)
   icon-192.png          ícone PWA 192x192
   icon-512.png          ícone PWA 512x512
+tests/                  suite Playwright (smoke, jogos, pais, idiomas, PWA, axe)
+playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe (320, 390, 844 e 1440 de largura)
 ```
 

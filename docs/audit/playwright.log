@@ -1,0 +1,178 @@
+
+Running 51 tests using 1 worker
+
+  ✓   1 [mobile] › tests/a11y.spec.ts:34:3 › Acessibilidade (axe) › página inicial sem violações critical/serious (711ms)
+  ✓   2 [mobile] › tests/a11y.spec.ts:39:3 › Acessibilidade (axe) › painel dos pais sem violações critical/serious (2.5s)
+  ✓   3 [mobile] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Caça às Letras" mostra a instrução e "Voltar ao início" regressa a casa (525ms)
+  ✓   4 [mobile] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Juntar Letras" mostra a instrução e "Voltar ao início" regressa a casa (435ms)
+  ✓   5 [mobile] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Contar" mostra a instrução e "Voltar ao início" regressa a casa (423ms)
+  ✓   6 [mobile] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Encontrar Números" mostra a instrução e "Voltar ao início" regressa a casa (416ms)
+  ✓   7 [mobile] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Mais ou Menos" mostra a instrução e "Voltar ao início" regressa a casa (451ms)
+  ✓   8 [mobile] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Somar" mostra a instrução e "Voltar ao início" regressa a casa (412ms)
+  ✓   9 [mobile] › tests/i18n.spec.ts:5:3 › Idiomas PT/EN › alterna PT -> EN -> PT na página inicial (292ms)
+  ✓  10 [mobile] › tests/parents.spec.ts:5:3 › Painel dos pais › só abre com toque longo (1.8s)
+  ✓  11 [mobile] › tests/parents.spec.ts:20:3 › Painel dos pais › adicionar jogador e fixar um nível persistem após recarregar (3.6s)
+  ✘  12 [mobile] › tests/parents.spec.ts:66:3 › Painel dos pais › REGRESSÃO: depois de escrever um nome, o Tab sai do campo e o 1.º toque em Fechar fecha (9.0s)
+  ✓  13 [mobile] › tests/pwa.spec.ts:5:3 › PWA › manifest.webmanifest responde 200 e é JSON válido (82ms)
+  ✓  14 [mobile] › tests/pwa.spec.ts:24:3 › PWA › service worker regista e guarda a cache (326ms)
+  ✓  15 [mobile] › tests/smoke.spec.ts:5:3 › Fumo: página inicial › carrega com o título do jogo (212ms)
+  ✓  16 [mobile] › tests/smoke.spec.ts:11:3 › Fumo: página inicial › mostra os 6 cartões de jogo (255ms)
+  ✓  17 [mobile] › tests/smoke.spec.ts:19:3 › Fumo: página inicial › sem erros de consola nem pedidos falhados (1.7s)
+  ✓  18 [tablet] › tests/a11y.spec.ts:34:3 › Acessibilidade (axe) › página inicial sem violações critical/serious (777ms)
+  ✓  19 [tablet] › tests/a11y.spec.ts:39:3 › Acessibilidade (axe) › painel dos pais sem violações critical/serious (2.5s)
+  ✓  20 [tablet] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Caça às Letras" mostra a instrução e "Voltar ao início" regressa a casa (479ms)
+  ✓  21 [tablet] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Juntar Letras" mostra a instrução e "Voltar ao início" regressa a casa (451ms)
+  ✓  22 [tablet] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Contar" mostra a instrução e "Voltar ao início" regressa a casa (492ms)
+  ✓  23 [tablet] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Encontrar Números" mostra a instrução e "Voltar ao início" regressa a casa (410ms)
+  ✓  24 [tablet] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Mais ou Menos" mostra a instrução e "Voltar ao início" regressa a casa (466ms)
+  ✓  25 [tablet] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Somar" mostra a instrução e "Voltar ao início" regressa a casa (426ms)
+  ✓  26 [tablet] › tests/i18n.spec.ts:5:3 › Idiomas PT/EN › alterna PT -> EN -> PT na página inicial (322ms)
+  ✓  27 [tablet] › tests/parents.spec.ts:5:3 › Painel dos pais › só abre com toque longo (1.8s)
+  ✓  28 [tablet] › tests/parents.spec.ts:20:3 › Painel dos pais › adicionar jogador e fixar um nível persistem após recarregar (3.4s)
+  ✘  29 [tablet] › tests/parents.spec.ts:66:3 › Painel dos pais › REGRESSÃO: depois de escrever um nome, o Tab sai do campo e o 1.º toque em Fechar fecha (8.9s)
+  ✓  30 [tablet] › tests/pwa.spec.ts:5:3 › PWA › manifest.webmanifest responde 200 e é JSON válido (44ms)
+  ✓  31 [tablet] › tests/pwa.spec.ts:24:3 › PWA › service worker regista e guarda a cache (266ms)
+  ✓  32 [tablet] › tests/smoke.spec.ts:5:3 › Fumo: página inicial › carrega com o título do jogo (195ms)
+  ✓  33 [tablet] › tests/smoke.spec.ts:11:3 › Fumo: página inicial › mostra os 6 cartões de jogo (222ms)
+  ✓  34 [tablet] › tests/smoke.spec.ts:19:3 › Fumo: página inicial › sem erros de consola nem pedidos falhados (1.7s)
+  ✓  35 [desktop] › tests/a11y.spec.ts:34:3 › Acessibilidade (axe) › página inicial sem violações critical/serious (575ms)
+  ✓  36 [desktop] › tests/a11y.spec.ts:39:3 › Acessibilidade (axe) › painel dos pais sem violações critical/serious (2.3s)
+  ✓  37 [desktop] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Caça às Letras" mostra a instrução e "Voltar ao início" regressa a casa (471ms)
+  ✓  38 [desktop] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Juntar Letras" mostra a instrução e "Voltar ao início" regressa a casa (425ms)
+  ✓  39 [desktop] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Contar" mostra a instrução e "Voltar ao início" regressa a casa (471ms)
+  ✓  40 [desktop] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Encontrar Números" mostra a instrução e "Voltar ao início" regressa a casa (471ms)
+  ✓  41 [desktop] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Mais ou Menos" mostra a instrução e "Voltar ao início" regressa a casa (428ms)
+  ✓  42 [desktop] › tests/games.spec.ts:6:5 › Os 6 jogos abrem e voltam ao início › jogo "Somar" mostra a instrução e "Voltar ao início" regressa a casa (453ms)
+  ✓  43 [desktop] › tests/i18n.spec.ts:5:3 › Idiomas PT/EN › alterna PT -> EN -> PT na página inicial (370ms)
+  ✓  44 [desktop] › tests/parents.spec.ts:5:3 › Painel dos pais › só abre com toque longo (1.8s)
+  ✓  45 [desktop] › tests/parents.spec.ts:20:3 › Painel dos pais › adicionar jogador e fixar um nível persistem após recarregar (3.7s)
+  ✘  46 [desktop] › tests/parents.spec.ts:66:3 › Painel dos pais › REGRESSÃO: depois de escrever um nome, o Tab sai do campo e o 1.º toque em Fechar fecha (9.1s)
+  ✓  47 [desktop] › tests/pwa.spec.ts:5:3 › PWA › manifest.webmanifest responde 200 e é JSON válido (55ms)
+  ✓  48 [desktop] › tests/pwa.spec.ts:24:3 › PWA › service worker regista e guarda a cache (250ms)
+  ✓  49 [desktop] › tests/smoke.spec.ts:5:3 › Fumo: página inicial › carrega com o título do jogo (220ms)
+  ✓  50 [desktop] › tests/smoke.spec.ts:11:3 › Fumo: página inicial › mostra os 6 cartões de jogo (226ms)
+  ✓  51 [desktop] › tests/smoke.spec.ts:19:3 › Fumo: página inicial › sem erros de consola nem pedidos falhados (1.7s)
+
+
+  1) [mobile] › tests/parents.spec.ts:66:3 › Painel dos pais › REGRESSÃO: depois de escrever um nome, o Tab sai do campo e o 1.º toque em Fechar fecha 
+
+    Error: expect(locator).not.toBeFocused() failed
+
+    Locator:  locator('#nome0')
+    Expected: not focused
+    Received: focused
+    Timeout:  7000ms
+
+    Call log:
+      - Expect "not toBeFocused" locator('#nome0') with timeout 7000ms
+      - waiting for locator('#nome0')
+        18 × locator resolved to <input id="nome0" type="text" maxlength="14" placeholder="Jogador 1" aria-label="Nome do jogador 1"/>
+           - unexpected value "focused"
+
+
+      74 |     await page.locator('#nome0').fill('Joana')
+      75 |     await page.keyboard.press('Tab')
+    > 76 |     await expect(page.locator('#nome0')).not.toBeFocused()
+         |                                              ^
+      77 |
+      78 |     // 2) com um nome acabado de editar, o primeiro toque em "Fechar" tem de fechar o painel
+      79 |     await page.locator('#nome0').click()
+        at /home/roger/projetos/jogos-pequenoes/tests/parents.spec.ts:76:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/parents-Painel-dos-pais-RE-4e55d-o-1-º-toque-em-Fechar-fecha-mobile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/parents-Painel-dos-pais-RE-4e55d-o-1-º-toque-em-Fechar-fecha-mobile/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/parents-Painel-dos-pais-RE-4e55d-o-1-º-toque-em-Fechar-fecha-mobile/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/parents-Painel-dos-pais-RE-4e55d-o-1-º-toque-em-Fechar-fecha-mobile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [tablet] › tests/parents.spec.ts:66:3 › Painel dos pais › REGRESSÃO: depois de escrever um nome, o Tab sai do campo e o 1.º toque em Fechar fecha 
+
+    Error: expect(locator).not.toBeFocused() failed
+
+    Locator:  locator('#nome0')
+    Expected: not focused
+    Received: focused
+    Timeout:  7000ms
+
+    Call log:
+      - Expect "not toBeFocused" locator('#nome0') with timeout 7000ms
+      - waiting for locator('#nome0')
+        18 × locator resolved to <input id="nome0" type="text" maxlength="14" placeholder="Jogador 1" aria-label="Nome do jogador 1"/>
+           - unexpected value "focused"
+
+
+      74 |     await page.locator('#nome0').fill('Joana')
+      75 |     await page.keyboard.press('Tab')
+    > 76 |     await expect(page.locator('#nome0')).not.toBeFocused()
+         |                                              ^
+      77 |
+      78 |     // 2) com um nome acabado de editar, o primeiro toque em "Fechar" tem de fechar o painel
+      79 |     await page.locator('#nome0').click()
+        at /home/roger/projetos/jogos-pequenoes/tests/parents.spec.ts:76:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/parents-Painel-dos-pais-RE-4e55d-o-1-º-toque-em-Fechar-fecha-tablet/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/parents-Painel-dos-pais-RE-4e55d-o-1-º-toque-em-Fechar-fecha-tablet/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/parents-Painel-dos-pais-RE-4e55d-o-1-º-toque-em-Fechar-fecha-tablet/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/parents-Painel-dos-pais-RE-4e55d-o-1-º-toque-em-Fechar-fecha-tablet/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop] › tests/parents.spec.ts:66:3 › Painel dos pais › REGRESSÃO: depois de escrever um nome, o Tab sai do campo e o 1.º toque em Fechar fecha 
+
+    Error: expect(locator).not.toBeFocused() failed
+
+    Locator:  locator('#nome0')
+    Expected: not focused
+    Received: focused
+    Timeout:  7000ms
+
+    Call log:
+      - Expect "not toBeFocused" locator('#nome0') with timeout 7000ms
+      - waiting for locator('#nome0')
+        18 × locator resolved to <input id="nome0" type="text" maxlength="14" placeholder="Jogador 1" aria-label="Nome do jogador 1"/>
+           - unexpected value "focused"
+
+
+      74 |     await page.locator('#nome0').fill('Joana')
+      75 |     await page.keyboard.press('Tab')
+    > 76 |     await expect(page.locator('#nome0')).not.toBeFocused()
+         |                                              ^
+      77 |
+      78 |     // 2) com um nome acabado de editar, o primeiro toque em "Fechar" tem de fechar o painel
+      79 |     await page.locator('#nome0').click()
+        at /home/roger/projetos/jogos-pequenoes/tests/parents.spec.ts:76:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/parents-Painel-dos-pais-RE-4e55d-o-1-º-toque-em-Fechar-fecha-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/parents-Painel-dos-pais-RE-4e55d-o-1-º-toque-em-Fechar-fecha-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/parents-Painel-dos-pais-RE-4e55d-o-1-º-toque-em-Fechar-fecha-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/parents-Painel-dos-pais-RE-4e55d-o-1-º-toque-em-Fechar-fecha-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [mobile] › tests/parents.spec.ts:66:3 › Painel dos pais › REGRESSÃO: depois de escrever um nome, o Tab sai do campo e o 1.º toque em Fechar fecha 
+    [tablet] › tests/parents.spec.ts:66:3 › Painel dos pais › REGRESSÃO: depois de escrever um nome, o Tab sai do campo e o 1.º toque em Fechar fecha 
+    [desktop] › tests/parents.spec.ts:66:3 › Painel dos pais › REGRESSÃO: depois de escrever um nome, o Tab sai do campo e o 1.º toque em Fechar fecha 
+  48 passed (1.2m)

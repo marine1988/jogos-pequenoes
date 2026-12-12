@@ -1,0 +1,23 @@
+{
+  "name": "jogos-pequenoes",
+  "version": "1.0.0",
+  "description": "Seis minijogos educativos em português para crianças dos **3 aos 7 anos**. Corre no browser, funciona **offline** e instala-se como app (PWA) no telemóvel ou no tablet.",
+  "main": "sw.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "serve": "python3 -m http.server 4173",
+    "test": "playwright test",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12"
+  }
+}
