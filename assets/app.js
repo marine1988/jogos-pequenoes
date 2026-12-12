@@ -1,0 +1,977 @@
+/* ===== Utilitários ===== */
+const $=id=>document.getElementById(id);
+const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sample=(a,n)=>shuffle(a).slice(0,n);
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
+/* desenho da casa, pelo id do símbolo */
+const des=id=>'<svg class="des" aria-hidden="true"><use href="#'+id+'"/></svg>';
+/* objetos de contar (desenhos); o nome de cada um vem do idioma */
+const OBJ=['d-maca','d-bola','d-peixe','d-estrela','d-carro','d-joaninha','d-banana','d-pato','d-flor','d-balao','d-morango'];
+const GIDS=['letras','juntar','contar','numeros','mais','somar'];
+
+/* ===== Idiomas =====
+   Cada idioma é uma variante completa do jogo: banco de palavras, letras e os seus nomes, números,
+   peças do jogo de juntar, frases ditas pela voz e textos do ecrã. O motor dos jogos é o mesmo.
+   Nas frases: {M} = letra (mostra M, diz o nome da letra); [PA|pá] = mostra PA, diz "pá". */
+let LANG='pt',P=null,PRON={},voice=null;
+const nome=l=>PRON[l]||P.NAMES[l];
+const lt=c=>[c,nome(c)];
+
+function packPT(){
+const W={
+A:[['abelha','🐝'],['avião','✈️'],['árvore','🌳'],['ananás','🍍'],['anel','💍'],['aranha','🕷️'],['autocarro','🚌'],['abacate','🥑']],
+B:[['bola','⚽'],['banana','🍌'],['barco','⛵'],['borboleta','🦋'],['bolo','🎂'],['bicicleta','🚲'],['balão','🎈'],['bebé','👶'],['baleia','🐳'],['batata','🥔']],
+C:[['cão','🐶'],['casa','🏠'],['cavalo','🐴'],['coelho','🐰'],['cama','🛏️'],['coração','❤️'],['comboio','🚂'],['carro','🚗'],['coroa','👑'],['cogumelo','🍄']],
+D:[['dado','🎲'],['dente','🦷'],['dinossauro','🦕'],['dragão','🐉'],['diamante','💎']],
+E:[['elefante','🐘'],['estrela','⭐'],['escola','🏫'],['erva','🌿'],['esquilo','🐿️']],
+F:[['flor','🌸'],['fogo','🔥'],['formiga','🐜'],['folha','🍃'],['foguetão','🚀'],['fantasma','👻'],['fada','🧚']],
+G:[['gato','🐱'],['galinha','🐔'],['guitarra','🎸'],['gorila','🦍'],['golfinho','🐬'],['galo','🐓']],
+I:[['ilha','🏝️'],['igreja','⛪'],['ioiô','🪀']],
+J:[['joaninha','🐞'],['janela','🪟'],['jornal','📰']],
+L:[['leão','🦁'],['lua','🌙'],['lápis','✏️'],['laranja','🍊'],['limão','🍋'],['livro','📖'],['lobo','🐺'],['lagarta','🐛'],['lâmpada','💡']],
+M:[['mota','🏍️'],['macaco','🐵'],['maçã','🍎'],['mão','✋'],['morango','🍓'],['milho','🌽'],['mel','🍯'],['melancia','🍉'],['martelo','🔨']],
+N:[['nuvem','☁️'],['nove','9️⃣'],['noite','🌃']],
+O:[['ovo','🥚'],['olho','👁️'],['ovelha','🐑'],['óculos','👓'],['osso','🦴'],['onda','🌊'],['oito','8️⃣']],
+P:[['pato','🦆'],['peixe','🐟'],['pão','🍞'],['porco','🐷'],['pera','🍐'],['palhaço','🤡'],['pinguim','🐧'],['panda','🐼'],['pizza','🍕'],['polvo','🐙'],['prenda','🎁']],
+R:[['relógio','⏰'],['rosa','🌹'],['robô','🤖'],['raposa','🦊'],['rinoceronte','🦏'],['régua','📏']],
+S:[['sol','☀️'],['sapato','👟'],['sino','🔔'],['semáforo','🚦'],['sofá','🛋️'],['sereia','🧜‍♀️'],['sandes','🥪']],
+T:[['tartaruga','🐢'],['tigre','🐯'],['tomate','🍅'],['telefone','📞'],['tambor','🥁'],['tesoura','✂️'],['trator','🚜'],['tubarão','🦈']],
+U:[['uva','🍇'],['urso','🐻'],['unicórnio','🦄'],['um','1️⃣']],
+V:[['vaca','🐮'],['vela','🕯️'],['violino','🎻'],['vulcão','🌋'],['vassoura','🧹'],['vestido','👗']]
+};
+/* Nomes das letras como vão para a voz. As vogais vão com acento: um "u" solto era lido como "u trema". */
+const NAMES={A:'á',B:'bê',C:'cê',D:'dê',E:'é',F:'éfe',G:'guê',I:'i',J:'jota',L:'éle',M:'éme',N:'éne',O:'oó',P:'pê',R:'érre',S:'ésse',T:'tê',U:'ú',V:'vê'};
+const ALT={A:['á','ah','a'],B:['bê','bé'],C:['cê','sê'],D:['dê','dé'],E:['é','eh','e'],F:['éfe','efe'],G:['guê','gê'],I:['i','í','ih'],J:['jota'],
+  L:['éle','ele'],M:['éme','eme'],N:['éne','ene'],O:['oó','ó','oh','ô','o'],P:['pê','pé'],R:['érre','erre'],S:['ésse','esse'],T:['tê','té'],U:['ú','uh','u'],V:['vê','vé']};
+const NUM=['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','catorze','quinze','dezasseis','dezassete','dezoito','dezanove','vinte'];
+/* singular, plural, feminino */
+const objs={'d-maca':['maçã','maçãs',1],'d-bola':['bola','bolas',1],'d-peixe':['peixe','peixes',0],'d-estrela':['estrela','estrelas',1],'d-carro':['carro','carros',0],
+  'd-joaninha':['joaninha','joaninhas',1],'d-banana':['banana','bananas',1],'d-pato':['pato','patos',0],'d-flor':['flor','flores',1],'d-balao':['balão','balões',0],'d-morango':['morango','morangos',0]};
+const fem=o=>objs[o][2];
+const gw=(n,f)=>f&&n===1?'uma':f&&n===2?'duas':NUM[n];
+const qt=(n,o)=>gw(n,fem(o))+' '+(n===1?objs[o][0]:objs[o][1]);
+/* Juntar Letras: sílaba, como se diz, palavra de exemplo, imagem */
+const SIL=[['PA','pá','pato','🦆'],['BO','bó','bola','⚽'],['GA','gá','gato','🐱'],['LU','lu','lua','🌙'],['VA','vá','vaca','🐮'],
+['FO','fô','fogo','🔥'],['DA','dá','dado','🎲'],['MO','mó','mota','🏍️'],['PE','pê','pera','🍐'],['CA','cá','casa','🏠'],
+['LI','li','livro','📖'],['RO','ró','rosa','🌹'],['TI','ti','tigre','🐯'],['VE','vé','vela','🕯️'],['SI','si','sino','🔔'],
+['FA','fá','fada','🧚'],['NU','nu','nuvem','☁️'],['MI','mi','milho','🌽'],['PI','pi','pizza','🍕'],['LO','lô','lobo','🐺']];
+/* palavra, imagem, sílabas [o que se vê, como se diz] */
+const P2=[['pato','🦆',[['PA','pá'],['TO','to']]],['bola','⚽',[['BO','bó'],['LA','la']]],['gato','🐱',[['GA','gá'],['TO','to']]],
+['vaca','🐮',[['VA','vá'],['CA','ca']]],['fogo','🔥',[['FO','fô'],['GO','go']]],['dado','🎲',[['DA','dá'],['DO','do']]],
+['mota','🏍️',[['MO','mó'],['TA','ta']]],['pera','🍐',[['PE','pê'],['RA','ra']]],['casa','🏠',[['CA','cá'],['SA','za']]],
+['rosa','🌹',[['RO','ró'],['SA','za']]],['vela','🕯️',[['VE','vé'],['LA','la']]],['sino','🔔',[['SI','si'],['NO','no']]],
+['fada','🧚',[['FA','fá'],['DA','da']]],['lobo','🐺',[['LO','lô'],['BO','bo']]],['bolo','🎂',[['BO','bô'],['LO','lo']]],
+['galo','🐓',[['GA','gá'],['LO','lo']]],['lua','🌙',[['LU','lu'],['A','a']]]];
+const P3=[['macaco','🐵',[['MA','ma'],['CA','cá'],['CO','co']]],['sapato','👟',[['SA','sa'],['PA','pá'],['TO','to']]],
+['tomate','🍅',[['TO','to'],['MA','má'],['TE','te']]],['banana','🍌',[['BA','ba'],['NA','nâ'],['NA','na']]],
+['cavalo','🐴',[['CA','ca'],['VA','vá'],['LO','lo']]],['janela','🪟',[['JA','ja'],['NE','né'],['LA','la']]],
+['batata','🥔',[['BA','ba'],['TA','tá'],['TA','ta']]],['camisa','👕',[['CA','ca'],['MI','mi'],['SA','za']]],
+['pepino','🥒',[['PE','pe'],['PI','pi'],['NO','no']]]];
+const LW=[['sol','☀️'],['lua','🌙'],['uva','🍇'],['ovo','🥚'],['mel','🍯'],['pato','🦆'],['bola','⚽'],['gato','🐱'],['vaca','🐮'],['dado','🎲'],
+['mota','🏍️'],['casa','🏠'],['rosa','🌹'],['vela','🕯️'],['sino','🔔'],['fada','🧚'],['lobo','🐺'],['bolo','🎂'],['galo','🐓'],['pera','🍐'],['fogo','🔥'],['urso','🐻']];
+const peca=pc=>'['+pc[0]+'|'+pc[1]+']';
+/* devolve o que há para juntar numa ronda (ou numa demonstração) do nível dado */
+function juntar(level,choose){
+  const errL=pc=>'Essa é a letra {'+pc[0]+'}. Procura outra.';
+  if(level<=2){const s=choose(SIL,x=>x[0]),A=s[0][0],B=s[0][1],sy='['+s[0]+'|'+s[1]+']';
+    return{key:s[0],emoji:s[3],alvo:[lt(A),lt(B)],wrong:errL,
+      extra:level===2?[lt(pick('BCDFGLMNPRSTV'.split('').filter(c=>c!==A))),lt(pick('AEIOU'.split('').filter(c=>c!==B)))]:[],
+      prompt:'Junta as letras para fazer '+sy+', como em '+s[2]+'.',
+      fim:'{'+A+'} com {'+B+'} faz '+sy+', como em '+s[2]+'.'}}
+  if(level<=4){const list=level===3?P2:P3,w=choose(list,x=>x[0]),alvo=w[2];
+    const outras=[];list.forEach(x=>x[2].forEach(pc=>{if(!alvo.some(a=>a[0]===pc[0])&&!outras.some(a=>a[0]===pc[0]))outras.push(pc)}));
+    return{key:w[0],emoji:w[1],alvo:alvo,extra:[pick(outras)],
+      wrong:pc=>'Aí diz '+peca(pc)+'. Procura outra sílaba.',
+      prompt:'Junta as sílabas para fazer '+w[0]+'.',
+      fim:alvo.map(peca).join(', ')+': '+w[0]+'.'}}
+  const w=choose(LW,x=>'='+x[0]);
+  return{key:'='+w[0],emoji:w[1],alvo:w[0].toUpperCase().split('').map(lt),extra:[],wrong:errL,
+    prompt:'Junta as letras para escrever '+w[0]+'.',fim:'Escreveste '+w[0]+'.'};
+}
+const m={
+  bem:'Muito bem!',quem:'Quem vai jogar?',agora:'Agora és tu!',
+  menu:n=>'O que vamos jogar, '+n+'?',
+  fimT:n=>'Muito bem, '+n+'!',
+  fimS:(n,k)=>k?'Muito bem, '+n+'! Apanhaste '+k+(k===1?' estrela.':' estrelas.'):'Muito bem, '+n+'! Amanhã apanhamos mais estrelas.',
+  letraFrase:v=>v+'. Letra '+v+'.',
+  /* Caça às Letras */
+  lOk:(w,L)=>cap(w)+'! Muito bem! '+cap(w)+' começa por {'+L+'}.',
+  lNo:(w,X)=>cap(w)+' começa por {'+X+'}. Tenta outra.',
+  lAjuda:(L,a)=>'Letra {'+L+'}. {'+L+'}, como em '+a+'. Qual destes começa por {'+L+'}?',
+  lSem:L=>'Qual destes começa pela letra {'+L+'}?',
+  lrOk:(w,L)=>'Muito bem! '+cap(w)+' começa por {'+L+'}.',
+  lrNo:x=>'Essa é a letra {'+x+'}. Tenta outra.',
+  lrPrompt:w=>cap(w)+'. Por que letra começa '+w+'?',
+  lAria:x=>'letra '+x,
+  dl1:L=>'Esta é a letra {'+L+'}. Vamos procurar o que começa por {'+L+'}.',
+  dl2:(w,X)=>cap(w)+' começa por {'+X+'}. Não é o que procuramos.',
+  dl3:(w,L)=>cap(w)+' começa por {'+L+'}. Encontrámos!',
+  dl4:'Às vezes aparece a imagem e escolhes tu a letra.',
+  /* Contar */
+  cOk:(n,o)=>'Muito bem! '+(n===1?'É ':'São ')+qt(n,o)+'.',
+  cNo:x=>'Esse é o '+NUM[x]+'. Conta outra vez, devagar.',
+  cPrompt:o=>(fem(o)?'Quantas ':'Quantos ')+objs[o][1]+' há? Toca em cada '+(fem(o)?'uma':'um')+' para contar.',
+  dc1:o=>'Vamos contar '+(fem(o)?'as ':'os ')+objs[o][1]+'. Toca em cada '+(fem(o)?'uma':'um')+', devagar.',
+  dc2:(n,o)=>'São '+qt(n,o)+'.',
+  /* Encontrar Números */
+  nqOk:(n,o)=>'Muito bem! '+cap(qt(n,o))+'.',
+  nqNo:(k,n,o)=>'Aí '+(k===1?'está ':'estão ')+qt(k,o)+'. Procura '+qt(n,o)+'.',
+  nqPrompt:(n,o)=>'Este é o '+NUM[n]+'. Onde '+(n===1?'está ':'estão ')+qt(n,o)+'?',
+  nOk:n=>'Muito bem! Este é o '+NUM[n]+'.',
+  nNo:(x,n)=>'Esse é o '+NUM[x]+'. Procura o '+NUM[n]+'.',
+  nPrompt:n=>'Onde está o '+NUM[n]+'?',
+  dn1:(lo,hi)=>'Estes são os números de '+NUM[lo]+' a '+NUM[hi]+'.',
+  dn3:'Cada número diz quantas coisas há.',
+  /* Somar */
+  sFim:(a,b,s)=>cap(NUM[a])+' mais '+NUM[b]+' são '+NUM[s]+'.',
+  sNo:(x,o)=>'Esse é o '+NUM[x]+'. Toca em '+(fem(o)?'todas':'todos')+' para contar.',
+  sPrompt:(a,b,o)=>cap(qt(a,o))+' e mais '+gw(b,fem(o))+'. '+(fem(o)?'Quantas':'Quantos')+' são ao todo?',
+  ds1:(a,o)=>cap(qt(a,o))+'.',
+  ds2:(b,o)=>'E mais '+gw(b,fem(o))+'.',
+  ds3:o=>(fem(o)?'Quantas':'Quantos')+' são ao todo? Vamos contar.',
+  /* Mais ou Menos */
+  mnOk:(n,k,mais)=>'Muito bem! O '+NUM[n]+' é '+(mais?'maior':'mais pequeno')+' do que o '+NUM[k]+'.',
+  mnNo:(x,mais)=>'Esse é o '+NUM[x]+'. Procura o '+(mais?'maior':'mais pequeno')+'.',
+  mnPrompt:mais=>'Qual é o número '+(mais?'maior':'mais pequeno')+'?',
+  mgOk:(n,k,o,mais)=>'Muito bem! '+cap(qt(n,o))+(n===1?' é ':' são ')+(mais?'mais':'menos')+' do que '+qt(k,o)+'.',
+  mgNo:(k,o,mais)=>'Aí há '+qt(k,o)+'. Procura onde há '+(mais?'mais':'menos')+'.',
+  mgPrompt:(o,mais)=>'Onde há '+(mais?'mais':'menos')+' '+objs[o][1]+'?',
+  dm1:hi=>'Os números crescem de um até '+NUM[hi]+'.',
+  dm2:a=>'Este é o '+NUM[a]+'.',
+  dm3:(b,a)=>'Este é o '+NUM[b]+'. Vem depois do '+NUM[a]+'.',
+  dm4:(b,a)=>'O '+NUM[b]+' é maior do que o '+NUM[a]+'. O '+NUM[a]+' é mais pequeno.',
+  dg1:(n,o)=>'Aqui há '+qt(n,o)+'.',
+  dg2:(b,a,o)=>cap(qt(b,o))+' são mais do que '+qt(a,o)+'.',
+  dg3:(a,b,o)=>cap(qt(a,o))+' são menos do que '+qt(b,o)+'.'
+};
+const ui={
+  sub:'Jogos curtos para aprender letras e números, dos 3 aos 7 anos. Escolhe um para começar.',
+  jogosAria:'Jogos',paisH:'Para os pais',
+  info1:'Uma voz faz as perguntas e ajuda quando a criança erra. Cada sessão tem poucas rondas e dura uns minutos.',
+  info2:'Cada criança tem o seu nível e o seu progresso.',
+  info4:'Em cada jogo, o botão da lâmpada mostra uma pequena demonstração, adaptada ao nível da criança.',
+  info5:'Durante o jogo, as bolinhas por baixo do nome mostram o nível. Mantém-nas premidas para o mudar.',
+  info6:'No painel dos pais mudas os nomes, a dificuldade de cada jogo, as letras em jogo e a forma como a voz diz cada letra.',
+  info7:'O jogo existe em português e em inglês. Cada idioma tem as suas palavras e guarda o seu próprio progresso.',
+  semvoz:'Sem som? Este aparelho pode não ter voz em português. Um adulto pode ler as frases que aparecem no ecrã.',
+  abrirPais:'Abrir o painel dos pais: manter premido',
+  quemH:'Quem vai jogar?',voltar:'Voltar ao início',casaAria:'Voltar aos jogos',comoJogar:'Ver como se joga',
+  repetirAria:'Ouvir a pergunta outra vez',repetir:'Ouvir outra vez',
+  outra:'Jogar outra vez',outroJogo:'Escolher outro jogo',trocar:'Trocar de jogador',demoFechar:'Voltar ao jogo',
+  nivelH:'Nível de dificuldade',fechar:'Fechar',
+  jogadoresH:'Jogadores',jogadoresP:'Até 4 jogadores. Toca no animal para o trocar.',addJog:'Adicionar jogador',
+  difH:'Dificuldade',
+  difP:'Em automático, o nível sobe após 3 respostas certas à primeira e desce após 2 rondas com erro. Podes fixar um nível por jogo e por jogador.',
+  letrasH:'Letras em jogo na Caça às Letras',
+  letrasP:'Toca para ligar ou desligar. As barras mostram o domínio de cada jogador nessa letra. As letras mais fracas aparecem mais vezes.',
+  vozH:'Voz das letras',
+  vozP:'A voz muda de aparelho para aparelho. Toca numa letra para ouvir como é dita aqui. Se soar mal, escolhe outra forma ou escreve a tua. A escolha fica guardada só neste aparelho.',
+  vozDica:'Ainda não tocaste em nenhuma letra.',
+  rondasH:'Rondas por sessão',apagar:'Apagar progresso',apagarConf:'Confirmar: apagar tudo?',
+  syncAparelho:'As definições e o progresso ficam guardados neste aparelho.',
+  jogador:n=>'Jogador '+n,trocaAnimal:n=>'Trocar o animal do jogador '+n,nomeAria:n=>'Nome do jogador '+n,
+  remover:'Remover',removerConf:'Confirmar: remover?',
+  auto:n=>'Automático (agora no nível '+n+')',sempre:n=>'Sempre no nível '+n,
+  letraAria:L=>'Letra '+L,min3:'Mantém pelo menos 3 letras em jogo.',
+  ouvirLetra:L=>'Ouvir a letra '+L,ditaComo:L=>'Letra '+L+', dita como:',outraForma:'outra forma',
+  outraFormaAria:L=>'Escrever outra forma de dizer a letra '+L,
+  nivelAria:(L,mx)=>'Nível '+L+' de '+mx+'. Pais: manter premido para mudar.',
+  modoFixo:'Nível fixo: não muda sozinho. Para voltar ao automático, usa o painel dos pais no ecrã inicial.',
+  modoAuto:'Modo automático: a partir do nível que escolheres, continua a subir e a descer sozinho.',
+  outraLingua:'English',outraLinguaAria:'Mudar para inglês (switch to English)',outraBandeira:'b-en'
+};
+const jogos={
+  letras:{nome:'Caça às Letras',idades:'4–7 anos',niveis:['2 imagens, com palavra de ajuda','3 imagens, com palavra de ajuda','4 imagens, sem ajuda','Também da imagem para a letra']},
+  juntar:{nome:'Juntar Letras',idades:'5–7 anos',niveis:['Sílabas: juntar 2 letras','Sílabas: escolher 2 letras entre 4','Palavras com 2 sílabas','Palavras com 3 sílabas','Palavras letra a letra']},
+  contar:{nome:'Contar',idades:'3–6 anos',niveis:['Contar até 5','Contar até 10','Contar de 6 a 20']},
+  numeros:{nome:'Encontrar Números',idades:'4–6 anos',niveis:['Ouvir e encontrar, de 1 a 5','Ouvir e encontrar, de 1 a 10','Do número para a quantidade, até 10','Ouvir e encontrar, de 11 a 20']},
+  mais:{nome:'Mais ou Menos',idades:'3–5 anos',niveis:['Onde há mais, até 5','Onde há mais ou menos, até 10','Número maior ou mais pequeno, até 10','Número maior ou mais pequeno, até 20']},
+  somar:{nome:'Somar',idades:'5–7 anos',niveis:['Mais um, até 5','Somas até 5','Somas de 6 a 10']}
+};
+return{id:'pt',html:'pt-PT',fala:'pt-PT',vozes:[/^pt[-_]PT/i,/^pt/i],vkey:'jogos-pequenoes-voz-v1',
+  W:W,BANK:Object.keys(W),NAMES:NAMES,ALT:ALT,NUM:NUM,conf:{},letras0:['A','E','I','O','U','M','P','B'],
+  obj1:o=>objs[o][0],qt:qt,juntar:juntar,m:m,ui:ui,jogos:jogos};
+}
+
+function packEN(){
+/* Palavras escolhidas para a letra inicial se ouvir como se escreve: sem "sh", "ch", "th", "wh", "kn", nem C ou G brandos. */
+const W={
+A:[['apple','🍎'],['ant','🐜'],['avocado','🥑'],['anchor','⚓'],['axe','🪓']],
+B:[['ball','⚽'],['banana','🍌'],['boat','⛵'],['butterfly','🦋'],['bear','🐻'],['bee','🐝'],['bus','🚌'],['bike','🚲'],['balloon','🎈'],['bed','🛏️'],['book','📖'],['bird','🐦'],['baby','👶'],['bread','🍞'],['bell','🔔']],
+C:[['cat','🐱'],['car','🚗'],['cow','🐮'],['cake','🎂'],['carrot','🥕'],['corn','🌽'],['crown','👑'],['candle','🕯️'],['clock','⏰'],['cloud','☁️'],['crab','🦀'],['camel','🐫'],['cookie','🍪'],['castle','🏰']],
+D:[['dog','🐶'],['duck','🦆'],['dice','🎲'],['dinosaur','🦕'],['dragon','🐉'],['diamond','💎'],['dolphin','🐬'],['drum','🥁'],['door','🚪'],['donut','🍩'],['dress','👗']],
+E:[['egg','🥚'],['elephant','🐘'],['envelope','✉️'],['eagle','🦅'],['ear','👂']],
+F:[['fish','🐟'],['flower','🌸'],['fire','🔥'],['fox','🦊'],['frog','🐸'],['foot','🦶'],['fairy','🧚'],['fries','🍟']],
+G:[['goat','🐐'],['gorilla','🦍'],['guitar','🎸'],['grapes','🍇'],['ghost','👻'],['glasses','👓'],['glove','🧤']],
+H:[['horse','🐴'],['house','🏠'],['heart','❤️'],['hand','✋'],['hammer','🔨'],['honey','🍯'],['helicopter','🚁'],['hat','🎩']],
+I:[['ice cream','🍦'],['island','🏝️'],['ice','🧊']],
+J:[['juice','🧃'],['jeans','👖'],['jacket','🧥']],
+K:[['key','🔑'],['koala','🐨'],['kangaroo','🦘'],['kiwi','🥝'],['kite','🪁']],
+L:[['lion','🦁'],['lemon','🍋'],['leaf','🍃'],['lock','🔒'],['leg','🦵'],['lizard','🦎'],['lollipop','🍭']],
+M:[['monkey','🐵'],['moon','🌙'],['mouse','🐭'],['milk','🥛'],['mushroom','🍄'],['mountain','⛰️'],['map','🗺️'],['mango','🥭'],['mouth','👄']],
+N:[['nose','👃'],['night','🌃'],['nine','9️⃣'],['newspaper','📰'],['notebook','📓']],
+O:[['octopus','🐙'],['orange','🍊'],['owl','🦉'],['onion','🧅']],
+P:[['pig','🐷'],['penguin','🐧'],['pizza','🍕'],['pear','🍐'],['panda','🐼'],['pencil','✏️'],['pumpkin','🎃'],['pineapple','🍍'],['parrot','🦜'],['popcorn','🍿'],['piano','🎹']],
+R:[['rabbit','🐰'],['robot','🤖'],['rainbow','🌈'],['rocket','🚀'],['rose','🌹'],['ring','💍'],['rain','🌧️'],['ruler','📏'],['radio','📻']],
+S:[['sun','☀️'],['snake','🐍'],['star','⭐'],['sock','🧦'],['spider','🕷️'],['snail','🐌'],['sandwich','🥪'],['scissors','✂️'],['strawberry','🍓'],['snowman','⛄'],['spoon','🥄']],
+T:[['tiger','🐯'],['turtle','🐢'],['tomato','🍅'],['train','🚂'],['tree','🌳'],['tractor','🚜'],['tooth','🦷'],['tent','⛺'],['taxi','🚕'],['trumpet','🎺']],
+U:[['umbrella','☂️'],['unicorn','🦄'],['up','⬆️']],
+V:[['violin','🎻'],['volcano','🌋'],['van','🚐'],['volleyball','🏐'],['vampire','🧛']],
+W:[['watch','⌚'],['wolf','🐺'],['watermelon','🍉'],['wave','🌊'],['web','🕸️'],['window','🪟'],['waffle','🧇']],
+Y:[['yo-yo','🪀'],['yarn','🧶'],['yellow','🟡']],
+Z:[['zebra','🦓'],['zero','0️⃣'],['zombie','🧟']]
+};
+/* Em inglês a letra vai para a voz tal como é (maiúscula): as vozes inglesas leem uma maiúscula solta pelo nome.
+   As alternativas, para os pais escolherem, são o nome escrito por extenso. */
+const ALT={A:['A','ay','eh'],B:['B','bee'],C:['C','see'],D:['D','dee'],E:['E','ee'],F:['F','eff'],G:['G','gee'],H:['H','aitch'],I:['I','eye'],J:['J','jay'],
+  K:['K','kay'],L:['L','ell'],M:['M','em'],N:['N','en'],O:['O','oh'],P:['P','pee'],Q:['Q','cue'],R:['R','ar'],S:['S','ess'],T:['T','tee'],U:['U','you'],
+  V:['V','vee'],W:['W','double you'],X:['X','ex'],Y:['Y','why'],Z:['Z','zed','zee']};
+const NAMES={};Object.keys(ALT).forEach(k=>NAMES[k]=k);
+const NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+/* a voz escolhida diz se é inglês britânico ou americano (só muda uma palavra) */
+const uk=()=>!/[-_](US|CA)$/i.test((voice&&voice.lang)||navigator.language||'en-GB');
+const objs={'d-maca':['apple','apples'],'d-bola':['ball','balls'],'d-peixe':['fish','fish'],'d-estrela':['star','stars'],'d-carro':['car','cars'],
+  'd-banana':['banana','bananas'],'d-pato':['duck','ducks'],'d-flor':['flower','flowers'],'d-balao':['balloon','balloons'],'d-morango':['strawberry','strawberries']};
+const ob=o=>o==='d-joaninha'?(uk()?['ladybird','ladybirds']:['ladybug','ladybugs']):objs[o];
+const qt=(n,o)=>NUM[n]+' '+(n===1?ob(o)[0]:ob(o)[1]);
+const ha=(n,o)=>'There '+(n===1?'is ':'are ')+qt(n,o);
+/* Build Words: final de palavra, como se diz, palavra de exemplo, imagem */
+const RIMAS=[['AT','at','cat','🐱'],['UN','un','sun','☀️'],['OG','og','dog','🐶'],['IG','ig','pig','🐷'],['EN','en','pen','🖊️'],['UG','ug','bug','🐛'],
+['AP','app','map','🗺️'],['OX','ox','fox','🦊'],['ED','ed','bed','🛏️'],['UP','up','cup','🥤'],['AN','an','van','🚐'],['IN','in','pin','📌'],
+['US','us','bus','🚌'],['EG','egg','leg','🦵'],['EB','ebb','web','🕸️']];
+/* palavra, imagem, primeira letra, final, como se diz o final */
+const CVC=[['cat','🐱','C','AT','at'],['sun','☀️','S','UN','un'],['dog','🐶','D','OG','og'],['pig','🐷','P','IG','ig'],['pen','🖊️','P','EN','en'],
+['bug','🐛','B','UG','ug'],['map','🗺️','M','AP','app'],['fox','🦊','F','OX','ox'],['bed','🛏️','B','ED','ed'],['cup','🥤','C','UP','up'],
+['van','🚐','V','AN','an'],['pin','📌','P','IN','in'],['bus','🚌','B','US','us'],['leg','🦵','L','EG','egg'],['web','🕸️','W','EB','ebb'],
+['hat','🎩','H','AT','at'],['bat','🦇','B','AT','at'],['box','📦','B','OX','ox'],['rat','🐀','R','AT','at']];
+/* palavra, imagem, as duas partes [o que se vê, como se diz] */
+const S2=[['rainbow','🌈',[['RAIN','rain'],['BOW','boe']]],['snowman','⛄',[['SNOW','snow'],['MAN','man']]],['popcorn','🍿',[['POP','pop'],['CORN','corn']]],
+['cupcake','🧁',[['CUP','cup'],['CAKE','cake']]],['sandwich','🥪',[['SAND','sand'],['WICH','witch']]],['pumpkin','🎃',[['PUMP','pump'],['KIN','kin']]],
+['rocket','🚀',[['ROCK','rock'],['ET','it']]],['dragon','🐉',[['DRAG','drag'],['ON','un']]],['robot','🤖',[['RO','roe'],['BOT','bot']]],
+['rabbit','🐰',[['RAB','rab'],['BIT','bit']]],['panda','🐼',[['PAN','pan'],['DA','duh']]],['tiger','🐯',[['TI','tie'],['GER','gur']]],
+['spider','🕷️',[['SPI','spy'],['DER','der']]],['monkey','🐵',[['MON','mun'],['KEY','key']]],['lemon','🍋',[['LEM','lem'],['ON','un']]],
+['pencil','✏️',[['PEN','pen'],['CIL','sil']]],['window','🪟',[['WIN','win'],['DOW','doe']]],['baby','👶',[['BA','bay'],['BY','bee']]]];
+const LW=[['cat','🐱'],['dog','🐶'],['sun','☀️'],['pig','🐷'],['bus','🚌'],['fox','🦊'],['bed','🛏️'],['cup','🥤'],['bug','🐛'],['hat','🎩'],['map','🗺️'],['van','🚐'],
+['bat','🦇'],['ant','🐜'],['pen','🖊️'],['web','🕸️'],['box','📦'],['leg','🦵'],['egg','🥚'],['bee','🐝'],['cow','🐮'],['owl','🦉'],['key','🔑'],['pin','📌'],['rat','🐀']];
+const peca=pc=>'['+pc[0]+'|'+pc[1]+']';
+function juntar(level,choose){
+  const errL=pc=>'That is the letter {'+pc[0]+'}. Try another one.';
+  const errP=pc=>'That says '+peca(pc)+'. Try another part.';
+  if(level<=2){const s=choose(RIMAS,x=>x[0]),A=s[0][0],B=s[0][1],sy='['+s[0]+'|'+s[1]+']';
+    return{key:s[0],emoji:s[3],alvo:[lt(A),lt(B)],wrong:errL,
+      extra:level===2?[lt(pick('AEIOU'.split('').filter(c=>c!==A))),lt(pick('BDGMNPST'.split('').filter(c=>c!==B)))]:[],
+      prompt:'Put the letters together to make '+sy+', as in '+s[2]+'.',
+      fim:'{'+A+'} and {'+B+'} make '+sy+', as in '+s[2]+'.'}}
+  if(level===3){const w=choose(CVC,x=>x[0]),alvo=[lt(w[2]),[w[3],w[4]]];
+    const outras=[];CVC.forEach(x=>[lt(x[2]),[x[3],x[4]]].forEach(pc=>{if(!alvo.some(a=>a[0]===pc[0])&&!outras.some(a=>a[0]===pc[0]))outras.push(pc)}));
+    return{key:w[0],emoji:w[1],alvo:alvo,extra:[pick(outras)],wrong:errP,
+      prompt:'Put the two parts together to make '+w[0]+'.',
+      fim:'{'+w[2]+'} and '+peca(alvo[1])+' make '+w[0]+'.'}}
+  if(level===4){const w=choose(S2,x=>x[0]),alvo=w[2];
+    const outras=[];S2.forEach(x=>x[2].forEach(pc=>{if(!alvo.some(a=>a[0]===pc[0])&&!outras.some(a=>a[0]===pc[0]))outras.push(pc)}));
+    return{key:w[0],emoji:w[1],alvo:alvo,extra:[pick(outras)],wrong:errP,
+      prompt:'Put the two parts together to make '+w[0]+'.',
+      fim:alvo.map(peca).join(', ')+': '+w[0]+'.'}}
+  const w=choose(LW,x=>'='+x[0]);
+  return{key:'='+w[0],emoji:w[1],alvo:w[0].toUpperCase().split('').map(lt),extra:[],wrong:errL,
+    prompt:'Put the letters together to spell '+w[0]+'.',fim:'You spelled '+w[0]+'.'};
+}
+const m={
+  bem:'Well done!',quem:'Who is playing?',agora:'Now it is your turn!',
+  menu:n=>'What shall we play, '+n+'?',
+  fimT:n=>'Well done, '+n+'!',
+  fimS:(n,k)=>k?'Well done, '+n+'! You got '+k+(k===1?' star.':' stars.'):'Well done, '+n+'! We will get more stars next time.',
+  letraFrase:v=>v+'. Letter '+v+'.',
+  /* Letter Hunt */
+  lOk:(w,L)=>cap(w)+'! Well done! '+cap(w)+' starts with {'+L+'}.',
+  lNo:(w,X)=>cap(w)+' starts with {'+X+'}. Try another one.',
+  lAjuda:(L,a)=>'Letter {'+L+'}. {'+L+'}, as in '+a+'. Which one starts with {'+L+'}?',
+  lSem:L=>'Which one starts with the letter {'+L+'}?',
+  lrOk:(w,L)=>'Well done! '+cap(w)+' starts with {'+L+'}.',
+  lrNo:x=>'That is the letter {'+x+'}. Try another one.',
+  lrPrompt:w=>cap(w)+'. Which letter does '+w+' start with?',
+  lAria:x=>'letter '+x,
+  dl1:L=>'This is the letter {'+L+'}. Let\'s find what starts with {'+L+'}.',
+  dl2:(w,X)=>cap(w)+' starts with {'+X+'}. That is not the one.',
+  dl3:(w,L)=>cap(w)+' starts with {'+L+'}. We found it!',
+  dl4:'Sometimes you see the picture and you choose the letter.',
+  /* Counting */
+  cOk:(n,o)=>'Well done! '+ha(n,o)+'.',
+  cNo:x=>'That is the number '+NUM[x]+'. Count again, slowly.',
+  cPrompt:o=>'How many '+ob(o)[1]+' are there? Tap each one to count.',
+  dc1:o=>'Let\'s count the '+ob(o)[1]+'. Tap each one, slowly.',
+  dc2:(n,o)=>ha(n,o)+'.',
+  /* Find the Number */
+  nqOk:(n,o)=>'Well done! '+cap(qt(n,o))+'.',
+  nqNo:(k,n,o)=>'That card has '+qt(k,o)+'. Look for '+qt(n,o)+'.',
+  nqPrompt:(n,o)=>'This is the number '+NUM[n]+'. Which card has '+qt(n,o)+'?',
+  nOk:n=>'Well done! This is the number '+NUM[n]+'.',
+  nNo:(x,n)=>'That is the number '+NUM[x]+'. Look for the number '+NUM[n]+'.',
+  nPrompt:n=>'Where is the number '+NUM[n]+'?',
+  dn1:(lo,hi)=>'These are the numbers from '+NUM[lo]+' to '+NUM[hi]+'.',
+  dn3:'Each number tells you how many things there are.',
+  /* Adding */
+  sFim:(a,b,s)=>cap(NUM[a])+' plus '+NUM[b]+' makes '+NUM[s]+'.',
+  sNo:(x,o)=>'That is the number '+NUM[x]+'. Tap them all to count.',
+  sPrompt:(a,b,o)=>cap(qt(a,o))+' and '+NUM[b]+' more. How many altogether?',
+  ds1:(a,o)=>cap(qt(a,o))+'.',
+  ds2:(b,o)=>'And '+NUM[b]+' more.',
+  ds3:o=>'How many altogether? Let\'s count.',
+  /* More or Less */
+  mnOk:(n,k,mais)=>'Well done! '+cap(NUM[n])+' is '+(mais?'bigger':'smaller')+' than '+NUM[k]+'.',
+  mnNo:(x,mais)=>'That is the number '+NUM[x]+'. Look for the '+(mais?'bigger':'smaller')+' one.',
+  mnPrompt:mais=>'Which number is '+(mais?'bigger':'smaller')+'?',
+  mgOk:(n,k,o,mais)=>'Well done! '+cap(qt(n,o))+(n===1?' is ':' are ')+(mais?'more':'fewer')+' than '+qt(k,o)+'.',
+  mgNo:(k,o,mais)=>'That card has '+qt(k,o)+'. Look for the card with '+(mais?'more':'fewer')+'.',
+  mgPrompt:(o,mais)=>'Which card has '+(mais?'more':'fewer')+' '+ob(o)[1]+'?',
+  dm1:hi=>'The numbers grow from one to '+NUM[hi]+'.',
+  dm2:a=>'This is the number '+NUM[a]+'.',
+  dm3:(b,a)=>'This is the number '+NUM[b]+'. It comes after '+NUM[a]+'.',
+  dm4:(b,a)=>cap(NUM[b])+' is bigger than '+NUM[a]+'. '+cap(NUM[a])+' is smaller.',
+  dg1:(n,o)=>'Here '+(n===1?'is ':'are ')+qt(n,o)+'.',
+  dg2:(b,a,o)=>cap(qt(b,o))+' are more than '+qt(a,o)+'.',
+  dg3:(a,b,o)=>cap(qt(a,o))+' are fewer than '+qt(b,o)+'.'
+};
+const ui={
+  sub:'Short games for learning letters and numbers, for ages 3 to 7. Pick one to start.',
+  jogosAria:'Games',paisH:'For parents',
+  info1:'A voice asks the questions and helps when the child gets one wrong. Each session has a few rounds and takes a few minutes.',
+  info2:'Each child has their own level and progress.',
+  info4:'In each game, the light bulb button shows a short demonstration, matched to the child\'s level.',
+  info5:'During a game, the dots under the name show the level. Press and hold them to change it.',
+  info6:'In the parents panel you can change the names, the difficulty of each game, the letters in play and how the voice says each letter.',
+  info7:'The game comes in Portuguese and in English. Each language has its own words and keeps its own progress.',
+  semvoz:'No sound? This device may not have an English voice. A grown-up can read the sentences shown on the screen.',
+  abrirPais:'Open the parents panel: press and hold',
+  quemH:'Who is playing?',voltar:'Back to the start',casaAria:'Back to the games',comoJogar:'See how to play',
+  repetirAria:'Hear the question again',repetir:'Hear it again',
+  outra:'Play again',outroJogo:'Choose another game',trocar:'Change player',demoFechar:'Back to the game',
+  nivelH:'Difficulty level',fechar:'Close',
+  jogadoresH:'Players',jogadoresP:'Up to 4 players. Tap the animal to change it.',addJog:'Add player',
+  difH:'Difficulty',
+  difP:'In automatic mode, the level goes up after 3 answers right first time and down after 2 rounds with a mistake. You can fix a level for each game and each player.',
+  letrasH:'Letters in play in Letter Hunt',
+  letrasP:'Tap to turn a letter on or off. The bars show how well each player knows that letter. Weaker letters come up more often.',
+  vozH:'Letter voice',
+  vozP:'The voice is different on every device. Tap a letter to hear how it is said here. If it sounds wrong, choose another form or type your own. The choice is saved on this device only.',
+  vozDica:'You have not tapped a letter yet.',
+  rondasH:'Rounds per session',apagar:'Erase progress',apagarConf:'Confirm: erase everything?',
+  syncAparelho:'Settings and progress are saved on this device.',
+  jogador:n=>'Player '+n,trocaAnimal:n=>'Change the animal for player '+n,nomeAria:n=>'Name of player '+n,
+  remover:'Remove',removerConf:'Confirm: remove?',
+  auto:n=>'Automatic (now at level '+n+')',sempre:n=>'Always at level '+n,
+  letraAria:L=>'Letter '+L,min3:'Keep at least 3 letters in play.',
+  ouvirLetra:L=>'Hear the letter '+L,ditaComo:L=>'Letter '+L+', said as:',outraForma:'another form',
+  outraFormaAria:L=>'Type another way of saying the letter '+L,
+  nivelAria:(L,mx)=>'Level '+L+' of '+mx+'. Parents: press and hold to change.',
+  modoFixo:'Fixed level: it does not change by itself. To go back to automatic, use the parents panel on the start screen.',
+  modoAuto:'Automatic mode: from the level you choose, it keeps going up and down by itself.',
+  outraLingua:'Português',outraLinguaAria:'Mudar para português (switch to Portuguese)',outraBandeira:'b-pt'
+};
+const jogos={
+  letras:{nome:'Letter Hunt',idades:'Ages 4–7',niveis:['2 pictures, with a helper word','3 pictures, with a helper word','4 pictures, no help','Also from picture to letter']},
+  juntar:{nome:'Build Words',idades:'Ages 5–7',niveis:['Word endings: join 2 letters','Word endings: choose 2 letters out of 4','Short words: first letter and ending','Longer words in two parts','Short words, letter by letter']},
+  contar:{nome:'Counting',idades:'Ages 3–6',niveis:['Count up to 5','Count up to 10','Count from 6 to 20']},
+  numeros:{nome:'Find the Number',idades:'Ages 4–6',niveis:['Listen and find, 1 to 5','Listen and find, 1 to 10','From number to amount, up to 10','Listen and find, 11 to 20']},
+  mais:{nome:'More or Less',idades:'Ages 3–5',niveis:['Which has more, up to 5','More or fewer, up to 10','Bigger or smaller number, up to 10','Bigger or smaller number, up to 20']},
+  somar:{nome:'Adding',idades:'Ages 5–7',niveis:['One more, up to 5','Sums up to 5','Sums from 6 to 10']}
+};
+/* C e K soam igual no início das palavras: nunca aparecem juntos como resposta certa e distração */
+return{id:'en',html:'en',fala:'en-GB',vozes:[/^en[-_]GB/i,/^en[-_]US/i,/^en/i],vkey:'jogos-pequenoes-voz-en-v1',
+  W:W,BANK:Object.keys(W),NAMES:NAMES,ALT:ALT,NUM:NUM,conf:{C:'K',K:'C'},letras0:['S','A','T','P','I','N','M','D'],
+  obj1:o=>ob(o)[0],qt:qt,juntar:juntar,m:m,ui:ui,jogos:jogos};
+}
+const PACKS={pt:packPT(),en:packEN()};
+const LKEY='jogos-pequenoes-lingua';
+/* idioma inicial: ?lang=en no endereço, senão a última escolha neste aparelho, senão português */
+(function(){let l=null;try{l=new URLSearchParams(location.search).get('lang')}catch(e){}
+  if(l!=='pt'&&l!=='en'){try{l=localStorage.getItem(LKEY)}catch(e){}}
+  LANG=l==='en'?'en':'pt';P=PACKS[LANG]})();
+/* Voz das letras: cada aparelho lê as letras soltas à sua maneira, por isso os pais podem escolher, por letra,
+   a forma que soa bem na voz deste aparelho. Fica guardado só aqui, por idioma (não segue para a conta). */
+function loadPron(){const o={};try{const r=JSON.parse(localStorage.getItem(P.vkey));
+  if(r&&typeof r==='object')Object.keys(r).forEach(k=>{if(P.NAMES[k]&&typeof r[k]==='string'&&r[k].trim())o[k]=r[k].trim().slice(0,12)})}catch(e){}
+  return o}
+function setPron(l,v){if(!v||v===P.NAMES[l])delete PRON[l];else PRON[l]=v;try{localStorage.setItem(P.vkey,JSON.stringify(PRON))}catch(e){}}
+PRON=loadPron();
+
+const AVD={'🦊':'a-raposa','🐼':'a-panda','🦁':'a-leao','🐸':'a-sapo','🐙':'a-polvo','🦄':'a-unicornio','🐯':'a-tigre','🐨':'a-coala'};
+const avHTML=av=>des(AVD[av]||'a-raposa');
+const AVS=['🦊','🐼','🦁','🐸','🐙','🦄','🐯','🐨'];
+const KEY='caca-letras-v1';
+/* escolhe mais vezes o que está menos dominado, sem repetir o anterior */
+function wpick(keys,m,last){let pool=keys.filter(k=>k!==last);if(!pool.length)pool=keys;
+  const ws=pool.map(k=>6-(m[k]||0));let r=Math.random()*ws.reduce((a,b)=>a+b,0);
+  for(let i=0;i<pool.length;i++){r-=ws[i];if(r<=0)return pool[i]}return pool[pool.length-1]}
+function perto(n,lo,hi,k){return shuffle(range(Math.max(lo,n-3),Math.min(hi,n+3)).filter(x=>x!==n)).slice(0,k)}
+
+/* Blocos de ecrã partilhados pelos jogos */
+function lupaHTML(inner,id){return '<div class="lupa"><div class="cabo"></div><div class="lente"'+(id?' id="'+id+'"':'')+'>'+inner+'</div></div>'}
+function lupa(inner){$('cena').innerHTML=lupaHTML(inner,'lente')}
+function letterHTML(L){return '<span class="letra">'+L+'<small>'+L.toLowerCase()+'</small></span>'}
+function numHTML(n){return '<span class="letra">'+n+'</span>'}
+function miniHTML(n,o){let s='<span class="mini" style="--c:'+Math.min(n,5)+'">';for(let i=0;i<n;i++)s+='<span>'+des(o)+'</span>';return s+'</span>'}
+function grupo(n,o,cols,total,demo){
+  const d=el('div','grupo');d.style.gridTemplateColumns='repeat('+cols+',auto)';
+  d.style.setProperty('--tam',total<=5?'clamp(36px,9vmin,64px)':total<=10?'clamp(30px,7.5vmin,54px)':'clamp(22px,5.4vmin,40px)');
+  for(let i=0;i<n;i++){const b=el(demo?'span':'button','obj');
+    const s=el('span');s.innerHTML=des(o);b.append(s);
+    if(demo){d.append(b);continue}
+    b.type='button';b.setAttribute('aria-label',P.obj1(o));
+    b.addEventListener('click',()=>{if(!G||G.locked||b.classList.contains('contado')||G.count>=20)return;
+      G.count++;b.classList.add('contado');say(cap(P.NUM[G.count]));arm()});
+    d.append(b)}
+  return d;
+}
+function resetCount(){G.count=0;document.querySelectorAll('.obj.contado').forEach(b=>b.classList.remove('contado'))}
+function numCards(n,others,okMsg,wrongMsg){
+  shuffle([n].concat(others)).forEach(x=>$('opcoes').append(card(numHTML(x),x===n,x===n?okMsg:wrongMsg(x),P.NUM[x])));
+}
+/* peças para tocar pela ordem certa; cada peça certa salta para a sua vaga */
+function pecaEl(tag,pc){const b=el(tag,'carta peca'+(pc[0].length>=4?' longa':''));b.innerHTML='<span class="letra">'+pc[0]+'</span>';return b}
+function pecas(box,d){
+  const vagas=el('div','vagas');d.alvo.forEach(()=>vagas.append(el('span','vaga')));box.append(vagas);
+  let pos=0;
+  shuffle(d.alvo.concat(d.extra)).forEach(pc=>{const b=pecaEl('button',pc);b.type='button';b.setAttribute('aria-label',pc[0]);
+    b.addEventListener('click',()=>{
+      if(!G||G.locked||b.classList.contains('usada'))return;
+      if(pc[0]===d.alvo[pos][0]){b.classList.add('usada');const v=vagas.children[pos];v.textContent=pc[0];v.classList.add('cheia');pos++;
+        if(pos===d.alvo.length)win(P.m.bem+' '+d.fim,vagas);else{say('['+pc[0]+'|'+pc[1]+']');arm()}}
+      else{G.tries++;b.classList.remove('err');void b.offsetWidth;b.classList.add('err');say(d.wrong(pc));arm()}
+    });
+    $('opcoes').append(b)});
+}
+
+/* Os jogos. Cada round() desenha a ronda e define G.key (o que se treina) e G.prompt (o que a voz pede).
+   As frases e as palavras vêm do idioma em uso (P). nv = número de níveis, igual nos dois idiomas. */
+const GAMES={
+letras:{icon:'j-letras',cor:['#d8f0d4','#c2e6bd','#abdba6','#1f7a44'],nv:4,
+  round(gs,level){
+    const m=P.m,W=P.W,ls=letras(),fora=x=>x!==L&&!(P.conf[L]||'').includes(x);
+    const L=wpick(ls,gs.m,G.last);G.last=L;G.key=L;
+    const alvo=pick(W[L]),ops=$('opcoes');
+    if(level>=4&&G.round%2===0){
+      lupa('<span class="emoji">'+alvo[1]+'</span>');
+      let pool=ls.filter(fora);if(pool.length<2)pool=P.BANK.filter(fora);
+      shuffle([L].concat(sample(pool,2))).forEach(x=>ops.append(card(letterHTML(x),x===L,x===L?m.lrOk(alvo[0],L):m.lrNo(x),m.lAria(x))));
+      G.prompt=m.lrPrompt(alvo[0]);
+    }else{
+      lupa(letterHTML(L));
+      const n=[2,3,4,4][level-1];
+      const ds=sample(P.BANK.filter(fora),n-1).map(x=>({L:x,w:pick(W[x])}));
+      shuffle([{L:L,w:alvo}].concat(ds)).forEach(o=>{const w=o.w[0];
+        ops.append(card('<span class="emoji">'+o.w[1]+'</span><span class="palavra"><b>'+w[0]+'</b>'+w.slice(1)+'</span>',o.L===L,o.L===L?m.lOk(w,L):m.lNo(w,o.L),w))});
+      const anc=pick(W[L].filter(w=>w!==alvo));
+      G.prompt=level<=2?m.lAjuda(L,anc[0]):m.lSem(L);
+    }
+  }},
+contar:{icon:'j-contar',cor:['#d6e9fb','#c0dcf6','#a9cdef','#1f66b3'],nv:3,
+  round(gs,level){
+    const m=P.m,lim=[[1,5],[1,10],[6,20]][level-1];
+    const n=wpick(range(lim[0],lim[1]),gs.m,G.last);G.last=n;G.key=n;
+    const o=pick(OBJ);
+    $('cena').append(grupo(n,o,5,n));
+    numCards(n,perto(n,1,lim[1],2),m.cOk(n,o),m.cNo);
+    G.onWrong=resetCount;
+    G.prompt=m.cPrompt(o);
+  }},
+numeros:{icon:'j-numeros',cor:['#d3f0ee','#bce5e2','#a3d8d4','#136f69'],nv:4,
+  round(gs,level){
+    const m=P.m,lim=[[1,5],[1,10],[1,10],[11,20]][level-1];
+    const n=wpick(range(lim[0],lim[1]),gs.m,G.last);G.last=n;G.key=n;
+    if(level===3){
+      const o=pick(OBJ);lupa(numHTML(n));
+      shuffle([n].concat(perto(n,1,10,2))).forEach(k=>$('opcoes').append(card(miniHTML(k,o),k===n,k===n?m.nqOk(n,o):m.nqNo(k,n,o),P.qt(k,o))));
+      G.prompt=m.nqPrompt(n,o);
+    }else{
+      lupa('<span class="letra">?</span>');
+      numCards(n,perto(n,lim[0],lim[1],level===1?2:3),m.nOk(n),x=>m.nNo(x,n));
+      G.onOk=()=>{$('lente').innerHTML=numHTML(n)};
+      G.prompt=m.nPrompt(n);
+    }
+  }},
+somar:{icon:'j-somar',cor:['#ffe4cc','#ffd3ad','#f8c08f','#a85200'],nv:3,
+  round(gs,level){
+    const m=P.m,lim=level===3?[6,10]:[2,5];
+    const sum=wpick(range(lim[0],lim[1]),gs.m,G.last);G.last=sum;G.key=sum;
+    const a=level===1?sum-1:1+Math.floor(Math.random()*(sum-1)),b=sum-a;
+    const o=pick(OBJ);
+    const box=el('div','soma'),mais=el('span','mais'),conta=el('div','conta');
+    mais.textContent='+';conta.textContent=a+' + '+b+' = '+sum;
+    box.append(grupo(a,o,Math.min(a,5),sum),mais,grupo(b,o,Math.min(b,5),sum),conta);$('cena').append(box);
+    numCards(sum,perto(sum,1,10,2),m.bem+' '+m.sFim(a,b,sum),x=>m.sNo(x,o));
+    G.onOk=()=>conta.classList.add('ver');
+    G.onWrong=resetCount;
+    G.prompt=m.sPrompt(a,b,o);
+  }},
+mais:{icon:'j-mais',cor:['#fdeec2','#f8e2a0','#f1d380','#7a5a00'],nv:4,
+  round(gs,level){
+    const m=P.m,hi=[5,10,10,20][level-1];
+    const n=wpick(range(level===1?3:1,hi),gs.m,G.last);G.last=n;G.key=n;
+    const mais=level===1||n===hi||(n!==1&&Math.random()<.5);
+    const k=mais?1+Math.floor(Math.random()*(level===1?n-2:n-1)):n+1+Math.floor(Math.random()*(hi-n));
+    if(level>=3){
+      lupa('<span class="letra">?</span>');
+      shuffle([n,k]).forEach(x=>$('opcoes').append(card(numHTML(x),x===n,x===n?m.mnOk(n,k,mais):m.mnNo(x,mais),P.NUM[x])));
+      G.prompt=m.mnPrompt(mais);
+    }else{
+      const o=pick(OBJ);
+      lupa('<span class="emoji">'+des(o)+'</span>');
+      shuffle([n,k]).forEach(x=>$('opcoes').append(card(miniHTML(x,o),x===n,x===n?m.mgOk(n,k,o,mais):m.mgNo(x,o,mais),P.qt(x,o))));
+      G.prompt=m.mgPrompt(o,mais);
+    }
+  }},
+juntar:{icon:'j-juntar',cor:['#e7defa','#d6c9f3','#c4b3ea','#5b3fa8'],nv:5,
+  round(gs,level){
+    const d=P.juntar(level,(list,kf)=>{const keys=list.map(kf),k=wpick(keys,gs.m,G.last);G.last=k;return list[keys.indexOf(k)]});
+    G.key=d.key;
+    const box=el('div','pilha'),em=el('span','emoji');em.textContent=d.emoji;box.append(em);$('cena').append(box);
+    pecas(box,d);G.prompt=d.prompt;
+  }}
+};
+const meta=k=>P.jogos[k];
+
+/* Estado guardado neste aparelho. Cada idioma tem o seu progresso (g = português, ge = inglês)
+   e as suas letras em jogo; jogadores e rondas são comuns. */
+const gs0=()=>({level:1,up:0,down:0,fixed:0,m:{}});
+function fixP(p,i){
+  if(typeof p.name!=='string'||/^(Jogador|Player) [1-4]$/.test(p.name))p.name='';
+  p.name=p.name.slice(0,14);p.av=AVD[p.av]?p.av:AVS[i%AVS.length];
+  if(!p.g){p.g={letras:{level:p.level||1,up:p.up||0,down:p.down||0,fixed:0,m:p.m||{}}};delete p.level;delete p.up;delete p.down;delete p.m}
+  ['g','ge'].forEach(c=>{if(!p[c]||typeof p[c]!=='object')p[c]={};
+    GIDS.forEach(k=>{if(!p[c][k])p[c][k]=gs0();const g=p[c][k],mx=GAMES[k].nv;
+      g.level=Math.min(Math.max(1,g.level|0),mx);g.fixed=Math.min(Math.max(0,g.fixed|0),mx);g.up=g.up|0;g.down=g.down|0;g.m=g.m||{}})});
+  return p;
+}
+const def=()=>({t:0,players:[fixP({},0),fixP({},1)],letters:PACKS.pt.letras0.slice(),lettersEn:PACKS.en.letras0.slice(),rounds:8});
+/* valida e completa um estado lido do aparelho ou da conta; devolve null se não servir */
+function limpa(r){try{
+  if(r&&Array.isArray(r.players)&&r.players.length&&Array.isArray(r.letters)){
+    r.letters=r.letters.filter(l=>PACKS.pt.W[l]);
+    r.lettersEn=Array.isArray(r.lettersEn)?r.lettersEn.filter(l=>PACKS.en.W[l]):[];
+    if(r.lettersEn.length<3)r.lettersEn=PACKS.en.letras0.slice();
+    r.players=r.players.slice(0,4).map(fixP);
+    r.rounds=[6,8,10].includes(r.rounds)?r.rounds:8;r.t=+r.t||1;
+    if(r.letters.length>=3)return r}}catch(e){}
+  return null}
+function load(){let r=null;try{r=JSON.parse(localStorage.getItem(KEY))}catch(e){}return limpa(r)||def()}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* cada alteração fica com a hora (t) e é guardada logo no aparelho */
+function save(){S.t=Date.now();saveLocal()}
+let S=load();
+const GK=()=>LANG==='en'?'ge':'g';
+const LK=()=>LANG==='en'?'lettersEn':'letters';
+const gsDe=(p,k)=>p[GK()][k];
+const letras=()=>S[LK()];
+const nomeJ=i=>S.players[i].name||P.ui.jogador(i+1);
+
+/* Voz */
+const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
+function findVoice(){if(!synth)return;let vs=[];try{vs=synth.getVoices()||[]}catch(e){}
+  const nl=(navigator.language||'').replace('_','-').toLowerCase();
+  voice=null;
+  /* em inglês, primeiro a variante do próprio aparelho (britânico, americano…) */
+  if(LANG==='en'&&/^en/.test(nl))voice=vs.find(v=>(v.lang||'').replace('_','-').toLowerCase()===nl)||null;
+  for(let i=0;!voice&&i<P.vozes.length;i++)voice=vs.find(v=>P.vozes[i].test(v.lang||''))||null;
+  if(voice)$('semvoz').hidden=true}
+if(synth){try{synth.addEventListener('voiceschanged',findVoice)}catch(e){}}
+let avisoT=null;
+function avisoVoz(){clearTimeout(avisoT);$('semvoz').hidden=true;avisoT=setTimeout(()=>{$('semvoz').hidden=!!voice},2500)}
+function fala(t){const u=new SpeechSynthesisUtterance(t);u.lang=(voice&&voice.lang)||P.fala;if(voice)u.voice=voice;u.rate=.85;return u}
+let sayId=0;
+function say(msg,min){
+  min=min||900;
+  const show=msg.replace(/\[([^|\]]*)\|([^\]]*)\]/g,'$1').replace(/\{(\w)\}/g,'$1');
+  const speak=msg.replace(/\[([^|\]]*)\|([^\]]*)\]/g,'$2').replace(/\{(\w)\}/g,(_,l)=>nome(l));
+  $('legenda').textContent=show;$('demoLegenda').textContent=show;
+  const id=++sayId,t0=Date.now();
+  return new Promise(res=>{
+    let done=false;
+    const fin=()=>{if(done)return;done=true;setTimeout(res,Math.max(0,min-(Date.now()-t0)))};
+    setTimeout(fin,(min<900?700:1500)+speak.length*85);
+    if(!synth)return;
+    try{synth.cancel();const u=fala(speak);
+      u.onend=()=>{if(id===sayId)fin()};u.onerror=()=>{if(id===sayId)fin()};synth.speak(u)}catch(e){}
+  });
+}
+/* diz um texto sem mexer na legenda do jogo (para o teste de voz dos pais) */
+function falar(t){if(!synth)return;try{sayId++;synth.cancel();synth.speak(fala(t))}catch(e){}}
+function quiet(){sayId++;try{synth&&synth.cancel()}catch(e){}}
+
+/* Ecrãs */
+let G=null,TOK=0,CUR=0,PEND=null,DT=0,IDLE=null,VSEL=null;
+/* Se a criança ficar parada, o botão de ouvir chama a atenção */
+function disarm(){clearTimeout(IDLE);$('repetir').classList.remove('chama')}
+function arm(){disarm();if(G&&!G.locked&&$('demo').hidden)IDLE=setTimeout(()=>$('repetir').classList.add('chama'),12000)}
+function show(id){DT++;$('demo').hidden=true;$('nivelPainel').hidden=true;disarm();FP=[];BIG=null;['inicio','escolha','menu','jogo','fim'].forEach(x=>$(x).hidden=x!==id)}
+function gameCard(k,tag){const d=GAMES[k],t=meta(k),b=el(tag,'jogador');
+  b.style.setProperty('--f',d.cor[0]);b.style.setProperty('--a',d.cor[3]);
+  const a=el('span','av');a.innerHTML=des(d.icon);const n=el('span');n.textContent=t.nome;const s=el('span','idade');s.textContent=t.idades;
+  b.append(a,n,s);return b}
+function renderHome(){
+  const box=$('entrada');box.innerHTML='';
+  GIDS.forEach(k=>{const b=gameCard(k,'a');b.href='#'+k;
+    b.addEventListener('click',e=>{e.preventDefault();chooseGame(k)});box.append(b)});
+}
+/* Textos fixos do ecrã: cada elemento diz que texto quer (data-t) ou que nome acessível (data-ta) */
+function setSync(){$('sync').textContent=P.ui.syncAparelho}
+function aplicaTextos(){const u=P.ui;
+  document.documentElement.lang=P.html;
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=u[e.dataset.t]});
+  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',u[e.dataset.ta]));
+  $('linguaUse').setAttribute('href','#'+u.outraBandeira);$('linguaRot').textContent=u.outraLingua;$('lingua').setAttribute('aria-label',u.outraLinguaAria);
+  $('apagar').textContent=u.apagar;$('apagar').dataset.c='';
+  setSync();
+}
+/* Mudar de idioma: só no ecrã inicial. Troca palavras, letras, voz, textos e o progresso em uso. */
+function setLang(l){
+  LANG=l==='en'?'en':'pt';P=PACKS[LANG];PRON=loadPron();VSEL=null;
+  try{localStorage.setItem(LKEY,LANG)}catch(e){}
+  quiet();aplicaTextos();findVoice();avisoVoz();renderHome();
+}
+$('lingua').addEventListener('click',()=>setLang(LANG==='en'?'pt':'en'));
+/* Cada jogo tem o seu endereço (#letras, #contar, #numeros, #somar…) */
+function setHash(k){try{if(location.hash.slice(1)!==k)location.hash=k}catch(e){}}
+/* cada jogo tinge o céu, as colinas e os pormenores da sua cor */
+function tema(k){const st=document.body.style,c=k&&GAMES[k]?GAMES[k].cor:null;
+  ['--fundo','--colina1','--colina2','--acento'].forEach((v,i)=>{if(c)st.setProperty(v,c[i]);else st.removeProperty(v)})}
+function setQuem(){const q=$('quem');q.innerHTML=avHTML(S.players[CUR].av);q.append(nomeJ(CUR))}
+function goHome(){quiet();G=null;PEND=null;TOK++;tema(null);setHash('');renderHome();show('inicio')}
+function chooseGame(k,silent){
+  quiet();G=null;TOK++;PEND=k;tema(k);setHash(k);
+  if(S.players.length===1){CUR=0;return startGame(k)}
+  const t=meta(k);$('escolhaJogo').textContent=t.nome+' · '+t.idades;
+  const box=$('jogadores');box.innerHTML='';
+  S.players.forEach((p,i)=>{const b=el('button','jogador');b.type='button';
+    const a=el('span','av');a.innerHTML=avHTML(p.av);const n=el('span');n.textContent=nomeJ(i);
+    b.append(a,n);b.addEventListener('click',()=>{CUR=i;startGame(k)});box.append(b)});
+  show('escolha');if(!silent)say(P.m.quem);
+}
+function route(first){const k=location.hash.slice(1);
+  if(GAMES[k]){if(!(G&&G.game===k)&&PEND!==k)chooseGame(k,true)}
+  else if(!first&&$('inicio').hidden)goHome()}
+function openMenu(pi){
+  tema(null);
+  quiet();G=null;TOK++;CUR=Math.min(pi,S.players.length-1);
+  $('menuTitulo').textContent=P.m.menu(nomeJ(CUR));
+  const box=$('jogos');box.innerHTML='';
+  GIDS.forEach(k=>{const b=gameCard(k,'button');b.type='button';b.addEventListener('click',()=>startGame(k));box.append(b)});
+  show('menu');say(P.m.menu(nomeJ(CUR)));
+}
+
+/* Celebração: estrelas e confetes desenhados por cima do jogo */
+const CORES=['#ffc83a','#ff6a48','#2f8fd6','#35b56a','#8a6be0'];
+const CALMO=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches);
+let FP=[],BIG=null,FRAF=0,FLAST=0;
+function estrela(c,x,y,r,rot){c.save();c.translate(x,y);c.rotate(rot);c.beginPath();
+  for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;c.lineTo(Math.cos(a)*q,Math.sin(a)*q)}
+  c.closePath();c.fill();c.restore()}
+function festa(tier,origem){
+  if(CALMO)return;
+  const cv=$('festa');let ctx=null;try{ctx=cv.getContext('2d')}catch(e){}
+  if(!ctx)return;
+  const Wd=window.innerWidth,Ht=window.innerHeight,dpr=Math.min(2,window.devicePixelRatio||1),u=Math.min(Wd,Ht)/100;
+  if(cv.width!==Math.round(Wd*dpr)||cv.height!==Math.round(Ht*dpr)){cv.width=Math.round(Wd*dpr);cv.height=Math.round(Ht*dpr)}
+  const r=origem&&origem.getBoundingClientRect?origem.getBoundingClientRect():null;
+  const ox=r?r.left+r.width/2:Wd/2,oy=r?r.top+r.height/2:Ht/2;
+  const add=(x,y,vx,vy,fita,life)=>FP.push({x,y,vx,vy,fita,life,age:0,rot:Math.random()*6.28,vr:(Math.random()-.5)*10,
+    size:(fita?1.6+Math.random()*1.4:2+Math.random()*2.4)*u,color:pick(CORES)});
+  const salta=(n,v,life)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,s=v*(.4+Math.random()*.8)*u;
+    add(ox,oy,Math.cos(a)*s,Math.sin(a)*s-v*.5*u,i%3===0,life)}};
+  const chove=n=>{for(let i=0;i<n;i++)add(Math.random()*Wd,-Math.random()*Ht*.4,(Math.random()-.5)*18*u,(25+Math.random()*35)*u,true,2.6)};
+  if(tier<=0)salta(6,40,.8);
+  else if(tier===1)salta(14,55,1);
+  else if(tier===2)salta(30,72,1.3);
+  else if(tier===3){salta(34,78,1.4);chove(70)}
+  else{salta(44,88,1.5);chove(130);BIG={age:0}}
+  if(!FRAF){FLAST=performance.now();FRAF=requestAnimationFrame(quadro)}
+}
+function quadro(t){
+  const cv=$('festa'),ctx=cv.getContext('2d'),Wd=window.innerWidth,Ht=window.innerHeight,u=Math.min(Wd,Ht)/100;
+  const dt=Math.min(.05,(t-FLAST)/1000);FLAST=t;
+  ctx.setTransform(cv.width/Wd,0,0,cv.height/Ht,0,0);ctx.clearRect(0,0,Wd,Ht);
+  FP=FP.filter(p=>p.age<p.life&&p.y<Ht+40);
+  FP.forEach(p=>{p.age+=dt;p.vy+=90*u*dt*(p.fita?.35:1);p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+    ctx.globalAlpha=Math.max(0,Math.min(1,(p.life-p.age)/.3));ctx.fillStyle=p.color;
+    if(p.fita){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillRect(-p.size/2,-p.size/4,p.size,p.size/2);ctx.restore()}
+    else estrela(ctx,p.x,p.y,p.size,p.rot)});
+  if(BIG){BIG.age+=dt;const k=BIG.age/1.5;
+    if(k>=1)BIG=null;
+    else{const s=Math.min(1,k*4),R=20*u*(.3+.7*(1-Math.pow(1-s,3))),rot=(1-s)*-.6;
+      ctx.globalAlpha=k>.7?(1-k)/.3:1;
+      ctx.fillStyle='#14302e';estrela(ctx,Wd/2,Ht*.42,R*1.1,rot);ctx.fillStyle='#ffc83a';estrela(ctx,Wd/2,Ht*.42,R,rot)}}
+  ctx.globalAlpha=1;
+  if(FP.length||BIG)FRAF=requestAnimationFrame(quadro);else{FRAF=0;ctx.clearRect(0,0,Wd,Ht)}
+}
+
+/* Motor comum das rondas */
+const gsAtual=()=>gsDe(S.players[CUR],G.game);
+function startGame(game){PEND=game;tema(game);setHash(game);G={game,round:0,stars:[],last:null,tok:0,count:0};
+  setQuem();show('jogo');nextRound()}
+function nextRound(){
+  const gs=gsAtual();
+  if(G.round>=S.rounds)return endGame();
+  G.round++;G.tries=0;G.locked=false;G.count=0;G.onOk=null;G.onWrong=null;G.tok=++TOK;
+  $('cena').innerHTML='';$('opcoes').innerHTML='';
+  GAMES[G.game].round(gs,gs.fixed||gs.level);
+  $('opcoes').dataset.n=$('opcoes').children.length;
+  drawNivel();drawStars();say(G.prompt);arm();
+}
+function win(msg,origem){
+  const tok=G.tok,first=G.tries===0,gs=gsAtual(),mx=GAMES[G.game].nv;
+  /* à primeira, a festa cresce com o nível (1 a 4, o 4 é o nível mais alto do jogo); com erros, é discreta */
+  festa(first?Math.round(1+3*((gs.fixed||gs.level)-1)/(mx-1)):0,origem);
+  G.locked=true;disarm();score(first);G.stars.push(first);drawStars();
+  if(G.onOk)G.onOk();
+  say(msg).then(()=>{if(G&&G.tok===tok)nextRound()});
+}
+/* Indicador de nível e painel rápido para os pais */
+function drawNivel(){
+  const gs=gsAtual(),mx=GAMES[G.game].nv,L=gs.fixed||gs.level,b=$('nivel');
+  b.innerHTML='';for(let i=1;i<=mx;i++){const d=el('i',i<=L?'on':'');b.append(d)}
+  b.setAttribute('aria-label',P.ui.nivelAria(L,mx));
+  b.classList.remove('mudou');if(G.lv&&G.lv!==L){void b.offsetWidth;b.classList.add('mudou')}
+  G.lv=L;
+}
+function openNivel(){
+  if(!G||G.locked||!$('demo').hidden)return;
+  quiet();disarm();
+  const t=meta(G.game),gs=gsAtual(),L=gs.fixed||gs.level,box=$('nivelLista');
+  $('nivelJogo').textContent=t.nome+' · '+t.idades+' · '+nomeJ(CUR);
+  box.innerHTML='';
+  t.niveis.forEach((txt,j)=>{const b=el('button');b.type='button';b.setAttribute('aria-pressed',j+1===L);
+    const n=el('b');n.textContent=j+1;const s=el('span');s.textContent=txt;b.append(n,s);
+    b.addEventListener('click',()=>{if(gs.fixed)gs.fixed=j+1;else gs.level=j+1;gs.up=0;gs.down=0;save();closeNivel(j+1!==L)});
+    box.append(b)});
+  $('nivelModo').textContent=gs.fixed?P.ui.modoFixo:P.ui.modoAuto;
+  $('nivelPainel').hidden=false;$('nivelFechar').focus();
+}
+function closeNivel(mudou){
+  $('nivelPainel').hidden=true;if(!G)return;
+  if(mudou){G.round--;G.last=null;nextRound()}else if(G.prompt){say(G.prompt);arm()}
+}
+function card(html,ok,msg,label){
+  const b=el('button','carta');b.type='button';b.innerHTML=html;b.setAttribute('aria-label',label);
+  b.addEventListener('click',()=>{
+    if(!G||G.locked||b.classList.contains('no'))return;
+    b.classList.add('vista');
+    if(ok){b.classList.add('ok');win(msg,b)}
+    else{G.tries++;b.classList.add('no');if(G.onWrong)G.onWrong();say(msg);arm()}
+  });
+  return b;
+}
+function score(first){
+  const gs=gsAtual(),mx=GAMES[G.game].nv,m=gs.m[G.key]||0;
+  gs.m[G.key]=first?Math.min(5,m+1):Math.max(0,m-1);
+  if(!gs.fixed){
+    if(first){gs.up++;gs.down=0;if(gs.up>=3&&gs.level<mx){gs.level++;gs.up=0}}
+    else{gs.down++;gs.up=0;if(gs.down>=2&&gs.level>1){gs.level--;gs.down=0}}
+  }
+  save();
+}
+function drawStars(){
+  const box=$('estrelas');box.innerHTML='';
+  for(let i=0;i<S.rounds;i++){const s=el('span');s.textContent='★';if(i<G.stars.length)s.className=G.stars[i]?'cheia':'meia';box.append(s)}
+}
+function endGame(){
+  const n=G.stars.filter(Boolean).length;G.tok=++TOK;
+  $('fimTitulo').textContent=P.m.fimT(nomeJ(CUR));
+  const pr=$('premio');pr.innerHTML='';
+  G.stars.forEach(x=>{const s=el(x?'span':'i');s.textContent='★';pr.append(s)});
+  $('trocar').hidden=S.players.length<2;show('fim');
+  say(P.m.fimS(nomeJ(CUR),n));
+}
+$('casa').addEventListener('click',()=>openMenu(CUR));
+$('menuVoltar').addEventListener('click',goHome);
+$('trocar').addEventListener('click',()=>chooseGame(G?G.game:PEND||'letras'));
+$('escolhaVoltar').addEventListener('click',goHome);
+$('outroJogo').addEventListener('click',()=>openMenu(CUR));
+$('outra').addEventListener('click',()=>startGame(G?G.game:'letras'));
+$('repetir').addEventListener('click',()=>{if(G&&!G.locked&&G.prompt){say(G.prompt);arm()}});
+
+/* Demonstrações: mostram como se joga, até ao limite do nível atual */
+const DEMOS={
+async letras(level,step,cena){
+  const m=P.m,W=P.W,ls=letras(),pool=ls.filter(l=>l!==G.key),L=pick(pool.length?pool:ls);
+  const X=pick(P.BANK.filter(x=>x!==L&&!(P.conf[L]||'').includes(x)));
+  const w1=pick(W[L]),w2=pick(W[X]);
+  const ops=el('div','opcoes');ops.dataset.n=2;
+  const mk=w=>{const c=el('div','carta');c.innerHTML='<span class="emoji">'+w[1]+'</span><span class="palavra"><b>'+w[0][0]+'</b>'+w[0].slice(1)+'</span>';ops.append(c);return c};
+  const c2=mk(w2),c1=mk(w1);
+  const lp=el('div');lp.innerHTML=lupaHTML(letterHTML(L));cena.append(lp.firstChild,ops);
+  await step(m.dl1(L));
+  c2.classList.add('vista','no');await step(m.dl2(w2[0],X));
+  c1.classList.add('vista','ok');await step(m.dl3(w1[0],L));
+  if(level>=4)await step(m.dl4);
+},
+async contar(level,step,cena){
+  const m=P.m,N=[5,10,20][level-1],o=pick(OBJ);
+  const g=grupo(N,o,5,N,true),num=el('div','total'),box=el('div','pilha');
+  num.textContent=N;box.append(g,num);cena.append(box);
+  await step(m.dc1(o));
+  for(let i=1;i<=N;i++){g.children[i-1].classList.add('contado');await step(cap(P.NUM[i]),650)}
+  num.classList.add('ver');await step(m.dc2(N,o));
+},
+async numeros(level,step,cena){
+  const m=P.m,lim=[[1,5],[1,10],[1,10],[11,20]][level-1],o=pick(OBJ);
+  const tira=el('div','tira'),box=el('div','pilha');
+  range(lim[0],lim[1]).forEach(n=>{const s=el('span');s.textContent=n;tira.append(s)});box.append(tira);
+  let g=null;
+  if(level===3){g=grupo(10,o,5,10,true);Array.from(g.children).forEach(c=>c.style.visibility='hidden');box.append(g)}
+  cena.append(box);
+  await step(level===3?m.dn3:m.dn1(lim[0],lim[1]));
+  for(let n=lim[0];n<=lim[1];n++){const c=tira.children[n-lim[0]];
+    if(c.previousElementSibling)c.previousElementSibling.className='feito';c.className='ativo';
+    if(g)g.children[n-1].style.visibility='';
+    await step(cap(P.NUM[n]),650)}
+  tira.lastElementChild.className='feito';
+},
+async somar(level,step,cena){
+  const m=P.m,ab=[[4,1],[3,2],[6,4]][level-1],a=ab[0],b=ab[1],sum=a+b,o=pick(OBJ);
+  const box=el('div','soma'),mais=el('span','mais'),conta=el('div','conta');
+  mais.textContent='+';conta.textContent=a+' + '+b+' = '+sum;
+  const ga=grupo(a,o,Math.min(a,5),sum,true),gb=grupo(b,o,Math.min(b,5),sum,true);
+  mais.style.visibility=gb.style.visibility='hidden';
+  box.append(ga,mais,gb,conta);cena.append(box);
+  await step(m.ds1(a,o));
+  mais.style.visibility=gb.style.visibility='';
+  await step(m.ds2(b,o));
+  await step(m.ds3(o));
+  const all=Array.from(ga.children).concat(Array.from(gb.children));
+  for(let i=0;i<sum;i++){all[i].classList.add('contado');await step(cap(P.NUM[i+1]),650)}
+  conta.classList.add('ver');await step(m.sFim(a,b,sum));
+},
+async mais(level,step,cena){
+  const m=P.m;
+  if(level>=3){
+    const hi=level===3?10:20,a=level===3?4:12,b=level===3?7:17,tira=el('div','tira');
+    range(1,hi).forEach(n=>{const s=el('span','feito');s.textContent=n;tira.append(s)});cena.append(tira);
+    await step(m.dm1(hi));
+    tira.children[a-1].className='ativo';await step(m.dm2(a));
+    tira.children[b-1].className='ativo';await step(m.dm3(b,a));
+    await step(m.dm4(b,a));
+  }else{
+    const o=pick(OBJ),a=level===1?2:6,b=level===1?5:9,box=el('div','soma');
+    const mk=n=>{const p=el('div','pilha'),t=el('div','total');t.textContent=n;p.append(grupo(n,o,5,10,true),t);box.append(p);return t};
+    const ta=mk(a),tb=mk(b);cena.append(box);
+    ta.classList.add('ver');await step(m.dg1(a,o));
+    tb.classList.add('ver');await step(m.dg1(b,o));
+    await step(m.dg2(b,a,o));
+    if(level===2)await step(m.dg3(a,b,o));
+  }
+},
+async juntar(level,step,cena){
+  const d=P.juntar(level,list=>pick(list));
+  const box=el('div','pilha'),em=el('span','emoji'),vagas=el('div','vagas'),ops=el('div','opcoes');
+  em.textContent=d.emoji;d.alvo.forEach(()=>vagas.append(el('span','vaga')));box.append(em,vagas);
+  const tiles=d.alvo.map(pc=>pecaEl('div',pc));
+  shuffle(tiles).forEach(c=>ops.append(c));ops.dataset.n=tiles.length;cena.append(box,ops);
+  await step(d.prompt);
+  for(let i=0;i<d.alvo.length;i++){const pc=d.alvo[i],v=vagas.children[i];
+    tiles[i].classList.add('usada');v.textContent=pc[0];v.classList.add('cheia');await step('['+pc[0]+'|'+pc[1]+']',650)}
+  await step(d.fim);
+}
+};
+async function runDemo(){
+  if(!G||G.locked)return;
+  const t=++DT,cena=$('demoCena'),gs=gsAtual();
+  disarm();cena.innerHTML='';$('demo').hidden=false;$('demoFechar').focus();
+  const step=async(msg,min)=>{await say(msg,min);if(t!==DT)throw 0};
+  try{await DEMOS[G.game](gs.fixed||gs.level,step,cena);await step(P.m.agora);closeDemo()}
+  catch(e){if(e!==0)throw e}
+}
+function closeDemo(){DT++;quiet();$('demo').hidden=true;if(G&&!G.locked&&G.prompt){say(G.prompt);arm()}}
+$('ajuda').addEventListener('click',runDemo);
+$('demoFechar').addEventListener('click',closeDemo);
+
+/* Painel dos pais */
+function renderPais(){
+  const u=P.ui,pj=$('pj');pj.innerHTML='';
+  S.players.forEach((p,i)=>{const row=el('div','linha');const c=el('span','cor j'+i);
+    const av=el('button','avbtn');av.type='button';av.innerHTML=avHTML(p.av);av.setAttribute('aria-label',u.trocaAnimal(i+1));
+    av.addEventListener('click',()=>{p.av=AVS[(AVS.indexOf(p.av)+1)%AVS.length];save();av.innerHTML=avHTML(p.av)});
+    const inp=el('input');inp.id='nome'+i;inp.type='text';inp.value=p.name;inp.placeholder=u.jogador(i+1);inp.maxLength=14;inp.setAttribute('aria-label',u.nomeAria(i+1));
+    inp.addEventListener('input',()=>{p.name=inp.value.trim();save()});
+    inp.addEventListener('change',renderPais);
+    row.append(c,av,inp);
+    if(S.players.length>1){const rm=el('button','acao perigo');rm.type='button';rm.textContent=u.remover;
+      rm.addEventListener('click',()=>{if(!rm.dataset.c){rm.dataset.c='1';rm.textContent=u.removerConf;return}
+        S.players.splice(i,1);CUR=0;save();renderPais()});row.append(rm)}
+    pj.append(row)});
+  $('addJog').hidden=S.players.length>=4;
+
+  const dif=$('dif');dif.innerHTML='';
+  GIDS.forEach(k=>{const t=meta(k),box=el('div','bloco');
+    const h=el('h4');h.textContent=t.nome+' · '+t.idades;const ol=el('ol');
+    t.niveis.forEach(x=>{const li=el('li');li.textContent=x;ol.append(li)});box.append(h,ol);
+    S.players.forEach((p,i)=>{const g=gsDe(p,k),row=el('label','linha');row.htmlFor='dif-'+k+'-'+i;
+      const c=el('span','cor j'+i),n=el('span','quemdif');n.textContent=nomeJ(i);
+      const s=el('select');s.id='dif-'+k+'-'+i;
+      const o0=el('option');o0.value='0';o0.textContent=u.auto(g.level);s.append(o0);
+      t.niveis.forEach((x,j)=>{const o=el('option');o.value=String(j+1);o.textContent=u.sempre(j+1);s.append(o)});
+      s.value=String(g.fixed);s.addEventListener('change',()=>{g.fixed=+s.value;save()});
+      row.append(c,n,s);box.append(row)});
+    dif.append(box)});
+
+  const gl=$('gl');gl.innerHTML='';
+  P.BANK.forEach(L=>{const b=el('button','tecla');b.type='button';
+    b.setAttribute('aria-pressed',letras().includes(L));b.setAttribute('aria-label',u.letraAria(L));
+    const s=el('span');s.textContent=L;b.append(s);
+    S.players.forEach((p,i)=>{const m=el('i','med j'+i);m.style.setProperty('--m',(gsDe(p,'letras').m[L]||0)/5);b.append(m)});
+    b.addEventListener('click',()=>{
+      if(letras().includes(L)){if(letras().length<=3){$('aviso').textContent=u.min3;return}S[LK()]=letras().filter(x=>x!==L)}
+      else letras().push(L);
+      $('aviso').textContent='';save();renderPais()});
+    gl.append(b)});
+  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===S.rounds));
+  const ap=$('apagar');ap.textContent=u.apagar;ap.dataset.c='';
+  renderVoz();
+}
+function renderVoz(){
+  const u=P.ui,vl=$('vl');vl.innerHTML='';
+  Object.keys(P.NAMES).forEach(L=>{const b=el('button','tecla');b.type='button';b.setAttribute('aria-pressed',L===VSEL);b.setAttribute('aria-label',u.ouvirLetra(L));
+    const s=el('span');s.textContent=L;const t=el('small');t.textContent=nome(L);b.append(s,t);
+    b.addEventListener('click',()=>{VSEL=L;falar(P.m.letraFrase(nome(L)));renderVoz()});vl.append(b)});
+  const box=$('vozOps');box.innerHTML='';
+  if(!VSEL){$('vozDica').hidden=false;return}
+  $('vozDica').hidden=true;
+  const lab=el('span','quemdif');lab.textContent=u.ditaComo(VSEL);box.append(lab);
+  const ops=P.ALT[VSEL].slice();if(PRON[VSEL]&&!ops.includes(PRON[VSEL]))ops.push(PRON[VSEL]);
+  ops.forEach(v=>{const c=el('button','acao');c.type='button';c.textContent=v;c.setAttribute('aria-pressed',v===nome(VSEL));
+    c.addEventListener('click',()=>{setPron(VSEL,v);falar(P.m.letraFrase(v));renderVoz()});box.append(c)});
+  const inp=el('input');inp.id='vozOutra';inp.type='text';inp.maxLength=12;inp.placeholder=u.outraForma;
+  inp.setAttribute('aria-label',u.outraFormaAria(VSEL));
+  inp.addEventListener('change',()=>{const v=inp.value.trim();if(v){setPron(VSEL,v);falar(P.m.letraFrase(v));renderVoz()}});
+  box.append(inp);
+}
+function openPais(){quiet();renderPais();$('pais').hidden=false;$('fecharPais').focus()}
+$('addJog').addEventListener('click',()=>{if(S.players.length<4){S.players.push(fixP({},S.players.length));save();renderPais()}});
+document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{S.rounds=+b.dataset.r;save();renderPais()}));
+/* apaga o progresso dos dois idiomas; os níveis fixados pelos pais mantêm-se */
+$('apagar').addEventListener('click',e=>{const b=e.currentTarget;
+  if(!b.dataset.c){b.dataset.c='1';b.textContent=P.ui.apagarConf;return}
+  S.players.forEach(p=>{['g','ge'].forEach(c=>GIDS.forEach(k=>{const f=p[c][k].fixed;p[c][k]=gs0();p[c][k].fixed=f}))});save();renderPais()});
+$('fecharPais').addEventListener('click',()=>{$('pais').hidden=true;renderHome()});
+/* manter premido 1,2 s: evita que uma criança abra os painéis por acaso */
+function segura(b,fn){let t=null;
+  const stop=()=>{clearTimeout(t);t=null;b.classList.remove('premir')};
+  b.addEventListener('pointerdown',()=>{b.classList.add('premir');t=setTimeout(()=>{stop();fn()},1200)});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));
+  b.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fn()}});
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+}
+segura($('abrirPais'),openPais);
+segura($('nivel'),openNivel);
+$('nivelFechar').addEventListener('click',()=>closeNivel(false));
+
+/* A app funciona offline: sem contas, sem rede. O progresso fica no localStorage deste aparelho. */
+window.addEventListener('hashchange',()=>route(false));
+aplicaTextos();findVoice();avisoVoz();renderHome();route(true);
+
+/* PWA: service worker cache-first para abrir sem rede (ignorado em file://) */
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+}

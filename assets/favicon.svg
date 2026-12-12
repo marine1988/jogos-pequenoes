@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Jogos Pequenões">
+  <title>Jogos Pequenões</title>
+  <rect width="512" height="512" rx="112" fill="#dff1f7"/>
+  <circle cx="380" cy="132" r="40" fill="#ffc83a" stroke="#14302e" stroke-width="14"/>
+  <path d="M0 400c74-46 150-46 254 0 96 42 180 40 258 0v112H0z" fill="#cfecc1"/>
+  <path d="M0 432c86-38 158-34 254 4 100 40 178 36 258-6v82H0z" fill="#a8d894"/>
+  <g stroke="#14302e" stroke-width="18">
+    <circle cx="144" cy="248" r="52" fill="#ff6a48"/>
+    <circle cx="256" cy="248" r="52" fill="#ffc83a"/>
+    <circle cx="368" cy="248" r="52" fill="#4aa9e6"/>
+  </g>
+</svg>
