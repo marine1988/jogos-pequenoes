@@ -938,16 +938,30 @@ $('demoFechar').addEventListener('click',closeDemo);
 function focaEm(sel){
   if(typeof sel!=='string')return;
   const t=sel.charAt(0)==='#'?$(sel.slice(1)):$('pais').querySelector(sel);
-  if(t&&t.focus){try{t.focus()}catch(e){}}
+  /* preventScroll: focar não pode arrastar o overlay para o topo a meio do toque */
+  if(t&&t.focus){try{t.focus({preventScroll:true})}catch(e){}}
+}
+/* Só o nome do jogador mudou: atualiza o estado e o texto que depende dele,
+   sem recriar o DOM do painel (recriar roubava o foco e o 1.º toque em "Fechar"). */
+function renderNomeJogador(i){
+  const p=S.players[i];if(!p)return;
+  const n=nomeJ(i);
+  const linhas=$('dif').querySelectorAll('.linha');
+  for(const l of linhas){
+    const f=l.htmlFor||'';
+    if(f.slice(0,4)==='dif-'&&f.slice(f.lastIndexOf('-')+1)===String(i)){
+      const q=l.querySelector('.quemdif');if(q)q.textContent=n;
+    }
+  }
 }
 function renderPais(foco){
-  const u=P.ui,pj=$('pj');pj.innerHTML='';
+  const u=P.ui,pj=$('pj');const st=$('pais').scrollTop;pj.innerHTML='';
   S.players.forEach((p,i)=>{const row=el('div','linha');const c=el('span','cor j'+i);
     const av=el('button','avbtn');av.type='button';av.innerHTML=avHTML(p.av);av.setAttribute('aria-label',u.trocaAnimal(i+1));
     av.addEventListener('click',()=>{p.av=AVS[(AVS.indexOf(p.av)+1)%AVS.length];save();av.innerHTML=avHTML(p.av)});
     const inp=el('input');inp.id='nome'+i;inp.type='text';inp.value=p.name;inp.placeholder=u.jogador(i+1);inp.maxLength=14;inp.setAttribute('aria-label',u.nomeAria(i+1));
     inp.addEventListener('input',()=>{p.name=inp.value.trim();save()});
-    inp.addEventListener('change',()=>renderPais('#nome'+i));
+    inp.addEventListener('change',()=>{p.name=inp.value.trim();save();renderNomeJogador(i)});
     row.append(c,av,inp);
     if(S.players.length>1){const rm=el('button','acao perigo');rm.type='button';rm.textContent=u.remover;
       rm.addEventListener('click',()=>{if(!rm.dataset.c){rm.dataset.c='1';rm.textContent=u.removerConf;return}
@@ -981,6 +995,7 @@ function renderPais(foco){
   document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===S.rounds));
   const ap=$('apagar');ap.textContent=u.apagar;ap.dataset.c='';
   renderVoz();
+  $('pais').scrollTop=st;
   focaEm(foco);
 }
 function renderVoz(foco){

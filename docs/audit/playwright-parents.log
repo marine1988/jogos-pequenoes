@@ -1,0 +1,14 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 [mobile] › tests/parents.spec.ts:5:3 › Painel dos pais › só abre com toque longo (1.8s)
+  ✓  2 [mobile] › tests/parents.spec.ts:20:3 › Painel dos pais › adicionar jogador e fixar um nível persistem após recarregar (3.4s)
+  ✓  3 [mobile] › tests/parents.spec.ts:66:3 › Painel dos pais › REGRESSÃO: depois de escrever um nome, o Tab sai do campo e o 1.º toque em Fechar fecha (1.8s)
+  ✓  4 [tablet] › tests/parents.spec.ts:5:3 › Painel dos pais › só abre com toque longo (1.7s)
+  ✓  5 [tablet] › tests/parents.spec.ts:20:3 › Painel dos pais › adicionar jogador e fixar um nível persistem após recarregar (3.4s)
+  ✓  6 [tablet] › tests/parents.spec.ts:66:3 › Painel dos pais › REGRESSÃO: depois de escrever um nome, o Tab sai do campo e o 1.º toque em Fechar fecha (1.8s)
+  ✓  7 [desktop] › tests/parents.spec.ts:5:3 › Painel dos pais › só abre com toque longo (1.8s)
+  ✓  8 [desktop] › tests/parents.spec.ts:20:3 › Painel dos pais › adicionar jogador e fixar um nível persistem após recarregar (3.4s)
+  ✓  9 [desktop] › tests/parents.spec.ts:66:3 › Painel dos pais › REGRESSÃO: depois de escrever um nome, o Tab sai do campo e o 1.º toque em Fechar fecha (1.8s)
+
+  9 passed (21.6s)
