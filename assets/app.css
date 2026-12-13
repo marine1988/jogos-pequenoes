@@ -318,6 +318,10 @@ body.em-onb #cenario .c-lua{display:none}
 .onbPessoa{display:flex;flex-direction:column;gap:8px;align-items:flex-start;width:min(100%,340px)}
 .onbPessoa .onbCampo{width:100%}
 .onbSexo button{font-family:var(--letras);font-weight:800;font-size:15px;padding:6px 16px}
+/* passo 3 com duas crianças: um grupo de idades por criança */
+.onbIdade{display:flex;flex-direction:column;gap:8px;align-items:center;width:100%}
+.onbIdadeQuem{font-family:var(--letras);font-weight:800;font-size:16px;color:var(--luz);margin:0}
+.onbIdades .onbOpcao{flex:1 1 28%;min-width:92px;padding:12px 8px;font-size:clamp(14px,3vmin,18px)}
 .onbRodape{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
 
 /* Duelo */
@@ -384,6 +388,10 @@ body.em-onb #cenario .c-lua{display:none}
 .niveis button b{font-family:var(--display);font-size:18px}
 .niveis button[aria-pressed="true"]{background:var(--tecla);color:#fff}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
+/* painel dos pais: a idade é por criança, uma linha por jogador */
+#faixa{display:flex;flex-direction:column;gap:10px;flex:1 1 100%;width:100%}
+.faixaJ{margin-bottom:0}
+.faixaJ .seg{flex:1 1 auto}
 .seg button,.acao{background:#fff;border:2px solid rgba(16,29,51,.4);border-radius:12px;padding:8px 14px;font-size:15px;color:var(--tinta);min-height:44px;min-width:44px}
 .seg button[aria-pressed="true"]{background:var(--tecla);color:#fff}
 .acao.perigo{border-color:#A32A16;color:#A32A16}

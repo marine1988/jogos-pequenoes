@@ -230,9 +230,10 @@ const ui={
   onbNomesH:'Como se chamam?',
   onbNomeRot:n=>'Nome da criança '+n,
   onbNomeDica:'Até 12 letras. Podes deixar como está.',
-  onbIdadeH:'Que idade têm?',
+  onbIdadeH:'Que idade têm?',onbIdadeH1:'Que idade tem?',
   onbIdade1:'3 a 4 anos',onbIdade2:'5 a 6 anos',onbIdade3:'7 anos ou mais',
-  onbIdadeP:'A idade escolhe o ponto de partida da dificuldade dos jogos e as perguntas do Duelo.',
+  onbIdadeP:'Cada criança começa no nível da sua idade. A idade muda o ponto de partida dos jogos e as perguntas do Duelo.',
+  onbIdadeDe:n=>'Idade de '+n,
   onbSaltar:'Saltar',onbVoltar:'Voltar',onbSeguir:'Seguir',onbComecar:'Começar a jogar',
   onbAnuncio:(a,b,t)=>'Passo '+a+' de '+b+'. '+t,
   onbPronto:'Está tudo pronto! Bons jogos.',
@@ -241,7 +242,7 @@ const ui={
   dueloOutra:'Jogar outra vez',dueloHist:(a,pa,b,pb)=>'Último duelo: '+a+' '+pa+' – '+b+' '+pb+'.',
   dueloSem:'Ainda não houve nenhum duelo.',
   faixaH:'Idade das crianças',
-  faixaP:'A idade muda o ponto de partida da dificuldade e as perguntas do Duelo. Cada jogo continua a subir e a descer sozinho.',
+  faixaP:'Cada criança tem a sua idade. Muda o ponto de partida da dificuldade e as perguntas do Duelo; cada jogo continua a subir e a descer sozinho.',
   duelFaltam:'Para o Duelo são precisos dois jogadores. Um adulto pode adicionar um jogador aqui no painel.',
   remover:'Remover',removerConf:'Confirmar: remover?',
   auto:n=>'Automático (agora no nível '+n+')',sempre:n=>'Sempre no nível '+n,
@@ -467,9 +468,10 @@ const ui={
   onbNomesH:'What are their names?',
   onbNomeRot:n=>'Name of child '+n,
   onbNomeDica:'Up to 12 letters. You can leave it as it is.',
-  onbIdadeH:'How old are they?',
+  onbIdadeH:'How old are they?',onbIdadeH1:'How old is the child?',
   onbIdade1:'3 to 4 years',onbIdade2:'5 to 6 years',onbIdade3:'7 years or older',
-  onbIdadeP:'The age sets the starting difficulty of the games and the questions in the Duel.',
+  onbIdadeP:'Each child starts at the level for their age. The age sets the starting difficulty of the games and the questions in the Duel.',
+  onbIdadeDe:n=>'Age of '+n,
   onbSaltar:'Skip',onbVoltar:'Back',onbSeguir:'Next',onbComecar:'Start playing',
   onbAnuncio:(a,b,t)=>'Step '+a+' of '+b+'. '+t,
   onbPronto:'All set! Have fun.',
@@ -478,7 +480,7 @@ const ui={
   dueloOutra:'Play again',dueloHist:(a,pa,b,pb)=>'Last duel: '+a+' '+pa+' – '+b+' '+pb+'.',
   dueloSem:'There have been no duels yet.',
   faixaH:'Children\u2019s age',
-  faixaP:'The age changes the starting difficulty and the Duel questions. Each game still goes up and down by itself.',
+  faixaP:'Each child has their own age. It changes the starting difficulty and the Duel questions; each game still goes up and down by itself.',
   duelFaltam:'The Duel needs two players. A grown-up can add a player in this panel.',
   remover:'Remove',removerConf:'Confirm: remove?',
   auto:n=>'Automatic (now at level '+n+')',sempre:n=>'Always at level '+n,
@@ -753,6 +755,8 @@ function fixP(p,i){
   if(typeof p.name!=='string'||/^(Jogador|Player|Criança|Child) [1-4]$/.test(p.name))p.name='';
   p.name=p.name.slice(0,NOME_MAX);p.av=AVD[p.av]?p.av:AVS[i%AVS.length];
   p.sexo=p.sexo==='f'?'f':'m';
+  /* cada criança tem a sua faixa de idade (o estado antigo tinha uma só para todos) */
+  p.faixa=FAIXAS.includes(p.faixa)?p.faixa:'5-6';
   /* histórico do duelo: só guarda o essencial, no máximo os últimos 10 */
   p.duelos=Array.isArray(p.duelos)
     ?p.duelos.filter(d=>d&&typeof d==='object'&&isFinite(d.pontos)).slice(-10).map(d=>(
@@ -771,7 +775,12 @@ function limpa(r){try{
     r.letters=r.letters.filter(l=>PACKS.pt.W[l]);
     r.lettersEn=Array.isArray(r.lettersEn)?r.lettersEn.filter(l=>PACKS.en.W[l]):[];
     if(r.lettersEn.length<3)r.lettersEn=PACKS.en.letras0.slice();
-    r.players=r.players.slice(0,4).map(fixP);
+    r.players=r.players.slice(0,4).map((p,i)=>{
+      const tinha=!!p&&FAIXAS.includes(p.faixa);
+      const q=fixP(p&&typeof p==='object'?p:{},i);
+      /* estado antigo: a faixa era comum a todos os jogadores */
+      if(!tinha)q.faixa=FAIXAS.includes(r.faixa)?r.faixa:'5-6';
+      return q});
     r.rounds=[6,8,10].includes(r.rounds)?r.rounds:8;r.t=+r.t||1;
     r.faixa=FAIXAS.includes(r.faixa)?r.faixa:'5-6';
     if(r.letters.length>=3)return r}}catch(e){}
@@ -1238,7 +1247,7 @@ function faixaTexto(f){return f==='3-4'?P.ui.onbIdade1:f==='5-6'?P.ui.onbIdade2:
 function renderOnb(passo){
   ONBST=passo;
   const u=P.ui,corpo=$('onbCorpo');
-  if(!ONBD)ONBD={n:2,nomes:['',''],sexos:['m','m'],faixa:'5-6'};
+  if(!ONBD)ONBD={n:2,nomes:['',''],sexos:['m','m'],faixas:['5-6','5-6']};
   corpo.innerHTML='';
   $('onbPasso').textContent=u.onbPasso(passo,3);
   $('onbVoltar').hidden=passo===1;
@@ -1265,10 +1274,20 @@ function renderOnb(passo){
     }
     dica.textContent=u.onbNomeDica;fs.append(dica);anuncio=u.onbNomesH;
   }else{
-    lg.textContent=u.onbIdadeH;
-    FAIXAS.forEach(f=>grupo.append(
-      onbOpcao('onbIdade',f,faixaTexto(f),ONBD.faixa===f,val=>{ONBD.faixa=val})));
-    fs.append(lg,grupo);dica.textContent=u.onbIdadeP;fs.append(dica);anuncio=u.onbIdadeH;
+    /* uma idade por criança: com dois irmãos, um pode ter 4 anos e o outro 7 */
+    lg.textContent=ONBD.n===1?u.onbIdadeH1:u.onbIdadeH;
+    fs.append(lg);
+    for(let i=0;i<ONBD.n;i++){
+      const nome=String(ONBD.nomes[i]||'').trim()||u.crianca(i+1);
+      const bloco=el('div','onbIdade');
+      if(ONBD.n>1){const quem=el('p','onbIdadeQuem');quem.textContent=nome;bloco.append(quem)}
+      const opcoes=el('div','onbOpcoes onbIdades');
+      opcoes.setAttribute('role','group');opcoes.setAttribute('aria-label',u.onbIdadeDe(nome));
+      FAIXAS.forEach(f=>opcoes.append(
+        onbOpcao('onbIdade'+i,f,faixaTexto(f),(ONBD.faixas[i]||'5-6')===f,val=>{ONBD.faixas[i]=val})));
+      bloco.append(opcoes);fs.append(bloco);
+    }
+    dica.textContent=u.onbIdadeP;fs.append(dica);anuncio=lg.textContent;
   }
   corpo.append(fs);
   /* foco gerido: o controlo já escolhido (ou o primeiro) recebe o foco, sem rolar a página */
@@ -1281,7 +1300,7 @@ function abrirOnb(){
   ONBD={n:Math.min(2,Math.max(1,S.players.length)),
     nomes:S.players.map(p=>p.name||''),
     sexos:S.players.map(p=>p.sexo||'m'),
-    faixa:S.faixa||'5-6'};
+    faixas:S.players.map(p=>FAIXAS.includes(p.faixa)?p.faixa:(S.faixa||'5-6'))};
   quiet();G=null;DU=null;PEND=null;TOK++;tema(null);setHash('');
   show('onboarding');renderOnb(1);
 }
@@ -1296,8 +1315,9 @@ function aplicarOnb(d){
     /* deixar o nome pré-preenchido é o mesmo que não escolher nome nenhum */
     p.name=bruto===P.ui.crianca(i+1)?'':bruto;
     p.sexo=(d.sexos&&d.sexos[i])==='f'?'f':'m';
+    p.faixa=FAIXAS.includes(d.faixas&&d.faixas[i])?d.faixas[i]:'5-6';
   });
-  S.faixa=FAIXAS.includes(d.faixa)?d.faixa:'5-6';
+  S.faixa=S.players[0].faixa;
   aplicaFaixa();
   CUR=0;save();marcaOnb();
   renderHome();show('inicio');
@@ -1305,25 +1325,28 @@ function aplicarOnb(d){
   if(alvo&&alvo.focus){try{alvo.focus({preventScroll:true})}catch(e){}}
   say(P.ui.onbPronto);
 }
-/* a idade escolhida dá o ponto de partida; o nível continua a subir e a descer sozinho */
-function aplicaFaixa(){
-  const lv=NIVEL_FAIXA[S.faixa]||2;
-  S.players.forEach(p=>['g','ge'].forEach(c=>{
-    if(!p[c])return;
-    GIDS.forEach(k=>{const g=p[c][k];if(!g)return;
-      g.level=Math.min(lv,GAMES[k].nv);g.up=0;g.down=0})}));
+/* a idade de cada criança dá o seu ponto de partida; o nível continua a subir e a descer sozinho */
+function aplicaFaixa(so){
+  S.players.forEach((p,i)=>{
+    if(so!=null&&i!==so)return;
+    const lv=NIVEL_FAIXA[p.faixa]||2;
+    ['g','ge'].forEach(c=>{
+      if(!p[c])return;
+      GIDS.forEach(k=>{const g=p[c][k];if(!g)return;
+        g.level=Math.min(lv,GAMES[k].nv);g.up=0;g.down=0})});
+  });
 }
 $('onbForm').addEventListener('submit',e=>{e.preventDefault();onbPasso()});
 $('onbVoltar').addEventListener('click',()=>{if(ONBST>1)renderOnb(ONBST-1)});
 $('onbSaltar').addEventListener('click',()=>{
-  aplicarOnb({n:2,nomes:['',''],sexos:['m','m'],faixa:'5-6'})});
+  aplicarOnb({n:2,nomes:['',''],sexos:['m','m'],faixas:['5-6','5-6']})});
 
 /* ===== Duelo 1v1 =====
    Dois jogadores, 5 perguntas de matemática cada, uma tentativa por pergunta.
    As perguntas dependem da faixa de idade e nunca se repetem entre os dois jogadores. */
 let DU=null;
 const DUELO_PERGUNTAS=5;
-const duelMax=()=>S.faixa==='3-4'?10:S.faixa==='5-6'?20:30;
+const duelMax=i=>{const f=(S.players[i]&&S.players[i].faixa)||S.faixa;return f==='3-4'?10:f==='5-6'?20:30};
 function duelPergunta(max,forcado){
   const sub=forcado?forcado==='-':Math.random()<.45;
   let a,b,res;
@@ -1357,8 +1380,8 @@ function renderPlacar(){
 function startDuel(){
   if(S.players.length<2)return false;
   quiet();G=null;PEND=null;TOK++;tema(null);
-  const max=duelMax(),usadas=new Set();
-  DU={qs:[duelBaralho(max,usadas),duelBaralho(max,usadas)],p:0,i:0,pts:[0,0],on:true,tok:0,atual:null,bloq:true};
+  const usadas=new Set();
+  DU={qs:[duelBaralho(duelMax(0),usadas),duelBaralho(duelMax(1),usadas)],p:0,i:0,pts:[0,0],on:true,tok:0,atual:null,bloq:true};
   $('dueloTitulo').textContent=meta('duelo').nome;
   show('duelo');
   proximaPergunta();
@@ -1478,12 +1501,18 @@ function renderPais(foco){
     pj.append(row)});
   $('addJog').hidden=S.players.length>=4;
 
-  /* faixa de idade: muda o ponto de partida da dificuldade e as perguntas do Duelo */
+  /* idade de cada criança: muda o ponto de partida daquele jogador e as perguntas do Duelo */
   const fb=$('faixa');fb.innerHTML='';
-  FAIXAS.forEach(f=>{const b=el('button');b.type='button';b.dataset.faixa=f;
-    b.setAttribute('aria-pressed',S.faixa===f);b.textContent=faixaTexto(f);
-    b.addEventListener('click',()=>{S.faixa=f;aplicaFaixa();save();renderPais('[data-faixa="'+f+'"]')});
-    fb.append(b)});
+  S.players.forEach((p,i)=>{
+    const linha=el('div','linha faixaJ');
+    const n=el('span','quemdif');n.textContent=nomeJ(i);
+    const seg=el('div','seg');seg.setAttribute('role','group');seg.setAttribute('aria-label',u.onbIdadeDe(nomeJ(i)));
+    FAIXAS.forEach(f=>{const b=el('button');b.type='button';b.dataset.faixa=f;b.dataset.jogador=String(i);
+      b.setAttribute('aria-pressed',p.faixa===f);b.textContent=faixaTexto(f);
+      b.addEventListener('click',()=>{p.faixa=f;S.faixa=S.players[0].faixa;aplicaFaixa(i);save();
+        renderPais('[data-jogador="'+i+'"][data-faixa="'+f+'"]')});
+      seg.append(b)});
+    linha.append(n,seg);fb.append(linha)});
   /* último duelo (histórico por jogador guardado no progresso local) */
   const dh=$('dueloHist');
   let ult=null;

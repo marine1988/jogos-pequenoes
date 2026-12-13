@@ -36,11 +36,23 @@ test.describe('Onboarding (primeira utilização)', () => {
 
     await page.locator('#onbSeguir').click()
     await expect(page.locator('#onbPasso')).toHaveText('Passo 3 de 3')
-    await expect(page.locator('#onbCorpo input[type=radio]')).toHaveCount(3)
-    await expect(page.getByRole('radio', { name: '5 a 6 anos' })).toBeChecked()
+    // uma idade por criança: 3 opções para cada uma
+    await expect(page.locator('.onbIdade')).toHaveCount(2)
+    await expect(page.locator('#onbCorpo input[type=radio]')).toHaveCount(6)
+    await expect(page.locator('.onbIdade').nth(0)).toContainText('Xavier')
+    await expect(page.locator('.onbIdade').nth(1)).toContainText('Maria')
+    await expect(
+      page.locator('.onbIdade').nth(0).getByRole('radio', { name: '5 a 6 anos' }),
+    ).toBeChecked()
     await expect(page.locator('#onbSeguir')).toHaveText('Começar a jogar')
 
-    await page.getByRole('radio', { name: '7 anos ou mais' }).check()
+    // Xavier tem 7 anos, a Maria tem 4: cada um fica na sua faixa
+    await page
+      .locator('.onbIdade')
+      .nth(0)
+      .getByRole('radio', { name: '7 anos ou mais' })
+      .check()
+    await page.locator('.onbIdade').nth(1).getByRole('radio', { name: '3 a 4 anos' }).check()
     await page.locator('#onbSeguir').click()
 
     // página inicial
@@ -58,10 +70,13 @@ test.describe('Onboarding (primeira utilização)', () => {
     expect(estado.players[0].name).toBe('Xavier')
     expect(estado.players[1].name).toBe('Maria')
     expect(estado.players[1].sexo).toBe('f')
-    expect(estado.faixa).toBe('7+')
-    // a idade escolhida é o ponto de partida da dificuldade
+    expect(estado.players[0].faixa).toBe('7+')
+    expect(estado.players[1].faixa).toBe('3-4')
+    // a idade de cada criança é o ponto de partida da dificuldade dela
     expect(estado.players[0].g.letras.level).toBe(3)
     expect(estado.players[0].ge.letras.level).toBe(3)
+    expect(estado.players[1].g.letras.level).toBe(1)
+    expect(estado.players[1].ge.letras.level).toBe(1)
     expect(await page.evaluate((k) => localStorage.getItem(k), ONB_KEY)).toBe('1')
 
     // e sobrevive a um recarregamento, sem voltar a perguntar nada
@@ -96,7 +111,7 @@ test.describe('Onboarding (primeira utilização)', () => {
     )
     expect(estado.players).toHaveLength(1)
     expect(estado.players[0].name).toBe('Rita')
-    expect(estado.faixa).toBe('3-4')
+    expect(estado.players[0].faixa).toBe('3-4')
     expect(estado.players[0].g.letras.level).toBe(1)
 
     // com um jogador a app entra no jogo sem perguntar quem joga
@@ -116,7 +131,7 @@ test.describe('Onboarding (primeira utilização)', () => {
     )
     expect(estado.players).toHaveLength(2)
     expect(estado.players.map((p: { name: string }) => p.name)).toEqual(['', ''])
-    expect(estado.faixa).toBe('5-6')
+    expect(estado.players.map((p: { faixa: string }) => p.faixa)).toEqual(['5-6', '5-6'])
     expect(await page.evaluate((k) => localStorage.getItem(k), ONB_KEY)).toBe('1')
     // sem nomes, os jogadores são apresentados como "Criança 1"/"Criança 2"
     await expect(page.locator('#entrada a[data-duelo]')).toHaveCount(1)
@@ -195,13 +210,17 @@ test.describe('Onboarding (primeira utilização)', () => {
     await expect(page.locator('#entrada a[data-duelo]')).toContainText('Duel')
   })
 
-  test('painel dos pais: nomes, menino/menina e idade editáveis', async ({ page }) => {
+  test('painel dos pais: nomes, menino/menina e idade por criança editáveis', async ({ page }) => {
     await gotoHome(page)
     await openParents(page)
 
-    // a faixa de idade está no painel, com a escolha atual marcada
-    await expect(page.locator('#faixa button')).toHaveCount(3)
-    await expect(page.locator('#faixa button[data-faixa="5-6"]')).toHaveAttribute(
+    // cada criança tem o seu grupo de idade, com a escolha atual marcada
+    await expect(page.locator('#faixa button')).toHaveCount(6)
+    await expect(page.locator('#faixa [data-jogador="0"][data-faixa="5-6"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await expect(page.locator('#faixa [data-jogador="1"][data-faixa="5-6"]')).toHaveAttribute(
       'aria-pressed',
       'true',
     )
@@ -210,8 +229,13 @@ test.describe('Onboarding (primeira utilização)', () => {
     await page.locator('#nome0').fill('Rita')
     await page.locator('#nome0').blur()
     await page.locator('#sexo0').selectOption('f')
-    await page.locator('#faixa button[data-faixa="7+"]').click()
-    await expect(page.locator('#faixa button[data-faixa="7+"]')).toHaveAttribute(
+    // só a Rita passa a 7+; o outro jogador fica nos 5-6
+    await page.locator('#faixa [data-jogador="0"][data-faixa="7+"]').click()
+    await expect(page.locator('#faixa [data-jogador="0"][data-faixa="7+"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await expect(page.locator('#faixa [data-jogador="1"][data-faixa="5-6"]')).toHaveAttribute(
       'aria-pressed',
       'true',
     )
@@ -223,7 +247,7 @@ test.describe('Onboarding (primeira utilização)', () => {
     await openParents(page)
     await expect(page.locator('#nome0')).toHaveValue('Rita')
     await expect(page.locator('#sexo0')).toHaveValue('f')
-    await expect(page.locator('#faixa button[data-faixa="7+"]')).toHaveAttribute(
+    await expect(page.locator('#faixa [data-jogador="0"][data-faixa="7+"]')).toHaveAttribute(
       'aria-pressed',
       'true',
     )
@@ -234,9 +258,12 @@ test.describe('Onboarding (primeira utilização)', () => {
     )
     expect(estado.players[0].name).toBe('Rita')
     expect(estado.players[0].sexo).toBe('f')
-    expect(estado.faixa).toBe('7+')
-    // mudar a idade volta a acertar o ponto de partida
+    expect(estado.players[0].faixa).toBe('7+')
+    expect(estado.players[1].faixa).toBe('5-6')
+    // mudar a idade volta a acertar o ponto de partida daquela criança
     expect(estado.players[0].g.letras.level).toBe(3)
+    // o outro jogador não foi tocado: mantém o progresso que já tinha
+    expect(estado.players[1].g.letras.level).toBe(1)
   })
 
   test('depois de escolher, o onboarding não reaparece noutra visita', async ({ page }) => {

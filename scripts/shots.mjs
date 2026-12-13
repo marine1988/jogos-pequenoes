@@ -72,7 +72,9 @@ for (const [w, h] of SIZES) {
   await page.screenshot({ path: `${OUT}/sabichao-onboarding-2-${tag}.png` })
 
   await page.locator('#onbSeguir').click()
-  await page.getByRole('radio', { name: '7 anos ou mais' }).check()
+  // cada criança com a sua idade: Xavier 7+, Maria 3-4
+  await page.locator('.onbIdade').nth(0).getByRole('radio', { name: '7 anos ou mais' }).check()
+  await page.locator('.onbIdade').nth(1).getByRole('radio', { name: '3 a 4 anos' }).check()
   await page.waitForTimeout(250)
   await page.screenshot({ path: `${OUT}/sabichao-onboarding-3-${tag}.png` })
   await page.locator('#onbSeguir').click()

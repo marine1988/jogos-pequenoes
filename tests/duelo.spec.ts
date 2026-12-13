@@ -129,10 +129,11 @@ test.describe('Duelo 1v1', () => {
     expect(Date.now() - t0, 'respondeu-se sem esperar pelo fim da fala').toBeLessThan(15_000)
   })
 
-  test('perguntas diferentes por criança e dentro da idade escolhida', async ({ page }) => {
+  test('perguntas diferentes por criança e dentro da idade de cada uma', async ({ page }) => {
     await stubVoz(page)
     await gotoFirstRun(page)
-    await completarOnb(page, { nomes: ['Xavier', 'Maria'], faixa: '3-4' })
+    // Xavier tem 3-4 anos e a Maria 7+: o Duelo tem de respeitar cada faixa
+    await completarOnb(page, { nomes: ['Xavier', 'Maria'], faixa: ['3-4', '7+'] })
     await abrirDuelo(page)
 
     const contas = await jogarDuelo(page, Array(10).fill(true))
@@ -140,36 +141,47 @@ test.describe('Duelo 1v1', () => {
     expect(contas.filter((c) => c.includes('+')).length).toBeGreaterThan(0)
     expect(contas.filter((c) => c.includes('−')).length).toBeGreaterThan(0)
 
-    // 3-4 anos: tudo até 10
-    for (const texto of contas) {
+    const numeros = (texto: string) => {
       const m = texto.match(/(\d+)\s*([+\u2212-])\s*(\d+)/)
       expect(m, `conta ilegível: ${texto}`).toBeTruthy()
-      if (!m) continue
+      if (!m) return null
       const [a, op, b] = [Number(m[1]), m[2], Number(m[3])]
-      const res = op === '+' ? a + b : a - b
-      expect(Math.max(a, b, res), `${texto} sai do limite dos 3-4 anos`).toBeLessThanOrEqual(10)
-      expect(res, `${texto} não pode dar negativo`).toBeGreaterThanOrEqual(0)
+      return { a, b, res: op === '+' ? a + b : a - b }
+    }
+    // as primeiras 5 são do Xavier (3-4 anos): tudo até 10
+    for (const texto of contas.slice(0, 5)) {
+      const n = numeros(texto)
+      if (!n) continue
+      expect(Math.max(n.a, n.b, n.res), `${texto} sai do limite dos 3-4 anos`).toBeLessThanOrEqual(10)
+      expect(n.res, `${texto} não pode dar negativo`).toBeGreaterThanOrEqual(0)
+    }
+    // as últimas 5 são da Maria (7+): até 30
+    for (const texto of contas.slice(5)) {
+      const n = numeros(texto)
+      if (!n) continue
+      expect(Math.max(n.a, n.b, n.res), `${texto} sai do limite dos 7+`).toBeLessThanOrEqual(30)
+      expect(n.res, `${texto} não pode dar negativo`).toBeGreaterThanOrEqual(0)
     }
 
-    // agora 7+: a faixa alarga o intervalo
+    // agora as duas passam a 7+: a faixa alarga o intervalo
     await page.locator('#dueloFimCasa').click()
     await expect(page.locator('#inicio')).toBeVisible()
     await openParents(page)
-    await page.locator('#faixa button[data-faixa="7+"]').click()
+    await page.locator('#faixa [data-jogador="0"][data-faixa="7+"]').click()
+    await page.locator('#faixa [data-jogador="1"][data-faixa="7+"]').click()
     await page.locator('#fecharPais').click()
     await abrirDuelo(page)
 
     const contas7 = await jogarDuelo(page, Array(10).fill(true))
     expect(contas7).toHaveLength(new Set(contas7).size)
-    const numeros: number[] = []
+    const todos: number[] = []
     for (const texto of contas7) {
-      const m = texto.match(/(\d+)\s*([+\u2212-])\s*(\d+)/)
-      if (!m) continue
-      const [a, op, b] = [Number(m[1]), m[2], Number(m[3])]
-      numeros.push(a, b, op === '+' ? a + b : a - b)
+      const n = numeros(texto)
+      if (!n) continue
+      todos.push(n.a, n.b, n.res)
     }
-    expect(Math.max(...numeros), 'com 7+ as contas podem passar dos 10').toBeGreaterThan(10)
-    expect(Math.max(...numeros)).toBeLessThanOrEqual(30)
+    expect(Math.max(...todos), 'com 7+ as contas podem passar dos 10').toBeGreaterThan(10)
+    expect(Math.max(...todos)).toBeLessThanOrEqual(30)
   })
 
   test('teclado: os cartões respondem ao Enter e o foco mantém-se', async ({ page }) => {

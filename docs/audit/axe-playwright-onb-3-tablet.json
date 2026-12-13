@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-13T03:32:23.683Z",
+  "timestamp": "2026-12-13T11:06:32.515Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -939,6 +939,86 @@
             }
           ],
           "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 1\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 1\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 2\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 2\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
           "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Passo 3 de 3. Que idade têm?</div>",
           "target": [
             "#vivo"
@@ -993,6 +1073,42 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 1\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 1\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 2\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 2\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Passo 3 de 3. Que idade têm?</div>",
           "target": [
             "#vivo"
@@ -1016,6 +1132,42 @@
       "help": "Deprecated ARIA roles must not be used",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-deprecated-role?application=playwright",
       "nodes": [
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "deprecatedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "minor",
+              "message": "ARIA role is not deprecated"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 1\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 1\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "deprecatedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "minor",
+              "message": "ARIA role is not deprecated"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 2\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 2\"]"
+          ]
+        },
         {
           "any": [],
           "all": [],
@@ -2037,6 +2189,42 @@
             }
           ],
           "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 1\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 1\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 2\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 2\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
           "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Passo 3 de 3. Que idade têm?</div>",
           "target": [
             "#vivo"
@@ -2073,6 +2261,42 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 1\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-required-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "All required ARIA attributes are present"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 2\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 2\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-required-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "All required ARIA attributes are present"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Passo 3 de 3. Que idade têm?</div>",
           "target": [
             "#vivo"
@@ -2096,6 +2320,70 @@
       "help": "ARIA roles used must conform to valid values",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-roles?application=playwright",
       "nodes": [
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "invalidrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is valid"
+            },
+            {
+              "id": "abstractrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Abstract roles are not used"
+            },
+            {
+              "id": "unsupportedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 1\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 1\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "invalidrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is valid"
+            },
+            {
+              "id": "abstractrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Abstract roles are not used"
+            },
+            {
+              "id": "unsupportedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 2\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 2\"]"
+          ]
+        },
         {
           "any": [],
           "all": [],
@@ -2205,6 +2493,70 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 1\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 1\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 2\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 2\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Passo 3 de 3. Que idade têm?</div>",
           "target": [
             "#vivo"
@@ -2244,6 +2596,42 @@
           "html": "<section class=\"ecra\" id=\"onboarding\" aria-labelledby=\"onbTitulo\">",
           "target": [
             "#onboarding"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 1\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<div class=\"onbOpcoes onbIdades\" role=\"group\" aria-label=\"Idade de Criança 2\">",
+          "target": [
+            "div[aria-label=\"Idade de Criança 2\"]"
           ]
         },
         {
@@ -2595,9 +2983,9 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<label class=\"onbOpcao\" data-v=\"3-4\"><input type=\"radio\" name=\"onbIdade\" value=\"3-4\"><span>3 a 4 anos</span></label>",
+                  "html": "<label class=\"onbOpcao\" data-v=\"3-4\"><input type=\"radio\" name=\"onbIdade0\" value=\"3-4\"><span>3 a 4 anos</span></label>",
                   "target": [
-                    "label[data-v=\"3-4\"]"
+                    "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"3-4\"]"
                   ]
                 }
               ],
@@ -2606,9 +2994,9 @@
             }
           ],
           "impact": null,
-          "html": "<input type=\"radio\" name=\"onbIdade\" value=\"3-4\">",
+          "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"3-4\">",
           "target": [
-            "input[value=\"3-4\"]"
+            "input[value=\"3-4\"][name=\"onbIdade0\"]"
           ]
         },
         {
@@ -2620,9 +3008,9 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<label class=\"onbOpcao sel\" data-v=\"5-6\"><input type=\"radio\" name=\"onbIdade\" value=\"5-6\"><span>5 a 6 anos</span></label>",
+                  "html": "<label class=\"onbOpcao sel\" data-v=\"5-6\"><input type=\"radio\" name=\"onbIdade0\" value=\"5-6\"><span>5 a 6 anos</span></label>",
                   "target": [
-                    ".sel"
+                    "div[aria-label=\"Idade de Criança 1\"] > .sel[data-v=\"5-6\"]"
                   ]
                 }
               ],
@@ -2631,9 +3019,9 @@
             }
           ],
           "impact": null,
-          "html": "<input type=\"radio\" name=\"onbIdade\" value=\"5-6\">",
+          "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"5-6\">",
           "target": [
-            "input[value=\"5-6\"]"
+            "input[value=\"5-6\"][name=\"onbIdade0\"]"
           ]
         },
         {
@@ -2645,9 +3033,9 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<label class=\"onbOpcao\" data-v=\"7+\"><input type=\"radio\" name=\"onbIdade\" value=\"7+\"><span>7 anos ou mais</span></label>",
+                  "html": "<label class=\"onbOpcao\" data-v=\"7+\"><input type=\"radio\" name=\"onbIdade0\" value=\"7+\"><span>7 anos ou mais</span></label>",
                   "target": [
-                    "label[data-v=\"7+\"]"
+                    "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"7+\"]"
                   ]
                 }
               ],
@@ -2656,9 +3044,84 @@
             }
           ],
           "impact": null,
-          "html": "<input type=\"radio\" name=\"onbIdade\" value=\"7+\">",
+          "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"7+\">",
           "target": [
-            "input[value=\"7+\"]"
+            "input[value=\"7+\"][name=\"onbIdade0\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao\" data-v=\"3-4\"><input type=\"radio\" name=\"onbIdade1\" value=\"3-4\"><span>3 a 4 anos</span></label>",
+                  "target": [
+                    "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"3-4\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"3-4\">",
+          "target": [
+            "input[value=\"3-4\"][name=\"onbIdade1\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao sel\" data-v=\"5-6\"><input type=\"radio\" name=\"onbIdade1\" value=\"5-6\"><span>5 a 6 anos</span></label>",
+                  "target": [
+                    "div[aria-label=\"Idade de Criança 2\"] > .sel[data-v=\"5-6\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"5-6\">",
+          "target": [
+            "input[value=\"5-6\"][name=\"onbIdade1\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao\" data-v=\"7+\"><input type=\"radio\" name=\"onbIdade1\" value=\"7+\"><span>7 anos ou mais</span></label>",
+                  "target": [
+                    "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"7+\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"7+\">",
+          "target": [
+            "input[value=\"7+\"][name=\"onbIdade1\"]"
           ]
         }
       ]
@@ -2771,9 +3234,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<label class=\"onbOpcao\" data-v=\"3-4\"><input type=\"radio\" name=\"onbIdade\" value=\"3-4\"><span>3 a 4 anos</span></label>",
+                  "html": "<label class=\"onbOpcao\" data-v=\"3-4\"><input type=\"radio\" name=\"onbIdade0\" value=\"3-4\"><span>3 a 4 anos</span></label>",
                   "target": [
-                    "label[data-v=\"3-4\"]"
+                    "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"3-4\"]"
                   ]
                 }
               ],
@@ -2792,9 +3255,9 @@
             }
           ],
           "impact": null,
-          "html": "<input type=\"radio\" name=\"onbIdade\" value=\"3-4\">",
+          "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"3-4\">",
           "target": [
-            "input[value=\"3-4\"]"
+            "input[value=\"3-4\"][name=\"onbIdade0\"]"
           ]
         },
         {
@@ -2806,9 +3269,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<label class=\"onbOpcao sel\" data-v=\"5-6\"><input type=\"radio\" name=\"onbIdade\" value=\"5-6\"><span>5 a 6 anos</span></label>",
+                  "html": "<label class=\"onbOpcao sel\" data-v=\"5-6\"><input type=\"radio\" name=\"onbIdade0\" value=\"5-6\"><span>5 a 6 anos</span></label>",
                   "target": [
-                    ".sel"
+                    "div[aria-label=\"Idade de Criança 1\"] > .sel[data-v=\"5-6\"]"
                   ]
                 }
               ],
@@ -2827,9 +3290,9 @@
             }
           ],
           "impact": null,
-          "html": "<input type=\"radio\" name=\"onbIdade\" value=\"5-6\">",
+          "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"5-6\">",
           "target": [
-            "input[value=\"5-6\"]"
+            "input[value=\"5-6\"][name=\"onbIdade0\"]"
           ]
         },
         {
@@ -2841,9 +3304,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<label class=\"onbOpcao\" data-v=\"7+\"><input type=\"radio\" name=\"onbIdade\" value=\"7+\"><span>7 anos ou mais</span></label>",
+                  "html": "<label class=\"onbOpcao\" data-v=\"7+\"><input type=\"radio\" name=\"onbIdade0\" value=\"7+\"><span>7 anos ou mais</span></label>",
                   "target": [
-                    "label[data-v=\"7+\"]"
+                    "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"7+\"]"
                   ]
                 }
               ],
@@ -2862,9 +3325,114 @@
             }
           ],
           "impact": null,
-          "html": "<input type=\"radio\" name=\"onbIdade\" value=\"7+\">",
+          "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"7+\">",
           "target": [
-            "input[value=\"7+\"]"
+            "input[value=\"7+\"][name=\"onbIdade0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "3 a 4 anos"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao\" data-v=\"3-4\"><input type=\"radio\" name=\"onbIdade1\" value=\"3-4\"><span>3 a 4 anos</span></label>",
+                  "target": [
+                    "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"3-4\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"3-4\">",
+          "target": [
+            "input[value=\"3-4\"][name=\"onbIdade1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "5 a 6 anos"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao sel\" data-v=\"5-6\"><input type=\"radio\" name=\"onbIdade1\" value=\"5-6\"><span>5 a 6 anos</span></label>",
+                  "target": [
+                    "div[aria-label=\"Idade de Criança 2\"] > .sel[data-v=\"5-6\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"5-6\">",
+          "target": [
+            "input[value=\"5-6\"][name=\"onbIdade1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "7 anos ou mais"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao\" data-v=\"7+\"><input type=\"radio\" name=\"onbIdade1\" value=\"7+\"><span>7 anos ou mais</span></label>",
+                  "target": [
+                    "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"7+\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"7+\">",
+          "target": [
+            "input[value=\"7+\"][name=\"onbIdade1\"]"
           ]
         }
       ]
@@ -2937,9 +3505,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input type=\"radio\" name=\"onbIdade\" value=\"3-4\">",
+          "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"3-4\">",
           "target": [
-            "input[value=\"3-4\"]"
+            "input[value=\"3-4\"][name=\"onbIdade0\"]"
           ]
         },
         {
@@ -2955,9 +3523,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input type=\"radio\" name=\"onbIdade\" value=\"5-6\">",
+          "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"5-6\">",
           "target": [
-            "input[value=\"5-6\"]"
+            "input[value=\"5-6\"][name=\"onbIdade0\"]"
           ]
         },
         {
@@ -2973,9 +3541,63 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input type=\"radio\" name=\"onbIdade\" value=\"7+\">",
+          "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"7+\">",
           "target": [
-            "input[value=\"7+\"]"
+            "input[value=\"7+\"][name=\"onbIdade0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"3-4\">",
+          "target": [
+            "input[value=\"3-4\"][name=\"onbIdade1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"5-6\">",
+          "target": [
+            "input[value=\"5-6\"][name=\"onbIdade1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"7+\">",
+          "target": [
+            "input[value=\"7+\"][name=\"onbIdade1\"]"
           ]
         },
         {
@@ -3189,16 +3811,48 @@
               "id": "color-contrast",
               "data": {
                 "contrastRatio": 0,
-                "fontSize": "15.8pt (21px)",
+                "fontSize": "12.0pt (16px)",
                 "fontWeight": "bold",
                 "messageKey": "bgGradient",
-                "expectedContrastRatio": "3:1"
+                "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [
                 {
-                  "html": "<label class=\"onbOpcao\" data-v=\"3-4\"><input type=\"radio\" name=\"onbIdade\" value=\"3-4\"><span>3 a 4 anos</span></label>",
+                  "html": "<body class=\"em-onb\">",
                   "target": [
-                    "label[data-v=\"3-4\"]"
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<p class=\"onbIdadeQuem\">Criança 1</p>",
+          "target": [
+            ".onbIdade:nth-child(2) > .onbIdadeQuem"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "13.5pt (18px)",
+                "fontWeight": "bold",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao\" data-v=\"3-4\"><input type=\"radio\" name=\"onbIdade0\" value=\"3-4\"><span>3 a 4 anos</span></label>",
+                  "target": [
+                    "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"3-4\"]"
                   ]
                 }
               ],
@@ -3211,7 +3865,7 @@
           "impact": "serious",
           "html": "<span>3 a 4 anos</span>",
           "target": [
-            "label[data-v=\"3-4\"] > span"
+            "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"3-4\"] > span"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -3221,16 +3875,16 @@
               "id": "color-contrast",
               "data": {
                 "contrastRatio": 0,
-                "fontSize": "15.8pt (21px)",
+                "fontSize": "13.5pt (18px)",
                 "fontWeight": "bold",
                 "messageKey": "bgGradient",
-                "expectedContrastRatio": "3:1"
+                "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [
                 {
-                  "html": "<label class=\"onbOpcao sel\" data-v=\"5-6\"><input type=\"radio\" name=\"onbIdade\" value=\"5-6\"><span>5 a 6 anos</span></label>",
+                  "html": "<label class=\"onbOpcao sel\" data-v=\"5-6\"><input type=\"radio\" name=\"onbIdade0\" value=\"5-6\"><span>5 a 6 anos</span></label>",
                   "target": [
-                    ".sel"
+                    "div[aria-label=\"Idade de Criança 1\"] > .sel[data-v=\"5-6\"]"
                   ]
                 }
               ],
@@ -3243,7 +3897,7 @@
           "impact": "serious",
           "html": "<span>5 a 6 anos</span>",
           "target": [
-            ".sel > span"
+            "div[aria-label=\"Idade de Criança 1\"] > .sel[data-v=\"5-6\"] > span"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -3253,16 +3907,16 @@
               "id": "color-contrast",
               "data": {
                 "contrastRatio": 0,
-                "fontSize": "15.8pt (21px)",
+                "fontSize": "13.5pt (18px)",
                 "fontWeight": "bold",
                 "messageKey": "bgGradient",
-                "expectedContrastRatio": "3:1"
+                "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [
                 {
-                  "html": "<label class=\"onbOpcao\" data-v=\"7+\"><input type=\"radio\" name=\"onbIdade\" value=\"7+\"><span>7 anos ou mais</span></label>",
+                  "html": "<label class=\"onbOpcao\" data-v=\"7+\"><input type=\"radio\" name=\"onbIdade0\" value=\"7+\"><span>7 anos ou mais</span></label>",
                   "target": [
-                    "label[data-v=\"7+\"]"
+                    "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"7+\"]"
                   ]
                 }
               ],
@@ -3275,7 +3929,135 @@
           "impact": "serious",
           "html": "<span>7 anos ou mais</span>",
           "target": [
-            "label[data-v=\"7+\"] > span"
+            "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"7+\"] > span"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "bold",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<body class=\"em-onb\">",
+                  "target": [
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<p class=\"onbIdadeQuem\">Criança 2</p>",
+          "target": [
+            ".onbIdade:nth-child(3) > .onbIdadeQuem"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "13.5pt (18px)",
+                "fontWeight": "bold",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao\" data-v=\"3-4\"><input type=\"radio\" name=\"onbIdade1\" value=\"3-4\"><span>3 a 4 anos</span></label>",
+                  "target": [
+                    "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"3-4\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>3 a 4 anos</span>",
+          "target": [
+            "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"3-4\"] > span"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "13.5pt (18px)",
+                "fontWeight": "bold",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao sel\" data-v=\"5-6\"><input type=\"radio\" name=\"onbIdade1\" value=\"5-6\"><span>5 a 6 anos</span></label>",
+                  "target": [
+                    "div[aria-label=\"Idade de Criança 2\"] > .sel[data-v=\"5-6\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>5 a 6 anos</span>",
+          "target": [
+            "div[aria-label=\"Idade de Criança 2\"] > .sel[data-v=\"5-6\"] > span"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "13.5pt (18px)",
+                "fontWeight": "bold",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao\" data-v=\"7+\"><input type=\"radio\" name=\"onbIdade1\" value=\"7+\"><span>7 anos ou mais</span></label>",
+                  "target": [
+                    "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"7+\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>7 anos ou mais</span>",
+          "target": [
+            "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"7+\"] > span"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -3305,7 +4087,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"onbDica\">A idade escolhe o ponto de partida da dificuldade dos jogos e as perguntas do Duelo.</p>",
+          "html": "<p class=\"onbDica\">Cada criança começa no nível da sua idade. A idade muda o ponto de partida dos jogos e as perguntas do Duelo.</p>",
           "target": [
             ".onbDica"
           ],

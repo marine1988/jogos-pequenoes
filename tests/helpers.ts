@@ -82,7 +82,7 @@ export async function startGame(page: Page, id: GameId): Promise<void> {
 /** Responde ao questionário de primeira utilização (3 passos). */
 export async function completarOnb(
   page: Page,
-  o: { n?: 1 | 2; nomes?: string[]; sexos?: ('m' | 'f')[]; faixa?: Faixa } = {},
+  o: { n?: 1 | 2; nomes?: string[]; sexos?: ('m' | 'f')[]; faixa?: Faixa | Faixa[] } = {},
 ): Promise<void> {
   const n = o.n ?? 2
   await page.getByRole('radio', { name: n === 1 ? 'Uma criança' : 'Duas crianças' }).check()
@@ -96,7 +96,18 @@ export async function completarOnb(
   }
   await page.locator('#onbSeguir').click()
 
-  if (o.faixa) await page.getByRole('radio', { name: FAIXA_PT[o.faixa] }).check()
+  if (o.faixa) {
+    /* uma faixa por criança; um valor único aplica-se a todas */
+    const faixas = Array.isArray(o.faixa) ? o.faixa : [o.faixa]
+    for (let i = 0; i < n; i++) {
+      const f = faixas[i] ?? faixas[0]
+      await page
+        .locator('.onbIdade')
+        .nth(i)
+        .getByRole('radio', { name: FAIXA_PT[f] })
+        .check()
+    }
+  }
   await page.locator('#onbSeguir').click()
   await expect(page.locator('#inicio')).toBeVisible()
 }
