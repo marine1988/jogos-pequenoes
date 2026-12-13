@@ -7,7 +7,7 @@ Data: 2026-12-13 · Deploy JGP-8 · workspace `/home/roger/projetos/jogos-pequen
 | URL de produção | <https://sabichao-jogos.vercel.app> |
 | Repositório | <https://github.com/marine1988/sabichao> |
 | Projeto Vercel | `sabichao` (`prj_73M0v1rLy8GHRCC405OKCOTeZlTJ`, equipa `marine1988s-projects`) |
-| Deployment | `dpl_7x9pdzCfhPR5cXhc3WiT5PUwmW4K` — `readyState=READY`, `readySubstate=PROMOTED`, `target=production` |
+| Deployment | `dpl_BUhhs7nn7MyiKypTMpn5dW7csrQ5` — `readyState=READY`, `readySubstate=PROMOTED`, `target=production` |
 | Aliases | `sabichao-jogos.vercel.app`, `sabichao-marine1988s-projects.vercel.app`, `jogos-pequenoes.vercel.app` |
 | Domínio antigo | `jogos-pequenoes.vercel.app` → **308** → `https://sabichao-jogos.vercel.app/` |
 
