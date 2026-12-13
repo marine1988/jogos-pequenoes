@@ -62,6 +62,12 @@ test.describe('Fumo: página inicial', () => {
       return JSON.stringify(await r.json())
     })
     expect(manifest.toLowerCase()).not.toContain('pequen')
+    // o manifest é lido antes do JavaScript correr: se ficar com a contagem antiga
+    // de jogos, quem instalar a app vê uma descrição errada na loja/browser
+    const num = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez'][
+      GAMES.length
+    ]
+    expect(manifest, 'manifest tem de anunciar os jogos que existem').toContain(`${num} minijogos`)
   })
 
   test('sem erros de consola nem pedidos falhados', async ({ page }) => {

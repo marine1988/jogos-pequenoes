@@ -232,7 +232,7 @@ atualizam-se essas duas linhas.
 ## Atualizar a versão publicada
 
 O service worker serve tudo a partir da cache. Depois de alterar ficheiros, subir o
-número em `CACHE` no início do `sw.js` (`sabichao-v2` → `sabichao-v3`); caso
+número em `CACHE` no início do `sw.js` (`sabichao-v3` → `sabichao-v4`); caso
 contrário quem já tem a app instalada continua a ver a versão antiga.
 
 ## Tipos de letra
