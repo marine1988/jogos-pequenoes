@@ -13,8 +13,8 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-12T22:30:26.152Z",
-  "url": "http://localhost:4173/",
+  "timestamp": "2026-12-13T01:21:21.664Z",
+  "url": "http://127.0.0.1:4173/",
   "toolOptions": {
     "runOnly": {
       "type": "tag",
@@ -1170,7 +1170,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"cenario\" aria-hidden=\"true\"><i class=\"c-sol\"></i><i class=\"c-nuvem c-n1\"></i><i class=\"c-nuvem c-n2\"></i><i class=\"c-colina c-c1\"></i><i class=\"c-colina c-c2\"></i></div>",
+          "html": "<div id=\"cenario\" aria-hidden=\"true\">\n  <i class=\"c-ceu\"></i>\n  <i class=\"c-lua\"></i>\n  <i class=\"c-estrela e1\"></i>\n  <i class=\"c-estrela e2\"></i>\n  <i class=\"c-estrela e3\"></i>\n  <i class=\"c-estrela e4\"></i>\n  <i class=\"c-colina c-c1\"></i>\n  <i class=\"c-colina c-c2\"></i>\n</div>",
           "target": [
             "#cenario"
           ]
@@ -1205,6 +1205,38 @@
           "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use id=\"linguaUse\" href=\"#b-en\"></use></svg>",
           "target": [
             ".bandeira"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"mascote heroi-mascote\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            ".heroi-mascote"
           ]
         },
         {
@@ -1426,6 +1458,70 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            "#escolha > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            "#menu > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-casa\"></use></svg>",
           "target": [
             "#casa > .des"
@@ -1522,9 +1618,73 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<span class=\"mascote marca-agua\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            ".marca-agua"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<span aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-som\"></use></svg></span>",
           "target": [
-            "span[aria-hidden=\"true\"]"
+            "#repetir > span[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"mascote festeiro\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            ".festeiro"
           ]
         },
         {
@@ -1979,7 +2139,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#letras\" style=\"--f: #d8f0d4; --a: #1f7a44;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg></span><span>Caça às Letras</span><span class=\"idade\">4–7 anos</span></a>",
+          "html": "<a class=\"jogador\" href=\"#letras\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg></span><span>Caça às Letras</span><span class=\"idade\">4–7 anos</span></a>",
           "target": [
             "a[href$=\"#letras\"]"
           ]
@@ -2011,7 +2171,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#juntar\" style=\"--f: #e7defa; --a: #5b3fa8;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg></span><span>Juntar Letras</span><span class=\"idade\">5–7 anos</span></a>",
+          "html": "<a class=\"jogador\" href=\"#juntar\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg></span><span>Juntar Letras</span><span class=\"idade\">5–7 anos</span></a>",
           "target": [
             "a[href$=\"#juntar\"]"
           ]
@@ -2043,7 +2203,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#contar\" style=\"--f: #d6e9fb; --a: #1f66b3;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg></span><span>Contar</span><span class=\"idade\">3–6 anos</span></a>",
+          "html": "<a class=\"jogador\" href=\"#contar\" style=\"--a: #FF9E64;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg></span><span>Contar</span><span class=\"idade\">3–6 anos</span></a>",
           "target": [
             "a[href$=\"#contar\"]"
           ]
@@ -2075,7 +2235,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#numeros\" style=\"--f: #d3f0ee; --a: #136f69;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg></span><span>Encontrar Números</span><span class=\"idade\">4–6 anos</span></a>",
+          "html": "<a class=\"jogador\" href=\"#numeros\" style=\"--a: #2EC4B6;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg></span><span>Encontrar Números</span><span class=\"idade\">4–6 anos</span></a>",
           "target": [
             "a[href$=\"#numeros\"]"
           ]
@@ -2107,7 +2267,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#mais\" style=\"--f: #fdeec2; --a: #7a5a00;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg></span><span>Mais ou Menos</span><span class=\"idade\">3–5 anos</span></a>",
+          "html": "<a class=\"jogador\" href=\"#mais\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg></span><span>Mais ou Menos</span><span class=\"idade\">3–5 anos</span></a>",
           "target": [
             "a[href$=\"#mais\"]"
           ]
@@ -2139,7 +2299,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#somar\" style=\"--f: #ffe4cc; --a: #a85200;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span><span>Somar</span><span class=\"idade\">5–7 anos</span></a>",
+          "html": "<a class=\"jogador\" href=\"#somar\" style=\"--a: #FF8A6B;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span><span>Somar</span><span class=\"idade\">5–7 anos</span></a>",
           "target": [
             "a[href$=\"#somar\"]"
           ]
@@ -2246,9 +2406,9 @@
               "data": null,
               "relatedNodes": [
                 {
-                  "html": "<h1>Jogos <span>Pequenões</span></h1>",
+                  "html": "<h1 id=\"marcaNome\">Sabichão</h1>",
                   "target": [
-                    "#inicio > h1"
+                    "#marcaNome"
                   ]
                 },
                 {
@@ -2310,16 +2470,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "12.0pt (16px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -2328,581 +2488,6 @@
           "html": "<span id=\"linguaRot\">English</span>",
           "target": [
             "#linguaRot"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#dff1f7",
-                "contrastRatio": 12.1,
-                "fontSize": "30.0pt (40px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 12.1"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<h1>Jogos <span>Pequenões</span></h1>",
-          "target": [
-            "#inicio > h1"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#d9482b",
-                "bgColor": "#dff1f7",
-                "contrastRatio": 3.67,
-                "fontSize": "30.0pt (40px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 3.67"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span>Pequenões</span>",
-          "target": [
-            "h1 > span"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#dff1f7",
-                "contrastRatio": 12.1,
-                "fontSize": "13.5pt (18px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 12.1"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<p class=\"sub\" data-t=\"sub\">Jogos curtos para aprender letras e números, dos 3 aos 7 anos. Escolhe um para começar.</p>",
-          "target": [
-            "p[data-t=\"sub\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
-                "fontSize": "15.0pt (20px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span>Caça às Letras</span>",
-          "target": [
-            "a[href$=\"#letras\"] > span:nth-child(2)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#ffffff",
-                "bgColor": "#1f7a44",
-                "contrastRatio": 5.34,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 5.34"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"idade\">4–7 anos</span>",
-          "target": [
-            "a[href$=\"#letras\"] > .idade"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
-                "fontSize": "15.0pt (20px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span>Juntar Letras</span>",
-          "target": [
-            "a[href$=\"#juntar\"] > span:nth-child(2)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#ffffff",
-                "bgColor": "#5b3fa8",
-                "contrastRatio": 7.71,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 7.71"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"idade\">5–7 anos</span>",
-          "target": [
-            "a[href$=\"#juntar\"] > .idade"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
-                "fontSize": "15.0pt (20px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span>Contar</span>",
-          "target": [
-            "a[href$=\"#contar\"] > span:nth-child(2)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#ffffff",
-                "bgColor": "#1f66b3",
-                "contrastRatio": 5.81,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 5.81"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"idade\">3–6 anos</span>",
-          "target": [
-            "a[href$=\"#contar\"] > .idade"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
-                "fontSize": "15.0pt (20px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span>Encontrar Números</span>",
-          "target": [
-            "a[href$=\"#numeros\"] > span:nth-child(2)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#ffffff",
-                "bgColor": "#136f69",
-                "contrastRatio": 5.99,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 5.99"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"idade\">4–6 anos</span>",
-          "target": [
-            "a[href$=\"#numeros\"] > .idade"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
-                "fontSize": "15.0pt (20px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span>Mais ou Menos</span>",
-          "target": [
-            "a[href$=\"#mais\"] > span:nth-child(2)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#ffffff",
-                "bgColor": "#7a5a00",
-                "contrastRatio": 6.38,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 6.38"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"idade\">3–5 anos</span>",
-          "target": [
-            "a[href$=\"#mais\"] > .idade"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
-                "fontSize": "15.0pt (20px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span>Somar</span>",
-          "target": [
-            "a[href$=\"#somar\"] > span:nth-child(2)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#ffffff",
-                "bgColor": "#a85200",
-                "contrastRatio": 5.42,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 5.42"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"idade\">5–7 anos</span>",
-          "target": [
-            "a[href$=\"#somar\"] > .idade"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#f7fbfd",
-                "contrastRatio": 13.52,
-                "fontSize": "13.5pt (18px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.52"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<h2 data-t=\"paisH\">Para os pais</h2>",
-          "target": [
-            ".paisinfo > h2[data-t=\"paisH\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#f7fbfd",
-                "contrastRatio": 13.52,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.52"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li data-t=\"info1\">Uma voz faz as perguntas e ajuda quando a criança erra. Cada sessão tem poucas rondas e dura uns minutos.</li>",
-          "target": [
-            "li[data-t=\"info1\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#f7fbfd",
-                "contrastRatio": 13.52,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.52"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li data-t=\"info2\">Cada criança tem o seu nível e o seu progresso.</li>",
-          "target": [
-            "li[data-t=\"info2\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#f7fbfd",
-                "contrastRatio": 13.52,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.52"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li id=\"sync\">As definições e o progresso ficam guardados neste aparelho.</li>",
-          "target": [
-            "#sync"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#f7fbfd",
-                "contrastRatio": 13.52,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.52"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li data-t=\"info4\">Em cada jogo, o botão da lâmpada mostra uma pequena demonstração, adaptada ao nível da criança.</li>",
-          "target": [
-            "li[data-t=\"info4\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#f7fbfd",
-                "contrastRatio": 13.52,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.52"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li data-t=\"info5\">Durante o jogo, as bolinhas por baixo do nome mostram o nível. Mantém-nas premidas para o mudar.</li>",
-          "target": [
-            "li[data-t=\"info5\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#f7fbfd",
-                "contrastRatio": 13.52,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.52"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li data-t=\"info6\">No painel dos pais mudas os nomes, a dificuldade de cada jogo, as letras em jogo e a forma como a voz diz cada letra.</li>",
-          "target": [
-            "li[data-t=\"info6\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#f7fbfd",
-                "contrastRatio": 13.52,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.52"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li data-t=\"info7\">O jogo existe em português e em inglês. Cada idioma tem as suas palavras e guarda o seu próprio progresso.</li>",
-          "target": [
-            "li[data-t=\"info7\"]"
           ]
         }
       ]
@@ -3158,7 +2743,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#letras\" style=\"--f: #d8f0d4; --a: #1f7a44;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg></span><span>Caça às Letras</span><span class=\"idade\">4–7 anos</span></a>",
+          "html": "<a class=\"jogador\" href=\"#letras\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg></span><span>Caça às Letras</span><span class=\"idade\">4–7 anos</span></a>",
           "target": [
             "a[href$=\"#letras\"]"
           ]
@@ -3184,7 +2769,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#juntar\" style=\"--f: #e7defa; --a: #5b3fa8;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg></span><span>Juntar Letras</span><span class=\"idade\">5–7 anos</span></a>",
+          "html": "<a class=\"jogador\" href=\"#juntar\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg></span><span>Juntar Letras</span><span class=\"idade\">5–7 anos</span></a>",
           "target": [
             "a[href$=\"#juntar\"]"
           ]
@@ -3210,7 +2795,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#contar\" style=\"--f: #d6e9fb; --a: #1f66b3;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg></span><span>Contar</span><span class=\"idade\">3–6 anos</span></a>",
+          "html": "<a class=\"jogador\" href=\"#contar\" style=\"--a: #FF9E64;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg></span><span>Contar</span><span class=\"idade\">3–6 anos</span></a>",
           "target": [
             "a[href$=\"#contar\"]"
           ]
@@ -3236,7 +2821,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#numeros\" style=\"--f: #d3f0ee; --a: #136f69;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg></span><span>Encontrar Números</span><span class=\"idade\">4–6 anos</span></a>",
+          "html": "<a class=\"jogador\" href=\"#numeros\" style=\"--a: #2EC4B6;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg></span><span>Encontrar Números</span><span class=\"idade\">4–6 anos</span></a>",
           "target": [
             "a[href$=\"#numeros\"]"
           ]
@@ -3262,7 +2847,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#mais\" style=\"--f: #fdeec2; --a: #7a5a00;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg></span><span>Mais ou Menos</span><span class=\"idade\">3–5 anos</span></a>",
+          "html": "<a class=\"jogador\" href=\"#mais\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg></span><span>Mais ou Menos</span><span class=\"idade\">3–5 anos</span></a>",
           "target": [
             "a[href$=\"#mais\"]"
           ]
@@ -3288,7 +2873,7 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#somar\" style=\"--f: #ffe4cc; --a: #a85200;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span><span>Somar</span><span class=\"idade\">5–7 anos</span></a>",
+          "html": "<a class=\"jogador\" href=\"#somar\" style=\"--a: #FF8A6B;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span><span>Somar</span><span class=\"idade\">5–7 anos</span></a>",
           "target": [
             "a[href$=\"#somar\"]"
           ]
@@ -3414,7 +2999,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li data-t=\"info4\">Em cada jogo, o botão da lâmpada mostra uma pequena demonstração, adaptada ao nível da criança.</li>",
+          "html": "<li data-t=\"info4\">Em cada jogo, o botão da lâmpada mostra uma demonstração curta, adaptada ao nível da criança.</li>",
           "target": [
             "li[data-t=\"info4\"]"
           ]
@@ -3629,6 +3214,692 @@
       "help": "Elements must meet minimum color contrast ratio thresholds",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
       "nodes": [
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "30.0pt (40px)",
+                "fontWeight": "bold",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<body>",
+                  "target": [
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<h1 id=\"marcaNome\">Sabichão</h1>",
+          "target": [
+            "#marcaNome"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "12.8pt (17px)",
+                "fontWeight": "normal",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<body>",
+                  "target": [
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<p class=\"sub\" data-t=\"sub\">Jogos para miúdos curiosos. Letras e números, dos 3 aos 7 anos: escolhe um jogo para começar.</p>",
+          "target": [
+            "p[data-t=\"sub\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "12.8pt (17px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" href=\"#letras\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg></span><span>Caça às Letras</span><span class=\"idade\">4–7 anos</span></a>",
+                  "target": [
+                    "a[href$=\"#letras\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>Caça às Letras</span>",
+          "target": [
+            "a[href$=\"#letras\"] > span:nth-child(2)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "9.8pt (13px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" href=\"#letras\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg></span><span>Caça às Letras</span><span class=\"idade\">4–7 anos</span></a>",
+                  "target": [
+                    "a[href$=\"#letras\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"idade\">4–7 anos</span>",
+          "target": [
+            "a[href$=\"#letras\"] > .idade"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "12.8pt (17px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" href=\"#juntar\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg></span><span>Juntar Letras</span><span class=\"idade\">5–7 anos</span></a>",
+                  "target": [
+                    "a[href$=\"#juntar\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>Juntar Letras</span>",
+          "target": [
+            "a[href$=\"#juntar\"] > span:nth-child(2)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "9.8pt (13px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" href=\"#juntar\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg></span><span>Juntar Letras</span><span class=\"idade\">5–7 anos</span></a>",
+                  "target": [
+                    "a[href$=\"#juntar\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"idade\">5–7 anos</span>",
+          "target": [
+            "a[href$=\"#juntar\"] > .idade"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "12.8pt (17px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" href=\"#contar\" style=\"--a: #FF9E64;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg></span><span>Contar</span><span class=\"idade\">3–6 anos</span></a>",
+                  "target": [
+                    "a[href$=\"#contar\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>Contar</span>",
+          "target": [
+            "a[href$=\"#contar\"] > span:nth-child(2)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "9.8pt (13px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" href=\"#contar\" style=\"--a: #FF9E64;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg></span><span>Contar</span><span class=\"idade\">3–6 anos</span></a>",
+                  "target": [
+                    "a[href$=\"#contar\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"idade\">3–6 anos</span>",
+          "target": [
+            "a[href$=\"#contar\"] > .idade"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "12.8pt (17px)",
+                "fontWeight": "bold",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" href=\"#numeros\" style=\"--a: #2EC4B6;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg></span><span>Encontrar Números</span><span class=\"idade\">4–6 anos</span></a>",
+                  "target": [
+                    "a[href$=\"#numeros\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>Encontrar Números</span>",
+          "target": [
+            "a[href$=\"#numeros\"] > span:nth-child(2)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "9.8pt (13px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" href=\"#numeros\" style=\"--a: #2EC4B6;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg></span><span>Encontrar Números</span><span class=\"idade\">4–6 anos</span></a>",
+                  "target": [
+                    "a[href$=\"#numeros\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"idade\">4–6 anos</span>",
+          "target": [
+            "a[href$=\"#numeros\"] > .idade"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "12.8pt (17px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" href=\"#mais\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg></span><span>Mais ou Menos</span><span class=\"idade\">3–5 anos</span></a>",
+                  "target": [
+                    "a[href$=\"#mais\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>Mais ou Menos</span>",
+          "target": [
+            "a[href$=\"#mais\"] > span:nth-child(2)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "9.8pt (13px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" href=\"#mais\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg></span><span>Mais ou Menos</span><span class=\"idade\">3–5 anos</span></a>",
+                  "target": [
+                    "a[href$=\"#mais\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"idade\">3–5 anos</span>",
+          "target": [
+            "a[href$=\"#mais\"] > .idade"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "12.8pt (17px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" href=\"#somar\" style=\"--a: #FF8A6B;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span><span>Somar</span><span class=\"idade\">5–7 anos</span></a>",
+                  "target": [
+                    "a[href$=\"#somar\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>Somar</span>",
+          "target": [
+            "a[href$=\"#somar\"] > span:nth-child(2)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "9.8pt (13px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" href=\"#somar\" style=\"--a: #FF8A6B;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span><span>Somar</span><span class=\"idade\">5–7 anos</span></a>",
+                  "target": [
+                    "a[href$=\"#somar\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"idade\">5–7 anos</span>",
+          "target": [
+            "a[href$=\"#somar\"] > .idade"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "14.3pt (19px)",
+                "fontWeight": "bold",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"paisinfo\">",
+                  "target": [
+                    ".paisinfo"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<h2 data-t=\"paisH\">Para os pais</h2>",
+          "target": [
+            ".paisinfo > h2[data-t=\"paisH\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "messageKey": "elmPartiallyObscuring",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element's background color could not be determined because it partially overlaps other elements"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<li data-t=\"info1\">Uma voz faz as perguntas e ajuda quando a criança erra. Cada sessão tem poucas rondas e dura uns minutos.</li>",
+          "target": [
+            "li[data-t=\"info1\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"paisinfo\">",
+                  "target": [
+                    ".paisinfo"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<li data-t=\"info2\">Cada criança tem o seu nível e o seu progresso.</li>",
+          "target": [
+            "li[data-t=\"info2\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"paisinfo\">",
+                  "target": [
+                    ".paisinfo"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<li id=\"sync\">As definições e o progresso ficam guardados neste aparelho.</li>",
+          "target": [
+            "#sync"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"paisinfo\">",
+                  "target": [
+                    ".paisinfo"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<li data-t=\"info4\">Em cada jogo, o botão da lâmpada mostra uma demonstração curta, adaptada ao nível da criança.</li>",
+          "target": [
+            "li[data-t=\"info4\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"paisinfo\">",
+                  "target": [
+                    ".paisinfo"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<li data-t=\"info5\">Durante o jogo, as bolinhas por baixo do nome mostram o nível. Mantém-nas premidas para o mudar.</li>",
+          "target": [
+            "li[data-t=\"info5\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"paisinfo\">",
+                  "target": [
+                    ".paisinfo"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<li data-t=\"info6\">No painel dos pais mudas os nomes, a dificuldade de cada jogo, as letras em jogo e a forma como a voz diz cada letra.</li>",
+          "target": [
+            "li[data-t=\"info6\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"paisinfo\">",
+                  "target": [
+                    ".paisinfo"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<li data-t=\"info7\">O jogo existe em português e em inglês. Cada idioma tem as suas palavras e guarda o seu próprio progresso.</li>",
+          "target": [
+            "li[data-t=\"info7\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
         {
           "any": [
             {

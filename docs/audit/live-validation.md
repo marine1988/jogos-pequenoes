@@ -1,5 +1,9 @@
 # Validação em produção — jogos-pequenoes.vercel.app
 
+> Nota (2026-12-13): este relatório é anterior ao rebrand **Sabichão** (JGP-5) e
+> descreve a versão com a identidade visual antiga, que ainda está em produção.
+> As capturas `live-*.png` correspondem a esse estado.
+
 Deploy: `dpl_J83WGwYEaSx2MnHTywDtWQ78VnpA` (`readyState: READY`, `target: production`)
 Projeto: `jogos-pequenoes` (`prj_73M0v1rLy8GHRCC405OKCOTeZlTJ`, org `team_dVgEa0bkSFIW5aWxcVnt1P3x`)
 Data: 2026-12-12 22:36 UTC

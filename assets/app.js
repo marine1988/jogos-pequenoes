@@ -1,3 +1,10 @@
+/* ===== Identidade da app =====
+   Nome e lema num só sítio: o título do documento e o cabeçalho da página inicial
+   vêm daqui. Para mudar de nome outra vez, basta mexer nestas duas linhas (e no
+   manifest.webmanifest, que é lido antes de o JavaScript correr). */
+const APP_NAME='Sabichão';
+const APP_TAGLINE='Jogos para miúdos curiosos';
+
 /* ===== Utilitários ===== */
 const $=id=>document.getElementById(id);
 const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
@@ -133,26 +140,26 @@ const m={
   ds2:(b,o)=>'E mais '+gw(b,fem(o))+'.',
   ds3:o=>(fem(o)?'Quantas':'Quantos')+' são ao todo? Vamos contar.',
   /* Mais ou Menos */
-  mnOk:(n,k,mais)=>'Muito bem! O '+NUM[n]+' é '+(mais?'maior':'mais pequeno')+' do que o '+NUM[k]+'.',
-  mnNo:(x,mais)=>'Esse é o '+NUM[x]+'. Procura o '+(mais?'maior':'mais pequeno')+'.',
-  mnPrompt:mais=>'Qual é o número '+(mais?'maior':'mais pequeno')+'?',
+  mnOk:(n,k,mais)=>'Muito bem! O '+NUM[n]+' é '+(mais?'maior':'menor')+' do que o '+NUM[k]+'.',
+  mnNo:(x,mais)=>'Esse é o '+NUM[x]+'. Procura o '+(mais?'maior':'menor')+'.',
+  mnPrompt:mais=>'Qual é o número '+(mais?'maior':'menor')+'?',
   mgOk:(n,k,o,mais)=>'Muito bem! '+cap(qt(n,o))+(n===1?' é ':' são ')+(mais?'mais':'menos')+' do que '+qt(k,o)+'.',
   mgNo:(k,o,mais)=>'Aí há '+qt(k,o)+'. Procura onde há '+(mais?'mais':'menos')+'.',
   mgPrompt:(o,mais)=>'Onde há '+(mais?'mais':'menos')+' '+objs[o][1]+'?',
   dm1:hi=>'Os números crescem de um até '+NUM[hi]+'.',
   dm2:a=>'Este é o '+NUM[a]+'.',
   dm3:(b,a)=>'Este é o '+NUM[b]+'. Vem depois do '+NUM[a]+'.',
-  dm4:(b,a)=>'O '+NUM[b]+' é maior do que o '+NUM[a]+'. O '+NUM[a]+' é mais pequeno.',
+  dm4:(b,a)=>'O '+NUM[b]+' é maior do que o '+NUM[a]+'. O '+NUM[a]+' é menor.',
   dg1:(n,o)=>'Aqui há '+qt(n,o)+'.',
   dg2:(b,a,o)=>cap(qt(b,o))+' são mais do que '+qt(a,o)+'.',
   dg3:(a,b,o)=>cap(qt(a,o))+' são menos do que '+qt(b,o)+'.'
 };
 const ui={
-  sub:'Jogos curtos para aprender letras e números, dos 3 aos 7 anos. Escolhe um para começar.',
+  sub:APP_TAGLINE+'. Letras e números, dos 3 aos 7 anos: escolhe um jogo para começar.',
   jogosAria:'Jogos',paisH:'Para os pais',
   info1:'Uma voz faz as perguntas e ajuda quando a criança erra. Cada sessão tem poucas rondas e dura uns minutos.',
   info2:'Cada criança tem o seu nível e o seu progresso.',
-  info4:'Em cada jogo, o botão da lâmpada mostra uma pequena demonstração, adaptada ao nível da criança.',
+  info4:'Em cada jogo, o botão da lâmpada mostra uma demonstração curta, adaptada ao nível da criança.',
   info5:'Durante o jogo, as bolinhas por baixo do nome mostram o nível. Mantém-nas premidas para o mudar.',
   info6:'No painel dos pais mudas os nomes, a dificuldade de cada jogo, as letras em jogo e a forma como a voz diz cada letra.',
   info7:'O jogo existe em português e em inglês. Cada idioma tem as suas palavras e guarda o seu próprio progresso.',
@@ -188,10 +195,10 @@ const jogos={
   juntar:{nome:'Juntar Letras',idades:'5–7 anos',niveis:['Sílabas: juntar 2 letras','Sílabas: escolher 2 letras entre 4','Palavras com 2 sílabas','Palavras com 3 sílabas','Palavras letra a letra']},
   contar:{nome:'Contar',idades:'3–6 anos',niveis:['Contar até 5','Contar até 10','Contar de 6 a 20']},
   numeros:{nome:'Encontrar Números',idades:'4–6 anos',niveis:['Ouvir e encontrar, de 1 a 5','Ouvir e encontrar, de 1 a 10','Do número para a quantidade, até 10','Ouvir e encontrar, de 11 a 20']},
-  mais:{nome:'Mais ou Menos',idades:'3–5 anos',niveis:['Onde há mais, até 5','Onde há mais ou menos, até 10','Número maior ou mais pequeno, até 10','Número maior ou mais pequeno, até 20']},
+  mais:{nome:'Mais ou Menos',idades:'3–5 anos',niveis:['Onde há mais, até 5','Onde há mais ou menos, até 10','Número maior ou menor, até 10','Número maior ou menor, até 20']},
   somar:{nome:'Somar',idades:'5–7 anos',niveis:['Mais um, até 5','Somas até 5','Somas de 6 a 10']}
 };
-return{id:'pt',html:'pt-PT',fala:'pt-PT',vozes:[/^pt[-_]PT/i,/^pt/i],vkey:'jogos-pequenoes-voz-v1',
+return{id:'pt',html:'pt-PT',fala:'pt-PT',vozes:[/^pt[-_]PT/i,/^pt/i],vkey:'sabichao-voz-v1',
   W:W,BANK:Object.keys(W),NAMES:NAMES,ALT:ALT,NUM:NUM,conf:{},letras0:['A','E','I','O','U','M','P','B'],
   obj1:o=>objs[o][0],qt:qt,juntar:juntar,m:m,ui:ui,jogos:jogos};
 }
@@ -336,7 +343,7 @@ const m={
   dg3:(a,b,o)=>cap(qt(a,o))+' are fewer than '+qt(b,o)+'.'
 };
 const ui={
-  sub:'Short games for learning letters and numbers, for ages 3 to 7. Pick one to start.',
+  sub:'Games for curious kids. Letters and numbers, ages 3 to 7: pick a game to start.',
   jogosAria:'Games',paisH:'For parents',
   info1:'A voice asks the questions and helps when the child gets one wrong. Each session has a few rounds and takes a few minutes.',
   info2:'Each child has their own level and progress.',
@@ -380,12 +387,12 @@ const jogos={
   somar:{nome:'Adding',idades:'Ages 5–7',niveis:['One more, up to 5','Sums up to 5','Sums from 6 to 10']}
 };
 /* C e K soam igual no início das palavras: nunca aparecem juntos como resposta certa e distração */
-return{id:'en',html:'en',fala:'en-GB',vozes:[/^en[-_]GB/i,/^en[-_]US/i,/^en/i],vkey:'jogos-pequenoes-voz-en-v1',
+return{id:'en',html:'en',fala:'en-GB',vozes:[/^en[-_]GB/i,/^en[-_]US/i,/^en/i],vkey:'sabichao-voz-en-v1',
   W:W,BANK:Object.keys(W),NAMES:NAMES,ALT:ALT,NUM:NUM,conf:{C:'K',K:'C'},letras0:['S','A','T','P','I','N','M','D'],
   obj1:o=>ob(o)[0],qt:qt,juntar:juntar,m:m,ui:ui,jogos:jogos};
 }
 const PACKS={pt:packPT(),en:packEN()};
-const LKEY='jogos-pequenoes-lingua';
+const LKEY='sabichao-lingua';
 /* idioma inicial: ?lang=en no endereço, senão a última escolha neste aparelho, senão português */
 (function(){let l=null;try{l=new URLSearchParams(location.search).get('lang')}catch(e){}
   if(l!=='pt'&&l!=='en'){try{l=localStorage.getItem(LKEY)}catch(e){}}
@@ -448,9 +455,10 @@ function pecas(box,d){
 }
 
 /* Os jogos. Cada round() desenha a ronda e define G.key (o que se treina) e G.prompt (o que a voz pede).
-   As frases e as palavras vêm do idioma em uso (P). nv = número de níveis, igual nos dois idiomas. */
+   As frases e as palavras vêm do idioma em uso (P). nv = número de níveis, igual nos dois idiomas.
+   cor = [céu, colina da frente, colina de trás, acento] — cada jogo tinge a noite da sua cor. */
 const GAMES={
-letras:{icon:'j-letras',cor:['#d8f0d4','#c2e6bd','#abdba6','#1f7a44'],nv:4,
+letras:{icon:'j-letras',cor:['#1B2A4A','#15233C','#0C1526','#FFD479'],nv:4,
   round(gs,level){
     const m=P.m,W=P.W,ls=letras(),fora=x=>x!==L&&!(P.conf[L]||'').includes(x);
     const L=wpick(ls,gs.m,G.last);G.last=L;G.key=L;
@@ -470,7 +478,7 @@ letras:{icon:'j-letras',cor:['#d8f0d4','#c2e6bd','#abdba6','#1f7a44'],nv:4,
       G.prompt=level<=2?m.lAjuda(L,anc[0]):m.lSem(L);
     }
   }},
-contar:{icon:'j-contar',cor:['#d6e9fb','#c0dcf6','#a9cdef','#1f66b3'],nv:3,
+contar:{icon:'j-contar',cor:['#1C2E52','#152340','#0C1526','#FF9E64'],nv:3,
   round(gs,level){
     const m=P.m,lim=[[1,5],[1,10],[6,20]][level-1];
     const n=wpick(range(lim[0],lim[1]),gs.m,G.last);G.last=n;G.key=n;
@@ -480,7 +488,7 @@ contar:{icon:'j-contar',cor:['#d6e9fb','#c0dcf6','#a9cdef','#1f66b3'],nv:3,
     G.onWrong=resetCount;
     G.prompt=m.cPrompt(o);
   }},
-numeros:{icon:'j-numeros',cor:['#d3f0ee','#bce5e2','#a3d8d4','#136f69'],nv:4,
+numeros:{icon:'j-numeros',cor:['#16334A','#11283A','#0A1725','#2EC4B6'],nv:4,
   round(gs,level){
     const m=P.m,lim=[[1,5],[1,10],[1,10],[11,20]][level-1];
     const n=wpick(range(lim[0],lim[1]),gs.m,G.last);G.last=n;G.key=n;
@@ -495,7 +503,7 @@ numeros:{icon:'j-numeros',cor:['#d3f0ee','#bce5e2','#a3d8d4','#136f69'],nv:4,
       G.prompt=m.nPrompt(n);
     }
   }},
-somar:{icon:'j-somar',cor:['#ffe4cc','#ffd3ad','#f8c08f','#a85200'],nv:3,
+somar:{icon:'j-somar',cor:['#2A2340','#211B33','#171226','#FF8A6B'],nv:3,
   round(gs,level){
     const m=P.m,lim=level===3?[6,10]:[2,5];
     const sum=wpick(range(lim[0],lim[1]),gs.m,G.last);G.last=sum;G.key=sum;
@@ -509,7 +517,7 @@ somar:{icon:'j-somar',cor:['#ffe4cc','#ffd3ad','#f8c08f','#a85200'],nv:3,
     G.onWrong=resetCount;
     G.prompt=m.sPrompt(a,b,o);
   }},
-mais:{icon:'j-mais',cor:['#fdeec2','#f8e2a0','#f1d380','#7a5a00'],nv:4,
+mais:{icon:'j-mais',cor:['#2B2640','#221D33','#171226','#8FD8FF'],nv:4,
   round(gs,level){
     const m=P.m,hi=[5,10,10,20][level-1];
     const n=wpick(range(level===1?3:1,hi),gs.m,G.last);G.last=n;G.key=n;
@@ -526,7 +534,7 @@ mais:{icon:'j-mais',cor:['#fdeec2','#f8e2a0','#f1d380','#7a5a00'],nv:4,
       G.prompt=m.mgPrompt(o,mais);
     }
   }},
-juntar:{icon:'j-juntar',cor:['#e7defa','#d6c9f3','#c4b3ea','#5b3fa8'],nv:5,
+juntar:{icon:'j-juntar',cor:['#241F45','#1C1838','#131028','#C4A7FF'],nv:5,
   round(gs,level){
     const d=P.juntar(level,(list,kf)=>{const keys=list.map(kf),k=wpick(keys,gs.m,G.last);G.last=k;return list[keys.indexOf(k)]});
     G.key=d.key;
@@ -649,13 +657,21 @@ function show(id){DT++;
   if(!$('nivelPainel').hidden){$('nivelPainel').hidden=true;fecharModal($('nivelPainel'),false)}
   disarm();FP=[];BIG=null;['inicio','escolha','menu','jogo','fim'].forEach(x=>$(x).hidden=x!==id)}
 function gameCard(k,tag){const d=GAMES[k],t=meta(k),b=el(tag,'jogador');
-  b.style.setProperty('--f',d.cor[0]);b.style.setProperty('--a',d.cor[3]);
+  /* a cor do jogo pinta a barra do cartão e a etiqueta das idades */
+  b.style.setProperty('--a',d.cor[3]);
   const a=el('span','av');a.innerHTML=des(d.icon);const n=el('span');n.textContent=t.nome;const s=el('span','idade');s.textContent=t.idades;
   b.append(a,n,s);return b}
 function renderHome(){
   const box=$('entrada');box.innerHTML='';
   GIDS.forEach(k=>{const b=gameCard(k,'a');b.href='#'+k;
     b.addEventListener('click',e=>{e.preventDefault();chooseGame(k)});box.append(b)});
+}
+/* Nome e lema vêm de APP_NAME/APP_TAGLINE: a marca muda-se num só sítio */
+function aplicaMarca(){
+  document.title=APP_NAME;
+  const h=$('marcaNome');if(h)h.textContent=APP_NAME;
+  document.querySelectorAll('meta[property="og:title"],meta[property="og:site_name"],meta[name="twitter:title"],meta[name="apple-mobile-web-app-title"],meta[name="author"]')
+    .forEach(m=>m.setAttribute('content',APP_NAME));
 }
 /* Textos fixos do ecrã: cada elemento diz que texto quer (data-t) ou que nome acessível (data-ta) */
 function setSync(){$('sync').textContent=P.ui.syncAparelho}
@@ -676,9 +692,9 @@ function setLang(l){
 $('lingua').addEventListener('click',()=>setLang(LANG==='en'?'pt':'en'));
 /* Cada jogo tem o seu endereço (#letras, #contar, #numeros, #somar…) */
 function setHash(k){try{if(location.hash.slice(1)!==k)location.hash=k}catch(e){}}
-/* cada jogo tinge o céu, as colinas e os pormenores da sua cor */
+/* cada jogo tinge o céu, as colinas e o acento da sua cor */
 function tema(k){const st=document.body.style,c=k&&GAMES[k]?GAMES[k].cor:null;
-  ['--fundo','--colina1','--colina2','--acento'].forEach((v,i)=>{if(c)st.setProperty(v,c[i]);else st.removeProperty(v)})}
+  ['--noite','--colina1','--colina2','--acento'].forEach((v,i)=>{if(c)st.setProperty(v,c[i]);else st.removeProperty(v)})}
 function setQuem(){const q=$('quem');q.innerHTML=avHTML(S.players[CUR].av);q.append(nomeJ(CUR))}
 function goHome(){quiet();G=null;PEND=null;TOK++;tema(null);setHash('');renderHome();show('inicio')}
 function chooseGame(k,silent){
@@ -1045,7 +1061,7 @@ $('nivelFechar').addEventListener('click',()=>closeNivel(false));
 
 /* A app funciona offline: sem contas, sem rede. O progresso fica no localStorage deste aparelho. */
 window.addEventListener('hashchange',()=>route(false));
-aplicaTextos();findVoice();avisoVoz();renderHome();route(true);
+aplicaMarca();aplicaTextos();findVoice();avisoVoz();renderHome();route(true);
 
 /* PWA: service worker cache-first para abrir sem rede (ignorado em file://) */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){

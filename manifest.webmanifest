@@ -1,15 +1,15 @@
 {
-  "name": "Jogos Pequenões",
-  "short_name": "Pequenões",
-  "description": "Seis minijogos educativos em português para crianças dos 3 aos 7 anos: letras, números, contagem, comparações e somas.",
+  "name": "Sabichão",
+  "short_name": "Sabichão",
+  "description": "Jogos para miúdos curiosos: seis minijogos educativos em português dos 3 aos 7 anos — letras, números, contagem, comparações e somas.",
   "lang": "pt-PT",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#fdf6e3",
-  "theme_color": "#fdf6e3",
+  "background_color": "#1B2A4A",
+  "theme_color": "#1B2A4A",
   "categories": ["education", "kids", "games"],
   "icons": [
     {

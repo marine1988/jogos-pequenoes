@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fdf6e3">
-<title>Jogos Pequenões</title>
-<meta name="description" content="Seis minijogos educativos em português para crianças dos 3 aos 7 anos: letras, números, contagem, comparações e somas. Voz, dois idiomas (PT/EN) e progresso guardado no aparelho.">
-<meta name="author" content="Jogos Pequenões">
+<meta name="theme-color" content="#1B2A4A">
+<title>Sabichão</title>
+<meta name="description" content="Jogos para miúdos curiosos: seis minijogos educativos em português para crianças dos 3 aos 7 anos — letras, números, contagem, comparações e somas. Voz, dois idiomas (PT/EN) e progresso guardado no aparelho.">
+<meta name="author" content="Sabichão">
 <meta name="color-scheme" content="light">
 
 <!-- Favicon e ícones -->
@@ -17,57 +17,42 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Jogos Pequenões">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sabichão">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Jogos Pequenões">
+<meta property="og:site_name" content="Sabichão">
 <meta property="og:locale" content="pt_PT">
-<meta property="og:title" content="Jogos Pequenões">
-<meta property="og:description" content="Seis minijogos educativos em português para crianças dos 3 aos 7 anos. Funciona offline.">
+<meta property="og:title" content="Sabichão">
+<meta property="og:description" content="Jogos para miúdos curiosos. Seis minijogos educativos dos 3 aos 7 anos. Funciona offline.">
 <meta property="og:image" content="assets/icon-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
-<meta property="og:image:alt" content="Três círculos coloridos: símbolo do jogo Contar">
+<meta property="og:image:alt" content="O mocho Sabichão num céu índigo com estrelas">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Jogos Pequenões">
-<meta name="twitter:description" content="Seis minijogos educativos em português para crianças dos 3 aos 7 anos. Funciona offline.">
+<meta name="twitter:title" content="Sabichão">
+<meta name="twitter:description" content="Jogos para miúdos curiosos. Seis minijogos educativos dos 3 aos 7 anos. Funciona offline.">
 <meta name="twitter:image" content="assets/icon-512.png">
 
+<!-- Tipos de letra locais (sem pedidos externos) -->
+<link rel="preload" href="assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
 <!-- Desenhos da casa: mesmo traço e mesmas cores em todos -->
+<!-- Desenhos da casa: mesmo traço e mesmas cores em todos -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<symbol id="d-maca" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 21c-8-6-21-2-21 12 0 12 8 23 15 23 3 0 4-2 6-2s3 2 6 2c7 0 15-11 15-23 0-14-13-18-21-12z" fill="#ef5343"/><path d="M32 21c0-5 2-9 6-11"/><path d="M38 13c5-4 11-2 12 2-5 4-11 2-12-2z" fill="#58b85c"/></g></symbol>
-<symbol id="d-bola" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="32" r="23" fill="#fff"/><path d="M32 9c-11 9-11 37 0 46 11-9 11-37 0-46z" fill="#ff6a48"/><path d="M9 32h46"/></g></symbol>
-<symbol id="d-peixe" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M44 32l15-11v22z" fill="#2f8fd6"/><ellipse cx="28" cy="32" rx="19" ry="13" fill="#4aa9e6"/><path d="M27 23c3.5 5 3.5 13 0 18"/><circle cx="17" cy="29" r="2.6" fill="#14302e" stroke="none"/></g></symbol>
-<symbol id="d-estrela" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 8l7 16 17 2-13 12 4 17-15-9-15 9 4-17L8 26l17-2z" fill="#ffc83a"/></g></symbol>
-<symbol id="d-carro" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 31l6-12h17l8 12z" fill="#8a6be0"/><rect x="5" y="30" width="54" height="15" rx="6" fill="#8a6be0"/><path d="M24 29l3-6h11l4 6z" fill="#dff1f7" stroke-width="2"/><circle cx="19" cy="46" r="6.5" fill="#14302e"/><circle cx="45" cy="46" r="6.5" fill="#14302e"/><g fill="#fff" stroke="none"><circle cx="19" cy="46" r="2"/><circle cx="45" cy="46" r="2"/></g></g></symbol>
-<symbol id="d-joaninha" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M27 12l-4-6M37 12l4-6"/><circle cx="32" cy="17" r="8" fill="#14302e"/><ellipse cx="32" cy="38" rx="21" ry="19" fill="#ef5343"/><path d="M32 19v38"/><g fill="#14302e" stroke="none"><circle cx="22" cy="32" r="3.6"/><circle cx="42" cy="32" r="3.6"/><circle cx="23" cy="45" r="3.6"/><circle cx="41" cy="45" r="3.6"/></g></g></symbol>
-<symbol id="d-banana" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 20c1 22 20 34 40 28 3-1 3-4 1-6-16 2-28-7-33-23-1-3-8-3-8 1z" fill="#ffd84d"/></g></symbol>
-<symbol id="d-pato" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M13 38 5 31l11-1z" fill="#ffd84d"/><ellipse cx="29" cy="43" rx="20" ry="13" fill="#ffd84d"/><circle cx="43" cy="24" r="11" fill="#ffd84d"/><path d="M53 22l9 4-9 4z" fill="#ff8a3c"/><circle cx="46" cy="21" r="2.2" fill="#14302e" stroke="none"/><path d="M19 42c5 6 13 6 19 0"/></g></symbol>
-<symbol id="d-flor" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 42v18"/><path d="M32 55c6-6 12-5 14-1-5 4-10 3-14 1z" fill="#58b85c"/><g fill="#ff8fb5"><circle cx="32" cy="14" r="8.5"/><circle cx="45" cy="24" r="8.5"/><circle cx="40" cy="39" r="8.5"/><circle cx="24" cy="39" r="8.5"/><circle cx="19" cy="24" r="8.5"/></g><circle cx="32" cy="28" r="7.5" fill="#ffc83a"/></g></symbol>
-<symbol id="d-balao" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 48c-4 5 4 7 0 13"/><ellipse cx="32" cy="26" rx="17" ry="20" fill="#58b85c"/><path d="M28.5 46h7l-3.5 5z" fill="#58b85c"/></g></symbol>
-<symbol id="d-morango" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 58c-12-6-21-16-21-28 0-6 6-10 12-8 4 1 7 3 9 3s5-2 9-3c6-2 12 2 12 8 0 12-9 22-21 28z" fill="#ef5343"/><path d="M21 22l11-9 11 9-11 4z" fill="#58b85c"/><g fill="#ffe08a" stroke="none"><circle cx="23" cy="34" r="2"/><circle cx="32" cy="37" r="2"/><circle cx="41" cy="34" r="2"/><circle cx="27" cy="45" r="2"/><circle cx="37" cy="45" r="2"/></g></g></symbol>
-<symbol id="j-letras" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M41 41l14 14" stroke="#ff6a48" stroke-width="8"/><circle cx="27" cy="27" r="18" fill="#ffc83a"/><text x="27" y="35" font-size="22" text-anchor="middle" font-family="Andika,Trebuchet MS,sans-serif" font-weight="700" fill="#14302e" stroke="none">A</text></g></symbol>
-<symbol id="j-juntar" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="18" width="25" height="29" rx="7" fill="#fff"/><rect x="34" y="18" width="25" height="29" rx="7" fill="#ffc83a"/><text x="17.5" y="40" font-size="21" text-anchor="middle" font-family="Andika,Trebuchet MS,sans-serif" font-weight="700" fill="#14302e" stroke="none">P</text><text x="46.5" y="40" font-size="21" text-anchor="middle" font-family="Andika,Trebuchet MS,sans-serif" font-weight="700" fill="#14302e" stroke="none">A</text></g></symbol>
-<symbol id="j-contar" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="13" cy="32" r="8.5" fill="#ff6a48"/><circle cx="32" cy="32" r="8.5" fill="#ffc83a"/><circle cx="51" cy="32" r="8.5" fill="#4aa9e6"/></g></symbol>
-<symbol id="j-numeros" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="13" y="9" width="38" height="46" rx="10" fill="#fff"/><text x="32" y="44" font-size="34" text-anchor="middle" font-family="Andika,Trebuchet MS,sans-serif" font-weight="700" fill="#14302e" stroke="none">7</text></g></symbol>
-<symbol id="j-mais" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="22" cy="30" r="17" fill="#ffc83a"/><circle cx="51" cy="42" r="8" fill="#4aa9e6"/></g></symbol>
-<symbol id="j-somar" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="32" r="24" fill="#ffc83a"/><path d="M32 19v26M19 32h26" stroke-width="6"/></g></symbol>
-<symbol id="a-raposa" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 27 10 6l19 10z" fill="#ff8a5c"/><path d="M50 27 54 6 35 16z" fill="#ff8a5c"/><circle cx="32" cy="36" r="22" fill="#ff8a5c"/><ellipse cx="32" cy="47" rx="12" ry="9" fill="#fff" stroke="none"/><g fill="#14302e" stroke="none"><circle cx="24" cy="34" r="2.6"/><circle cx="40" cy="34" r="2.6"/><ellipse cx="32" cy="43" rx="3.5" ry="2.5"/></g></g></symbol>
-<symbol id="a-panda" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="14" cy="17" r="9" fill="#14302e"/><circle cx="50" cy="17" r="9" fill="#14302e"/><circle cx="32" cy="36" r="22" fill="#fff"/><g fill="#14302e" stroke="none"><ellipse cx="23" cy="34" rx="6" ry="7"/><ellipse cx="41" cy="34" rx="6" ry="7"/><ellipse cx="32" cy="45" rx="3.5" ry="2.5"/></g><g fill="#fff" stroke="none"><circle cx="23.5" cy="33.5" r="2"/><circle cx="40.5" cy="33.5" r="2"/></g></g></symbol>
-<symbol id="a-leao" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="34" r="27" fill="#e08a2c"/><circle cx="32" cy="36" r="18" fill="#ffd27a"/><g fill="#14302e" stroke="none"><circle cx="25" cy="33" r="2.4"/><circle cx="39" cy="33" r="2.4"/><ellipse cx="32" cy="40" rx="3.5" ry="2.5"/></g><path d="M27 45q5 4 10 0"/></g></symbol>
-<symbol id="a-sapo" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="19" cy="19" r="10" fill="#6cc46a"/><circle cx="45" cy="19" r="10" fill="#6cc46a"/><ellipse cx="32" cy="39" rx="25" ry="20" fill="#6cc46a"/><g fill="#14302e" stroke="none"><circle cx="19" cy="19" r="3.4"/><circle cx="45" cy="19" r="3.4"/></g><path d="M20 44q12 9 24 0"/></g></symbol>
-<symbol id="a-polvo" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g fill="#b58be8"><circle cx="13" cy="47" r="7"/><circle cx="26" cy="52" r="7"/><circle cx="38" cy="52" r="7"/><circle cx="51" cy="47" r="7"/><circle cx="32" cy="28" r="21"/></g><g fill="#14302e" stroke="none"><circle cx="25" cy="27" r="2.6"/><circle cx="39" cy="27" r="2.6"/></g><path d="M27 35q5 4 10 0"/></g></symbol>
-<symbol id="a-unicornio" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 2l-6 17h12z" fill="#ffc83a"/><circle cx="13" cy="30" r="9" fill="#ff8fb5"/><circle cx="16" cy="44" r="8" fill="#b58be8"/><circle cx="34" cy="38" r="21" fill="#fff"/><g fill="#14302e" stroke="none"><circle cx="28" cy="36" r="2.5"/><circle cx="43" cy="36" r="2.5"/><circle cx="33" cy="48" r="1.5"/><circle cx="39" cy="48" r="1.5"/></g></g></symbol>
-<symbol id="a-tigre" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="14" cy="17" r="8" fill="#ff9a3c"/><circle cx="50" cy="17" r="8" fill="#ff9a3c"/><circle cx="32" cy="36" r="22" fill="#ff9a3c"/><path d="M32 15v8M22 18l2 6M42 18l-2 6M11 36h7M53 36h-7"/><ellipse cx="32" cy="47" rx="11" ry="8" fill="#fff" stroke="none"/><g fill="#14302e" stroke="none"><circle cx="24" cy="34" r="2.6"/><circle cx="40" cy="34" r="2.6"/><ellipse cx="32" cy="43.5" rx="3.5" ry="2.5"/></g></g></symbol>
-<symbol id="a-coala" viewBox="0 0 64 64"><g fill="none" stroke="#14302e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="24" r="11" fill="#a9b4bd"/><circle cx="52" cy="24" r="11" fill="#a9b4bd"/><circle cx="32" cy="37" r="20" fill="#a9b4bd"/><g fill="#14302e" stroke="none"><circle cx="23" cy="34" r="2.4"/><circle cx="41" cy="34" r="2.4"/><ellipse cx="32" cy="41" rx="5" ry="7"/></g></g></symbol>
-<symbol id="i-casa" viewBox="0 0 24 24"><g fill="none" stroke="#14302e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z" fill="#ffc83a"/></g></symbol>
-<symbol id="i-ideia" viewBox="0 0 24 24"><g fill="none" stroke="#14302e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z" fill="#ffc83a"/><path d="M9.5 19h5M10.5 21.5h3"/></g></symbol>
-<symbol id="i-som" viewBox="0 0 24 24"><g fill="none" stroke="#14302e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#14302e"/><path d="M16.5 9a4 4 0 0 1 0 6"/></g></symbol>
+<symbol id="d-maca" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 21c-8-6-21-2-21 12 0 12 8 23 15 23 3 0 4-2 6-2s3 2 6 2c7 0 15-11 15-23 0-14-13-18-21-12z" fill="#ef5343"/><path d="M32 21c0-5 2-9 6-11"/><path d="M38 13c5-4 11-2 12 2-5 4-11 2-12-2z" fill="#58b85c"/></g></symbol><symbol id="d-bola" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="32" r="23" fill="#fff"/><path d="M32 9c-11 9-11 37 0 46 11-9 11-37 0-46z" fill="#ff6a48"/><path d="M9 32h46"/></g></symbol><symbol id="d-peixe" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M44 32l15-11v22z" fill="#2f8fd6"/><ellipse cx="28" cy="32" rx="19" ry="13" fill="#4aa9e6"/><path d="M27 23c3.5 5 3.5 13 0 18"/><circle cx="17" cy="29" r="2.6" fill="#101D33" stroke="none"/></g></symbol><symbol id="d-estrela" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 8l7 16 17 2-13 12 4 17-15-9-15 9 4-17L8 26l17-2z" fill="#ffc83a"/></g></symbol><symbol id="d-carro" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 31l6-12h17l8 12z" fill="#8a6be0"/><rect x="5" y="30" width="54" height="15" rx="6" fill="#8a6be0"/><path d="M24 29l3-6h11l4 6z" fill="#EAF2FF" stroke-width="2"/><circle cx="19" cy="46" r="6.5" fill="#101D33"/><circle cx="45" cy="46" r="6.5" fill="#101D33"/><g fill="#fff" stroke="none"><circle cx="19" cy="46" r="2"/><circle cx="45" cy="46" r="2"/></g></g></symbol><symbol id="d-joaninha" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M27 12l-4-6M37 12l4-6"/><circle cx="32" cy="17" r="8" fill="#101D33"/><ellipse cx="32" cy="38" rx="21" ry="19" fill="#ef5343"/><path d="M32 19v38"/><g fill="#101D33" stroke="none"><circle cx="22" cy="32" r="3.6"/><circle cx="42" cy="32" r="3.6"/><circle cx="23" cy="45" r="3.6"/><circle cx="41" cy="45" r="3.6"/></g></g></symbol><symbol id="d-banana" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 20c1 22 20 34 40 28 3-1 3-4 1-6-16 2-28-7-33-23-1-3-8-3-8 1z" fill="#ffd84d"/></g></symbol><symbol id="d-pato" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M13 38 5 31l11-1z" fill="#ffd84d"/><ellipse cx="29" cy="43" rx="20" ry="13" fill="#ffd84d"/><circle cx="43" cy="24" r="11" fill="#ffd84d"/><path d="M53 22l9 4-9 4z" fill="#ff8a3c"/><circle cx="46" cy="21" r="2.2" fill="#101D33" stroke="none"/><path d="M19 42c5 6 13 6 19 0"/></g></symbol><symbol id="d-flor" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 42v18"/><path d="M32 55c6-6 12-5 14-1-5 4-10 3-14 1z" fill="#58b85c"/><g fill="#ff8fb5"><circle cx="32" cy="14" r="8.5"/><circle cx="45" cy="24" r="8.5"/><circle cx="40" cy="39" r="8.5"/><circle cx="24" cy="39" r="8.5"/><circle cx="19" cy="24" r="8.5"/></g><circle cx="32" cy="28" r="7.5" fill="#ffc83a"/></g></symbol><symbol id="d-balao" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 48c-4 5 4 7 0 13"/><ellipse cx="32" cy="26" rx="17" ry="20" fill="#58b85c"/><path d="M28.5 46h7l-3.5 5z" fill="#58b85c"/></g></symbol><symbol id="d-morango" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 58c-12-6-21-16-21-28 0-6 6-10 12-8 4 1 7 3 9 3s5-2 9-3c6-2 12 2 12 8 0 12-9 22-21 28z" fill="#ef5343"/><path d="M21 22l11-9 11 9-11 4z" fill="#58b85c"/><g fill="#ffe08a" stroke="none"><circle cx="23" cy="34" r="2"/><circle cx="32" cy="37" r="2"/><circle cx="41" cy="34" r="2"/><circle cx="27" cy="45" r="2"/><circle cx="37" cy="45" r="2"/></g></g></symbol><symbol id="a-raposa" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 27 10 6l19 10z" fill="#ff8a5c"/><path d="M50 27 54 6 35 16z" fill="#ff8a5c"/><circle cx="32" cy="36" r="22" fill="#ff8a5c"/><ellipse cx="32" cy="47" rx="12" ry="9" fill="#fff" stroke="none"/><g fill="#101D33" stroke="none"><circle cx="24" cy="34" r="2.6"/><circle cx="40" cy="34" r="2.6"/><ellipse cx="32" cy="43" rx="3.5" ry="2.5"/></g></g></symbol><symbol id="a-panda" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="14" cy="17" r="9" fill="#101D33"/><circle cx="50" cy="17" r="9" fill="#101D33"/><circle cx="32" cy="36" r="22" fill="#fff"/><g fill="#101D33" stroke="none"><ellipse cx="23" cy="34" rx="6" ry="7"/><ellipse cx="41" cy="34" rx="6" ry="7"/><ellipse cx="32" cy="45" rx="3.5" ry="2.5"/></g><g fill="#fff" stroke="none"><circle cx="23.5" cy="33.5" r="2"/><circle cx="40.5" cy="33.5" r="2"/></g></g></symbol><symbol id="a-leao" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="34" r="27" fill="#e08a2c"/><circle cx="32" cy="36" r="18" fill="#ffd27a"/><g fill="#101D33" stroke="none"><circle cx="25" cy="33" r="2.4"/><circle cx="39" cy="33" r="2.4"/><ellipse cx="32" cy="40" rx="3.5" ry="2.5"/></g><path d="M27 45q5 4 10 0"/></g></symbol><symbol id="a-sapo" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="19" cy="19" r="10" fill="#6cc46a"/><circle cx="45" cy="19" r="10" fill="#6cc46a"/><ellipse cx="32" cy="39" rx="25" ry="20" fill="#6cc46a"/><g fill="#101D33" stroke="none"><circle cx="19" cy="19" r="3.4"/><circle cx="45" cy="19" r="3.4"/></g><path d="M20 44q12 9 24 0"/></g></symbol><symbol id="a-polvo" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g fill="#b58be8"><circle cx="13" cy="47" r="7"/><circle cx="26" cy="52" r="7"/><circle cx="38" cy="52" r="7"/><circle cx="51" cy="47" r="7"/><circle cx="32" cy="28" r="21"/></g><g fill="#101D33" stroke="none"><circle cx="25" cy="27" r="2.6"/><circle cx="39" cy="27" r="2.6"/></g><path d="M27 35q5 4 10 0"/></g></symbol><symbol id="a-unicornio" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 2l-6 17h12z" fill="#ffc83a"/><circle cx="13" cy="30" r="9" fill="#ff8fb5"/><circle cx="16" cy="44" r="8" fill="#b58be8"/><circle cx="34" cy="38" r="21" fill="#fff"/><g fill="#101D33" stroke="none"><circle cx="28" cy="36" r="2.5"/><circle cx="43" cy="36" r="2.5"/><circle cx="33" cy="48" r="1.5"/><circle cx="39" cy="48" r="1.5"/></g></g></symbol><symbol id="a-tigre" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="14" cy="17" r="8" fill="#ff9a3c"/><circle cx="50" cy="17" r="8" fill="#ff9a3c"/><circle cx="32" cy="36" r="22" fill="#ff9a3c"/><path d="M32 15v8M22 18l2 6M42 18l-2 6M11 36h7M53 36h-7"/><ellipse cx="32" cy="47" rx="11" ry="8" fill="#fff" stroke="none"/><g fill="#101D33" stroke="none"><circle cx="24" cy="34" r="2.6"/><circle cx="40" cy="34" r="2.6"/><ellipse cx="32" cy="43.5" rx="3.5" ry="2.5"/></g></g></symbol><symbol id="a-coala" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="24" r="11" fill="#a9b4bd"/><circle cx="52" cy="24" r="11" fill="#a9b4bd"/><circle cx="32" cy="37" r="20" fill="#a9b4bd"/><g fill="#101D33" stroke="none"><circle cx="23" cy="34" r="2.4"/><circle cx="41" cy="34" r="2.4"/><ellipse cx="32" cy="41" rx="5" ry="7"/></g></g></symbol><symbol id="i-casa" viewBox="0 0 24 24"><g fill="none" stroke="#101D33" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z" fill="#ffc83a"/></g></symbol><symbol id="i-ideia" viewBox="0 0 24 24"><g fill="none" stroke="#101D33" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z" fill="#ffc83a"/><path d="M9.5 19h5M10.5 21.5h3"/></g></symbol><symbol id="i-som" viewBox="0 0 24 24"><g fill="none" stroke="#101D33" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#101D33"/><path d="M16.5 9a4 4 0 0 1 0 6"/></g></symbol>
+<!-- Mascote e ícones dos jogos: traço grosso, noite índigo e luz quente -->
+<symbol id="mocho" viewBox="0 0 64 64"><g fill="none" stroke="#101D33" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M19 18 14 5l13 7z" fill="#E9A64E"/><path d="M45 18 50 5 37 12z" fill="#E9A64E"/><path d="M32 10c11.6 0 19 9.4 19 21.5C51 44.6 43 56 32 56S13 44.6 13 31.5C13 19.4 20.4 10 32 10z" fill="#F7C86A"/><path d="M15.5 31c-2.5 8 0 15.5 5 19.5 1.8-6 .8-13.5-1-19.5z" fill="#E9A64E"/><path d="M48.5 31c2.5 8 0 15.5-5 19.5-1.8-6-.8-13.5 1-19.5z" fill="#E9A64E"/><ellipse cx="32" cy="45.5" rx="10.5" ry="9.5" fill="#FFF6E6"/><circle cx="23.5" cy="28" r="9" fill="#FFF6E6"/><circle cx="40.5" cy="28" r="9" fill="#FFF6E6"/><path d="M32 33 36 38 32 41.5 28 38z" fill="#FF8A3C"/><g stroke="none"><circle cx="23.5" cy="28.5" r="4.3" fill="#101D33"/><circle cx="40.5" cy="28.5" r="4.3" fill="#101D33"/><circle cx="25" cy="27" r="1.5" fill="#fff"/><circle cx="42" cy="27" r="1.5" fill="#fff"/></g><path d="M27 56v3.5M37 56v3.5" stroke-width="2.6"/></g></symbol>
+<symbol id="j-letras" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="18" fill="#1B2A4A" stroke="#13203A" stroke-width="2"/><text x="33" y="45" text-anchor="middle" font-family="Baloo 2,Trebuchet MS,sans-serif" font-weight="800" font-size="37" fill="#FFD479">A</text><path d="M14 11l1.5 3.8L19.3 16l-3.8 1.5L14 21.3l-1.5-3.8L8.7 16l3.8-1.2z" fill="#8FD8FF"/><path d="M50 43l1.1 2.9 2.9 1.1-2.9 1.1-1.1 2.9-1.1-2.9-2.9-1.1 2.9-1.1z" fill="#FFD479"/></symbol>
+<symbol id="j-contar" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="18" fill="#1B2A4A" stroke="#13203A" stroke-width="2"/><circle cx="17" cy="29" r="6.6" fill="#FFD479"/><circle cx="32" cy="29" r="6.6" fill="#FF9E64"/><circle cx="47" cy="29" r="6.6" fill="#8FD8FF"/><path d="M13 44h38" stroke="#4C6DA0" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="5 6"/></symbol>
+<symbol id="j-numeros" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="18" fill="#1B2A4A" stroke="#13203A" stroke-width="2"/><circle cx="32" cy="31" r="15.5" fill="#13203A" stroke="#2EC4B6" stroke-width="2.6"/><text x="32" y="41" text-anchor="middle" font-family="Baloo 2,Trebuchet MS,sans-serif" font-weight="800" font-size="26" fill="#FFD479">7</text><path d="M14 50h36" stroke="#4C6DA0" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 6"/></symbol>
+<symbol id="j-mais" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="18" fill="#1B2A4A" stroke="#13203A" stroke-width="2"/><path d="M32 16v30M14 21h36" stroke="#8FD8FF" stroke-width="3.2" stroke-linecap="round"/><path d="M14 21 7 33h14z" fill="#FF9E64"/><path d="M50 21 43 33h14z" fill="#FFD479"/><path d="M23 52h18" stroke="#4C6DA0" stroke-width="3.2" stroke-linecap="round"/></symbol>
+<symbol id="j-somar" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="18" fill="#1B2A4A" stroke="#13203A" stroke-width="2"/><path d="M32 19v26" stroke="#2EC4B6" stroke-width="9" stroke-linecap="round"/><path d="M19 32h26" stroke="#FF8A6B" stroke-width="9" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="#1B2A4A" stroke="#FFD479" stroke-width="2.4"/></symbol>
+<symbol id="j-juntar" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="18" fill="#1B2A4A" stroke="#13203A" stroke-width="2"/><rect x="8" y="23" width="14" height="19" rx="5" fill="#FFD479"/><rect x="25" y="23" width="14" height="19" rx="5" fill="#FFD479"/><rect x="42" y="23" width="14" height="19" rx="5" fill="none" stroke="#8FD8FF" stroke-width="2.6" stroke-dasharray="4 3"/><text x="15" y="37" text-anchor="middle" font-family="Baloo 2,Trebuchet MS,sans-serif" font-weight="800" font-size="14" fill="#1B2A4A">M</text><text x="32" y="37" text-anchor="middle" font-family="Baloo 2,Trebuchet MS,sans-serif" font-weight="800" font-size="14" fill="#1B2A4A">A</text></symbol>
 </defs></svg>
 
 <!-- Bandeiras do botão de idioma -->
@@ -76,13 +61,26 @@
 <symbol id="b-en" viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6.4"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.8"/></symbol>
 </defs></svg>
 
-<div id="cenario" aria-hidden="true"><i class="c-sol"></i><i class="c-nuvem c-n1"></i><i class="c-nuvem c-n2"></i><i class="c-colina c-c1"></i><i class="c-colina c-c2"></i></div>
+<!-- Cenário: noite alta, estrelas, lua e colinas escuras -->
+<div id="cenario" aria-hidden="true">
+  <i class="c-ceu"></i>
+  <i class="c-lua"></i>
+  <i class="c-estrela e1"></i>
+  <i class="c-estrela e2"></i>
+  <i class="c-estrela e3"></i>
+  <i class="c-estrela e4"></i>
+  <i class="c-colina c-c1"></i>
+  <i class="c-colina c-c2"></i>
+</div>
 
 <main id="principal">
 <section class="ecra" id="inicio">
   <button class="lingua" id="lingua" type="button"><svg class="bandeira" aria-hidden="true"><use id="linguaUse" href="#b-en"/></svg><span id="linguaRot">English</span></button>
-  <h1>Jogos <span>Pequenões</span></h1>
-  <p class="sub" data-t="sub"></p>
+  <div class="heroi">
+    <span class="mascote heroi-mascote" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mocho"/></svg></span>
+    <h1 id="marcaNome">Sabichão</h1>
+    <p class="sub" data-t="sub"></p>
+  </div>
   <nav class="jogos" id="entrada" data-ta="jogosAria"></nav>
   <div class="paisinfo">
     <h2 data-t="paisH"></h2>
@@ -101,14 +99,20 @@
 </section>
 
 <section class="ecra" id="escolha" hidden>
+  <div class="cabecaMenu">
+    <span class="mascote miudo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mocho"/></svg></span>
+    <h1 data-t="quemH"></h1>
+  </div>
   <p class="sub" id="escolhaJogo"></p>
-  <h1 data-t="quemH"></h1>
   <div class="jogadores" id="jogadores"></div>
   <button class="fino" id="escolhaVoltar" type="button" data-t="voltar"></button>
 </section>
 
 <section class="ecra" id="menu" hidden>
-  <h1 id="menuTitulo"></h1>
+  <div class="cabecaMenu">
+    <span class="mascote miudo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mocho"/></svg></span>
+    <h1 id="menuTitulo"></h1>
+  </div>
   <div class="jogos" id="jogos"></div>
   <button class="fino" id="menuVoltar" type="button" data-t="voltar"></button>
 </section>
@@ -125,6 +129,7 @@
     <button class="redondo" id="ajuda" type="button" data-ta="comoJogar"><svg class="des" aria-hidden="true"><use href="#i-ideia"/></svg></button>
   </div>
   <div class="palco">
+    <span class="mascote marca-agua" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mocho"/></svg></span>
     <div class="cena" id="cena"></div>
     <div class="opcoes" id="opcoes"></div>
   </div>
@@ -135,6 +140,7 @@
 </section>
 
 <section class="ecra" id="fim" hidden>
+  <span class="mascote festeiro" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mocho"/></svg></span>
   <h1 id="fimTitulo"></h1>
   <div class="premio" id="premio" aria-hidden="true"></div>
   <button class="grande" id="outra" type="button" data-t="outra"></button>

@@ -7,8 +7,10 @@ test.describe('PWA', () => {
     expect(res.status()).toBe(200)
 
     const manifest = await res.json()
-    expect(manifest.name).toBe('Jogos Pequenões')
-    expect(manifest.short_name).toBeTruthy()
+    expect(manifest.name).toBe('Sabichão')
+    expect(manifest.short_name).toBe('Sabichão')
+    expect(manifest.theme_color).toBe('#1B2A4A')
+    expect(manifest.background_color).toBe('#1B2A4A')
     expect(manifest.start_url).toBeTruthy()
     expect(manifest.display).toBe('standalone')
     expect(Array.isArray(manifest.icons)).toBe(true)
@@ -44,7 +46,7 @@ test.describe('PWA', () => {
     expect(info.scopes.length).toBeGreaterThan(0)
     expect(info.scopes[0]).toContain('/')
     expect(
-      info.caches.some((c) => c.startsWith('jogos-pequenoes')),
+      info.caches.some((c) => c.startsWith('sabichao')),
       `caches encontradas: ${info.caches.join(', ') || '(nenhuma)'}`,
     ).toBe(true)
   })

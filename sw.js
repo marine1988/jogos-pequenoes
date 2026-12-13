@@ -1,12 +1,14 @@
-/* Service worker dos Jogos Pequenões — cache-first.
+/* Service worker do Sabichão — cache-first.
    Objetivo: o jogo abre e funciona sem rede, tal como em file://.
    Ao mudar ficheiros, subir a versão em CACHE para os clientes apanharem a nova cópia. */
-const CACHE = 'jogos-pequenoes-v2';
+const CACHE = 'sabichao-v1';
 const ASSETS = [
   './',
   './index.html',
   './assets/app.css',
   './assets/app.js',
+  './assets/fonts/baloo2.woff2',
+  './assets/fonts/nunito.woff2',
   './manifest.webmanifest',
   './assets/favicon.svg',
   './assets/icon-192.png',

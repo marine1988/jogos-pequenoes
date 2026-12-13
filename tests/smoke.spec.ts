@@ -1,11 +1,16 @@
 import { expect, test } from '@playwright/test'
-import { GAMES, gotoHome } from './helpers'
+import { GAMES, gotoHome, startGame } from './helpers'
+
+/** Nome e lema da app: têm de bater com APP_NAME/APP_TAGLINE no assets/app.js. */
+const APP_NAME = 'Sabichão'
+const APP_TAGLINE = 'Jogos para miúdos curiosos'
 
 test.describe('Fumo: página inicial', () => {
-  test('carrega com o título do jogo', async ({ page }) => {
+  test('carrega com o nome da app no título e no cabeçalho', async ({ page }) => {
     await gotoHome(page)
-    await expect(page).toHaveTitle('Jogos Pequenões')
-    await expect(page.locator('#inicio h1')).toContainText('Jogos Pequenões')
+    await expect(page).toHaveTitle(APP_NAME)
+    await expect(page.locator('#inicio h1')).toHaveText(APP_NAME)
+    await expect(page.locator('#inicio .sub')).toContainText(APP_TAGLINE)
   })
 
   test('mostra os 6 cartões de jogo', async ({ page }) => {
@@ -14,6 +19,46 @@ test.describe('Fumo: página inicial', () => {
     for (const g of GAMES) {
       await expect(page.locator(`#entrada a[href="#${g.id}"]`)).toContainText(g.pt)
     }
+  })
+
+  test('identidade visual nova: noite índigo, mocho e tipos de letra locais', async ({ page }) => {
+    await gotoHome(page)
+    await page.evaluate(() => document.fonts.ready)
+    const visual = await page.evaluate(() => {
+      const cs = getComputedStyle(document.documentElement)
+      return {
+        noite: cs.getPropertyValue('--noite').trim().toUpperCase(),
+        fundoAntigo: cs.getPropertyValue('--fundo').trim(),
+        display: cs.getPropertyValue('--display'),
+        mascotes: document.querySelectorAll('.mascote svg use[href="#mocho"]').length,
+        baloo: document.fonts.check('800 40px "Baloo 2"'),
+        nunito: document.fonts.check('600 16px "Nunito"'),
+      }
+    })
+    expect(visual.noite).toBe('#1B2A4A')
+    expect(visual.fundoAntigo, 'a variável --fundo do tema antigo não devia existir').toBe('')
+    expect(visual.display).toContain('Baloo 2')
+    expect(visual.mascotes).toBeGreaterThan(0)
+    expect(visual.baloo && visual.nunito, 'tipos de letra locais não carregaram').toBe(true)
+  })
+
+  test('sem vestígios do nome antigo na interface', async ({ page }) => {
+    await gotoHome(page)
+    const procura = async (ambito: string) => {
+      const texto = await page.evaluate((sel) => document.querySelector(sel)?.textContent ?? '', ambito)
+      expect(texto.toLowerCase(), `nome antigo visível em ${ambito}`).not.toContain('pequen')
+    }
+    await procura('body')
+    // também nas telas de jogo e no painel dos pais (texto montado por JavaScript)
+    await startGame(page, 'letras')
+    await procura('body')
+    await page.locator('#casa').click()
+    await procura('#menu')
+    const manifest = await page.evaluate(async () => {
+      const r = await fetch('manifest.webmanifest')
+      return JSON.stringify(await r.json())
+    })
+    expect(manifest.toLowerCase()).not.toContain('pequen')
   })
 
   test('sem erros de consola nem pedidos falhados', async ({ page }) => {

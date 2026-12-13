@@ -4,7 +4,7 @@ const PORT = Number(process.env.PORT || 4173)
 const BASE_URL = process.env.BASE_URL || `http://localhost:${PORT}`
 
 /**
- * QA gate dos Jogos Pequenões.
+ * QA gate do Sabichão.
  * Corre contra a pasta estática servida por `python3 -m http.server`.
  * Serial (workers: 1) porque o estado da app vive no localStorage e partilhamos
  * o mesmo servidor; nunca vale a pena correr E2E em paralelo contra o mesmo alvo.

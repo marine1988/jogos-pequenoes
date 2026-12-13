@@ -1,12 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Jogos Pequenões">
-  <title>Jogos Pequenões</title>
-  <rect width="512" height="512" rx="112" fill="#dff1f7"/>
-  <circle cx="380" cy="132" r="40" fill="#ffc83a" stroke="#14302e" stroke-width="14"/>
-  <path d="M0 400c74-46 150-46 254 0 96 42 180 40 258 0v112H0z" fill="#cfecc1"/>
-  <path d="M0 432c86-38 158-34 254 4 100 40 178 36 258-6v82H0z" fill="#a8d894"/>
-  <g stroke="#14302e" stroke-width="18">
-    <circle cx="144" cy="248" r="52" fill="#ff6a48"/>
-    <circle cx="256" cy="248" r="52" fill="#ffc83a"/>
-    <circle cx="368" cy="248" r="52" fill="#4aa9e6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sabichão">
+  <title>Sabichão</title>
+  <defs>
+    <radialGradient id="ceu" cx="50%" cy="14%" r="88%">
+      <stop offset="0" stop-color="#2A4370"/>
+      <stop offset="1" stop-color="#111E38"/>
+    </radialGradient>
+    <radialGradient id="lua" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#FFFDF2"/>
+      <stop offset="0.62" stop-color="#FFEDBE"/>
+      <stop offset="1" stop-color="#F3D89F"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#ceu)"/>
+  <g fill="#FFFFFF">
+    <circle cx="86" cy="98" r="7"/>
+    <circle cx="152" cy="56" r="4"/>
+    <circle cx="256" cy="42" r="5"/>
+    <circle cx="392" cy="44" r="4"/>
+    <circle cx="428" cy="98" r="6"/>
+    <circle cx="70" cy="232" r="4"/>
+    <circle cx="466" cy="196" r="4"/>
+  </g>
+  <circle cx="404" cy="122" r="50" fill="url(#lua)"/>
+  <circle cx="404" cy="122" r="50" fill="none" stroke="#E8CE9A" stroke-width="4"/>
+  <path d="M0 402c92-48 172-10 252 12s176-36 260-8v106H0z" fill="#16233D"/>
+  <path d="M0 438c112-30 190 6 276 18s146-20 236 6v50H0z" fill="#0C1526"/>
+  <g transform="translate(96 104) scale(5)" fill="none" stroke="#101D33" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M19 18 14 5l13 7z" fill="#E9A64E"/>
+    <path d="M45 18 50 5 37 12z" fill="#E9A64E"/>
+    <path d="M32 10c11.6 0 19 9.4 19 21.5C51 44.6 43 56 32 56S13 44.6 13 31.5C13 19.4 20.4 10 32 10z" fill="#F7C86A"/>
+    <path d="M15.5 31c-2.5 8 0 15.5 5 19.5 1.8-6 .8-13.5-1-19.5z" fill="#E9A64E"/>
+    <path d="M48.5 31c2.5 8 0 15.5-5 19.5-1.8-6-.8-13.5 1-19.5z" fill="#E9A64E"/>
+    <ellipse cx="32" cy="45.5" rx="10.5" ry="9.5" fill="#FFF6E6"/>
+    <circle cx="23.5" cy="28" r="9" fill="#FFF6E6"/>
+    <circle cx="40.5" cy="28" r="9" fill="#FFF6E6"/>
+    <path d="M32 33 36 38 32 41.5 28 38z" fill="#FF8A3C"/>
+    <g stroke="none">
+      <circle cx="23.5" cy="28.5" r="4.3" fill="#101D33"/>
+      <circle cx="40.5" cy="28.5" r="4.3" fill="#101D33"/>
+      <circle cx="25" cy="27" r="1.5" fill="#fff"/>
+      <circle cx="42" cy="27" r="1.5" fill="#fff"/>
+    </g>
+    <path d="M27 56v3.5M37 56v3.5" stroke-width="2.6"/>
   </g>
 </svg>

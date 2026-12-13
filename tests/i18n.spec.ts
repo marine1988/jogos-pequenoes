@@ -7,14 +7,14 @@ test.describe('Idiomas PT/EN', () => {
 
     // PT (por omissão)
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-PT')
-    await expect(page.locator('#inicio .sub')).toContainText('Jogos curtos')
+    await expect(page.locator('#inicio .sub')).toContainText('Jogos para miúdos curiosos')
     await expect(page.locator('#entrada a[href="#letras"]')).toContainText('Caça às Letras')
     await expect(page.locator('#lingua')).toContainText('English')
 
     // PT -> EN
     await page.locator('#lingua').click()
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-    await expect(page.locator('#inicio .sub')).toContainText('Short games')
+    await expect(page.locator('#inicio .sub')).toContainText('Games for curious kids')
     await expect(page.locator('#entrada a[href="#letras"]')).toContainText('Letter Hunt')
     await expect(page.locator('#lingua')).toContainText('Português')
     // os 6 cartões continuam lá, na outra língua
@@ -23,7 +23,7 @@ test.describe('Idiomas PT/EN', () => {
     // EN -> PT
     await page.locator('#lingua').click()
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-PT')
-    await expect(page.locator('#inicio .sub')).toContainText('Jogos curtos')
+    await expect(page.locator('#inicio .sub')).toContainText('Jogos para miúdos curiosos')
     await expect(page.locator('#entrada a[href="#letras"]')).toContainText('Caça às Letras')
     await expect(page.locator('#lingua')).toContainText('English')
   })

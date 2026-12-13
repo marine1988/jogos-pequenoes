@@ -1,7 +1,7 @@
 {
-  "name": "jogos-pequenoes",
+  "name": "sabichao",
   "version": "1.0.0",
-  "description": "Seis minijogos educativos em português para crianças dos **3 aos 7 anos**. Corre no browser, funciona **offline** e instala-se como app (PWA) no telemóvel ou no tablet.",
+  "description": "Seis minijogos educativos em português para miúdos curiosos, dos 3 aos 7 anos. Corre no browser, funciona offline e instala-se como app (PWA).",
   "main": "sw.js",
   "directories": {
     "doc": "docs"
@@ -10,9 +10,16 @@
     "serve": "python3 -m http.server 4173",
     "test": "playwright test",
     "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e:ui": "playwright test --ui",
+    "shots": "node scripts/shots.mjs docs/audit"
   },
-  "keywords": [],
+  "keywords": [
+    "educacao",
+    "criancas",
+    "jogos",
+    "pwa",
+    "offline"
+  ],
   "author": "",
   "license": "ISC",
   "devDependencies": {

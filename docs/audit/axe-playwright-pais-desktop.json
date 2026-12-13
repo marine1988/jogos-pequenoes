@@ -13,8 +13,8 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-12T22:30:56.313Z",
-  "url": "http://localhost:4173/",
+  "timestamp": "2026-12-13T01:21:57.026Z",
+  "url": "http://127.0.0.1:4173/",
   "toolOptions": {
     "runOnly": {
       "type": "tag",
@@ -3752,7 +3752,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"cenario\" aria-hidden=\"true\"><i class=\"c-sol\"></i><i class=\"c-nuvem c-n1\"></i><i class=\"c-nuvem c-n2\"></i><i class=\"c-colina c-c1\"></i><i class=\"c-colina c-c2\"></i></div>",
+          "html": "<div id=\"cenario\" aria-hidden=\"true\">\n  <i class=\"c-ceu\"></i>\n  <i class=\"c-lua\"></i>\n  <i class=\"c-estrela e1\"></i>\n  <i class=\"c-estrela e2\"></i>\n  <i class=\"c-estrela e3\"></i>\n  <i class=\"c-estrela e4\"></i>\n  <i class=\"c-colina c-c1\"></i>\n  <i class=\"c-colina c-c2\"></i>\n</div>",
           "target": [
             "#cenario"
           ]
@@ -3787,6 +3787,38 @@
           "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use id=\"linguaUse\" href=\"#b-en\"></use></svg>",
           "target": [
             ".bandeira"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"mascote heroi-mascote\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            ".heroi-mascote"
           ]
         },
         {
@@ -4008,6 +4040,70 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            "#escolha > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            "#menu > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-casa\"></use></svg>",
           "target": [
             "#casa > .des"
@@ -4104,9 +4200,73 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<span class=\"mascote marca-agua\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            ".marca-agua"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<span aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-som\"></use></svg></span>",
           "target": [
-            "span[aria-hidden=\"true\"]"
+            "#repetir > span[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"mascote festeiro\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            ".festeiro"
           ]
         },
         {
@@ -8972,16 +9132,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "19.5pt (26px)",
                 "fontWeight": "bold",
                 "expectedContrastRatio": "3:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -8997,16 +9157,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "14.3pt (19px)",
                 "fontWeight": "bold",
                 "expectedContrastRatio": "3:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9022,16 +9182,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9047,16 +9207,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
+                "fgColor": "#101d33",
                 "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "contrastRatio": 16.85,
                 "fontSize": "12.0pt (16px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 16.85"
             }
           ],
           "all": [],
@@ -9072,16 +9232,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
+                "fgColor": "#a32a16",
                 "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "contrastRatio": 7.24,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 7.24"
             }
           ],
           "all": [],
@@ -9097,16 +9257,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
+                "fgColor": "#101d33",
                 "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "contrastRatio": 16.85,
                 "fontSize": "12.0pt (16px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 16.85"
             }
           ],
           "all": [],
@@ -9122,16 +9282,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
+                "fgColor": "#a32a16",
                 "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "contrastRatio": 7.24,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 7.24"
             }
           ],
           "all": [],
@@ -9147,16 +9307,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
+                "fgColor": "#101d33",
                 "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "contrastRatio": 16.85,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 16.85"
             }
           ],
           "all": [],
@@ -9172,16 +9332,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "14.3pt (19px)",
                 "fontWeight": "bold",
                 "expectedContrastRatio": "3:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9197,16 +9357,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9222,16 +9382,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "12.0pt (16px)",
                 "fontWeight": "bold",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9247,16 +9407,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9272,16 +9432,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9297,16 +9457,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9322,16 +9482,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9347,16 +9507,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9372,16 +9532,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
+                "fgColor": "#101d33",
                 "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "contrastRatio": 16.85,
                 "fontSize": "12.0pt (16px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 16.85"
             }
           ],
           "all": [],
@@ -9397,16 +9557,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9422,16 +9582,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
+                "fgColor": "#101d33",
                 "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "contrastRatio": 16.85,
                 "fontSize": "12.0pt (16px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 16.85"
             }
           ],
           "all": [],
@@ -9447,16 +9607,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "12.0pt (16px)",
                 "fontWeight": "bold",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9472,16 +9632,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9497,16 +9657,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9522,16 +9682,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9547,16 +9707,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9572,16 +9732,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9597,16 +9757,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9622,16 +9782,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
+                "fgColor": "#101d33",
                 "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "contrastRatio": 16.85,
                 "fontSize": "12.0pt (16px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 16.85"
             }
           ],
           "all": [],
@@ -9647,16 +9807,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 15.74"
             }
           ],
           "all": [],
@@ -9672,16 +9832,16 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#14302e",
+                "fgColor": "#101d33",
                 "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
+                "contrastRatio": 16.85,
                 "fontSize": "12.0pt (16px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
+              "message": "Element has sufficient color contrast of 16.85"
             }
           ],
           "all": [],
@@ -9690,106 +9850,6 @@
           "html": "<select id=\"dif-juntar-1\">",
           "target": [
             "#dif-juntar-1"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
-                "fontSize": "12.0pt (16px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<h4>Contar · 3–6 anos</h4>",
-          "target": [
-            ".bloco:nth-child(3) > h4"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li>Contar até 5</li>",
-          "target": [
-            ".bloco:nth-child(3) > ol > li:nth-child(1)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li>Contar até 10</li>",
-          "target": [
-            ".bloco:nth-child(3) > ol > li:nth-child(2)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#14302e",
-                "bgColor": "#ffffff",
-                "contrastRatio": 14.07,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 14.07"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li>Contar de 6 a 20</li>",
-          "target": [
-            ".bloco:nth-child(3) > ol > li:nth-child(3)"
           ]
         },
         {
@@ -10887,7 +10947,7 @@
             }
           ],
           "impact": null,
-          "html": "<ol><li>Onde há mais, até 5</li><li>Onde há mais ou menos, até 10</li><li>Número maior ou mais pequeno, até 10</li><li>Número maior ou mais pequeno, até 20</li></ol>",
+          "html": "<ol><li>Onde há mais, até 5</li><li>Onde há mais ou menos, até 10</li><li>Número maior ou menor, até 10</li><li>Número maior ou menor, até 20</li></ol>",
           "target": [
             ".bloco:nth-child(5) > ol"
           ]
@@ -11265,7 +11325,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li>Número maior ou mais pequeno, até 10</li>",
+          "html": "<li>Número maior ou menor, até 10</li>",
           "target": [
             ".bloco:nth-child(5) > ol > li:nth-child(3)"
           ]
@@ -11283,7 +11343,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<li>Número maior ou mais pequeno, até 20</li>",
+          "html": "<li>Número maior ou menor, até 20</li>",
           "target": [
             ".bloco:nth-child(5) > ol > li:nth-child(4)"
           ]
