@@ -78,6 +78,15 @@ BASE=http://127.0.0.1:4173 node scripts/shots.mjs docs/audit
 Ficam em `docs/audit/sabichao-*.png`; o script também falha se houver erros de
 consola ou pedidos falhados.
 
+Para confirmar o site publicado (questionário, os oito jogos, a Memória e o Duelo
+a 390x844 e 1440x900, sem erros de consola), há um segundo script:
+
+```bash
+node scripts/live-check.mjs https://sabichao-jogos.vercel.app docs/audit
+# → OK ... 2 viewports, 8 jogos, memória e duelo, 0 erros de consola
+# capturas: docs/audit/live-sabichao-*.png
+```
+
 ## Estrutura
 
 ```
@@ -94,6 +103,7 @@ assets/
 scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
+  live-check.mjs        verifica o site publicado (8 jogos, onboarding, duelo, consola)
 tests/                  suite Playwright (smoke, onboarding, duelo, jogos, novos-jogos, pais, idiomas, PWA, axe)
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
