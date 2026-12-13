@@ -173,6 +173,17 @@ for (const [w, h] of SIZES) {
     problemas.push(`${tag} aviso: não chegou ao ecrã final`)
   }
 
+  // 7. jogos novos: tabuleiro da memória e ronda das formas
+  for (const jogo of ['memoria', 'formas']) {
+    await page.goto(BASE + '/', { waitUntil: 'load' })
+    await page.locator(`#entrada a[href="#${jogo}"]`).click()
+    await page.waitForSelector('#jogo:not([hidden]), #escolha:not([hidden])')
+    if (await ver('#escolha')) await page.locator('#jogadores button.jogador').first().click()
+    await page.locator('#jogo').waitFor()
+    await page.waitForTimeout(700)
+    await page.screenshot({ path: `${OUT}/sabichao-${jogo}-${tag}.png` })
+  }
+
   await ctx.close()
 }
 

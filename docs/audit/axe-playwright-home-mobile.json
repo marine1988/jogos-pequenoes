@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-13T02:13:10.529Z",
+  "timestamp": "2026-12-13T03:04:26.347Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -1490,6 +1490,70 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-memoria\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"memoria\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-formas\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"formas\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg>",
           "target": [
             ".duelo > .av > .des"
@@ -2491,6 +2555,70 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<a class=\"jogador\" data-jogo=\"memoria\" href=\"#memoria\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-memoria\"></use></svg></span><span>Memória</span><span class=\"idade\">3–6 anos</span></a>",
+          "target": [
+            "a[data-jogo=\"memoria\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "important-letter-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-word-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-line-height",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<a class=\"jogador\" data-jogo=\"formas\" href=\"#formas\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-formas\"></use></svg></span><span>Formas</span><span class=\"idade\">3–6 anos</span></a>",
+          "target": [
+            "a[data-jogo=\"formas\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "important-letter-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-word-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-line-height",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<a class=\"jogador duelo\" data-duelo=\"1\" href=\"#duelo\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg></span><span>Duelo</span><span class=\"idade\">2 jogadores</span></a>",
           "target": [
             ".duelo"
@@ -3086,6 +3214,58 @@
           "html": "<a class=\"jogador\" data-jogo=\"somar\" href=\"#somar\" style=\"--a: #FF8A6B;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span><span>Somar</span><span class=\"idade\">5–7 anos</span></a>",
           "target": [
             "a[data-jogo=\"somar\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "focusable-no-name",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is not in tab order or has accessible text"
+            }
+          ],
+          "impact": null,
+          "html": "<a class=\"jogador\" data-jogo=\"memoria\" href=\"#memoria\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-memoria\"></use></svg></span><span>Memória</span><span class=\"idade\">3–6 anos</span></a>",
+          "target": [
+            "a[data-jogo=\"memoria\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "focusable-no-name",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is not in tab order or has accessible text"
+            }
+          ],
+          "impact": null,
+          "html": "<a class=\"jogador\" data-jogo=\"formas\" href=\"#formas\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-formas\"></use></svg></span><span>Formas</span><span class=\"idade\">3–6 anos</span></a>",
+          "target": [
+            "a[data-jogo=\"formas\"]"
           ]
         },
         {
@@ -3884,6 +4064,130 @@
           "html": "<span class=\"idade\">5–7 anos</span>",
           "target": [
             "a[data-jogo=\"somar\"] > .idade"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "12.8pt (17px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" data-jogo=\"memoria\" href=\"#memoria\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-memoria\"></use></svg></span><span>Memória</span><span class=\"idade\">3–6 anos</span></a>",
+                  "target": [
+                    "a[data-jogo=\"memoria\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>Memória</span>",
+          "target": [
+            "a[data-jogo=\"memoria\"] > span:nth-child(2)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "9.8pt (13px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" data-jogo=\"memoria\" href=\"#memoria\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-memoria\"></use></svg></span><span>Memória</span><span class=\"idade\">3–6 anos</span></a>",
+                  "target": [
+                    "a[data-jogo=\"memoria\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"idade\">3–6 anos</span>",
+          "target": [
+            "a[data-jogo=\"memoria\"] > .idade"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "12.8pt (17px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" data-jogo=\"formas\" href=\"#formas\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-formas\"></use></svg></span><span>Formas</span><span class=\"idade\">3–6 anos</span></a>",
+                  "target": [
+                    "a[data-jogo=\"formas\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>Formas</span>",
+          "target": [
+            "a[data-jogo=\"formas\"] > span:nth-child(2)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "9.8pt (13px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador\" data-jogo=\"formas\" href=\"#formas\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-formas\"></use></svg></span><span>Formas</span><span class=\"idade\">3–6 anos</span></a>",
+                  "target": [
+                    "a[data-jogo=\"formas\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"idade\">3–6 anos</span>",
+          "target": [
+            "a[data-jogo=\"formas\"] > .idade"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },

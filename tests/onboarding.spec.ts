@@ -46,7 +46,7 @@ test.describe('Onboarding (primeira utilização)', () => {
     // página inicial
     await expect(page.locator('#inicio')).toBeVisible()
     await expect(page.locator('#onboarding')).toBeHidden()
-    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(6)
+    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(8)
     await expect(page.locator('#entrada a[data-duelo]')).toHaveCount(1)
 
     // ficou tudo guardado no aparelho
@@ -86,7 +86,7 @@ test.describe('Onboarding (primeira utilização)', () => {
     await page.locator('#onbSeguir').click()
 
     await expect(page.locator('#inicio')).toBeVisible()
-    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(6)
+    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(8)
     // o Duelo precisa de dois jogadores
     await expect(page.locator('#entrada a[data-duelo]')).toHaveCount(0)
 

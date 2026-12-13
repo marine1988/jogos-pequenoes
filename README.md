@@ -1,15 +1,15 @@
 # Sabichão
 
-**Jogos para miúdos curiosos.** Seis minijogos educativos em português para crianças
+**Jogos para miúdos curiosos.** Oito minijogos educativos em português para crianças
 dos **3 aos 7 anos**. Corre no browser, funciona **offline** e instala-se como app
 (PWA) no telemóvel ou no tablet.
 
 Minijogos: **Caça às Letras**, **Juntar Letras**, **Contar**, **Encontrar Números**,
-**Mais ou Menos** e **Somar**, mais um **Duelo** a dois. Na primeira utilização a app
-faz **três perguntas** (quantas crianças, como se chamam e que idades têm) e ajusta a
-dificuldade — sem contas e sem servidor. Tem voz (síntese de fala do próprio browser),
-dois idiomas (PT/EN), painel dos pais (manter premido o botão) com níveis, letras, voz
-e número de rondas, e vários jogadores no mesmo aparelho.
+**Mais ou Menos**, **Somar**, **Memória** e **Formas**, mais um **Duelo** a dois. Na
+primeira utilização a app faz **três perguntas** (quantas crianças, como se chamam e que
+idades têm) e ajusta a dificuldade — sem contas e sem servidor. Tem voz (síntese de fala
+do próprio browser), dois idiomas (PT/EN), painel dos pais (manter premido o botão) com
+níveis, letras, voz e número de rondas, e vários jogadores no mesmo aparelho.
 
 ## Identidade
 
@@ -58,15 +58,17 @@ npm test
 
 A suite cobre: fumo (nome, lema, cartões, consola limpa), identidade visual
 (`--noite`, mocho, tipos de letra carregados), ausência do nome antigo na
-interface, os 6 jogos, **onboarding** (três passos, nomes, idades, Saltar,
+interface, os 8 jogos, **onboarding** (três passos, nomes, idades, Saltar,
 persistência, teclado e nomes escapados), **Duelo 1v1** (5+5 perguntas, turnos,
 empate, voz do vencedor verificada com um espião em `speechSynthesis`),
-painel dos pais (incluindo a regressão de foco/clique), idiomas PT/EN, PWA
-(manifest, ícones, service worker) e acessibilidade com `@axe-core/playwright`
-em todos os viewports.
+**Memória** e **Formas** (`tests/novos-jogos.spec.ts`: pares iguais e diferentes,
+volta a virar aos 800 ms, teclado, níveis 1–3, formas rodadas, PT/EN e a
+demonstração da lâmpada), painel dos pais (incluindo a regressão de foco/clique),
+idiomas PT/EN, PWA (manifest, ícones, service worker) e acessibilidade com
+`@axe-core/playwright` em todos os viewports.
 
-Capturas novas (questionário, página inicial, menu, jogo, duelo, resultado, painel
-dos pais e ecrã final nos três viewports):
+Capturas novas (questionário, página inicial, menu, jogo, memória, formas, duelo,
+resultado, painel dos pais e ecrã final nos três viewports):
 
 ```bash
 python3 scripts/serve.py 4173 . &
@@ -92,7 +94,7 @@ assets/
 scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
-tests/                  suite Playwright (smoke, onboarding, duelo, jogos, pais, idiomas, PWA, axe)
+tests/                  suite Playwright (smoke, onboarding, duelo, jogos, novos-jogos, pais, idiomas, PWA, axe)
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
 ```
@@ -135,6 +137,26 @@ com `prefers-reduced-motion`) e o anúncio falado: *"O Xavier ganhou!"*, *"A Mar
 ganhou!"* ou *"Empate!"*. O resultado fica no progresso local, por jogador
 (`players[i].duelos`, últimos 10), e o painel dos pais mostra o último duelo.
 
+## Memória e Formas
+
+**Memória** (`#memoria`) é um tabuleiro de pares: **4 pares no nível 1, 6 no nível 2 e 8
+no nível 3**, com os desenhos que a casa já usa nas outras atividades. As cartas começam
+viradas para baixo; ao tocar, a carta vira e a voz diz o nome do objeto. Duas iguais ficam
+à vista (com um visto desenhado), duas diferentes voltam a virar ao fim de **800 ms**. No
+fim: *"Encontraste todos os pares!"* e o botão de jogar outra vez. Cada carta é um
+`<button>` com nome acessível (*"carta virada para baixo"* → *"maçã"*, depois
+*"maçã, par encontrado"*), por isso o jogo faz-se todo com o teclado.
+
+**Formas** (`#formas`) mostra formas geométricas desenhadas em **SVG** (nunca emoji),
+sempre com a mesma cor por forma: no nível 1 são três (círculo, quadrado e triângulo), no
+nível 2 juntam-se o retângulo e a estrela, e no nível 3 há quatro opções, algumas
+**rodadas e em tamanhos diferentes**. A voz pergunta *"Onde está o triângulo?"*; o cartão
+certo ganha um visto e o errado uma cruz, ambos desenhados, além da frase de ajuda
+(*"Aí está o círculo. Procura o triângulo."*).
+
+Nenhum dos dois depende só da cor: o estado das cartas é dito no nome acessível e
+anunciado na região `aria-live`, e as marcas de certo/errado são desenhos.
+
 ## Progresso: fica no aparelho
 
 As definições e o progresso de cada jogador são guardados em **localStorage**, ou
@@ -146,9 +168,10 @@ painel dos pais) apaga o progresso; noutro aparelho começa-se do zero.
 
 O jogo é usado por crianças e por pais, muitas vezes em tablets, por isso a
 interface segue as WCAG 2.2 AA no que o axe consegue verificar automaticamente
-(`docs/audit/axe-playwright-*.json`: **0 violações** nos 24 relatórios — página
+(`docs/audit/axe-playwright-*.json`: **0 violações** nos 36 relatórios — página
 inicial, painel dos pais, os três passos do questionário, duelo, duelo com uma
-resposta errada e ecrã de resultado, nos três viewports).
+resposta errada, ecrã de resultado, memória, memória com duas cartas abertas,
+formas e formas com uma resposta errada, nos três viewports).
 
 - **Estrutura**: um `<main>` com os ecrãs, `<h1>` em todas as telas (nas de jogo é
   só para leitores de ecrã, com o nome do jogo), `lang` a acompanhar o idioma.

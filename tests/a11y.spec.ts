@@ -9,6 +9,7 @@ import {
   gotoHome,
   openParents,
   responderDuelo,
+  startGame,
   stubVoz,
 } from './helpers'
 
@@ -79,5 +80,38 @@ test.describe('Acessibilidade (axe)', () => {
     for (let i = 0; i < 9; i++) await responderDuelo(page, true)
     await expect(page.locator('#dueloFim')).toBeVisible()
     await auditar(page, 'duelo-fim', p)
+  })
+
+  test('memória e formas sem violações', async ({ page }, testInfo) => {
+    const p = testInfo.project.name
+    await stubVoz(page)
+    await gotoHome(page)
+
+    // Memória: tabuleiro fechado e o estado de duas cartas abertas
+    await startGame(page, 'memoria')
+    await auditar(page, 'memoria', p)
+    const cartas = page.locator('#opcoes .memCarta')
+    const itens = await cartas.evaluateAll((els) =>
+      els.map((e) => e.getAttribute('data-item') ?? ''),
+    )
+    const outro = itens.findIndex((x) => x !== itens[0])
+    await cartas.nth(0).click()
+    await cartas.nth(outro).click()
+    await auditar(page, 'memoria-abertas', p)
+
+    // Formas: ronda normal e depois uma resposta errada
+    await page.locator('#casa').click()
+    await expect(page.locator('#menu')).toBeVisible()
+    await page.locator('#jogos button[data-jogo="formas"]').click()
+    await expect(page.locator('#jogo')).toBeVisible()
+    await auditar(page, 'formas', p)
+
+    const pergunta = (await page.locator('#legenda').textContent()) ?? ''
+    await page.locator('#opcoes .formaCarta').evaluateAll((els, q) => {
+      const alvo = els.findIndex((e) => q.includes(e.getAttribute('aria-label') ?? '\u0000'))
+      const errado = els[alvo === 0 ? 1 : 0] as HTMLElement | undefined
+      errado?.click()
+    }, pergunta)
+    await auditar(page, 'formas-erro', p)
   })
 })

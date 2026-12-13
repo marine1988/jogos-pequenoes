@@ -1,7 +1,7 @@
 /* Service worker do Sabichão — cache-first.
    Objetivo: o jogo abre e funciona sem rede, tal como em file://.
    Ao mudar ficheiros, subir a versão em CACHE para os clientes apanharem a nova cópia. */
-const CACHE = 'sabichao-v2';
+const CACHE = 'sabichao-v3';
 const ASSETS = [
   './',
   './index.html',
