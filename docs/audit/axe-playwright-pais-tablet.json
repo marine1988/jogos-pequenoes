@@ -13,8 +13,8 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-13T01:21:40.386Z",
-  "url": "http://127.0.0.1:4173/",
+  "timestamp": "2026-12-13T02:15:20.239Z",
+  "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
       "type": "tag",
@@ -942,9 +942,49 @@
             }
           ],
           "impact": null,
-          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Jogador 1\" maxlength=\"14\" aria-label=\"Nome do jogador 1\">",
+          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Criança 1\" maxlength=\"12\" aria-label=\"Nome do jogador 1\">",
           "target": [
             "#nome0"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"sexo0\" aria-label=\"Menino ou menina: jogador 1\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
+          "target": [
+            "#sexo0"
           ]
         },
         {
@@ -1022,9 +1062,209 @@
             }
           ],
           "impact": null,
-          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Jogador 2\" maxlength=\"14\" aria-label=\"Nome do jogador 2\">",
+          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Criança 2\" maxlength=\"12\" aria-label=\"Nome do jogador 2\">",
           "target": [
             "#nome1"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"sexo1\" aria-label=\"Menino ou menina: jogador 2\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
+          "target": [
+            "#sexo1"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"seg\" id=\"faixa\" role=\"group\" data-ta=\"faixaH\" aria-label=\"Idade das crianças\">",
+          "target": [
+            "#faixa"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"3-4\" aria-pressed=\"false\">3 a 4 anos</button>",
+          "target": [
+            "button[data-faixa=\"3-4\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"5-6\" aria-pressed=\"true\">5 a 6 anos</button>",
+          "target": [
+            "button[data-faixa=\"5-6\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"7+\" aria-pressed=\"false\">7 anos ou mais</button>",
+          "target": [
+            "button[data-faixa=\"7+\"]"
           ]
         },
         {
@@ -2752,9 +2992,27 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Jogador 1\" maxlength=\"14\" aria-label=\"Nome do jogador 1\">",
+          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Criança 1\" maxlength=\"12\" aria-label=\"Nome do jogador 1\">",
           "target": [
             "#nome0"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"sexo0\" aria-label=\"Menino ou menina: jogador 1\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
+          "target": [
+            "#sexo0"
           ]
         },
         {
@@ -2788,9 +3046,99 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Jogador 2\" maxlength=\"14\" aria-label=\"Nome do jogador 2\">",
+          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Criança 2\" maxlength=\"12\" aria-label=\"Nome do jogador 2\">",
           "target": [
             "#nome1"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"sexo1\" aria-label=\"Menino ou menina: jogador 2\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
+          "target": [
+            "#sexo1"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<div class=\"seg\" id=\"faixa\" role=\"group\" data-ta=\"faixaH\" aria-label=\"Idade das crianças\">",
+          "target": [
+            "#faixa"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"3-4\" aria-pressed=\"false\">3 a 4 anos</button>",
+          "target": [
+            "button[data-faixa=\"3-4\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"5-6\" aria-pressed=\"true\">5 a 6 anos</button>",
+          "target": [
+            "button[data-faixa=\"5-6\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"7+\" aria-pressed=\"false\">7 anos ou mais</button>",
+          "target": [
+            "button[data-faixa=\"7+\"]"
           ]
         },
         {
@@ -3598,6 +3946,24 @@
             }
           ],
           "impact": null,
+          "html": "<div class=\"seg\" id=\"faixa\" role=\"group\" data-ta=\"faixaH\" aria-label=\"Idade das crianças\">",
+          "target": [
+            "#faixa"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "deprecatedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "minor",
+              "message": "ARIA role is not deprecated"
+            }
+          ],
+          "impact": null,
           "html": "<div id=\"aviso\" role=\"status\"></div>",
           "target": [
             "#aviso"
@@ -3784,6 +4150,38 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            "#onboarding > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use id=\"linguaUse\" href=\"#b-en\"></use></svg>",
           "target": [
             ".bandeira"
@@ -3850,7 +4248,7 @@
           "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg>",
           "target": [
-            "a[href$=\"#letras\"] > .av > .des"
+            "a[data-jogo=\"letras\"] > .av > .des"
           ]
         },
         {
@@ -3882,7 +4280,7 @@
           "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg>",
           "target": [
-            "a[href$=\"#juntar\"] > .av > .des"
+            "a[data-jogo=\"juntar\"] > .av > .des"
           ]
         },
         {
@@ -3914,7 +4312,7 @@
           "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg>",
           "target": [
-            "a[href$=\"#contar\"] > .av > .des"
+            "a[data-jogo=\"contar\"] > .av > .des"
           ]
         },
         {
@@ -3946,7 +4344,7 @@
           "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg>",
           "target": [
-            "a[href$=\"#numeros\"] > .av > .des"
+            "a[data-jogo=\"numeros\"] > .av > .des"
           ]
         },
         {
@@ -3978,7 +4376,7 @@
           "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg>",
           "target": [
-            "a[href$=\"#mais\"] > .av > .des"
+            "a[data-jogo=\"mais\"] > .av > .des"
           ]
         },
         {
@@ -4010,7 +4408,39 @@
           "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg>",
           "target": [
-            "a[href$=\"#somar\"] > .av > .des"
+            "a[data-jogo=\"somar\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg>",
+          "target": [
+            ".duelo > .av > .des"
           ]
         },
         {
@@ -4264,9 +4694,105 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-casa\"></use></svg>",
+          "target": [
+            "#dueloCasa > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<div class=\"placar\" id=\"dueloPlacar\" aria-hidden=\"true\"></div>",
+          "target": [
+            "#dueloPlacar"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<span class=\"mascote festeiro\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
-            ".festeiro"
+            "#dueloFim > .festeiro.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"mascote festeiro\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            "#fim > .festeiro.mascote[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -4482,9 +5008,27 @@
             }
           ],
           "impact": null,
-          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Jogador 1\" maxlength=\"14\" aria-label=\"Nome do jogador 1\">",
+          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Criança 1\" maxlength=\"12\" aria-label=\"Nome do jogador 1\">",
           "target": [
             "#nome0"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"sexo0\" aria-label=\"Menino ou menina: jogador 1\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
+          "target": [
+            "#sexo0"
           ]
         },
         {
@@ -4518,9 +5062,99 @@
             }
           ],
           "impact": null,
-          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Jogador 2\" maxlength=\"14\" aria-label=\"Nome do jogador 2\">",
+          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Criança 2\" maxlength=\"12\" aria-label=\"Nome do jogador 2\">",
           "target": [
             "#nome1"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"sexo1\" aria-label=\"Menino ou menina: jogador 2\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
+          "target": [
+            "#sexo1"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"seg\" id=\"faixa\" role=\"group\" data-ta=\"faixaH\" aria-label=\"Idade das crianças\">",
+          "target": [
+            "#faixa"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"3-4\" aria-pressed=\"false\">3 a 4 anos</button>",
+          "target": [
+            "button[data-faixa=\"3-4\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"5-6\" aria-pressed=\"true\">5 a 6 anos</button>",
+          "target": [
+            "button[data-faixa=\"5-6\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"7+\" aria-pressed=\"false\">7 anos ou mais</button>",
+          "target": [
+            "button[data-faixa=\"7+\"]"
           ]
         },
         {
@@ -5328,6 +5962,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<div class=\"seg\" id=\"faixa\" role=\"group\" data-ta=\"faixaH\" aria-label=\"Idade das crianças\">",
+          "target": [
+            "#faixa"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-required-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "All required ARIA attributes are present"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<div id=\"aviso\" role=\"status\"></div>",
           "target": [
             "#aviso"
@@ -5413,6 +6065,38 @@
           "html": "<div id=\"pais\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"paisTitulo\">",
           "target": [
             "#pais"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "invalidrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is valid"
+            },
+            {
+              "id": "abstractrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Abstract roles are not used"
+            },
+            {
+              "id": "unsupportedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"seg\" id=\"faixa\" role=\"group\" data-ta=\"faixaH\" aria-label=\"Idade das crianças\">",
+          "target": [
+            "#faixa"
           ]
         },
         {
@@ -5588,9 +6272,41 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Jogador 1\" maxlength=\"14\" aria-label=\"Nome do jogador 1\">",
+          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Criança 1\" maxlength=\"12\" aria-label=\"Nome do jogador 1\">",
           "target": [
             "#nome0"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"sexo0\" aria-label=\"Menino ou menina: jogador 1\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
+          "target": [
+            "#sexo0"
           ]
         },
         {
@@ -5652,9 +6368,169 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Jogador 2\" maxlength=\"14\" aria-label=\"Nome do jogador 2\">",
+          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Criança 2\" maxlength=\"12\" aria-label=\"Nome do jogador 2\">",
           "target": [
             "#nome1"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"sexo1\" aria-label=\"Menino ou menina: jogador 2\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
+          "target": [
+            "#sexo1"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<div class=\"seg\" id=\"faixa\" role=\"group\" data-ta=\"faixaH\" aria-label=\"Idade das crianças\">",
+          "target": [
+            "#faixa"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"3-4\" aria-pressed=\"false\">3 a 4 anos</button>",
+          "target": [
+            "button[data-faixa=\"3-4\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"5-6\" aria-pressed=\"true\">5 a 6 anos</button>",
+          "target": [
+            "button[data-faixa=\"5-6\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"7+\" aria-pressed=\"false\">7 anos ou mais</button>",
+          "target": [
+            "button[data-faixa=\"7+\"]"
           ]
         },
         {
@@ -7054,9 +7930,27 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Jogador 1\" maxlength=\"14\" aria-label=\"Nome do jogador 1\">",
+          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Criança 1\" maxlength=\"12\" aria-label=\"Nome do jogador 1\">",
           "target": [
             "#nome0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"sexo0\" aria-label=\"Menino ou menina: jogador 1\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
+          "target": [
+            "#sexo0"
           ]
         },
         {
@@ -7090,9 +7984,99 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Jogador 2\" maxlength=\"14\" aria-label=\"Nome do jogador 2\">",
+          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Criança 2\" maxlength=\"12\" aria-label=\"Nome do jogador 2\">",
           "target": [
             "#nome1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"sexo1\" aria-label=\"Menino ou menina: jogador 2\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
+          "target": [
+            "#sexo1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<div class=\"seg\" id=\"faixa\" role=\"group\" data-ta=\"faixaH\" aria-label=\"Idade das crianças\">",
+          "target": [
+            "#faixa"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"3-4\" aria-pressed=\"false\">3 a 4 anos</button>",
+          "target": [
+            "button[data-faixa=\"3-4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"5-6\" aria-pressed=\"true\">5 a 6 anos</button>",
+          "target": [
+            "button[data-faixa=\"5-6\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"7+\" aria-pressed=\"false\">7 anos ou mais</button>",
+          "target": [
+            "button[data-faixa=\"7+\"]"
           ]
         },
         {
@@ -7889,7 +8873,7 @@
           "impact": null,
           "html": "<button class=\"acao perigo\" type=\"button\">Remover</button>",
           "target": [
-            ".linha:nth-child(1) > .perigo.acao"
+            ".linha:nth-child(1) > .perigo.acao[type=\"button\"]"
           ]
         },
         {
@@ -7925,7 +8909,7 @@
           "impact": null,
           "html": "<button class=\"acao perigo\" type=\"button\">Remover</button>",
           "target": [
-            ".linha:nth-child(2) > .perigo.acao"
+            ".linha:nth-child(2) > .perigo.acao[type=\"button\"]"
           ]
         },
         {
@@ -7944,6 +8928,60 @@
           "html": "<button class=\"acao\" id=\"addJog\" type=\"button\" data-t=\"addJog\">Adicionar jogador</button>",
           "target": [
             "#addJog"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"3-4\" aria-pressed=\"false\">3 a 4 anos</button>",
+          "target": [
+            "button[data-faixa=\"3-4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"5-6\" aria-pressed=\"true\">5 a 6 anos</button>",
+          "target": [
+            "button[data-faixa=\"5-6\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"7+\" aria-pressed=\"false\">7 anos ou mais</button>",
+          "target": [
+            "button[data-faixa=\"7+\"]"
           ]
         },
         {
@@ -9222,34 +10260,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Jogador 1\" maxlength=\"14\" aria-label=\"Nome do jogador 1\">",
+          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Criança 1\" maxlength=\"12\" aria-label=\"Nome do jogador 1\">",
           "target": [
             "#nome0"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#a32a16",
-                "bgColor": "#ffffff",
-                "contrastRatio": 7.24,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 7.24"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"acao perigo\" type=\"button\">Remover</button>",
-          "target": [
-            ".linha:nth-child(1) > .perigo.acao"
           ]
         },
         {
@@ -9272,9 +10285,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Jogador 2\" maxlength=\"14\" aria-label=\"Nome do jogador 2\">",
+          "html": "<select id=\"sexo0\" aria-label=\"Menino ou menina: jogador 1\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
           "target": [
-            "#nome1"
+            "#sexo0"
           ]
         },
         {
@@ -9299,7 +10312,82 @@
           "impact": null,
           "html": "<button class=\"acao perigo\" type=\"button\">Remover</button>",
           "target": [
-            ".linha:nth-child(2) > .perigo.acao"
+            ".linha:nth-child(1) > .perigo.acao[type=\"button\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#ffffff",
+                "contrastRatio": 16.85,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 16.85"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Criança 2\" maxlength=\"12\" aria-label=\"Nome do jogador 2\">",
+          "target": [
+            "#nome1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#ffffff",
+                "contrastRatio": 16.85,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 16.85"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"sexo1\" aria-label=\"Menino ou menina: jogador 2\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
+          "target": [
+            "#sexo1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#a32a16",
+                "bgColor": "#ffffff",
+                "contrastRatio": 7.24,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 7.24"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"acao perigo\" type=\"button\">Remover</button>",
+          "target": [
+            ".linha:nth-child(2) > .perigo.acao[type=\"button\"]"
           ]
         },
         {
@@ -9325,6 +10413,156 @@
           "html": "<button class=\"acao\" id=\"addJog\" type=\"button\" data-t=\"addJog\">Adicionar jogador</button>",
           "target": [
             "#addJog"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 15.74"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"quemdif\" data-t=\"faixaH\">Idade das crianças</span>",
+          "target": [
+            "span[data-t=\"faixaH\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#ffffff",
+                "contrastRatio": 16.85,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 16.85"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"3-4\" aria-pressed=\"false\">3 a 4 anos</button>",
+          "target": [
+            "button[data-faixa=\"3-4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#ffffff",
+                "bgColor": "#0e6b60",
+                "contrastRatio": 6.38,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 6.38"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"5-6\" aria-pressed=\"true\">5 a 6 anos</button>",
+          "target": [
+            "button[data-faixa=\"5-6\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#ffffff",
+                "contrastRatio": 16.85,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 16.85"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"7+\" aria-pressed=\"false\">7 anos ou mais</button>",
+          "target": [
+            "button[data-faixa=\"7+\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 15.74"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p data-t=\"faixaP\">A idade muda o ponto de partida da dificuldade e as perguntas do Duelo. Cada jogo continua a subir e a descer sozinho.</p>",
+          "target": [
+            "p[data-t=\"faixaP\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 15.74"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"dueloHist\">Ainda não houve nenhum duelo.</p>",
+          "target": [
+            "#dueloHist"
           ]
         },
         {
@@ -9522,7 +10760,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"quemdif\">Jogador 1</span>",
+          "html": "<span class=\"quemdif\">Criança 1</span>",
           "target": [
             "label[for=\"dif-letras-0\"] > .quemdif"
           ]
@@ -9572,7 +10810,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"quemdif\">Jogador 2</span>",
+          "html": "<span class=\"quemdif\">Criança 2</span>",
           "target": [
             "label[for=\"dif-letras-1\"] > .quemdif"
           ]
@@ -9772,7 +11010,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"quemdif\">Jogador 1</span>",
+          "html": "<span class=\"quemdif\">Criança 1</span>",
           "target": [
             "label[for=\"dif-juntar-0\"] > .quemdif"
           ]
@@ -9822,7 +11060,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"quemdif\">Jogador 2</span>",
+          "html": "<span class=\"quemdif\">Criança 2</span>",
           "target": [
             "label[for=\"dif-juntar-1\"] > .quemdif"
           ]
@@ -9857,141 +11095,11 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#fbf7ec",
-                "contrastRatio": 15.74,
-                "fontSize": "12.0pt (16px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "4.5:1"
+                "messageKey": "hidden"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.74"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<h4>Contar · 3–6 anos</h4>",
-          "target": [
-            ".bloco:nth-child(3) > h4"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#fbf7ec",
-                "contrastRatio": 15.74,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.74"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li>Contar até 5</li>",
-          "target": [
-            ".bloco:nth-child(3) > ol > li:nth-child(1)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#fbf7ec",
-                "contrastRatio": 15.74,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.74"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li>Contar até 10</li>",
-          "target": [
-            ".bloco:nth-child(3) > ol > li:nth-child(2)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#fbf7ec",
-                "contrastRatio": 15.74,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.74"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li>Contar de 6 a 20</li>",
-          "target": [
-            ".bloco:nth-child(3) > ol > li:nth-child(3)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#fbf7ec",
-                "contrastRatio": 15.74,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.74"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"quemdif\">Jogador 1</span>",
-          "target": [
-            "label[for=\"dif-contar-0\"] > .quemdif"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#ffffff",
-                "contrastRatio": 16.85,
-                "fontSize": "12.0pt (16px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 16.85"
+              "message": "Element is hidden"
             }
           ],
           "all": [],
@@ -10199,6 +11307,24 @@
       "help": "IDs used in ARIA and labels must be unique",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/duplicate-id-aria?application=playwright",
       "nodes": [
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "onbTitulo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Vamos começar?</h1>",
+          "target": [
+            "#onbTitulo"
+          ]
+        },
         {
           "any": [
             {
@@ -10484,7 +11610,7 @@
             }
           ],
           "impact": null,
-          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Jogador 1\" maxlength=\"14\" aria-label=\"Nome do jogador 1\">",
+          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Criança 1\" maxlength=\"12\" aria-label=\"Nome do jogador 1\">",
           "target": [
             "#nome0"
           ]
@@ -10502,9 +11628,45 @@
             }
           ],
           "impact": null,
-          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Jogador 2\" maxlength=\"14\" aria-label=\"Nome do jogador 2\">",
+          "html": "<select id=\"sexo0\" aria-label=\"Menino ou menina: jogador 1\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
+          "target": [
+            "#sexo0"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Criança 2\" maxlength=\"12\" aria-label=\"Nome do jogador 2\">",
           "target": [
             "#nome1"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"sexo1\" aria-label=\"Menino ou menina: jogador 2\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
+          "target": [
+            "#sexo1"
           ]
         },
         {
@@ -10936,7 +12098,7 @@
             }
           ],
           "impact": null,
-          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Jogador 1\" maxlength=\"14\" aria-label=\"Nome do jogador 1\">",
+          "html": "<input id=\"nome0\" type=\"text\" placeholder=\"Criança 1\" maxlength=\"12\" aria-label=\"Nome do jogador 1\">",
           "target": [
             "#nome0"
           ]
@@ -10969,7 +12131,7 @@
             }
           ],
           "impact": null,
-          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Jogador 2\" maxlength=\"14\" aria-label=\"Nome do jogador 2\">",
+          "html": "<input id=\"nome1\" type=\"text\" placeholder=\"Criança 2\" maxlength=\"12\" aria-label=\"Nome do jogador 2\">",
           "target": [
             "#nome1"
           ]
@@ -11620,9 +12782,45 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<option value=\"m\">Menino</option>",
+          "target": [
+            "#sexo0 > option[value=\"m\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"f\">Menina</option>",
+          "target": [
+            "#sexo0 > option[value=\"f\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"acao perigo\" type=\"button\">Remover</button>",
           "target": [
-            ".linha:nth-child(1) > .perigo.acao"
+            ".linha:nth-child(1) > .perigo.acao[type=\"button\"]"
           ]
         },
         {
@@ -11656,9 +12854,45 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<option value=\"m\">Menino</option>",
+          "target": [
+            "#sexo1 > option[value=\"m\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"f\">Menina</option>",
+          "target": [
+            "#sexo1 > option[value=\"f\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"acao perigo\" type=\"button\">Remover</button>",
           "target": [
-            ".linha:nth-child(2) > .perigo.acao"
+            ".linha:nth-child(2) > .perigo.acao[type=\"button\"]"
           ]
         },
         {
@@ -11677,6 +12911,60 @@
           "html": "<button class=\"acao\" id=\"addJog\" type=\"button\" data-t=\"addJog\">Adicionar jogador</button>",
           "target": [
             "#addJog"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"3-4\" aria-pressed=\"false\">3 a 4 anos</button>",
+          "target": [
+            "button[data-faixa=\"3-4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"5-6\" aria-pressed=\"true\">5 a 6 anos</button>",
+          "target": [
+            "button[data-faixa=\"5-6\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-faixa=\"7+\" aria-pressed=\"false\">7 anos ou mais</button>",
+          "target": [
+            "button[data-faixa=\"7+\"]"
           ]
         },
         {
@@ -13581,9 +14869,61 @@
         {
           "any": [
             {
+              "id": "aria-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-label attribute exists and is not empty"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"sexo0\" aria-label=\"Menino ou menina: jogador 1\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
+          "target": [
+            "#sexo0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-label attribute exists and is not empty"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"sexo1\" aria-label=\"Menino ou menina: jogador 2\"><option value=\"m\">Menino</option><option value=\"f\">Menina</option></select>",
+          "target": [
+            "#sexo1"
+          ]
+        },
+        {
+          "any": [
+            {
               "id": "implicit-label",
               "data": {
-                "implicitLabel": "Jogador 1"
+                "implicitLabel": "Criança 1"
               },
               "relatedNodes": [
                 {
@@ -13599,7 +14939,7 @@
             {
               "id": "explicit-label",
               "data": {
-                "explicitLabel": "Jogador 1"
+                "explicitLabel": "Criança 1"
               },
               "relatedNodes": [
                 {
@@ -13634,7 +14974,7 @@
             {
               "id": "implicit-label",
               "data": {
-                "implicitLabel": "Jogador 2"
+                "implicitLabel": "Criança 2"
               },
               "relatedNodes": [
                 {
@@ -13650,7 +14990,7 @@
             {
               "id": "explicit-label",
               "data": {
-                "explicitLabel": "Jogador 2"
+                "explicitLabel": "Criança 2"
               },
               "relatedNodes": [
                 {
@@ -13685,7 +15025,7 @@
             {
               "id": "implicit-label",
               "data": {
-                "implicitLabel": "Jogador 1"
+                "implicitLabel": "Criança 1"
               },
               "relatedNodes": [
                 {
@@ -13701,7 +15041,7 @@
             {
               "id": "explicit-label",
               "data": {
-                "explicitLabel": "Jogador 1"
+                "explicitLabel": "Criança 1"
               },
               "relatedNodes": [
                 {
@@ -13736,7 +15076,7 @@
             {
               "id": "implicit-label",
               "data": {
-                "implicitLabel": "Jogador 2"
+                "implicitLabel": "Criança 2"
               },
               "relatedNodes": [
                 {
@@ -13752,7 +15092,7 @@
             {
               "id": "explicit-label",
               "data": {
-                "explicitLabel": "Jogador 2"
+                "explicitLabel": "Criança 2"
               },
               "relatedNodes": [
                 {
@@ -13787,7 +15127,7 @@
             {
               "id": "implicit-label",
               "data": {
-                "implicitLabel": "Jogador 1"
+                "implicitLabel": "Criança 1"
               },
               "relatedNodes": [
                 {
@@ -13802,9 +15142,7 @@
             },
             {
               "id": "explicit-label",
-              "data": {
-                "explicitLabel": "Jogador 1"
-              },
+              "data": null,
               "relatedNodes": [
                 {
                   "html": "<label class=\"linha\" for=\"dif-contar-0\">",
@@ -13838,7 +15176,7 @@
             {
               "id": "implicit-label",
               "data": {
-                "implicitLabel": "Jogador 2"
+                "implicitLabel": "Criança 2"
               },
               "relatedNodes": [
                 {
@@ -13887,7 +15225,7 @@
             {
               "id": "implicit-label",
               "data": {
-                "implicitLabel": "Jogador 1"
+                "implicitLabel": "Criança 1"
               },
               "relatedNodes": [
                 {
@@ -13936,7 +15274,7 @@
             {
               "id": "implicit-label",
               "data": {
-                "implicitLabel": "Jogador 2"
+                "implicitLabel": "Criança 2"
               },
               "relatedNodes": [
                 {
@@ -13985,7 +15323,7 @@
             {
               "id": "implicit-label",
               "data": {
-                "implicitLabel": "Jogador 1"
+                "implicitLabel": "Criança 1"
               },
               "relatedNodes": [
                 {
@@ -14034,7 +15372,7 @@
             {
               "id": "implicit-label",
               "data": {
-                "implicitLabel": "Jogador 2"
+                "implicitLabel": "Criança 2"
               },
               "relatedNodes": [
                 {
@@ -14083,7 +15421,7 @@
             {
               "id": "implicit-label",
               "data": {
-                "implicitLabel": "Jogador 1"
+                "implicitLabel": "Criança 1"
               },
               "relatedNodes": [
                 {
@@ -14132,7 +15470,7 @@
             {
               "id": "implicit-label",
               "data": {
-                "implicitLabel": "Jogador 2"
+                "implicitLabel": "Criança 2"
               },
               "relatedNodes": [
                 {

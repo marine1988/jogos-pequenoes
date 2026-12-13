@@ -2,7 +2,15 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { gotoHome, openParents } from './helpers'
+import {
+  abrirDuelo,
+  completarOnb,
+  gotoFirstRun,
+  gotoHome,
+  openParents,
+  responderDuelo,
+  stubVoz,
+} from './helpers'
 
 const GRAVES = new Set(['critical', 'serious'])
 const OUT = join(process.cwd(), 'docs', 'audit')
@@ -18,27 +26,58 @@ async function auditar(page: Page, nome: string, projecto: string) {
     JSON.stringify(resultados, null, 2) + '\n',
   )
 
-  const graves = resultados.violations.filter((v) => GRAVES.has(v.impact ?? ''))
-  const detalhe = graves
+  // 0 violações em todos os níveis, não só nas graves
+  const todas = resultados.violations
     .map(
       (v) =>
         `[${v.impact}] ${v.id}: ${v.help}\n` +
         v.nodes.map((n) => `  ${n.target.join(' ')} — ${n.failureSummary}`).join('\n'),
     )
     .join('\n\n')
+  expect(resultados.violations, `${nome}: violações axe\n${todas}`).toEqual([])
 
-  expect(graves, `${nome}: violações critical/serious\n${detalhe}`).toEqual([])
+  const graves = resultados.violations.filter((v) => GRAVES.has(v.impact ?? ''))
+  expect(graves, `${nome}: violações critical/serious`).toEqual([])
 }
 
 test.describe('Acessibilidade (axe)', () => {
-  test('página inicial sem violações critical/serious', async ({ page }, testInfo) => {
+  test('página inicial sem violações', async ({ page }, testInfo) => {
     await gotoHome(page)
     await auditar(page, 'home', testInfo.project.name)
   })
 
-  test('painel dos pais sem violações critical/serious', async ({ page }, testInfo) => {
+  test('painel dos pais sem violações', async ({ page }, testInfo) => {
     await gotoHome(page)
     await openParents(page)
     await auditar(page, 'pais', testInfo.project.name)
+  })
+
+  test('questionário: os três passos sem violações', async ({ page }, testInfo) => {
+    const p = testInfo.project.name
+    await gotoFirstRun(page)
+    await auditar(page, 'onb-1', p)
+
+    await page.locator('#onbSeguir').click()
+    await auditar(page, 'onb-2', p)
+
+    await page.locator('#onbSeguir').click()
+    await auditar(page, 'onb-3', p)
+  })
+
+  test('duelo e ecrã de resultado sem violações', async ({ page }, testInfo) => {
+    const p = testInfo.project.name
+    await stubVoz(page)
+    await gotoFirstRun(page)
+    await completarOnb(page, { nomes: ['Xavier', 'Maria'], sexos: ['m', 'f'] })
+    await abrirDuelo(page)
+    await auditar(page, 'duelo', p)
+
+    // uma resposta errada (estado de feedback) e o resto do duelo até ao fim
+    await responderDuelo(page, false)
+    await auditar(page, 'duelo-erro', p)
+
+    for (let i = 0; i < 9; i++) await responderDuelo(page, true)
+    await expect(page.locator('#dueloFim')).toBeVisible()
+    await auditar(page, 'duelo-fim', p)
   })
 })

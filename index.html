@@ -52,6 +52,7 @@
 <symbol id="j-numeros" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="18" fill="#1B2A4A" stroke="#13203A" stroke-width="2"/><circle cx="32" cy="31" r="15.5" fill="#13203A" stroke="#2EC4B6" stroke-width="2.6"/><text x="32" y="41" text-anchor="middle" font-family="Baloo 2,Trebuchet MS,sans-serif" font-weight="800" font-size="26" fill="#FFD479">7</text><path d="M14 50h36" stroke="#4C6DA0" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 6"/></symbol>
 <symbol id="j-mais" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="18" fill="#1B2A4A" stroke="#13203A" stroke-width="2"/><path d="M32 16v30M14 21h36" stroke="#8FD8FF" stroke-width="3.2" stroke-linecap="round"/><path d="M14 21 7 33h14z" fill="#FF9E64"/><path d="M50 21 43 33h14z" fill="#FFD479"/><path d="M23 52h18" stroke="#4C6DA0" stroke-width="3.2" stroke-linecap="round"/></symbol>
 <symbol id="j-somar" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="18" fill="#1B2A4A" stroke="#13203A" stroke-width="2"/><path d="M32 19v26" stroke="#2EC4B6" stroke-width="9" stroke-linecap="round"/><path d="M19 32h26" stroke="#FF8A6B" stroke-width="9" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="#1B2A4A" stroke="#FFD479" stroke-width="2.4"/></symbol>
+<symbol id="j-duelo" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="18" fill="#1B2A4A" stroke="#13203A" stroke-width="2"/><circle cx="20" cy="24" r="7.4" fill="#FFD479" stroke="#13203A" stroke-width="1.6"/><circle cx="44" cy="24" r="7.4" fill="#8FD8FF" stroke="#13203A" stroke-width="1.6"/><path d="M11 50c1.6-6.4 4.8-9.6 9-9.6s7.4 3.2 9 9.6z" fill="#FF9E64"/><path d="M35 50c1.6-6.4 4.8-9.6 9-9.6s7.4 3.2 9 9.6z" fill="#2EC4B6"/><path d="M33 12l-4.2 10.4h5.8L31 32l9.4-12.2h-5.6L38 12z" fill="#FFF6E6" stroke="#101D33" stroke-width="1.5" stroke-linejoin="round"/></symbol>
 <symbol id="j-juntar" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="18" fill="#1B2A4A" stroke="#13203A" stroke-width="2"/><rect x="8" y="23" width="14" height="19" rx="5" fill="#FFD479"/><rect x="25" y="23" width="14" height="19" rx="5" fill="#FFD479"/><rect x="42" y="23" width="14" height="19" rx="5" fill="none" stroke="#8FD8FF" stroke-width="2.6" stroke-dasharray="4 3"/><text x="15" y="37" text-anchor="middle" font-family="Baloo 2,Trebuchet MS,sans-serif" font-weight="800" font-size="14" fill="#1B2A4A">M</text><text x="32" y="37" text-anchor="middle" font-family="Baloo 2,Trebuchet MS,sans-serif" font-weight="800" font-size="14" fill="#1B2A4A">A</text></symbol>
 </defs></svg>
 
@@ -74,6 +75,24 @@
 </div>
 
 <main id="principal">
+<!-- Onboarding: três perguntas, sem contas e sem servidor. Aparece na primeira utilização. -->
+<section class="ecra" id="onboarding" hidden aria-labelledby="onbTitulo">
+  <div class="cabecaMenu">
+    <span class="mascote miudo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mocho"/></svg></span>
+    <h1 id="onbTitulo" data-t="onbTitulo"></h1>
+  </div>
+  <p class="sub" id="onbSub" data-t="onbSub"></p>
+  <p class="onbPasso" id="onbPasso"></p>
+  <form id="onbForm" novalidate>
+    <div id="onbCorpo"></div>
+    <div class="onbRodape">
+      <button class="fino" id="onbVoltar" type="button" data-t="onbVoltar" hidden></button>
+      <button class="fino" id="onbSaltar" type="button" data-t="onbSaltar"></button>
+      <button class="grande" id="onbSeguir" type="submit"></button>
+    </div>
+  </form>
+</section>
+
 <section class="ecra" id="inicio">
   <button class="lingua" id="lingua" type="button"><svg class="bandeira" aria-hidden="true"><use id="linguaUse" href="#b-en"/></svg><span id="linguaRot">English</span></button>
   <div class="heroi">
@@ -139,6 +158,28 @@
   </div>
 </section>
 
+<section class="ecra" id="duelo" hidden>
+  <h1 class="sr-only" id="dueloTitulo"></h1>
+  <div class="topo">
+    <button class="redondo" id="dueloCasa" type="button" data-ta="casaAria"><svg class="des" aria-hidden="true"><use href="#i-casa"/></svg></button>
+    <div class="quemcol"><span class="quem" id="dueloQuem"></span></div>
+    <div class="placar" id="dueloPlacar" aria-hidden="true"></div>
+  </div>
+  <div class="palco">
+    <div class="cena" id="dueloCena"></div>
+    <div class="opcoes" id="dueloOpcoes"></div>
+  </div>
+  <div class="pe"><p class="legenda" id="dueloLegenda"></p></div>
+</section>
+
+<section class="ecra" id="dueloFim" hidden>
+  <span class="mascote festeiro" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mocho"/></svg></span>
+  <h1 id="dueloFimTitulo"></h1>
+  <div class="placarFim" id="dueloPlacarFim"></div>
+  <button class="grande" id="dueloOutra" type="button" data-t="dueloOutra"></button>
+  <button class="fino" id="dueloFimCasa" type="button" data-t="voltar"></button>
+</section>
+
 <section class="ecra" id="fim" hidden>
   <span class="mascote festeiro" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mocho"/></svg></span>
   <h1 id="fimTitulo"></h1>
@@ -177,6 +218,12 @@
       <p data-t="jogadoresP"></p>
       <div id="pj"></div>
       <button class="acao" id="addJog" type="button" data-t="addJog"></button>
+      <div class="linha" id="faixaBox">
+        <span class="quemdif" data-t="faixaH"></span>
+        <div class="seg" id="faixa" role="group" data-ta="faixaH"></div>
+      </div>
+      <p data-t="faixaP"></p>
+      <p id="dueloHist"></p>
     </div>
     <div>
       <h3 data-t="difH"></h3>

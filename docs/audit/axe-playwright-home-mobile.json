@@ -13,8 +13,8 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-13T01:21:21.664Z",
-  "url": "http://127.0.0.1:4173/",
+  "timestamp": "2026-12-13T02:13:10.529Z",
+  "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
       "type": "tag",
@@ -1202,6 +1202,38 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            "#onboarding > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use id=\"linguaUse\" href=\"#b-en\"></use></svg>",
           "target": [
             ".bandeira"
@@ -1268,7 +1300,7 @@
           "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg>",
           "target": [
-            "a[href$=\"#letras\"] > .av > .des"
+            "a[data-jogo=\"letras\"] > .av > .des"
           ]
         },
         {
@@ -1300,7 +1332,7 @@
           "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg>",
           "target": [
-            "a[href$=\"#juntar\"] > .av > .des"
+            "a[data-jogo=\"juntar\"] > .av > .des"
           ]
         },
         {
@@ -1332,7 +1364,7 @@
           "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg>",
           "target": [
-            "a[href$=\"#contar\"] > .av > .des"
+            "a[data-jogo=\"contar\"] > .av > .des"
           ]
         },
         {
@@ -1364,7 +1396,7 @@
           "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg>",
           "target": [
-            "a[href$=\"#numeros\"] > .av > .des"
+            "a[data-jogo=\"numeros\"] > .av > .des"
           ]
         },
         {
@@ -1396,7 +1428,7 @@
           "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg>",
           "target": [
-            "a[href$=\"#mais\"] > .av > .des"
+            "a[data-jogo=\"mais\"] > .av > .des"
           ]
         },
         {
@@ -1428,7 +1460,39 @@
           "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg>",
           "target": [
-            "a[href$=\"#somar\"] > .av > .des"
+            "a[data-jogo=\"somar\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg>",
+          "target": [
+            ".duelo > .av > .des"
           ]
         },
         {
@@ -1682,9 +1746,105 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-casa\"></use></svg>",
+          "target": [
+            "#dueloCasa > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<div class=\"placar\" id=\"dueloPlacar\" aria-hidden=\"true\"></div>",
+          "target": [
+            "#dueloPlacar"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<span class=\"mascote festeiro\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
-            ".festeiro"
+            "#dueloFim > .festeiro.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"mascote festeiro\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            "#fim > .festeiro.mascote[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2139,9 +2299,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#letras\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg></span><span>Caça às Letras</span><span class=\"idade\">4–7 anos</span></a>",
+          "html": "<a class=\"jogador\" data-jogo=\"letras\" href=\"#letras\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg></span><span>Caça às Letras</span><span class=\"idade\">4–7 anos</span></a>",
           "target": [
-            "a[href$=\"#letras\"]"
+            "a[data-jogo=\"letras\"]"
           ]
         },
         {
@@ -2171,9 +2331,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#juntar\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg></span><span>Juntar Letras</span><span class=\"idade\">5–7 anos</span></a>",
+          "html": "<a class=\"jogador\" data-jogo=\"juntar\" href=\"#juntar\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg></span><span>Juntar Letras</span><span class=\"idade\">5–7 anos</span></a>",
           "target": [
-            "a[href$=\"#juntar\"]"
+            "a[data-jogo=\"juntar\"]"
           ]
         },
         {
@@ -2203,9 +2363,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#contar\" style=\"--a: #FF9E64;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg></span><span>Contar</span><span class=\"idade\">3–6 anos</span></a>",
+          "html": "<a class=\"jogador\" data-jogo=\"contar\" href=\"#contar\" style=\"--a: #FF9E64;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg></span><span>Contar</span><span class=\"idade\">3–6 anos</span></a>",
           "target": [
-            "a[href$=\"#contar\"]"
+            "a[data-jogo=\"contar\"]"
           ]
         },
         {
@@ -2235,9 +2395,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#numeros\" style=\"--a: #2EC4B6;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg></span><span>Encontrar Números</span><span class=\"idade\">4–6 anos</span></a>",
+          "html": "<a class=\"jogador\" data-jogo=\"numeros\" href=\"#numeros\" style=\"--a: #2EC4B6;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg></span><span>Encontrar Números</span><span class=\"idade\">4–6 anos</span></a>",
           "target": [
-            "a[href$=\"#numeros\"]"
+            "a[data-jogo=\"numeros\"]"
           ]
         },
         {
@@ -2267,9 +2427,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#mais\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg></span><span>Mais ou Menos</span><span class=\"idade\">3–5 anos</span></a>",
+          "html": "<a class=\"jogador\" data-jogo=\"mais\" href=\"#mais\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg></span><span>Mais ou Menos</span><span class=\"idade\">3–5 anos</span></a>",
           "target": [
-            "a[href$=\"#mais\"]"
+            "a[data-jogo=\"mais\"]"
           ]
         },
         {
@@ -2299,9 +2459,41 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#somar\" style=\"--a: #FF8A6B;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span><span>Somar</span><span class=\"idade\">5–7 anos</span></a>",
+          "html": "<a class=\"jogador\" data-jogo=\"somar\" href=\"#somar\" style=\"--a: #FF8A6B;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span><span>Somar</span><span class=\"idade\">5–7 anos</span></a>",
           "target": [
-            "a[href$=\"#somar\"]"
+            "a[data-jogo=\"somar\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "important-letter-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-word-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-line-height",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<a class=\"jogador duelo\" data-duelo=\"1\" href=\"#duelo\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg></span><span>Duelo</span><span class=\"idade\">2 jogadores</span></a>",
+          "target": [
+            ".duelo"
           ]
         }
       ]
@@ -2551,6 +2743,24 @@
           "any": [
             {
               "id": "duplicate-id-aria",
+              "data": "onbTitulo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Vamos começar?</h1>",
+          "target": [
+            "#onbTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
               "data": "nivelTitulo",
               "relatedNodes": [],
               "impact": "critical",
@@ -2743,9 +2953,9 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#letras\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg></span><span>Caça às Letras</span><span class=\"idade\">4–7 anos</span></a>",
+          "html": "<a class=\"jogador\" data-jogo=\"letras\" href=\"#letras\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg></span><span>Caça às Letras</span><span class=\"idade\">4–7 anos</span></a>",
           "target": [
-            "a[href$=\"#letras\"]"
+            "a[data-jogo=\"letras\"]"
           ]
         },
         {
@@ -2769,9 +2979,9 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#juntar\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg></span><span>Juntar Letras</span><span class=\"idade\">5–7 anos</span></a>",
+          "html": "<a class=\"jogador\" data-jogo=\"juntar\" href=\"#juntar\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg></span><span>Juntar Letras</span><span class=\"idade\">5–7 anos</span></a>",
           "target": [
-            "a[href$=\"#juntar\"]"
+            "a[data-jogo=\"juntar\"]"
           ]
         },
         {
@@ -2795,9 +3005,9 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#contar\" style=\"--a: #FF9E64;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg></span><span>Contar</span><span class=\"idade\">3–6 anos</span></a>",
+          "html": "<a class=\"jogador\" data-jogo=\"contar\" href=\"#contar\" style=\"--a: #FF9E64;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg></span><span>Contar</span><span class=\"idade\">3–6 anos</span></a>",
           "target": [
-            "a[href$=\"#contar\"]"
+            "a[data-jogo=\"contar\"]"
           ]
         },
         {
@@ -2821,9 +3031,9 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#numeros\" style=\"--a: #2EC4B6;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg></span><span>Encontrar Números</span><span class=\"idade\">4–6 anos</span></a>",
+          "html": "<a class=\"jogador\" data-jogo=\"numeros\" href=\"#numeros\" style=\"--a: #2EC4B6;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg></span><span>Encontrar Números</span><span class=\"idade\">4–6 anos</span></a>",
           "target": [
-            "a[href$=\"#numeros\"]"
+            "a[data-jogo=\"numeros\"]"
           ]
         },
         {
@@ -2847,9 +3057,9 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#mais\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg></span><span>Mais ou Menos</span><span class=\"idade\">3–5 anos</span></a>",
+          "html": "<a class=\"jogador\" data-jogo=\"mais\" href=\"#mais\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg></span><span>Mais ou Menos</span><span class=\"idade\">3–5 anos</span></a>",
           "target": [
-            "a[href$=\"#mais\"]"
+            "a[data-jogo=\"mais\"]"
           ]
         },
         {
@@ -2873,9 +3083,35 @@
             }
           ],
           "impact": null,
-          "html": "<a class=\"jogador\" href=\"#somar\" style=\"--a: #FF8A6B;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span><span>Somar</span><span class=\"idade\">5–7 anos</span></a>",
+          "html": "<a class=\"jogador\" data-jogo=\"somar\" href=\"#somar\" style=\"--a: #FF8A6B;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span><span>Somar</span><span class=\"idade\">5–7 anos</span></a>",
           "target": [
-            "a[href$=\"#somar\"]"
+            "a[data-jogo=\"somar\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "focusable-no-name",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is not in tab order or has accessible text"
+            }
+          ],
+          "impact": null,
+          "html": "<a class=\"jogador duelo\" data-duelo=\"1\" href=\"#duelo\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg></span><span>Duelo</span><span class=\"idade\">2 jogadores</span></a>",
+          "target": [
+            ".duelo"
           ]
         }
       ]
@@ -3290,9 +3526,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<a class=\"jogador\" href=\"#letras\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg></span><span>Caça às Letras</span><span class=\"idade\">4–7 anos</span></a>",
+                  "html": "<a class=\"jogador\" data-jogo=\"letras\" href=\"#letras\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg></span><span>Caça às Letras</span><span class=\"idade\">4–7 anos</span></a>",
                   "target": [
-                    "a[href$=\"#letras\"]"
+                    "a[data-jogo=\"letras\"]"
                   ]
                 }
               ],
@@ -3305,7 +3541,7 @@
           "impact": "serious",
           "html": "<span>Caça às Letras</span>",
           "target": [
-            "a[href$=\"#letras\"] > span:nth-child(2)"
+            "a[data-jogo=\"letras\"] > span:nth-child(2)"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },
@@ -3321,9 +3557,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<a class=\"jogador\" href=\"#letras\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg></span><span>Caça às Letras</span><span class=\"idade\">4–7 anos</span></a>",
+                  "html": "<a class=\"jogador\" data-jogo=\"letras\" href=\"#letras\" style=\"--a: #FFD479;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-letras\"></use></svg></span><span>Caça às Letras</span><span class=\"idade\">4–7 anos</span></a>",
                   "target": [
-                    "a[href$=\"#letras\"]"
+                    "a[data-jogo=\"letras\"]"
                   ]
                 }
               ],
@@ -3336,7 +3572,7 @@
           "impact": "serious",
           "html": "<span class=\"idade\">4–7 anos</span>",
           "target": [
-            "a[href$=\"#letras\"] > .idade"
+            "a[data-jogo=\"letras\"] > .idade"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },
@@ -3352,9 +3588,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<a class=\"jogador\" href=\"#juntar\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg></span><span>Juntar Letras</span><span class=\"idade\">5–7 anos</span></a>",
+                  "html": "<a class=\"jogador\" data-jogo=\"juntar\" href=\"#juntar\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg></span><span>Juntar Letras</span><span class=\"idade\">5–7 anos</span></a>",
                   "target": [
-                    "a[href$=\"#juntar\"]"
+                    "a[data-jogo=\"juntar\"]"
                   ]
                 }
               ],
@@ -3367,7 +3603,7 @@
           "impact": "serious",
           "html": "<span>Juntar Letras</span>",
           "target": [
-            "a[href$=\"#juntar\"] > span:nth-child(2)"
+            "a[data-jogo=\"juntar\"] > span:nth-child(2)"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },
@@ -3383,9 +3619,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<a class=\"jogador\" href=\"#juntar\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg></span><span>Juntar Letras</span><span class=\"idade\">5–7 anos</span></a>",
+                  "html": "<a class=\"jogador\" data-jogo=\"juntar\" href=\"#juntar\" style=\"--a: #C4A7FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-juntar\"></use></svg></span><span>Juntar Letras</span><span class=\"idade\">5–7 anos</span></a>",
                   "target": [
-                    "a[href$=\"#juntar\"]"
+                    "a[data-jogo=\"juntar\"]"
                   ]
                 }
               ],
@@ -3398,7 +3634,7 @@
           "impact": "serious",
           "html": "<span class=\"idade\">5–7 anos</span>",
           "target": [
-            "a[href$=\"#juntar\"] > .idade"
+            "a[data-jogo=\"juntar\"] > .idade"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },
@@ -3414,9 +3650,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<a class=\"jogador\" href=\"#contar\" style=\"--a: #FF9E64;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg></span><span>Contar</span><span class=\"idade\">3–6 anos</span></a>",
+                  "html": "<a class=\"jogador\" data-jogo=\"contar\" href=\"#contar\" style=\"--a: #FF9E64;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg></span><span>Contar</span><span class=\"idade\">3–6 anos</span></a>",
                   "target": [
-                    "a[href$=\"#contar\"]"
+                    "a[data-jogo=\"contar\"]"
                   ]
                 }
               ],
@@ -3429,7 +3665,7 @@
           "impact": "serious",
           "html": "<span>Contar</span>",
           "target": [
-            "a[href$=\"#contar\"] > span:nth-child(2)"
+            "a[data-jogo=\"contar\"] > span:nth-child(2)"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },
@@ -3445,9 +3681,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<a class=\"jogador\" href=\"#contar\" style=\"--a: #FF9E64;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg></span><span>Contar</span><span class=\"idade\">3–6 anos</span></a>",
+                  "html": "<a class=\"jogador\" data-jogo=\"contar\" href=\"#contar\" style=\"--a: #FF9E64;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-contar\"></use></svg></span><span>Contar</span><span class=\"idade\">3–6 anos</span></a>",
                   "target": [
-                    "a[href$=\"#contar\"]"
+                    "a[data-jogo=\"contar\"]"
                   ]
                 }
               ],
@@ -3460,7 +3696,7 @@
           "impact": "serious",
           "html": "<span class=\"idade\">3–6 anos</span>",
           "target": [
-            "a[href$=\"#contar\"] > .idade"
+            "a[data-jogo=\"contar\"] > .idade"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },
@@ -3477,9 +3713,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<a class=\"jogador\" href=\"#numeros\" style=\"--a: #2EC4B6;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg></span><span>Encontrar Números</span><span class=\"idade\">4–6 anos</span></a>",
+                  "html": "<a class=\"jogador\" data-jogo=\"numeros\" href=\"#numeros\" style=\"--a: #2EC4B6;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg></span><span>Encontrar Números</span><span class=\"idade\">4–6 anos</span></a>",
                   "target": [
-                    "a[href$=\"#numeros\"]"
+                    "a[data-jogo=\"numeros\"]"
                   ]
                 }
               ],
@@ -3492,7 +3728,7 @@
           "impact": "serious",
           "html": "<span>Encontrar Números</span>",
           "target": [
-            "a[href$=\"#numeros\"] > span:nth-child(2)"
+            "a[data-jogo=\"numeros\"] > span:nth-child(2)"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -3508,9 +3744,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<a class=\"jogador\" href=\"#numeros\" style=\"--a: #2EC4B6;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg></span><span>Encontrar Números</span><span class=\"idade\">4–6 anos</span></a>",
+                  "html": "<a class=\"jogador\" data-jogo=\"numeros\" href=\"#numeros\" style=\"--a: #2EC4B6;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-numeros\"></use></svg></span><span>Encontrar Números</span><span class=\"idade\">4–6 anos</span></a>",
                   "target": [
-                    "a[href$=\"#numeros\"]"
+                    "a[data-jogo=\"numeros\"]"
                   ]
                 }
               ],
@@ -3523,7 +3759,7 @@
           "impact": "serious",
           "html": "<span class=\"idade\">4–6 anos</span>",
           "target": [
-            "a[href$=\"#numeros\"] > .idade"
+            "a[data-jogo=\"numeros\"] > .idade"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },
@@ -3539,9 +3775,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<a class=\"jogador\" href=\"#mais\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg></span><span>Mais ou Menos</span><span class=\"idade\">3–5 anos</span></a>",
+                  "html": "<a class=\"jogador\" data-jogo=\"mais\" href=\"#mais\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg></span><span>Mais ou Menos</span><span class=\"idade\">3–5 anos</span></a>",
                   "target": [
-                    "a[href$=\"#mais\"]"
+                    "a[data-jogo=\"mais\"]"
                   ]
                 }
               ],
@@ -3554,7 +3790,7 @@
           "impact": "serious",
           "html": "<span>Mais ou Menos</span>",
           "target": [
-            "a[href$=\"#mais\"] > span:nth-child(2)"
+            "a[data-jogo=\"mais\"] > span:nth-child(2)"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },
@@ -3570,9 +3806,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<a class=\"jogador\" href=\"#mais\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg></span><span>Mais ou Menos</span><span class=\"idade\">3–5 anos</span></a>",
+                  "html": "<a class=\"jogador\" data-jogo=\"mais\" href=\"#mais\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-mais\"></use></svg></span><span>Mais ou Menos</span><span class=\"idade\">3–5 anos</span></a>",
                   "target": [
-                    "a[href$=\"#mais\"]"
+                    "a[data-jogo=\"mais\"]"
                   ]
                 }
               ],
@@ -3585,7 +3821,7 @@
           "impact": "serious",
           "html": "<span class=\"idade\">3–5 anos</span>",
           "target": [
-            "a[href$=\"#mais\"] > .idade"
+            "a[data-jogo=\"mais\"] > .idade"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },
@@ -3601,9 +3837,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<a class=\"jogador\" href=\"#somar\" style=\"--a: #FF8A6B;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span><span>Somar</span><span class=\"idade\">5–7 anos</span></a>",
+                  "html": "<a class=\"jogador\" data-jogo=\"somar\" href=\"#somar\" style=\"--a: #FF8A6B;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span><span>Somar</span><span class=\"idade\">5–7 anos</span></a>",
                   "target": [
-                    "a[href$=\"#somar\"]"
+                    "a[data-jogo=\"somar\"]"
                   ]
                 }
               ],
@@ -3616,7 +3852,7 @@
           "impact": "serious",
           "html": "<span>Somar</span>",
           "target": [
-            "a[href$=\"#somar\"] > span:nth-child(2)"
+            "a[data-jogo=\"somar\"] > span:nth-child(2)"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },
@@ -3632,9 +3868,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<a class=\"jogador\" href=\"#somar\" style=\"--a: #FF8A6B;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span><span>Somar</span><span class=\"idade\">5–7 anos</span></a>",
+                  "html": "<a class=\"jogador\" data-jogo=\"somar\" href=\"#somar\" style=\"--a: #FF8A6B;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span><span>Somar</span><span class=\"idade\">5–7 anos</span></a>",
                   "target": [
-                    "a[href$=\"#somar\"]"
+                    "a[data-jogo=\"somar\"]"
                   ]
                 }
               ],
@@ -3647,7 +3883,69 @@
           "impact": "serious",
           "html": "<span class=\"idade\">5–7 anos</span>",
           "target": [
-            "a[href$=\"#somar\"] > .idade"
+            "a[data-jogo=\"somar\"] > .idade"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "12.8pt (17px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador duelo\" data-duelo=\"1\" href=\"#duelo\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg></span><span>Duelo</span><span class=\"idade\">2 jogadores</span></a>",
+                  "target": [
+                    ".duelo"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>Duelo</span>",
+          "target": [
+            ".duelo > span:nth-child(2)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "9.8pt (13px)",
+                "fontWeight": "bold",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<a class=\"jogador duelo\" data-duelo=\"1\" href=\"#duelo\" style=\"--a: #8FD8FF;\"><span class=\"av\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg></span><span>Duelo</span><span class=\"idade\">2 jogadores</span></a>",
+                  "target": [
+                    ".duelo"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"idade\">2 jogadores</span>",
+          "target": [
+            ".duelo > .idade"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },
@@ -3691,12 +3989,19 @@
                 "contrastRatio": 0,
                 "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
-                "messageKey": "elmPartiallyObscuring",
+                "messageKey": "bgGradient",
                 "expectedContrastRatio": "4.5:1"
               },
-              "relatedNodes": [],
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"paisinfo\">",
+                  "target": [
+                    ".paisinfo"
+                  ]
+                }
+              ],
               "impact": "serious",
-              "message": "Element's background color could not be determined because it partially overlaps other elements"
+              "message": "Element's background color could not be determined due to a background gradient"
             }
           ],
           "all": [],
@@ -3706,7 +4011,7 @@
           "target": [
             "li[data-t=\"info1\"]"
           ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements"
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
         {
           "any": [

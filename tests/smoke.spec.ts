@@ -13,12 +13,15 @@ test.describe('Fumo: página inicial', () => {
     await expect(page.locator('#inicio .sub')).toContainText(APP_TAGLINE)
   })
 
-  test('mostra os 6 cartões de jogo', async ({ page }) => {
+  test('mostra os 6 cartões de jogo e o cartão do Duelo', async ({ page }) => {
     await gotoHome(page)
-    await expect(page.locator('#entrada a.jogador')).toHaveCount(6)
+    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(6)
     for (const g of GAMES) {
       await expect(page.locator(`#entrada a[href="#${g.id}"]`)).toContainText(g.pt)
     }
+    // com dois jogadores há lugar a duelo
+    await expect(page.locator('#entrada a[data-duelo]')).toHaveCount(1)
+    await expect(page.locator('#entrada a[data-duelo]')).toContainText('Duelo')
   })
 
   test('identidade visual nova: noite índigo, mocho e tipos de letra locais', async ({ page }) => {

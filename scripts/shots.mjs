@@ -15,6 +15,33 @@ mkdirSync(OUT, { recursive: true })
 const browser = await chromium.launch()
 const problemas = []
 
+/** Responde à pergunta do Duelo e espera que a seguinte (ou o resultado) chegue. */
+async function responder(page, acertar) {
+  const conta = (await page.locator('#dueloConta').textContent()) ?? ''
+  const m = conta.match(/(\d+)\s*([+\u2212-])\s*(\d+)/)
+  if (!m) throw new Error(`conta ilegível: ${conta}`)
+  const res = m[2] === '+' ? Number(m[1]) + Number(m[3]) : Number(m[1]) - Number(m[3])
+  const botoes = page.locator('#dueloOpcoes button')
+  const n = await botoes.count()
+  for (let i = 0; i < n; i++) {
+    const v = Number(await botoes.nth(i).getAttribute('data-v'))
+    if (acertar ? v === res : v !== res) {
+      await botoes.nth(i).click()
+      break
+    }
+  }
+  await page.waitForFunction(
+    () => {
+      const fim = document.getElementById('dueloFim')
+      if (fim && !fim.hidden) return true
+      const ops = document.getElementById('dueloOpcoes')
+      return !!ops && ops.children.length > 0 && !ops.querySelector('.ok, .no')
+    },
+    undefined,
+    { timeout: 20_000 },
+  )
+}
+
 for (const [w, h] of SIZES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, locale: 'pt-PT' })
   const page = await ctx.newPage()
@@ -29,10 +56,29 @@ for (const [w, h] of SIZES) {
   const tag = `${w}x${h}`
   const ver = (sel) => page.locator(sel).first().isVisible()
 
-  // 1. página inicial
+  // 0. onboarding (primeira utilização, com os três passos)
   await page.goto(BASE + '/', { waitUntil: 'load' })
   await page.evaluate(() => document.fonts.ready)
-  await page.waitForTimeout(500)
+  await page.locator('#onboarding').waitFor({ state: 'visible' })
+  await page.waitForTimeout(400)
+  await page.screenshot({ path: `${OUT}/sabichao-onboarding-1-${tag}.png` })
+
+  await page.getByRole('radio', { name: 'Duas crianças' }).check()
+  await page.locator('#onbSeguir').click()
+  await page.locator('#onbNome0').fill('Xavier')
+  await page.locator('#onbNome1').fill('Maria')
+  await page.locator('.onbPessoa').nth(1).locator('button[data-sexo="f"]').click()
+  await page.waitForTimeout(250)
+  await page.screenshot({ path: `${OUT}/sabichao-onboarding-2-${tag}.png` })
+
+  await page.locator('#onbSeguir').click()
+  await page.getByRole('radio', { name: '7 anos ou mais' }).check()
+  await page.waitForTimeout(250)
+  await page.screenshot({ path: `${OUT}/sabichao-onboarding-3-${tag}.png` })
+  await page.locator('#onbSeguir').click()
+  await page.waitForTimeout(600)
+
+  // 1. página inicial
   await page.screenshot({ path: `${OUT}/sabichao-home-${tag}.png` })
 
   // 2. ecrã de jogo
@@ -76,7 +122,19 @@ for (const [w, h] of SIZES) {
   await page.locator('#fecharPais').click()
   await page.waitForTimeout(300)
 
-  // 5. ecrã final: acerta nas 6 rondas de "Contar" (toca nos cartões até um ficar "ok")
+  // 5. Duelo: uma pergunta à vista e o ecrã de resultado
+  await page.locator('#entrada a[data-duelo]').click()
+  await page.locator('#dueloConta').waitFor()
+  await page.waitForTimeout(900)
+  await page.screenshot({ path: `${OUT}/sabichao-duelo-${tag}.png` })
+  // Xavier acerta as cinco, Maria acerta três (resultado com vencedor)
+  for (let i = 0; i < 10; i++) await responder(page, i < 5 || i === 5 || i === 6 || i === 7)
+  await page.locator('#dueloFim').waitFor({ state: 'visible' })
+  await page.waitForTimeout(700)
+  await page.screenshot({ path: `${OUT}/sabichao-duelo-fim-${tag}.png` })
+
+  // 6. ecrã final de um jogo: acerta nas rondas de "Contar"
+  await page.goto(BASE + '/', { waitUntil: 'load' })
   await page.locator('#entrada a[href="#contar"]').click()
   if (await ver('#jogadores button.jogador')) await page.locator('#jogadores button.jogador').first().click()
   await page.locator('#jogo').waitFor()

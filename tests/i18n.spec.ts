@@ -18,7 +18,7 @@ test.describe('Idiomas PT/EN', () => {
     await expect(page.locator('#entrada a[href="#letras"]')).toContainText('Letter Hunt')
     await expect(page.locator('#lingua')).toContainText('Português')
     // os 6 cartões continuam lá, na outra língua
-    await expect(page.locator('#entrada a.jogador')).toHaveCount(6)
+    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(6)
 
     // EN -> PT
     await page.locator('#lingua').click()

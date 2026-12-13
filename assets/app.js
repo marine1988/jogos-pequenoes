@@ -53,7 +53,8 @@ V:[['vaca','🐮'],['vela','🕯️'],['violino','🎻'],['vulcão','🌋'],['va
 const NAMES={A:'á',B:'bê',C:'cê',D:'dê',E:'é',F:'éfe',G:'guê',I:'i',J:'jota',L:'éle',M:'éme',N:'éne',O:'oó',P:'pê',R:'érre',S:'ésse',T:'tê',U:'ú',V:'vê'};
 const ALT={A:['á','ah','a'],B:['bê','bé'],C:['cê','sê'],D:['dê','dé'],E:['é','eh','e'],F:['éfe','efe'],G:['guê','gê'],I:['i','í','ih'],J:['jota'],
   L:['éle','ele'],M:['éme','eme'],N:['éne','ene'],O:['oó','ó','oh','ô','o'],P:['pê','pé'],R:['érre','erre'],S:['ésse','esse'],T:['tê','té'],U:['ú','uh','u'],V:['vê','vé']};
-const NUM=['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','catorze','quinze','dezasseis','dezassete','dezoito','dezanove','vinte'];
+const NUM=['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','catorze','quinze','dezasseis','dezassete','dezoito','dezanove','vinte',
+  'vinte e um','vinte e dois','vinte e três','vinte e quatro','vinte e cinco','vinte e seis','vinte e sete','vinte e oito','vinte e nove','trinta'];
 /* singular, plural, feminino */
 const objs={'d-maca':['maçã','maçãs',1],'d-bola':['bola','bolas',1],'d-peixe':['peixe','peixes',0],'d-estrela':['estrela','estrelas',1],'d-carro':['carro','carros',0],
   'd-joaninha':['joaninha','joaninhas',1],'d-banana':['banana','bananas',1],'d-pato':['pato','patos',0],'d-flor':['flor','flores',1],'d-balao':['balão','balões',0],'d-morango':['morango','morangos',0]};
@@ -152,7 +153,14 @@ const m={
   dm4:(b,a)=>'O '+NUM[b]+' é maior do que o '+NUM[a]+'. O '+NUM[a]+' é menor.',
   dg1:(n,o)=>'Aqui há '+qt(n,o)+'.',
   dg2:(b,a,o)=>cap(qt(b,o))+' são mais do que '+qt(a,o)+'.',
-  dg3:(a,b,o)=>cap(qt(a,o))+' são menos do que '+qt(b,o)+'.'
+  dg3:(a,b,o)=>cap(qt(a,o))+' são menos do que '+qt(b,o)+'.',
+  /* Duelo */
+  vez:(n,s)=>'Vez '+(s==='f'?'da ':'do ')+n,
+  dueloPergunta:(n,s,a,op,b)=>'Vez '+(s==='f'?'da ':'do ')+n+'. '+a+(op==='-'?' menos ':' mais ')+b+'. Quanto é?',
+  dueloCerto:n=>'Muito bem, '+n+'!',
+  dueloErrado:r=>'A resposta certa era '+NUM[r]+'.',
+  dueloVenceu:(n,s)=>(s==='f'?'A ':'O ')+n+' ganhou!',
+  dueloEmpate:'Empate!'
 };
 const ui={
   sub:APP_TAGLINE+'. Letras e números, dos 3 aos 7 anos: escolhe um jogo para começar.',
@@ -179,7 +187,30 @@ const ui={
   vozDica:'Ainda não tocaste em nenhuma letra.',
   rondasH:'Rondas por sessão',apagar:'Apagar progresso',apagarConf:'Confirmar: apagar tudo?',
   syncAparelho:'As definições e o progresso ficam guardados neste aparelho.',
-  jogador:n=>'Jogador '+n,trocaAnimal:n=>'Trocar o animal do jogador '+n,nomeAria:n=>'Nome do jogador '+n,
+  crianca:n=>'Criança '+n,trocaAnimal:n=>'Trocar o animal do jogador '+n,nomeAria:n=>'Nome do jogador '+n,
+  sexoH:'Menino ou menina',sexoM:'Menino',sexoF:'Menina',sexoAria:n=>'Menino ou menina: jogador '+n,
+  /* Onboarding (primeira utilização) */
+  onbTitulo:'Vamos começar?',
+  onbSub:'Três perguntas rápidas para os jogos ficarem à medida. Não é preciso conta e nada sai deste aparelho.',
+  onbPasso:(a,b)=>'Passo '+a+' de '+b,
+  onbQtdH:'Quantas crianças vão jogar?',
+  onbQtd1:'Uma criança',onbQtd2:'Duas crianças',
+  onbNomesH:'Como se chamam?',
+  onbNomeRot:n=>'Nome da criança '+n,
+  onbNomeDica:'Até 12 letras. Podes deixar como está.',
+  onbIdadeH:'Que idade têm?',
+  onbIdade1:'3 a 4 anos',onbIdade2:'5 a 6 anos',onbIdade3:'7 anos ou mais',
+  onbIdadeP:'A idade escolhe o ponto de partida da dificuldade dos jogos e as perguntas do Duelo.',
+  onbSaltar:'Saltar',onbVoltar:'Voltar',onbSeguir:'Seguir',onbComecar:'Começar a jogar',
+  onbAnuncio:(a,b,t)=>'Passo '+a+' de '+b+'. '+t,
+  onbPronto:'Está tudo pronto! Bons jogos.',
+  /* Duelo */
+  dueloPerguntaX:(a,b)=>'Pergunta '+a+' de '+b,
+  dueloOutra:'Jogar outra vez',dueloHist:(a,pa,b,pb)=>'Último duelo: '+a+' '+pa+' – '+b+' '+pb+'.',
+  dueloSem:'Ainda não houve nenhum duelo.',
+  faixaH:'Idade das crianças',
+  faixaP:'A idade muda o ponto de partida da dificuldade e as perguntas do Duelo. Cada jogo continua a subir e a descer sozinho.',
+  duelFaltam:'Para o Duelo são precisos dois jogadores. Um adulto pode adicionar um jogador aqui no painel.',
   remover:'Remover',removerConf:'Confirmar: remover?',
   auto:n=>'Automático (agora no nível '+n+')',sempre:n=>'Sempre no nível '+n,
   letraAria:L=>'Letra '+L,min3:'Mantém pelo menos 3 letras em jogo.',
@@ -196,7 +227,8 @@ const jogos={
   contar:{nome:'Contar',idades:'3–6 anos',niveis:['Contar até 5','Contar até 10','Contar de 6 a 20']},
   numeros:{nome:'Encontrar Números',idades:'4–6 anos',niveis:['Ouvir e encontrar, de 1 a 5','Ouvir e encontrar, de 1 a 10','Do número para a quantidade, até 10','Ouvir e encontrar, de 11 a 20']},
   mais:{nome:'Mais ou Menos',idades:'3–5 anos',niveis:['Onde há mais, até 5','Onde há mais ou menos, até 10','Número maior ou menor, até 10','Número maior ou menor, até 20']},
-  somar:{nome:'Somar',idades:'5–7 anos',niveis:['Mais um, até 5','Somas até 5','Somas de 6 a 10']}
+  somar:{nome:'Somar',idades:'5–7 anos',niveis:['Mais um, até 5','Somas até 5','Somas de 6 a 10']},
+  duelo:{nome:'Duelo',idades:'2 jogadores'}
 };
 return{id:'pt',html:'pt-PT',fala:'pt-PT',vozes:[/^pt[-_]PT/i,/^pt/i],vkey:'sabichao-voz-v1',
   W:W,BANK:Object.keys(W),NAMES:NAMES,ALT:ALT,NUM:NUM,conf:{},letras0:['A','E','I','O','U','M','P','B'],
@@ -237,7 +269,8 @@ const ALT={A:['A','ay','eh'],B:['B','bee'],C:['C','see'],D:['D','dee'],E:['E','e
   K:['K','kay'],L:['L','ell'],M:['M','em'],N:['N','en'],O:['O','oh'],P:['P','pee'],Q:['Q','cue'],R:['R','ar'],S:['S','ess'],T:['T','tee'],U:['U','you'],
   V:['V','vee'],W:['W','double you'],X:['X','ex'],Y:['Y','why'],Z:['Z','zed','zee']};
 const NAMES={};Object.keys(ALT).forEach(k=>NAMES[k]=k);
-const NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+const NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty',
+  'twenty-one','twenty-two','twenty-three','twenty-four','twenty-five','twenty-six','twenty-seven','twenty-eight','twenty-nine','thirty'];
 /* a voz escolhida diz se é inglês britânico ou americano (só muda uma palavra) */
 const uk=()=>!/[-_](US|CA)$/i.test((voice&&voice.lang)||navigator.language||'en-GB');
 const objs={'d-maca':['apple','apples'],'d-bola':['ball','balls'],'d-peixe':['fish','fish'],'d-estrela':['star','stars'],'d-carro':['car','cars'],
@@ -340,7 +373,14 @@ const m={
   dm4:(b,a)=>cap(NUM[b])+' is bigger than '+NUM[a]+'. '+cap(NUM[a])+' is smaller.',
   dg1:(n,o)=>'Here '+(n===1?'is ':'are ')+qt(n,o)+'.',
   dg2:(b,a,o)=>cap(qt(b,o))+' are more than '+qt(a,o)+'.',
-  dg3:(a,b,o)=>cap(qt(a,o))+' are fewer than '+qt(b,o)+'.'
+  dg3:(a,b,o)=>cap(qt(a,o))+' are fewer than '+qt(b,o)+'.',
+  /* Duel */
+  vez:n=>'Your turn, '+n,
+  dueloPergunta:(n,s,a,op,b)=>'Your turn, '+n+'. '+a+(op==='-'?' minus ':' plus ')+b+'. How much is that?',
+  dueloCerto:n=>'Well done, '+n+'!',
+  dueloErrado:r=>'The right answer was '+NUM[r]+'.',
+  dueloVenceu:n=>n+' wins!',
+  dueloEmpate:'A draw!'
 };
 const ui={
   sub:'Games for curious kids. Letters and numbers, ages 3 to 7: pick a game to start.',
@@ -367,7 +407,30 @@ const ui={
   vozDica:'You have not tapped a letter yet.',
   rondasH:'Rounds per session',apagar:'Erase progress',apagarConf:'Confirm: erase everything?',
   syncAparelho:'Settings and progress are saved on this device.',
-  jogador:n=>'Player '+n,trocaAnimal:n=>'Change the animal for player '+n,nomeAria:n=>'Name of player '+n,
+  crianca:n=>'Child '+n,trocaAnimal:n=>'Change the animal for player '+n,nomeAria:n=>'Name of player '+n,
+  sexoH:'Boy or girl',sexoM:'Boy',sexoF:'Girl',sexoAria:n=>'Boy or girl: player '+n,
+  /* Onboarding (first use) */
+  onbTitulo:'Shall we start?',
+  onbSub:'Three quick questions to tailor the games. No account needed and nothing leaves this device.',
+  onbPasso:(a,b)=>'Step '+a+' of '+b,
+  onbQtdH:'How many children are playing?',
+  onbQtd1:'One child',onbQtd2:'Two children',
+  onbNomesH:'What are their names?',
+  onbNomeRot:n=>'Name of child '+n,
+  onbNomeDica:'Up to 12 letters. You can leave it as it is.',
+  onbIdadeH:'How old are they?',
+  onbIdade1:'3 to 4 years',onbIdade2:'5 to 6 years',onbIdade3:'7 years or older',
+  onbIdadeP:'The age sets the starting difficulty of the games and the questions in the Duel.',
+  onbSaltar:'Skip',onbVoltar:'Back',onbSeguir:'Next',onbComecar:'Start playing',
+  onbAnuncio:(a,b,t)=>'Step '+a+' of '+b+'. '+t,
+  onbPronto:'All set! Have fun.',
+  /* Duel */
+  dueloPerguntaX:(a,b)=>'Question '+a+' of '+b,
+  dueloOutra:'Play again',dueloHist:(a,pa,b,pb)=>'Last duel: '+a+' '+pa+' – '+b+' '+pb+'.',
+  dueloSem:'There have been no duels yet.',
+  faixaH:'Children\u2019s age',
+  faixaP:'The age changes the starting difficulty and the Duel questions. Each game still goes up and down by itself.',
+  duelFaltam:'The Duel needs two players. A grown-up can add a player in this panel.',
   remover:'Remove',removerConf:'Confirm: remove?',
   auto:n=>'Automatic (now at level '+n+')',sempre:n=>'Always at level '+n,
   letraAria:L=>'Letter '+L,min3:'Keep at least 3 letters in play.',
@@ -384,7 +447,8 @@ const jogos={
   contar:{nome:'Counting',idades:'Ages 3–6',niveis:['Count up to 5','Count up to 10','Count from 6 to 20']},
   numeros:{nome:'Find the Number',idades:'Ages 4–6',niveis:['Listen and find, 1 to 5','Listen and find, 1 to 10','From number to amount, up to 10','Listen and find, 11 to 20']},
   mais:{nome:'More or Less',idades:'Ages 3–5',niveis:['Which has more, up to 5','More or fewer, up to 10','Bigger or smaller number, up to 10','Bigger or smaller number, up to 20']},
-  somar:{nome:'Adding',idades:'Ages 5–7',niveis:['One more, up to 5','Sums up to 5','Sums from 6 to 10']}
+  somar:{nome:'Adding',idades:'Ages 5–7',niveis:['One more, up to 5','Sums up to 5','Sums from 6 to 10']},
+  duelo:{nome:'Duel',idades:'2 players'}
 };
 /* C e K soam igual no início das palavras: nunca aparecem juntos como resposta certa e distração */
 return{id:'en',html:'en',fala:'en-GB',vozes:[/^en[-_]GB/i,/^en[-_]US/i,/^en/i],vkey:'sabichao-voz-en-v1',
@@ -409,6 +473,12 @@ const AVD={'🦊':'a-raposa','🐼':'a-panda','🦁':'a-leao','🐸':'a-sapo','�
 const avHTML=av=>des(AVD[av]||'a-raposa');
 const AVS=['🦊','🐼','🦁','🐸','🐙','🦄','🐯','🐨'];
 const KEY='caca-letras-v1';
+/* Onboarding: só interessa saber se já foi feito. Chave própria para o progresso dos jogos
+   poder ser apagado sem voltar a mostrar o questionário. */
+const ONBKEY='sabichao-onb-v1';
+const FAIXAS=['3-4','5-6','7+'];
+const NIVEL_FAIXA={'3-4':1,'5-6':2,'7+':3};
+const NOME_MAX=12;
 /* escolhe mais vezes o que está menos dominado, sem repetir o anterior */
 function wpick(keys,m,last){let pool=keys.filter(k=>k!==last);if(!pool.length)pool=keys;
   const ws=pool.map(k=>6-(m[k]||0));let r=Math.random()*ws.reduce((a,b)=>a+b,0);
@@ -548,15 +618,21 @@ const meta=k=>P.jogos[k];
    e as suas letras em jogo; jogadores e rondas são comuns. */
 const gs0=()=>({level:1,up:0,down:0,fixed:0,m:{}});
 function fixP(p,i){
-  if(typeof p.name!=='string'||/^(Jogador|Player) [1-4]$/.test(p.name))p.name='';
-  p.name=p.name.slice(0,14);p.av=AVD[p.av]?p.av:AVS[i%AVS.length];
+  if(typeof p.name!=='string'||/^(Jogador|Player|Criança|Child) [1-4]$/.test(p.name))p.name='';
+  p.name=p.name.slice(0,NOME_MAX);p.av=AVD[p.av]?p.av:AVS[i%AVS.length];
+  p.sexo=p.sexo==='f'?'f':'m';
+  /* histórico do duelo: só guarda o essencial, no máximo os últimos 10 */
+  p.duelos=Array.isArray(p.duelos)
+    ?p.duelos.filter(d=>d&&typeof d==='object'&&isFinite(d.pontos)).slice(-10).map(d=>(
+      {t:+d.t||0,pontos:Math.max(0,Math.min(5,d.pontos|0)),rival:String(d.rival||'').slice(0,NOME_MAX),venceu:!!d.venceu}))
+    :[];
   if(!p.g){p.g={letras:{level:p.level||1,up:p.up||0,down:p.down||0,fixed:0,m:p.m||{}}};delete p.level;delete p.up;delete p.down;delete p.m}
   ['g','ge'].forEach(c=>{if(!p[c]||typeof p[c]!=='object')p[c]={};
     GIDS.forEach(k=>{if(!p[c][k])p[c][k]=gs0();const g=p[c][k],mx=GAMES[k].nv;
       g.level=Math.min(Math.max(1,g.level|0),mx);g.fixed=Math.min(Math.max(0,g.fixed|0),mx);g.up=g.up|0;g.down=g.down|0;g.m=g.m||{}})});
   return p;
 }
-const def=()=>({t:0,players:[fixP({},0),fixP({},1)],letters:PACKS.pt.letras0.slice(),lettersEn:PACKS.en.letras0.slice(),rounds:8});
+const def=()=>({t:0,players:[fixP({},0),fixP({},1)],letters:PACKS.pt.letras0.slice(),lettersEn:PACKS.en.letras0.slice(),rounds:8,faixa:'5-6'});
 /* valida e completa um estado lido do aparelho ou da conta; devolve null se não servir */
 function limpa(r){try{
   if(r&&Array.isArray(r.players)&&r.players.length&&Array.isArray(r.letters)){
@@ -565,6 +641,7 @@ function limpa(r){try{
     if(r.lettersEn.length<3)r.lettersEn=PACKS.en.letras0.slice();
     r.players=r.players.slice(0,4).map(fixP);
     r.rounds=[6,8,10].includes(r.rounds)?r.rounds:8;r.t=+r.t||1;
+    r.faixa=FAIXAS.includes(r.faixa)?r.faixa:'5-6';
     if(r.letters.length>=3)return r}}catch(e){}
   return null}
 function load(){let r=null;try{r=JSON.parse(localStorage.getItem(KEY))}catch(e){}return limpa(r)||def()}
@@ -576,7 +653,7 @@ const GK=()=>LANG==='en'?'ge':'g';
 const LK=()=>LANG==='en'?'lettersEn':'letters';
 const gsDe=(p,k)=>p[GK()][k];
 const letras=()=>S[LK()];
-const nomeJ=i=>S.players[i].name||P.ui.jogador(i+1);
+const nomeJ=i=>S.players[i].name||P.ui.crianca(i+1);
 
 /* Voz */
 const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
@@ -597,6 +674,7 @@ function say(msg,min){
   const show=msg.replace(/\[([^|\]]*)\|([^\]]*)\]/g,'$1').replace(/\{(\w)\}/g,'$1');
   const speak=msg.replace(/\[([^|\]]*)\|([^\]]*)\]/g,'$2').replace(/\{(\w)\}/g,(_,l)=>nome(l));
   $('legenda').textContent=show;$('demoLegenda').textContent=show;
+  const dl=$('dueloLegenda');if(dl)dl.textContent=show;
   /* uma única região aria-live anuncia a pergunta e os resultados (também nos ecrãs sem legenda à vista) */
   $('vivo').textContent=show;
   const id=++sayId,t0=Date.now();
@@ -655,16 +733,29 @@ function arm(){disarm();if(G&&!G.locked&&$('demo').hidden)IDLE=setTimeout(()=>$(
 function show(id){DT++;
   if(!$('demo').hidden){$('demo').hidden=true;fecharModal($('demo'),false)}
   if(!$('nivelPainel').hidden){$('nivelPainel').hidden=true;fecharModal($('nivelPainel'),false)}
-  disarm();FP=[];BIG=null;['inicio','escolha','menu','jogo','fim'].forEach(x=>$(x).hidden=x!==id)}
+  disarm();FP=[];BIG=null;['inicio','escolha','menu','jogo','fim','onboarding','duelo','dueloFim'].forEach(x=>$(x).hidden=x!==id);
+  /* no questionário a lua decorativa esconderia o título */
+  document.body.classList.toggle('em-onb',id==='onboarding');}
 function gameCard(k,tag){const d=GAMES[k],t=meta(k),b=el(tag,'jogador');
   /* a cor do jogo pinta a barra do cartão e a etiqueta das idades */
-  b.style.setProperty('--a',d.cor[3]);
+  b.style.setProperty('--a',d.cor[3]);b.dataset.jogo=k;
   const a=el('span','av');a.innerHTML=des(d.icon);const n=el('span');n.textContent=t.nome;const s=el('span','idade');s.textContent=t.idades;
   b.append(a,n,s);return b}
+/* Cartão do Duelo: só aparece quando há dois jogadores (sem eles não há duelo) */
+function duelCard(tag){
+  if(S.players.length<2)return null;
+  const b=el(tag,'jogador duelo');b.dataset.duelo='1';b.style.setProperty('--a','#8FD8FF');
+  const a=el('span','av');a.innerHTML=des('j-duelo');
+  const n=el('span');n.textContent=meta('duelo').nome;
+  const s=el('span','idade');s.textContent=meta('duelo').idades;
+  b.append(a,n,s);return b}
+function duelAbre(){quiet();G=null;DU=null;TOK++;setHash('duelo');startDuel()}
 function renderHome(){
   const box=$('entrada');box.innerHTML='';
   GIDS.forEach(k=>{const b=gameCard(k,'a');b.href='#'+k;
     b.addEventListener('click',e=>{e.preventDefault();chooseGame(k)});box.append(b)});
+  const d=duelCard('a');if(d){d.href='#duelo';
+    d.addEventListener('click',e=>{e.preventDefault();duelAbre()});box.append(d)}
 }
 /* Nome e lema vêm de APP_NAME/APP_TAGLINE: a marca muda-se num só sítio */
 function aplicaMarca(){
@@ -696,7 +787,7 @@ function setHash(k){try{if(location.hash.slice(1)!==k)location.hash=k}catch(e){}
 function tema(k){const st=document.body.style,c=k&&GAMES[k]?GAMES[k].cor:null;
   ['--noite','--colina1','--colina2','--acento'].forEach((v,i)=>{if(c)st.setProperty(v,c[i]);else st.removeProperty(v)})}
 function setQuem(){const q=$('quem');q.innerHTML=avHTML(S.players[CUR].av);q.append(nomeJ(CUR))}
-function goHome(){quiet();G=null;PEND=null;TOK++;tema(null);setHash('');renderHome();show('inicio')}
+function goHome(){quiet();G=null;PEND=null;DU=null;TOK++;tema(null);setHash('');renderHome();show('inicio')}
 function chooseGame(k,silent){
   quiet();G=null;TOK++;PEND=k;tema(k);setHash(k);
   if(S.players.length===1){CUR=0;return startGame(k)}
@@ -709,13 +800,15 @@ function chooseGame(k,silent){
 }
 function route(first){const k=location.hash.slice(1);
   if(GAMES[k]){if(!(G&&G.game===k)&&PEND!==k)chooseGame(k,true)}
-  else if(!first&&$('inicio').hidden)goHome()}
+  else if(k==='duelo'){if(S.players.length>=2&&!(DU&&DU.on))startDuel()}
+  else if(!first&&$('inicio').hidden&&$('onboarding').hidden)goHome()}
 function openMenu(pi){
   tema(null);
-  quiet();G=null;TOK++;CUR=Math.min(pi,S.players.length-1);
+  quiet();G=null;DU=null;TOK++;CUR=Math.min(pi,S.players.length-1);
   $('menuTitulo').textContent=P.m.menu(nomeJ(CUR));
   const box=$('jogos');box.innerHTML='';
   GIDS.forEach(k=>{const b=gameCard(k,'button');b.type='button';b.addEventListener('click',()=>startGame(k));box.append(b)});
+  const d=duelCard('button');if(d){d.type='button';d.addEventListener('click',duelAbre);box.append(d)}
   show('menu');say(P.m.menu(nomeJ(CUR)));
 }
 
@@ -948,6 +1041,239 @@ function closeDemo(){DT++;quiet();$('demo').hidden=true;fecharModal($('demo'));i
 $('ajuda').addEventListener('click',runDemo);
 $('demoFechar').addEventListener('click',closeDemo);
 
+/* ===== Onboarding =====
+   Três perguntas na primeira utilização: quantas crianças, como se chamam e que idades têm.
+   Sem contas e sem servidor — fica tudo no localStorage deste aparelho. */
+let ONB=null,ONBST=1,ONBD=null;
+function lerOnb(){try{return localStorage.getItem(ONBKEY)==='1'}catch(e){return false}}
+function marcaOnb(){ONB=true;try{localStorage.setItem(ONBKEY,'1')}catch(e){}}
+/* um passo do questionário: cartão com um rádio por baixo (o rótulo é o cartão todo) */
+function onbOpcao(nome,valor,texto,sel,aoEscolher){
+  const lab=el('label','onbOpcao'+(sel?' sel':''));lab.dataset.v=String(valor);
+  const inp=el('input');inp.type='radio';inp.name=nome;inp.value=String(valor);inp.checked=sel;
+  const sp=el('span');sp.textContent=texto;
+  lab.append(inp,sp);
+  inp.addEventListener('change',()=>{
+    Array.from(lab.parentNode.children).forEach(x=>x.classList.toggle('sel',x===lab));
+    if(aoEscolher)aoEscolher(valor)});
+  return lab;
+}
+/* menino/menina: só o artigo da voz depende disto ("O Xavier ganhou!" / "A Maria ganhou!") */
+function onbSexo(i){
+  const u=P.ui,box=el('div','seg onbSexo');
+  box.setAttribute('role','group');box.setAttribute('aria-label',u.sexoAria(i+1));
+  [['m',u.sexoM],['f',u.sexoF]].forEach(([v,t])=>{
+    const b=el('button');b.type='button';b.dataset.sexo=v;
+    b.setAttribute('aria-pressed',ONBD.sexos[i]===v);b.textContent=t;
+    b.addEventListener('click',()=>{
+      ONBD.sexos[i]=v;
+      Array.from(box.children).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+    box.append(b)});
+  return box;
+}
+function faixaTexto(f){return f==='3-4'?P.ui.onbIdade1:f==='5-6'?P.ui.onbIdade2:P.ui.onbIdade3}
+function renderOnb(passo){
+  ONBST=passo;
+  const u=P.ui,corpo=$('onbCorpo');
+  if(!ONBD)ONBD={n:2,nomes:['',''],sexos:['m','m'],faixa:'5-6'};
+  corpo.innerHTML='';
+  $('onbPasso').textContent=u.onbPasso(passo,3);
+  $('onbVoltar').hidden=passo===1;
+  $('onbSeguir').textContent=passo===3?u.onbComecar:u.onbSeguir;
+  const fs=el('fieldset','onbGrupo'),lg=el('legend');
+  const grupo=el('div','onbOpcoes'),dica=el('p','onbDica');
+  let anuncio='';
+  if(passo===1){
+    lg.textContent=u.onbQtdH;
+    [[1,u.onbQtd1],[2,u.onbQtd2]].forEach(([v,t])=>grupo.append(
+      onbOpcao('onbN',v,t,ONBD.n===v,val=>{ONBD.n=val})));
+    fs.append(lg,grupo);anuncio=u.onbQtdH;
+  }else if(passo===2){
+    lg.textContent=u.onbNomesH;fs.append(lg);
+    for(let i=0;i<ONBD.n;i++){
+      const linha=el('div','onbPessoa');
+      const lab=el('label','onbCampo');lab.htmlFor='onbNome'+i;
+      const sp=el('span');sp.textContent=u.onbNomeRot(i+1);
+      const inp=el('input');inp.id='onbNome'+i;inp.type='text';inp.maxLength=NOME_MAX;
+      inp.value=ONBD.nomes[i]||'';inp.placeholder=u.crianca(i+1);
+      inp.setAttribute('autocomplete','off');inp.setAttribute('spellcheck','false');
+      inp.addEventListener('input',()=>{ONBD.nomes[i]=inp.value});
+      lab.append(sp,inp);linha.append(lab,onbSexo(i));fs.append(linha);
+    }
+    dica.textContent=u.onbNomeDica;fs.append(dica);anuncio=u.onbNomesH;
+  }else{
+    lg.textContent=u.onbIdadeH;
+    FAIXAS.forEach(f=>grupo.append(
+      onbOpcao('onbIdade',f,faixaTexto(f),ONBD.faixa===f,val=>{ONBD.faixa=val})));
+    fs.append(lg,grupo);dica.textContent=u.onbIdadeP;fs.append(dica);anuncio=u.onbIdadeH;
+  }
+  corpo.append(fs);
+  /* foco gerido: o controlo já escolhido (ou o primeiro) recebe o foco, sem rolar a página */
+  const primeiro=corpo.querySelector('input:checked')||corpo.querySelector('input');
+  if(primeiro){try{primeiro.focus({preventScroll:true})}catch(e){}}
+  /* o aria-live (#vivo) e a voz anunciam o passo */
+  say(u.onbAnuncio(passo,3,anuncio));
+}
+function abrirOnb(){
+  ONBD={n:Math.min(2,Math.max(1,S.players.length)),
+    nomes:S.players.map(p=>p.name||''),
+    sexos:S.players.map(p=>p.sexo||'m'),
+    faixa:S.faixa||'5-6'};
+  quiet();G=null;DU=null;PEND=null;TOK++;tema(null);setHash('');
+  show('onboarding');renderOnb(1);
+}
+function onbPasso(){if(ONBST<3)return renderOnb(ONBST+1);aplicarOnb(ONBD)}
+/* aplica as respostas ao estado guardado: jogadores, nomes e faixa de idade */
+function aplicarOnb(d){
+  const n=Math.max(1,Math.min(2,d.n|0));
+  while(S.players.length<n)S.players.push(fixP({},S.players.length));
+  if(S.players.length>n)S.players=S.players.slice(0,n);
+  S.players.forEach((p,i)=>{
+    const bruto=String(d.nomes[i]||'').trim().slice(0,NOME_MAX);
+    /* deixar o nome pré-preenchido é o mesmo que não escolher nome nenhum */
+    p.name=bruto===P.ui.crianca(i+1)?'':bruto;
+    p.sexo=(d.sexos&&d.sexos[i])==='f'?'f':'m';
+  });
+  S.faixa=FAIXAS.includes(d.faixa)?d.faixa:'5-6';
+  aplicaFaixa();
+  CUR=0;save();marcaOnb();
+  renderHome();show('inicio');
+  const alvo=$('entrada')&&$('entrada').firstElementChild;
+  if(alvo&&alvo.focus){try{alvo.focus({preventScroll:true})}catch(e){}}
+  say(P.ui.onbPronto);
+}
+/* a idade escolhida dá o ponto de partida; o nível continua a subir e a descer sozinho */
+function aplicaFaixa(){
+  const lv=NIVEL_FAIXA[S.faixa]||2;
+  S.players.forEach(p=>['g','ge'].forEach(c=>{
+    if(!p[c])return;
+    GIDS.forEach(k=>{const g=p[c][k];if(!g)return;
+      g.level=Math.min(lv,GAMES[k].nv);g.up=0;g.down=0})}));
+}
+$('onbForm').addEventListener('submit',e=>{e.preventDefault();onbPasso()});
+$('onbVoltar').addEventListener('click',()=>{if(ONBST>1)renderOnb(ONBST-1)});
+$('onbSaltar').addEventListener('click',()=>{
+  aplicarOnb({n:2,nomes:['',''],sexos:['m','m'],faixa:'5-6'})});
+
+/* ===== Duelo 1v1 =====
+   Dois jogadores, 5 perguntas de matemática cada, uma tentativa por pergunta.
+   As perguntas dependem da faixa de idade e nunca se repetem entre os dois jogadores. */
+let DU=null;
+const DUELO_PERGUNTAS=5;
+const duelMax=()=>S.faixa==='3-4'?10:S.faixa==='5-6'?20:30;
+function duelPergunta(max,forcado){
+  const sub=forcado?forcado==='-':Math.random()<.45;
+  let a,b,res;
+  if(sub){a=2+Math.floor(Math.random()*(max-1));b=1+Math.floor(Math.random()*(a-1));res=a-b}
+  else{a=1+Math.floor(Math.random()*(max-2));b=1+Math.floor(Math.random()*(max-a));res=a+b}
+  const op=sub?'-':'+';
+  return{a,b,op,res,key:a+op+b,opcoes:shuffle([res].concat(perto(res,0,max,2)))};
+}
+/* cada criança leva 5 perguntas diferentes e nunca repete as do outro jogador;
+   a primeira é sempre uma soma e a segunda uma subtração (para treinar as duas) */
+function duelBaralho(max,usadas){
+  const out=[];let volta=0;
+  while(out.length<DUELO_PERGUNTAS&&volta++<500){
+    const forcado=out.length===0?'+':out.length===1?'-':null;
+    const q=duelPergunta(max,forcado);
+    if(usadas.has(q.key))continue;
+    usadas.add(q.key);out.push(q);
+  }
+  return out;
+}
+function renderPlacar(){
+  const box=$('dueloPlacar');if(!box||!DU)return;
+  box.innerHTML='';
+  [0,1].forEach(i=>{
+    const s=el('span','placarItem'+(DU.p===i?' agora':''));
+    const a=el('span','av');a.innerHTML=avHTML(S.players[i].av);
+    const n=el('span','placarNome');n.textContent=nomeJ(i);
+    const p=el('b');p.textContent=DU.pts[i];
+    s.append(a,n,p);box.append(s)});
+}
+function startDuel(){
+  if(S.players.length<2)return false;
+  quiet();G=null;PEND=null;TOK++;tema(null);
+  const max=duelMax(),usadas=new Set();
+  DU={qs:[duelBaralho(max,usadas),duelBaralho(max,usadas)],p:0,i:0,pts:[0,0],on:true,tok:0,atual:null,bloq:true};
+  $('dueloTitulo').textContent=meta('duelo').nome;
+  show('duelo');
+  proximaPergunta();
+  return true;
+}
+function proximaPergunta(){
+  const du=DU;if(!du||!du.on)return;
+  if(du.i>=DUELO_PERGUNTAS){
+    if(du.p===0){du.p=1;du.i=0}
+    else return fimDuelo();
+  }
+  const q=du.qs[du.p][du.i],p=S.players[du.p],n=nomeJ(du.p);
+  du.atual=q;du.bloq=false;du.tok++;
+  $('dueloQuem').textContent=P.m.vez(n,p.sexo);
+  renderPlacar();
+  $('dueloCena').innerHTML='<p class="dueloPasso" id="dueloPasso"></p><p class="dueloConta" id="dueloConta"></p>';
+  $('dueloPasso').textContent=P.ui.dueloPerguntaX(du.i+1,DUELO_PERGUNTAS);
+  $('dueloConta').textContent=q.a+' '+(q.op==='-'?'−':'+')+' '+q.b+' = ?';
+  const ops=$('dueloOpcoes');ops.innerHTML='';ops.dataset.n='3';
+  q.opcoes.forEach(v=>{
+    const b=el('button','carta');b.type='button';b.dataset.v=String(v);
+    b.innerHTML='<span class="letra">'+v+'</span>';
+    b.setAttribute('aria-label',v+', '+P.NUM[v]);
+    b.addEventListener('click',()=>responderDuelo(v));
+    ops.append(b)});
+  /* a voz não bloqueia nada: os cartões ficam logo prontos a tocar */
+  say(P.m.dueloPergunta(n,p.sexo,q.a,q.op,q.b));
+}
+function responderDuelo(v){
+  const du=DU;if(!du||!du.on||du.bloq||!du.atual)return;
+  du.bloq=true;
+  const q=du.atual,ok=v===q.res,n=nomeJ(du.p);
+  Array.from($('dueloOpcoes').children).forEach(b=>{
+    const bv=+b.dataset.v;
+    b.setAttribute('aria-disabled','true');
+    b.classList.add('vista');
+    if(bv===q.res)b.classList.add('ok');
+    else if(bv===v)b.classList.add('no');
+  });
+  if(ok)du.pts[du.p]++;
+  renderPlacar();
+  say(ok?P.m.dueloCerto(n):P.m.dueloErrado(q.res));
+  const tok=du.tok;
+  setTimeout(()=>{
+    if(DU!==du||!du.on||du.tok!==tok)return;
+    du.i++;proximaPergunta();
+  },ok?1200:1600);
+}
+function fimDuelo(){
+  const du=DU;if(!du)return;
+  du.on=false;du.bloq=true;
+  const pts=du.pts;
+  const venc=pts[0]===pts[1]?-1:pts[0]>pts[1]?0:1;
+  const titulo=venc<0?P.m.dueloEmpate:P.m.dueloVenceu(nomeJ(venc),S.players[venc].sexo);
+  const box=$('dueloPlacarFim');box.innerHTML='';
+  [0,1].forEach(i=>{
+    const c=el('div','placarLado'+(venc===i?' venceu':''));
+    const a=el('span','av');a.innerHTML=avHTML(S.players[i].av);
+    const n=el('span','placarNome');n.textContent=nomeJ(i);
+    const p=el('span','placarPontos');p.textContent=pts[i]+'/'+DUELO_PERGUNTAS;
+    c.append(a,n,p);
+    if(venc===i){const m=el('span','medalha');m.textContent='🏆';m.setAttribute('aria-hidden','true');c.append(m)}
+    box.append(c)});
+  $('dueloFimTitulo').textContent=titulo;
+  /* histórico simples por jogador (fica no progresso local deste aparelho) */
+  const t=Date.now();
+  [0,1].forEach(i=>{const p=S.players[i];
+    p.duelos=(p.duelos||[]).concat({t,pontos:pts[i],rival:nomeJ(1-i),venceu:venc===i}).slice(-10)});
+  save();
+  show('dueloFim');
+  festa(venc<0?2:3,$('dueloFimTitulo'));
+  say(titulo);
+  try{$('dueloOutra').focus({preventScroll:true})}catch(e){}
+}
+$('dueloCasa').addEventListener('click',()=>goHome());
+$('dueloFimCasa').addEventListener('click',()=>goHome());
+$('dueloOutra').addEventListener('click',()=>{DU=null;startDuel()});
+
 /* Painel dos pais.
    Os blocos são redesenhados a cada alteração: depois de redesenhar, o foco volta para o
    controlo equivalente para se poder continuar com o teclado. */
@@ -975,15 +1301,37 @@ function renderPais(foco){
   S.players.forEach((p,i)=>{const row=el('div','linha');const c=el('span','cor j'+i);
     const av=el('button','avbtn');av.type='button';av.innerHTML=avHTML(p.av);av.setAttribute('aria-label',u.trocaAnimal(i+1));
     av.addEventListener('click',()=>{p.av=AVS[(AVS.indexOf(p.av)+1)%AVS.length];save();av.innerHTML=avHTML(p.av)});
-    const inp=el('input');inp.id='nome'+i;inp.type='text';inp.value=p.name;inp.placeholder=u.jogador(i+1);inp.maxLength=14;inp.setAttribute('aria-label',u.nomeAria(i+1));
+    const inp=el('input');inp.id='nome'+i;inp.type='text';inp.value=p.name;inp.placeholder=u.crianca(i+1);inp.maxLength=NOME_MAX;inp.setAttribute('aria-label',u.nomeAria(i+1));
     inp.addEventListener('input',()=>{p.name=inp.value.trim();save()});
     inp.addEventListener('change',()=>{p.name=inp.value.trim();save();renderNomeJogador(i)});
-    row.append(c,av,inp);
+    /* menino/menina: só muda o artigo da voz ("O Xavier ganhou!" / "A Maria ganhou!") */
+    const sx=el('select');sx.id='sexo'+i;sx.setAttribute('aria-label',u.sexoAria(i+1));
+    [['m',u.sexoM],['f',u.sexoF]].forEach(([v,t])=>{const o=el('option');o.value=v;o.textContent=t;sx.append(o)});
+    sx.value=p.sexo;sx.addEventListener('change',()=>{p.sexo=sx.value==='f'?'f':'m';save()});
+    row.append(c,av,inp,sx);
     if(S.players.length>1){const rm=el('button','acao perigo');rm.type='button';rm.textContent=u.remover;
       rm.addEventListener('click',()=>{if(!rm.dataset.c){rm.dataset.c='1';rm.textContent=u.removerConf;return}
         S.players.splice(i,1);CUR=0;save();renderPais('#addJog')});row.append(rm)}
     pj.append(row)});
   $('addJog').hidden=S.players.length>=4;
+
+  /* faixa de idade: muda o ponto de partida da dificuldade e as perguntas do Duelo */
+  const fb=$('faixa');fb.innerHTML='';
+  FAIXAS.forEach(f=>{const b=el('button');b.type='button';b.dataset.faixa=f;
+    b.setAttribute('aria-pressed',S.faixa===f);b.textContent=faixaTexto(f);
+    b.addEventListener('click',()=>{S.faixa=f;aplicaFaixa();save();renderPais('[data-faixa="'+f+'"]')});
+    fb.append(b)});
+  /* último duelo (histórico por jogador guardado no progresso local) */
+  const dh=$('dueloHist');
+  let ult=null;
+  if(S.players.length>=2){
+    S.players.slice(0,2).forEach((p,i)=>(p.duelos||[]).forEach(d=>{if(!ult||d.t>ult.t)ult={t:d.t,i,pontos:d.pontos}}));
+  }
+  if(ult){
+    const rival=S.players[1-ult.i];
+    const d2=rival?(rival.duelos||[]).find(x=>x.t===ult.t):null;
+    dh.textContent=P.ui.dueloHist(nomeJ(ult.i),ult.pontos,nomeJ(1-ult.i),d2?d2.pontos:0);
+  }else dh.textContent=P.ui.dueloSem;
 
   const dif=$('dif');dif.innerHTML='';
   GIDS.forEach(k=>{const t=meta(k),box=el('div','bloco');
@@ -1061,7 +1409,14 @@ $('nivelFechar').addEventListener('click',()=>closeNivel(false));
 
 /* A app funciona offline: sem contas, sem rede. O progresso fica no localStorage deste aparelho. */
 window.addEventListener('hashchange',()=>route(false));
-aplicaMarca();aplicaTextos();findVoice();avisoVoz();renderHome();route(true);
+function boot(){
+  ONB=lerOnb();
+  aplicaMarca();aplicaTextos();findVoice();avisoVoz();renderHome();
+  /* primeira utilização: o questionário aparece antes da página inicial */
+  if(!ONB)return abrirOnb();
+  route(true);
+}
+boot();
 
 /* PWA: service worker cache-first para abrir sem rede (ignorado em file://) */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){

@@ -249,6 +249,71 @@ button.obj{min-width:44px;min-height:44px}
 .grande{background:var(--coral);color:var(--tinta);border:0;border-radius:99px;padding:16px 32px;font-family:var(--display);font-weight:800;font-size:clamp(22px,4.4vmin,30px);box-shadow:0 7px 0 rgba(6,11,22,.4)}
 .fino{background:transparent;border:0;color:var(--luz);text-decoration:underline;font-family:var(--letras);font-weight:600;font-size:18px;padding:8px 10px;min-height:44px}
 
+/* Onboarding (primeira utilização) */
+/* a lua decorativa cai em cima do título "Vamos começar?": fica escondida neste ecrã
+   (o seletor precisa do #cenario para ganhar ao `#cenario i{display:block}`) */
+body.em-onb #cenario .c-lua{display:none}
+/* "safe center": em ecrãs baixos o conteúdo cresce para baixo (e faz scroll) em vez de
+   ficar cortado em cima, onde não se consegue chegar */
+#onboarding{align-items:center;justify-content:safe center;text-align:center;gap:14px}
+#onboarding h1{font-size:clamp(28px,6.4vmin,46px)}
+.onbPasso{font-family:var(--letras);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--estrela);margin:0}
+#onbForm{display:flex;flex-direction:column;gap:16px;width:min(100%,560px);align-items:center}
+.onbGrupo{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;align-items:center;min-width:0;width:100%}
+.onbGrupo legend{font-family:var(--display);font-weight:800;font-size:clamp(20px,4.4vmin,28px);color:#fff;margin-bottom:14px;text-align:center;width:100%;padding:0}
+.onbOpcoes{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;width:100%}
+.onbOpcao{position:relative;flex:1 1 40%;min-width:130px;background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);
+  border-radius:10px 26px 10px 26px;padding:18px 14px;display:grid;place-items:center;min-height:64px;
+  font-family:var(--display);font-weight:800;font-size:clamp(16px,3.4vmin,21px);line-height:1.15;text-wrap:balance;cursor:pointer;
+  box-shadow:0 6px 0 var(--sombra),inset 0 0 0 2px rgba(255,255,255,.5);transition:transform .14s ease}
+.onbOpcao:nth-child(even){border-radius:26px 10px 26px 10px}
+.onbOpcao input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.onbOpcao span{pointer-events:none}
+.onbOpcao.sel{background:linear-gradient(180deg,var(--estrela),#F2B93A);box-shadow:0 6px 0 var(--sombra),inset 0 0 0 3px var(--tinta);transform:translateY(-2px)}
+.onbOpcao:focus-within{outline:3px solid var(--estrela);outline-offset:4px}
+.onbCampo{display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:min(100%,320px);text-align:left;
+  font-family:var(--letras);font-weight:600;font-size:15px;color:var(--luz-fraca)}
+.onbCampo input{font-family:var(--display);font-weight:700;font-size:20px;width:100%;padding:12px 14px;border-radius:14px;
+  border:3px solid rgba(237,242,255,.35);background:#fff;color:var(--tinta);min-height:52px}
+.onbCampo input:focus{border-color:var(--estrela)}
+.onbDica{font-family:var(--letras);font-size:14px;line-height:1.35;color:var(--luz-fraca);margin:0;max-width:42ch}
+.onbPessoa{display:flex;flex-direction:column;gap:8px;align-items:flex-start;width:min(100%,340px)}
+.onbPessoa .onbCampo{width:100%}
+.onbSexo button{font-family:var(--letras);font-weight:800;font-size:15px;padding:6px 16px}
+.onbRodape{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+
+/* Duelo */
+#duelo .topo{flex-wrap:wrap;row-gap:8px}
+#duelo .quemcol{flex:1 1 auto}
+.placar{display:flex;gap:8px;justify-content:center;align-items:center;flex:1 1 100%;width:100%}
+@media (min-width:640px){.placar{flex:0 0 auto;width:auto;justify-content:flex-end;margin-left:auto}}
+.placarItem{display:inline-flex;align-items:center;gap:6px;background:rgba(251,247,236,.12);border:2px solid transparent;
+  border-radius:99px;padding:3px 10px 3px 6px;font-family:var(--letras);font-weight:800;font-size:14px;color:var(--luz)}
+.placarItem.agora{border-color:var(--estrela);background:rgba(255,212,121,.16)}
+.placarItem .av{line-height:0;display:inline-grid;place-items:center}
+.placarItem .av .des{width:22px;height:22px;vertical-align:0}
+.placarItem .placarNome{max-width:7ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.placarItem b{font-family:var(--display);font-size:18px;color:var(--estrela)}
+#dueloCena{display:flex;flex-direction:column;gap:8px;align-items:center;min-width:0;max-width:100%}
+.dueloPasso{font-family:var(--letras);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--estrela);margin:0;text-align:center}
+.dueloConta{font-family:var(--display);font-weight:800;font-size:clamp(40px,11vmin,84px);line-height:1.05;color:#fff;margin:0;
+  text-align:center;font-variant-numeric:tabular-nums;text-shadow:0 4px 0 rgba(6,11,22,.5)}
+#dueloFim{align-items:center;justify-content:safe center;text-align:center;gap:16px}
+#dueloFim h1{font-size:clamp(26px,6.6vmin,50px)}
+.placarFim{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.placarLado{position:relative;background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);
+  border-radius:16px 30px 16px 30px;padding:14px 22px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  min-width:132px;box-shadow:0 8px 0 var(--sombra)}
+.placarLado:nth-child(even){border-radius:30px 16px 30px 16px}
+.placarLado .av{line-height:0}
+.placarLado .av .des{width:44px;height:44px;vertical-align:0}
+.placarLado.venceu{box-shadow:0 0 0 5px var(--estrela),0 8px 0 5px rgba(6,11,22,.4)}
+.placarNome{font-family:var(--display);font-weight:800;font-size:20px;max-width:9ch;overflow-wrap:anywhere}
+.placarPontos{font-family:var(--letras);font-weight:800;font-size:26px;color:var(--tecla);font-variant-numeric:tabular-nums}
+.medalha{position:absolute;top:-16px;right:-8px;font-size:26px;line-height:1}
+#pais #dueloHist{font-size:15px;color:var(--tinta);min-height:1.2em}
+
 /* Pais */
 #pais,#nivelPainel{position:fixed;inset:0;z-index:6;background:rgba(5,9,18,.7);display:grid;justify-items:center;align-items:start;overflow:auto;
   padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
@@ -323,6 +388,18 @@ button.obj{min-width:44px;min-height:44px}
   .ouvir{padding:8px 12px;font-size:16px;gap:6px}
   .painel{padding:14px;border-radius:16px}
   .premio{font-size:clamp(26px,8vmin,44px)}
+  /* o questionário também tem de caber num telemóvel pequeno */
+  #onbForm{gap:10px}
+  #onboarding h1{font-size:clamp(24px,7vmin,34px)}
+  .onbGrupo legend{font-size:19px;margin-bottom:6px}
+  .onbOpcao{padding:12px 10px;min-height:52px}
+  .onbPessoa{gap:4px}
+  .onbCampo input{min-height:46px;padding:10px 12px;font-size:18px}
+  .onbDica,#onboarding .sub{font-size:13px}
+  /* os três botões do rodapé numa só linha */
+  .onbRodape{gap:8px}
+  #onbSeguir{padding:12px 20px;font-size:20px}
+  #onboarding .fino{font-size:16px;padding:6px}
 }
 /* Ecrã curto deitado (844x390 e afins): menos respiro, tudo continua visível */
 @media (max-height:430px){
@@ -335,4 +412,19 @@ button.obj{min-width:44px;min-height:44px}
   .opcoes{gap:10px}
   .heroi-mascote{width:56px}
   h1{font-size:clamp(30px,7vmin,48px)}
+  /* deitado e baixo: o questionário não pode empurrar os botões para fora do ecrã */
+  #onboarding{gap:8px}
+  #onboarding .heroi-mascote,#onboarding .mascote{width:40px}
+  #onboarding .sub{display:none}
+  .onbGrupo legend{font-size:18px;margin-bottom:6px}
+  .onbOpcao{padding:8px 12px;min-height:44px;font-size:16px}
+  .onbPessoa{gap:4px}
+  .onbCampo{font-size:14px}
+  .onbCampo input{min-height:42px;padding:8px 12px;font-size:18px}
+  .onbSexo button{padding:4px 12px;min-height:38px}
+  .onbDica{display:none}
+  #onbForm{gap:10px}
+  /* os dois nomes lado a lado poupam a altura toda de uma linha (sem :has, fica em coluna) */
+  .onbGrupo:has(.onbPessoa){flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10px}
+  .onbPessoa{flex:1 1 220px;width:auto}
 }

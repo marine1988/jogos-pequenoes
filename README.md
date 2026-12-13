@@ -5,9 +5,11 @@ dos **3 aos 7 anos**. Corre no browser, funciona **offline** e instala-se como a
 (PWA) no telemóvel ou no tablet.
 
 Minijogos: **Caça às Letras**, **Juntar Letras**, **Contar**, **Encontrar Números**,
-**Mais ou Menos** e **Somar**. Tem voz (síntese de fala do próprio browser), dois
-idiomas (PT/EN), painel dos pais (manter premido o botão) com níveis, letras, voz e
-número de rondas, e vários jogadores no mesmo aparelho.
+**Mais ou Menos** e **Somar**, mais um **Duelo** a dois. Na primeira utilização a app
+faz **três perguntas** (quantas crianças, como se chamam e que idades têm) e ajusta a
+dificuldade — sem contas e sem servidor. Tem voz (síntese de fala do próprio browser),
+dois idiomas (PT/EN), painel dos pais (manter premido o botão) com níveis, letras, voz
+e número de rondas, e vários jogadores no mesmo aparelho.
 
 ## Identidade
 
@@ -56,12 +58,15 @@ npm test
 
 A suite cobre: fumo (nome, lema, cartões, consola limpa), identidade visual
 (`--noite`, mocho, tipos de letra carregados), ausência do nome antigo na
-interface, os 6 jogos, painel dos pais (incluindo a regressão de foco/clique),
-idiomas PT/EN, PWA (manifest, ícones, service worker) e acessibilidade com
-`@axe-core/playwright` em todos os viewports.
+interface, os 6 jogos, **onboarding** (três passos, nomes, idades, Saltar,
+persistência, teclado e nomes escapados), **Duelo 1v1** (5+5 perguntas, turnos,
+empate, voz do vencedor verificada com um espião em `speechSynthesis`),
+painel dos pais (incluindo a regressão de foco/clique), idiomas PT/EN, PWA
+(manifest, ícones, service worker) e acessibilidade com `@axe-core/playwright`
+em todos os viewports.
 
-Capturas novas (página inicial, menu, jogo, painel dos pais e ecrã final nos três
-viewports):
+Capturas novas (questionário, página inicial, menu, jogo, duelo, resultado, painel
+dos pais e ecrã final nos três viewports):
 
 ```bash
 python3 scripts/serve.py 4173 . &
@@ -87,7 +92,7 @@ assets/
 scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
-tests/                  suite Playwright (smoke, jogos, pais, idiomas, PWA, axe)
+tests/                  suite Playwright (smoke, onboarding, duelo, jogos, pais, idiomas, PWA, axe)
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
 ```
@@ -100,6 +105,36 @@ rsvg-convert -w 192 -h 192 favicon.svg -o icon-192.png
 rsvg-convert -w 512 -h 512 favicon.svg -o icon-512.png
 ```
 
+## Primeira utilização: o questionário
+
+A primeira vez que a app abre mostra **"Vamos começar?"**, com três passos:
+
+1. **Quantas crianças vão jogar** — uma ou duas.
+2. **Como se chamam** — até 12 letras, com acentos; os nomes são sempre escritos
+   como texto (nunca interpretados como HTML). Ao lado de cada nome escolhe-se
+   **menino/menina**, que só muda o artigo da voz ("O Xavier ganhou!" / "A Maria
+   ganhou!").
+3. **Que idades têm** — 3 a 4, 5 a 6 ou 7+. A idade dá o ponto de partida da
+   dificuldade de cada jogo (nível 1, 2 ou 3, limitado aos níveis que o jogo tem)
+   e as perguntas do Duelo.
+
+**Saltar** usa os valores por omissão (duas crianças sem nome, 5–6 anos). Tudo fica
+no aparelho: a marca do questionário em `sabichao-onb-v1` e os nomes/idade no
+estado do jogo (`caca-letras-v1`). Nomes, menino/menina e idade voltam a ser
+editáveis na secção **Jogadores** do painel dos pais.
+
+## Duelo 1v1
+
+Um cartão no menu (só aparece quando há dois jogadores): cada criança responde a
+**cinco perguntas de matemática**, à vez, com o nome de quem joga à vista ("Vez do
+Xavier"). Três opções por pergunta, **uma tentativa**, feedback imediato (visual e
+falado). As perguntas saem da faixa de idade — somas e subtrações até 10, até 20 ou
+até 30 —, nunca se repetem entre as duas crianças e têm sempre pelo menos uma soma
+e uma subtração. No fim há placar (X/5), vencedor ou empate, confetes (desligados
+com `prefers-reduced-motion`) e o anúncio falado: *"O Xavier ganhou!"*, *"A Maria
+ganhou!"* ou *"Empate!"*. O resultado fica no progresso local, por jogador
+(`players[i].duelos`, últimos 10), e o painel dos pais mostra o último duelo.
+
 ## Progresso: fica no aparelho
 
 As definições e o progresso de cada jogador são guardados em **localStorage**, ou
@@ -111,8 +146,9 @@ painel dos pais) apaga o progresso; noutro aparelho começa-se do zero.
 
 O jogo é usado por crianças e por pais, muitas vezes em tablets, por isso a
 interface segue as WCAG 2.2 AA no que o axe consegue verificar automaticamente
-(`docs/audit/axe-playwright-*.json`: **0 violações** nos seis relatórios —
-página inicial e painel dos pais, nos três viewports).
+(`docs/audit/axe-playwright-*.json`: **0 violações** nos 24 relatórios — página
+inicial, painel dos pais, os três passos do questionário, duelo, duelo com uma
+resposta errada e ecrã de resultado, nos três viewports).
 
 - **Estrutura**: um `<main>` com os ecrãs, `<h1>` em todas as telas (nas de jogo é
   só para leitores de ecrã, com o nome do jogo), `lang` a acompanhar o idioma.
@@ -125,7 +161,8 @@ página inicial e painel dos pais, nos três viewports).
   `Escape` fecha e o foco volta ao botão que abriu; o resto da página fica `inert`.
 - **Teclado**: todos os controlos são botões e ligações nativos, com foco visível
   em dois tons (anel dourado com halo escuro, legível sobre papel e sobre a noite);
-  os botões de "manter premido" abrem com `Enter` ou `Espaço`.
+  os botões de "manter premido" abrem com `Enter` ou `Espaço`; no questionário o
+  foco entra no controlo já escolhido de cada passo e o `Enter` avança.
 - **Toque**: alvos com pelo menos 44x44 px (incluindo as bolinhas do nível e os
   botões só com ícone, que têm nome acessível).
 - **Ecrã**: `env(safe-area-inset-*)` respeitado, sem scroll horizontal a 320 px de
@@ -152,7 +189,7 @@ URLs absolutas (as redes sociais não resolvem caminhos relativos):
 ## Atualizar a versão publicada
 
 O service worker serve tudo a partir da cache. Depois de alterar ficheiros, subir o
-número em `CACHE` no início do `sw.js` (`sabichao-v1` → `sabichao-v2`); caso
+número em `CACHE` no início do `sw.js` (`sabichao-v2` → `sabichao-v3`); caso
 contrário quem já tem a app instalada continua a ver a versão antiga.
 
 ## Tipos de letra

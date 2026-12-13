@@ -26,7 +26,7 @@ test.describe('Os 6 jogos abrem e voltam ao início', () => {
       await page.locator('#menuVoltar').click()
       await expect(page.locator('#inicio')).toBeVisible()
       await expect(page.locator('#jogo')).toBeHidden()
-      await expect(page.locator('#entrada a.jogador')).toHaveCount(6)
+      await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(6)
     })
   }
 })
