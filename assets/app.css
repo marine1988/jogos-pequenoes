@@ -426,7 +426,7 @@ body.em-onb #cenario .c-lua{display:none}
   .ouvir{padding:8px 12px;font-size:16px;gap:6px}
   .painel{padding:14px;border-radius:16px}
   .premio{font-size:clamp(26px,8vmin,44px)}
-  /* o questionário também tem de caber num telemóvel pequeno */
+  /* o questionário também tem de caber num telemóvel estreito */
   #onbForm{gap:10px}
   #onboarding h1{font-size:clamp(24px,7vmin,34px)}
   .onbGrupo legend{font-size:19px;margin-bottom:6px}

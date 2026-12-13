@@ -197,17 +197,37 @@ formas e formas com uma resposta errada, nos três viewports).
 
 ## Publicar
 
-Serve qualquer alojamento de ficheiros estáticos (GitHub Pages, Netlify, um
+**Em produção:** <https://sabichao-jogos.vercel.app> — projeto Vercel `sabichao`
+(equipa `marine1988s-projects`), deploy automático por GitHub Actions a cada push
+para `main` (`.github/workflows/deploy-vercel.yml`, secrets `VERCEL_TOKEN`,
+`VERCEL_ORG_ID` e `VERCEL_PROJECT_ID`). Repositório:
+<https://github.com/marine1988/sabichao> (o nome antigo `jogos-pequenoes` continua a
+redirecionar para lá, e `jogos-pequenoes.vercel.app` redireciona para o domínio novo).
+
+O domínio `sabichao.vercel.app` **não está disponível**: pertence a outra conta
+Vercel (projeto alheio, «Sabichão — O Vidente Mágico»). Por isso o domínio de
+produção é `sabichao-jogos.vercel.app`.
+
+Deploy manual, a partir da raiz:
+
+```bash
+npx --yes vercel@latest --prod --yes --token "$VERCEL_TOKEN"
+```
+
+Verificação rápida depois de publicar:
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' https://sabichao-jogos.vercel.app/
+curl -s https://sabichao-jogos.vercel.app/ | grep -c 'Sabichão'
+```
+
+Serve qualquer outro alojamento de ficheiros estáticos (GitHub Pages, Netlify, um
 `nginx` na rede de casa). Basta servir a raiz do projeto em **HTTPS** (ou
 `localhost`) para o service worker e a instalação como app funcionarem.
 
-Ao publicar num domínio público, trocar `og:image` e `og:url` no `index.html` por
-URLs absolutas (as redes sociais não resolvem caminhos relativos):
-
-```html
-<meta property="og:url" content="https://exemplo.pt/sabichao/">
-<meta property="og:image" content="https://exemplo.pt/sabichao/assets/icon-512.png">
-```
+As `og:image` e `og:url` no `index.html` já apontam para URLs absolutas do domínio
+de produção (as redes sociais não resolvem caminhos relativos); se o domínio mudar,
+atualizam-se essas duas linhas.
 
 ## Atualizar a versão publicada
 
