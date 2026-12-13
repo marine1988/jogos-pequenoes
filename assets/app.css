@@ -399,10 +399,12 @@ body.em-onb #cenario .c-lua{display:none}
 .rodape{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #aviso{color:#A32A16;min-height:1.2em;font-size:14px}
 
-/* Idioma: um botão com a bandeira do outro idioma, só no ecrã inicial */
-.lingua{align-self:flex-end;display:flex;align-items:center;gap:8px;background:var(--papel);color:var(--tinta);border:0;border-radius:99px;padding:7px 14px 7px 9px;font-family:var(--display);font-weight:600;font-size:16px;box-shadow:0 4px 0 var(--sombra);min-height:44px}
-.lingua:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sombra)}
-.bandeira{width:30px;height:20px;border-radius:5px;display:block;flex:none;box-shadow:0 0 0 1px rgba(16,29,51,.22)}
+/* Idioma: dois botões (PT/EN) com a língua ativa destacada, só no ecrã inicial */
+.lingua{align-self:flex-end;display:flex;gap:4px;background:rgba(251,247,236,.14);border-radius:99px;padding:4px}
+.lingua button{display:flex;align-items:center;gap:7px;border:0;border-radius:99px;background:transparent;color:var(--luz);font-family:var(--display);font-weight:600;font-size:15px;padding:6px 12px 6px 8px;min-height:40px;cursor:pointer}
+.lingua button[aria-pressed="true"]{background:var(--papel);color:var(--tinta);box-shadow:0 3px 0 var(--sombra)}
+.lingua button:focus-visible{outline:3px solid var(--estrela);outline-offset:2px}
+.bandeira{width:26px;height:18px;border-radius:5px;display:block;flex:none;box-shadow:0 0 0 1px rgba(16,29,51,.22)}
 /* peças com 4 ou mais letras (partes de palavras em inglês) */
 .carta.peca.longa .letra{font-size:min(24cqw,64px)}
 

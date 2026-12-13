@@ -255,7 +255,8 @@ const ui={
   /* Memória */
   memBaixo:'carta virada para baixo',memPar:'par encontrado',
   memVolta:'Não é par. As cartas voltam a virar.',
-  outraLingua:'English',outraLinguaAria:'English — mudar para inglês',outraBandeira:'b-en'
+  outraLingua:'English',outraLinguaAria:'English — mudar para inglês',outraBandeira:'b-en',
+  idiomaAria:'Idioma'
 };
 const jogos={
   letras:{nome:'Caça às Letras',idades:'4–7 anos',niveis:['2 imagens, com palavra de ajuda','3 imagens, com palavra de ajuda','4 imagens, sem ajuda','Também da imagem para a letra']},
@@ -493,7 +494,8 @@ const ui={
   /* Memory */
   memBaixo:'card face down',memPar:'pair found',
   memVolta:'Not a pair. The cards turn back over.',
-  outraLingua:'Português',outraLinguaAria:'Português — mudar para português',outraBandeira:'b-pt'
+  outraLingua:'Português',outraLinguaAria:'Português — mudar para português',outraBandeira:'b-pt',
+  idiomaAria:'Language'
 };
 const jogos={
   letras:{nome:'Letter Hunt',idades:'Ages 4–7',niveis:['2 pictures, with a helper word','3 pictures, with a helper word','4 pictures, no help','Also from picture to letter']},
@@ -911,7 +913,8 @@ function aplicaTextos(){const u=P.ui;
   document.documentElement.lang=P.html;
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=u[e.dataset.t]});
   document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',u[e.dataset.ta]));
-  $('linguaUse').setAttribute('href','#'+u.outraBandeira);$('linguaRot').textContent=u.outraLingua;$('lingua').setAttribute('aria-label',u.outraLinguaAria);
+  $('lingua').querySelectorAll('button[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  $('lingua').setAttribute('aria-label',u.idiomaAria);
   $('apagar').textContent=u.apagar;$('apagar').dataset.c='';
   setSync();
 }
@@ -921,7 +924,8 @@ function setLang(l){
   try{localStorage.setItem(LKEY,LANG)}catch(e){}
   quiet();aplicaTextos();findVoice();avisoVoz();renderHome();
 }
-$('lingua').addEventListener('click',()=>setLang(LANG==='en'?'pt':'en'));
+$('lingua').querySelectorAll('button[data-lang]').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.lang!==LANG)setLang(b.dataset.lang)}));
 /* Cada jogo tem o seu endereço (#letras, #contar, #numeros, #somar…) */
 function setHash(k){try{if(location.hash.slice(1)!==k)location.hash=k}catch(e){}}
 /* cada jogo tinge o céu, as colinas e o acento da sua cor */

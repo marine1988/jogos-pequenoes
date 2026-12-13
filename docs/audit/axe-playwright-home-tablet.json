@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-13T11:06:29.369Z",
+  "timestamp": "2026-12-13T19:11:50.390Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -469,6 +469,23 @@
       "nodes": []
     },
     {
+      "id": "label-content-name-mismatch",
+      "impact": null,
+      "tags": [
+        "cat.semantics",
+        "wcag21a",
+        "wcag253",
+        "EN-301-549",
+        "EN-9.2.5.3",
+        "RGAAv4",
+        "RGAA-6.1.5"
+      ],
+      "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+      "nodes": []
+    },
+    {
       "id": "label",
       "impact": null,
       "tags": [
@@ -715,26 +732,6 @@
       "nodes": []
     },
     {
-      "id": "valid-lang",
-      "impact": null,
-      "tags": [
-        "cat.language",
-        "wcag2aa",
-        "wcag312",
-        "TTv5",
-        "TT11.b",
-        "EN-301-549",
-        "EN-9.3.1.2",
-        "ACT",
-        "RGAAv4",
-        "RGAA-8.8.1"
-      ],
-      "description": "Ensure lang attributes have valid values",
-      "help": "lang attribute must have a valid value",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/valid-lang?application=playwright",
-      "nodes": []
-    },
-    {
       "id": "video-caption",
       "impact": null,
       "tags": [
@@ -828,9 +825,89 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"lingua\" id=\"lingua\" type=\"button\" aria-label=\"English — mudar para inglês\"><svg class=\"bandeira\" aria-hidden=\"true\"><use id=\"linguaUse\" href=\"#b-en\"></use></svg><span id=\"linguaRot\">English</span></button>",
+          "html": "<div class=\"lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\">",
           "target": [
             "#lingua"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
+          "target": [
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
           ]
         },
         {
@@ -944,9 +1021,45 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"lingua\" id=\"lingua\" type=\"button\" aria-label=\"English — mudar para inglês\"><svg class=\"bandeira\" aria-hidden=\"true\"><use id=\"linguaUse\" href=\"#b-en\"></use></svg><span id=\"linguaRot\">English</span></button>",
+          "html": "<div class=\"lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\">",
           "target": [
             "#lingua"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
+          "target": [
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
           ]
         },
         {
@@ -1003,6 +1116,24 @@
       "help": "Deprecated ARIA roles must not be used",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-deprecated-role?application=playwright",
       "nodes": [
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "deprecatedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "minor",
+              "message": "ARIA role is not deprecated"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\">",
+          "target": [
+            "#lingua"
+          ]
+        },
         {
           "any": [],
           "all": [],
@@ -1234,9 +1365,41 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use id=\"linguaUse\" href=\"#b-en\"></use></svg>",
+          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg>",
           "target": [
-            ".bandeira"
+            "button[data-lang=\"pt\"] > .bandeira"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
+          "target": [
+            "button[data-lang=\"en\"] > .bandeira"
           ]
         },
         {
@@ -2006,9 +2169,45 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"lingua\" id=\"lingua\" type=\"button\" aria-label=\"English — mudar para inglês\"><svg class=\"bandeira\" aria-hidden=\"true\"><use id=\"linguaUse\" href=\"#b-en\"></use></svg><span id=\"linguaRot\">English</span></button>",
+          "html": "<div class=\"lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\">",
           "target": [
             "#lingua"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
+          "target": [
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
           ]
         },
         {
@@ -2078,6 +2277,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<div class=\"lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\">",
+          "target": [
+            "#lingua"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-required-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "All required ARIA attributes are present"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\"></div>",
           "target": [
             "#vivo"
@@ -2101,6 +2318,38 @@
       "help": "ARIA roles used must conform to valid values",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-roles?application=playwright",
       "nodes": [
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "invalidrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is valid"
+            },
+            {
+              "id": "abstractrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Abstract roles are not used"
+            },
+            {
+              "id": "unsupportedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\">",
+          "target": [
+            "#lingua"
+          ]
+        },
         {
           "any": [],
           "all": [],
@@ -2178,9 +2427,73 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"lingua\" id=\"lingua\" type=\"button\" aria-label=\"English — mudar para inglês\"><svg class=\"bandeira\" aria-hidden=\"true\"><use id=\"linguaUse\" href=\"#b-en\"></use></svg><span id=\"linguaRot\">English</span></button>",
+          "html": "<div class=\"lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\">",
           "target": [
             "#lingua"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
+          "target": [
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
           ]
         },
         {
@@ -2278,9 +2591,45 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"lingua\" id=\"lingua\" type=\"button\" aria-label=\"English — mudar para inglês\"><svg class=\"bandeira\" aria-hidden=\"true\"><use id=\"linguaUse\" href=\"#b-en\"></use></svg><span id=\"linguaRot\">English</span></button>",
+          "html": "<div class=\"lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\">",
           "target": [
             "#lingua"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
+          "target": [
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
           ]
         },
         {
@@ -2655,21 +3004,32 @@
               "relatedNodes": [],
               "impact": "critical",
               "message": "Element has inner text that is visible to screen readers"
-            },
-            {
-              "id": "aria-label",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-label attribute exists and is not empty"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"lingua\" id=\"lingua\" type=\"button\" aria-label=\"English — mudar para inglês\"><svg class=\"bandeira\" aria-hidden=\"true\"><use id=\"linguaUse\" href=\"#b-en\"></use></svg><span id=\"linguaRot\">English</span></button>",
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
           "target": [
-            "#lingua"
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
           ]
         },
         {
@@ -2793,7 +3153,7 @@
                 "fgColor": "#101d33",
                 "bgColor": "#fbf7ec",
                 "contrastRatio": 15.74,
-                "fontSize": "12.0pt (16px)",
+                "fontSize": "11.3pt (15px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
@@ -2805,9 +3165,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span id=\"linguaRot\">English</span>",
+          "html": "<span>Português</span>",
           "target": [
-            "#linguaRot"
+            "button[data-lang=\"pt\"] > span"
           ]
         }
       ]
@@ -2997,42 +3357,6 @@
           "html": "<html lang=\"pt-PT\">",
           "target": [
             "html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "label-content-name-mismatch",
-      "impact": null,
-      "tags": [
-        "cat.semantics",
-        "wcag21a",
-        "wcag253",
-        "EN-301-549",
-        "EN-9.2.5.3",
-        "RGAAv4",
-        "RGAA-6.1.5"
-      ],
-      "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
-      "help": "Elements must have their visible text as part of their accessible name",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
-      "nodes": [
-        {
-          "any": [
-            {
-              "id": "label-content-name-mismatch",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element contains visible text as part of its accessible name"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"lingua\" id=\"lingua\" type=\"button\" aria-label=\"English — mudar para inglês\"><svg class=\"bandeira\" aria-hidden=\"true\"><use id=\"linguaUse\" href=\"#b-en\"></use></svg><span id=\"linguaRot\">English</span></button>",
-          "target": [
-            "#lingua"
           ]
         }
       ]
@@ -3544,9 +3868,27 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"lingua\" id=\"lingua\" type=\"button\" aria-label=\"English — mudar para inglês\"><svg class=\"bandeira\" aria-hidden=\"true\"><use id=\"linguaUse\" href=\"#b-en\"></use></svg><span id=\"linguaRot\">English</span></button>",
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
           "target": [
-            "#lingua"
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
           ]
         },
         {
@@ -3608,6 +3950,63 @@
           ]
         }
       ]
+    },
+    {
+      "id": "valid-lang",
+      "impact": null,
+      "tags": [
+        "cat.language",
+        "wcag2aa",
+        "wcag312",
+        "TTv5",
+        "TT11.b",
+        "EN-301-549",
+        "EN-9.3.1.2",
+        "ACT",
+        "RGAAv4",
+        "RGAA-8.8.1"
+      ],
+      "description": "Ensure lang attributes have valid values",
+      "help": "lang attribute must have a valid value",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/valid-lang?application=playwright",
+      "nodes": [
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "valid-lang",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Value of lang attribute is included in the list of valid languages"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
+          "target": [
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "valid-lang",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Value of lang attribute is included in the list of valid languages"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
+          ]
+        }
+      ]
     }
   ],
   "incomplete": [
@@ -3630,6 +4029,44 @@
       "help": "Elements must meet minimum color contrast ratio thresholds",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
       "nodes": [
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div class=\"lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\">",
+                  "target": [
+                    "#lingua"
+                  ]
+                },
+                {
+                  "html": "<body>",
+                  "target": [
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>English</span>",
+          "target": [
+            "button[data-lang=\"en\"] > span"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
         {
           "any": [
             {
