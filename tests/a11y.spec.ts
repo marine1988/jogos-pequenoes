@@ -130,4 +130,20 @@ test.describe('Acessibilidade (axe)', () => {
       .click()
     await auditar(page, 'palmas-erro', p)
   })
+
+  test('Começa Por…: ronda normal e resposta errada sem violações', async ({ page }, testInfo) => {
+    const p = testInfo.project.name
+    await stubVoz(page)
+    await gotoHome(page)
+    await startGame(page, 'comeca')
+    await auditar(page, 'comeca', p)
+
+    // uma resposta errada: a opção fica desativada, a palavra aparece e a dica é dita
+    const som = await page.locator('#opcoes').getAttribute('data-som')
+    await page
+      .locator(`#opcoes .somCarta:not([data-som="${som}"])`)
+      .first()
+      .click()
+    await auditar(page, 'comeca-erro', p)
+  })
 })
