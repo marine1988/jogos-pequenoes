@@ -17,7 +17,7 @@ const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
 const des=id=>'<svg class="des" aria-hidden="true"><use href="#'+id+'"/></svg>';
 /* objetos de contar (desenhos); o nome de cada um vem do idioma */
 const OBJ=['d-maca','d-bola','d-peixe','d-estrela','d-carro','d-joaninha','d-banana','d-pato','d-flor','d-balao','d-morango'];
-const GIDS=['letras','juntar','contar','numeros','mais','somar','memoria','formas','palmas'];
+const GIDS=['letras','juntar','contar','numeros','mais','somar','memoria','formas','palmas','comeca'];
 /* Formas geométricas do jogo "Formas": SVG desenhado em casa (nunca emoji), com o mesmo traço
    escuro dos outros desenhos e as cores da paleta. */
 const TRACO='stroke="#101D33" stroke-width="3" stroke-linejoin="round"';
@@ -95,6 +95,26 @@ const PAL=[{p:'pé',e:'👣',s:['pé']},{p:'sol',e:'☀️',s:['sol']},{p:'pão'
   {p:'tartaruga',e:'🐢',s:['tar','ta','ru','ga']},{p:'dinossauro',e:'🦕',s:['di','nos','sau','ro']},{p:'autocarro',e:'🚌',s:['au','to','car','ro']}];
 /* quantas palmas se dizem por extenso (1 a 4) */
 const PALN=['','uma','duas','três','quatro'];
+/* Começa Por…: som inicial (grafema, forma de o dizer em voz alta, palavras com imagem).
+   As palavras de cada som começam todas pelo mesmo som; c só entra em ca/co/cu e g em ga/go/gu,
+   para valerem sempre /k/ e /g/. Os plosivos apoiam-se no modelo («como em pato») porque o TTS
+   lê mal uma consoante isolada. */
+const SOM=[
+  {l:'m',fala:'mmm',pal:[['mão','✋'],['macaco','🐵'],['maçã','🍎'],['mesa','🪑'],['mala','🧳']]},
+  {l:'s',fala:'sss',pal:[['sapo','🐸'],['sol','☀️'],['sapato','👟'],['sino','🔔']]},
+  {l:'f',fala:'ffff',pal:[['flor','🌸'],['foca','🦭'],['fada','🧚'],['fogo','🔥']]},
+  {l:'l',fala:'lll',pal:[['lua','🌙'],['luva','🧤'],['lápis','✏️'],['leão','🦁'],['laranja','🍊']]},
+  {l:'v',fala:'vvv',pal:[['vaca','🐮'],['vela','🕯️'],['violino','🎻'],['vaso','🏺']]},
+  {l:'r',fala:'rrr',pal:[['rato','🐭'],['raposa','🦊'],['roda','🛞'],['rádio','📻']]},
+  {l:'b',fala:'b',pal:[['bola','⚽'],['banana','🍌'],['barco','⛵'],['bicicleta','🚲']]},
+  {l:'d',fala:'d',pal:[['dado','🎲'],['dente','🦷'],['dinossauro','🦕'],['dedo','👆']]},
+  {l:'p',fala:'p',pal:[['pato','🦆'],['pão','🍞'],['peixe','🐟'],['porta','🚪']]},
+  {l:'t',fala:'t',pal:[['tigre','🐯'],['tartaruga','🐢'],['trem','🚂'],['tambor','🥁']]},
+  {l:'g',fala:'g',pal:[['gato','🐱'],['galo','🐓'],['guitarra','🎸'],['gorro','🧢']]},
+  {l:'c',fala:'c',pal:[['casa','🏠'],['cavalo','🐴'],['carro','🚗'],['cão','🐶']]},
+  {l:'j',fala:'j',pal:[['janela','🪟'],['jacaré','🐊'],['jipe','🚙'],['jardim','🏡']]},
+  {l:'ch',fala:'chhh',pal:[['chave','🔑'],['chá','🍵'],['chuva','🌧️'],['chapéu','🎩']]}
+];
 /* Juntar Letras: sílaba, como se diz, palavra de exemplo, imagem */
 const SIL=[['PA','pá','pato','🦆'],['BO','bó','bola','⚽'],['GA','gá','gato','🐱'],['LU','lu','lua','🌙'],['VA','vá','vaca','🐮'],
 ['FO','fô','fogo','🔥'],['DA','dá','dado','🎲'],['MO','mó','mota','🏍️'],['PE','pê','pera','🍐'],['CA','cá','casa','🏠'],
@@ -203,6 +223,11 @@ const m={
   palmasCmp:(a,b)=>'Qual tem mais sílabas: '+a+' ou '+b+'?',
   palmasCmpOk:(w,n)=>cap(w.p)+' tem '+PALN[n]+(n===1?' palma':' palmas')+': '+w.s.join('-')+'!',
   palmasCmpNo:(w,n)=>cap(w.p)+' tem '+PALN[n]+(n===1?' palma':' palmas')+'. Procura a que tem mais.',
+  /* Começa Por… */
+  somPrompt1:(nomes,modelo)=>'Ouve bem: '+nomes.join(', ')+'. Qual começa como '+modelo+'?',
+  somPrompt2:(nomes,fala,modelo)=>'Ouve bem: '+nomes.join(', ')+'. Qual começa pelo som desta letra? '+cap(fala)+', como em '+modelo+'.',
+  somOk:(w,l)=>cap(w)+' começa por '+l+'.',
+  somNo:(fala,modelo)=>'Ouve outra vez: '+fala+', como em '+modelo+'.',
   /* Duelo */
   vez:(n,s)=>'Vez '+(s==='f'?'da ':'do ')+n,
   dueloPergunta:(n,s,a,op,b)=>'Vez '+(s==='f'?'da ':'do ')+n+'. '+a+(op==='-'?' menos ':' mais ')+b+'. Quanto é?',
@@ -287,11 +312,12 @@ const jogos={
   memoria:{nome:'Memória',idades:'3–6 anos',niveis:['4 pares','6 pares','8 pares']},
   formas:{nome:'Formas',idades:'3–6 anos',niveis:['Círculo, quadrado e triângulo','Juntam-se o retângulo e a estrela','Formas rodadas, em tamanhos diferentes']},
   palmas:{nome:'Bater Palmas',idades:'3–7 anos',niveis:['Palavras de 1 e 2 sílabas','Palavras de 3 sílabas','Palavras de 4 sílabas','1 a 4 sílabas e «qual tem mais?»']},
+  comeca:{nome:'Começa Por…',idades:'4–7 anos',niveis:['Qual começa como…? 3 imagens, sem letra','A letra aparece e ouve-se o som','4 imagens, mais sons: j, ch, c, g']},
   duelo:{nome:'Duelo',idades:'2 jogadores'}
 };
 return{id:'pt',html:'pt-PT',fala:'pt-PT',vozes:[/^pt[-_]PT/i,/^pt/i],vkey:'sabichao-voz-v1',
   W:W,BANK:Object.keys(W),NAMES:NAMES,ALT:ALT,NUM:NUM,conf:{},letras0:['A','E','I','O','U','M','P','B'],
-  MEM:MEMPT,FORM:FORM,PAL:PAL,PALN:PALN,
+  MEM:MEMPT,FORM:FORM,PAL:PAL,PALN:PALN,SOM:SOM,
   obj1:o=>objs[o][0],qt:qt,juntar:juntar,m:m,ui:ui,jogos:jogos};
 }
 
@@ -349,6 +375,24 @@ const PAL=[{p:'sun',e:'☀️',s:['sun']},{p:'cat',e:'🐱',s:['cat']},{p:'dog',
   {p:'alligator',e:'🐊',s:['al','li','ga','tor']},{p:'avocado',e:'🥑',s:['av','o','ca','do']},{p:'television',e:'📺',s:['tel','e','vi','sion']}];
 /* how many claps, written out (1 to 4) */
 const PALN=['','one','two','three','four'];
+/* Starts With…: initial sound (grapheme, how to say it aloud, words with a picture). */
+const SOM=[
+  {l:'m',fala:'mmm',pal:[['monkey','🐵'],['moon','🌙'],['milk','🥛'],['mouse','🐭'],['mango','🥭']]},
+  {l:'s',fala:'sss',pal:[['sun','☀️'],['sock','🧦'],['soap','🧼'],['sandwich','🥪'],['snake','🐍']]},
+  {l:'f',fala:'fff',pal:[['fish','🐟'],['frog','🐸'],['flower','🌸'],['fire','🔥'],['fox','🦊']]},
+  {l:'l',fala:'lll',pal:[['lion','🦁'],['leaf','🍃'],['lamp','💡'],['lemon','🍋'],['lock','🔒']]},
+  {l:'v',fala:'vvv',pal:[['van','🚐'],['violin','🎻'],['vase','🏺'],['vest','🦺']]},
+  {l:'r',fala:'rrr',pal:[['rabbit','🐰'],['rain','🌧️'],['ring','💍'],['robot','🤖'],['rocket','🚀']]},
+  {l:'b',fala:'buh',pal:[['ball','⚽'],['banana','🍌'],['bus','🚌'],['bear','🐻'],['boat','⛵']]},
+  {l:'d',fala:'duh',pal:[['dog','🐶'],['duck','🦆'],['drum','🥁'],['door','🚪'],['dinosaur','🦕']]},
+  {l:'p',fala:'puh',pal:[['pig','🐷'],['pen','🖊️'],['pizza','🍕'],['pear','🍐'],['pencil','✏️']]},
+  {l:'t',fala:'tuh',pal:[['tiger','🐯'],['turtle','🐢'],['train','🚂'],['tree','🌳'],['tomato','🍅']]},
+  {l:'g',fala:'guh',pal:[['goat','🐐'],['grapes','🍇'],['guitar','🎸'],['gift','🎁']]},
+  {l:'k',fala:'kuh',pal:[['kite','🪁'],['key','🔑'],['king','🤴'],['kiwi','🥝'],['kangaroo','🦘']]},
+  {l:'j',fala:'juh',pal:[['juice','🧃'],['jacket','🧥'],['jaguar','🐆'],['jeep','🚙']]},
+  {l:'ch',fala:'chuh',pal:[['cheese','🧀'],['chair','🪑'],['cherry','🍒'],['chick','🐤']]},
+  {l:'sh',fala:'shh',pal:[['ship','🚢'],['shoe','👟'],['sheep','🐑'],['shark','🦈'],['shell','🐚']]}
+];
 const qt=(n,o)=>NUM[n]+' '+(n===1?ob(o)[0]:ob(o)[1]);
 const ha=(n,o)=>'There '+(n===1?'is ':'are ')+qt(n,o);
 /* Build Words: final de palavra, como se diz, palavra de exemplo, imagem */
@@ -462,6 +506,11 @@ const m={
   palmasCmp:(a,b)=>'Which has more syllables: '+a+' or '+b+'?',
   palmasCmpOk:(w,n)=>cap(w.p)+' has '+PALN[n]+(n===1?' clap':' claps')+': '+w.s.join('-')+'!',
   palmasCmpNo:(w,n)=>cap(w.p)+' has '+PALN[n]+(n===1?' clap':' claps')+'. Look for the one with more.',
+  /* Starts With… */
+  somPrompt1:(nomes,modelo)=>'Listen: '+nomes.join(', ')+'. Which one starts like '+modelo+'?',
+  somPrompt2:(nomes,fala,modelo)=>'Listen: '+nomes.join(', ')+'. Which one starts with the sound of this letter? '+cap(fala)+', as in '+modelo+'.',
+  somOk:(w,l)=>cap(w)+' starts with '+l+'.',
+  somNo:(fala,modelo)=>'Listen again: '+fala+', as in '+modelo+'.',
   /* Duel */
   vez:n=>'Your turn, '+n,
   dueloPergunta:(n,s,a,op,b)=>'Your turn, '+n+'. '+a+(op==='-'?' minus ':' plus ')+b+'. How much is that?',
@@ -546,12 +595,13 @@ const jogos={
   memoria:{nome:'Memory',idades:'Ages 3–6',niveis:['4 pairs','6 pairs','8 pairs']},
   formas:{nome:'Shapes',idades:'Ages 3–6',niveis:['Circle, square and triangle','Rectangle and star join in','Turned shapes, different sizes']},
   palmas:{nome:'Clap the Syllables',idades:'Ages 3–7',niveis:['Words with 1 and 2 syllables','Words with 3 syllables','Words with 4 syllables','1 to 4 syllables, and “which has more?”']},
+  comeca:{nome:'Starts With…',idades:'Ages 4–7',niveis:['Which one starts like…? 3 pictures, no letter','The letter appears and you hear the sound','4 pictures, more sounds: j, ch, sh']},
   duelo:{nome:'Duel',idades:'2 players'}
 };
 /* C e K soam igual no início das palavras: nunca aparecem juntos como resposta certa e distração */
 return{id:'en',html:'en',fala:'en-GB',vozes:[/^en[-_]GB/i,/^en[-_]US/i,/^en/i],vkey:'sabichao-voz-en-v1',
   W:W,BANK:Object.keys(W),NAMES:NAMES,ALT:ALT,NUM:NUM,conf:{C:'K',K:'C'},letras0:['S','A','T','P','I','N','M','D'],
-  MEM:MEMEN,FORM:FORM,PAL:PAL,PALN:PALN,
+  MEM:MEMEN,FORM:FORM,PAL:PAL,PALN:PALN,SOM:SOM,
   obj1:o=>ob(o)[0],qt:qt,juntar:juntar,m:m,ui:ui,jogos:jogos};
 }
 const PACKS={pt:packPT(),en:packEN()};
@@ -666,6 +716,11 @@ function memFim(origem){
 /* Bater Palmas: palmas desenhadas (1 a 4) e o cartão da palavra com a divisão silábica */
 const palmasHTML=n=>'<span class="palmas" style="--n:'+n+'">'+Array.from({length:n},()=>'<span aria-hidden="true">👏</span>').join('')+'</span>';
 const palmasCartao=w=>'<span class="emoji" aria-hidden="true">'+w.e+'</span><span class="palavra-p">'+w.p+'</span><span class="silabas">'+w.s.join(' · ')+'</span>';
+/* Começa Por…: cartão só com a imagem; a palavra (com a primeira letra destacada) só aparece depois
+   de responder. Os níveis 1 e 2 usam os sons regulares; o 3 junta j, ch e sh. */
+const somPool=level=>P.SOM.filter(s=>level>=3||!['j','ch','sh'].includes(s.l));
+const somParte=(p,l)=>'<span class="emoji" aria-hidden="true">'+p[1]+'</span><span class="palavra"><b>'+
+  p[0].slice(0,l.length)+'</b>'+p[0].slice(l.length)+'</span>';
 
 /* Os jogos. Cada round() desenha a ronda e define G.key (o que se treina) e G.prompt (o que a voz pede).
    As frases e as palavras vêm do idioma em uso (P). nv = número de níveis, igual nos dois idiomas.
@@ -828,6 +883,28 @@ palmas:{icon:'j-palmas',cor:['#1E3050','#162640','#0B1628','#FFD479'],nv:4,
       G.onOk=()=>{box.classList.add('ver');box.querySelector('.silabas').classList.add('ver')};
       G.prompt=m.palmasPrompt(w);
     }
+  }},
+comeca:{icon:'j-comeca',cor:['#1D2F4E','#15253E','#0B1628','#FFD479'],nv:3,
+  round(gs,level){
+    const m=P.m,pool=somPool(level),keys=pool.map(s=>s.l);
+    const k=wpick(keys,gs.m,G.last);G.last=k;
+    const alvo=pool[keys.indexOf(k)];G.key=k;
+    /* o modelo («como em ...») nunca é uma das opções: a opção certa é outra palavra com o mesmo som */
+    const modelo=pick(alvo.pal),alvoP=pick(alvo.pal.filter(w=>w!==modelo));
+    const outras=sample(pool.filter(s=>s.l!==k),level===3?3:2);
+    const itens=shuffle([{s:alvo,p:alvoP}].concat(outras.map(s=>({s,p:pick(s.pal)}))));
+    const ops=$('opcoes');
+    ops.dataset.som=alvo.l;ops.dataset.modelo=modelo[0];
+    if(level>=2)lupa('<span class="letra">'+alvo.l+'</span>');
+    itens.forEach(o=>{
+      const ok=o.s===alvo,msg=ok?m.somOk(o.p[0],alvo.l):m.somNo(alvo.fala,modelo[0]);
+      const b=card(somParte(o.p,o.s.l),ok,msg,o.p[0]);
+      b.classList.add('somCarta');b.dataset.som=o.s.l;b.dataset.palavra=o.p[0];
+      ops.append(b)});
+    /* a opção errada fica desativada; a palavra dela aparece com a letra destacada */
+    G.onWrong=()=>{document.querySelectorAll('#opcoes .somCarta.no').forEach(b=>{b.disabled=true})};
+    const nomes=itens.map(o=>o.p[0]);
+    G.prompt=level===1?m.somPrompt1(nomes,modelo[0]):m.somPrompt2(nomes,alvo.fala,modelo[0]);
   }}
 };
 const meta=k=>P.jogos[k];
@@ -1098,6 +1175,7 @@ function nextRound(){
   G.fimTitulo=null;G.fimFala=null;
   $('cena').innerHTML='';$('opcoes').innerHTML='';
   $('opcoes').className='opcoes';delete $('opcoes').dataset.n;
+  delete $('opcoes').dataset.som;delete $('opcoes').dataset.modelo;
   GAMES[G.game].round(gs,gs.fixed||gs.level);
   $('opcoes').dataset.n=$('opcoes').children.length;
   drawNivel();drawStars();say(G.prompt);arm();
@@ -1329,6 +1407,25 @@ async palmas(level,step,cena){
   box.classList.add('ver');box.querySelector('.silabas').classList.add('ver');
   ops.children[w.s.length-1].classList.add('vista','ok');
   await step(m.palmasOk(w,w.s.length));
+},
+async comeca(level,step,cena){
+  const m=P.m,pool=somPool(level);
+  const alvo=pick(pool),modelo=pick(alvo.pal),alvoP=pick(alvo.pal.filter(w=>w!==modelo));
+  const outras=sample(pool.filter(s=>s.l!==alvo.l),level===3?3:2);
+  const itens=shuffle([{s:alvo,p:alvoP}].concat(outras.map(s=>({s,p:pick(s.pal)}))));
+  const ops=el('div','opcoes');ops.dataset.n=String(itens.length);
+  let cAlvo=null;const errados=[];
+  itens.forEach(o=>{
+    const c=el('div','carta somCarta');c.innerHTML=somParte(o.p,o.s.l);ops.append(c);
+    if(o.s===alvo)cAlvo=c;else errados.push(c)});
+  if(level>=2){const lp=el('div');lp.innerHTML=lupaHTML('<span class="letra">'+alvo.l+'</span>');cena.append(lp.firstChild)}
+  cena.append(ops);
+  const nomes=itens.map(o=>o.p[0]);
+  await step(level===1?m.somPrompt1(nomes,modelo[0]):m.somPrompt2(nomes,alvo.fala,modelo[0]));
+  errados[0].classList.add('vista','no');
+  await step(m.somNo(alvo.fala,modelo[0]));
+  cAlvo.classList.add('vista','ok');
+  await step(m.somOk(alvoP[0],alvo.l));
 }
 };
 async function runDemo(){

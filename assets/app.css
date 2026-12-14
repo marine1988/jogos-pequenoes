@@ -285,6 +285,19 @@ button.obj{min-width:44px;min-height:44px}
 /* deitado: as quatro respostas em 2x2 continuam a caber na altura do palco */
 @media (min-aspect-ratio:5/4){.opcoes.palmasOps{width:min(46vw,60vh,470px)}}
 
+/* Começa Por…: as cartas mostram só a imagem; a palavra com a primeira letra destacada
+   aparece ao responder. Certo e errado ganham marcas desenhadas (visto e cruz). */
+.somCarta{position:relative}
+.somCarta .palavra{display:none;visibility:visible}
+.somCarta.vista .palavra{display:block;animation:entra .3s cubic-bezier(.2,1.4,.4,1)}
+.somCarta.no::after,.somCarta.ok::after{content:"";position:absolute;pointer-events:none}
+.somCarta.no::after{right:11%;top:8%;width:13%;height:24%;
+  background:
+    linear-gradient(45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%),
+    linear-gradient(-45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%)}
+.somCarta.ok::after{right:9%;top:7%;width:13%;height:24%;border:solid var(--certo);
+  border-width:0 4px 4px 0;transform:rotate(45deg)}
+
 /* Juntar letras e sílabas */
 .vagas{display:flex;gap:clamp(6px,1.6vmin,12px);justify-content:center}
 .vaga{min-width:1.5em;height:1.5em;padding:0 .14em;border:4px dashed rgba(237,242,255,.38);border-radius:14px;display:grid;place-items:center;

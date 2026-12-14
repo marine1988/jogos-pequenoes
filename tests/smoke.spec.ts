@@ -13,9 +13,9 @@ test.describe('Fumo: página inicial', () => {
     await expect(page.locator('#inicio .sub')).toContainText(APP_TAGLINE)
   })
 
-  test('mostra os 9 cartões de jogo e o cartão do Duelo', async ({ page }) => {
+  test('mostra os 10 cartões de jogo e o cartão do Duelo', async ({ page }) => {
     await gotoHome(page)
-    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(9)
+    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(10)
     for (const g of GAMES) {
       await expect(page.locator(`#entrada a[href="#${g.id}"]`)).toContainText(g.pt)
     }

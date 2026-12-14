@@ -1,11 +1,12 @@
 # Sabichão
 
-**Jogos para miúdos curiosos.** Nove minijogos educativos em português para crianças
+**Jogos para miúdos curiosos.** Dez minijogos educativos em português para crianças
 dos **3 aos 7 anos**. Corre no browser, funciona **offline** e instala-se como app
 (PWA) no telemóvel ou no tablet.
 
 Minijogos: **Caça às Letras**, **Juntar Letras**, **Contar**, **Encontrar Números**,
-**Mais ou Menos**, **Somar**, **Memória**, **Formas** e **Bater Palmas**, mais um **Duelo** a dois. Na
+**Mais ou Menos**, **Somar**, **Memória**, **Formas**, **Bater Palmas** e **Começa Por…**,
+mais um **Duelo** a dois. Na
 primeira utilização a app faz **três perguntas** (quantas crianças, como se chamam e que
 idades têm) e ajusta a dificuldade — sem contas e sem servidor. Tem voz (síntese de fala
 do próprio browser), dois idiomas (PT/EN), painel dos pais (manter premido o botão) com
@@ -58,7 +59,7 @@ npm test
 
 A suite cobre: fumo (nome, lema, cartões, consola limpa), identidade visual
 (`--noite`, mocho, tipos de letra carregados), ausência do nome antigo na
-interface, os 9 jogos, **onboarding** (três passos, nomes, idades, Saltar,
+interface, os 10 jogos, **onboarding** (três passos, nomes, idades, Saltar,
 persistência, teclado e nomes escapados), **Duelo 1v1** (5+5 perguntas, turnos,
 empate, voz do vencedor verificada com um espião em `speechSynthesis`),
 **Memória** e **Formas** (`tests/novos-jogos.spec.ts`: pares iguais e diferentes,
@@ -78,12 +79,12 @@ BASE=http://127.0.0.1:4173 node scripts/shots.mjs docs/audit
 Ficam em `docs/audit/sabichao-*.png`; o script também falha se houver erros de
 consola ou pedidos falhados.
 
-Para confirmar o site publicado (questionário, os nove jogos, a Memória e o Duelo
+Para confirmar o site publicado (questionário, os dez jogos, a Memória e o Duelo
 a 390x844 e 1440x900, sem erros de consola), há um segundo script:
 
 ```bash
 node scripts/live-check.mjs https://sabichao-jogos.vercel.app docs/audit
-# → OK ... 2 viewports, 9 jogos, memória e duelo, 0 erros de consola
+# → OK ... 2 viewports, 10 jogos, memória e duelo, 0 erros de consola
 # capturas: docs/audit/live-sabichao-*.png
 ```
 
@@ -103,7 +104,7 @@ assets/
 scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
-  live-check.mjs        verifica o site publicado (9 jogos, onboarding, duelo, consola)
+  live-check.mjs        verifica o site publicado (10 jogos, onboarding, duelo, consola)
 tests/                  suite Playwright (smoke, onboarding, duelo, jogos, novos-jogos, pais, idiomas, PWA, axe)
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
@@ -188,6 +189,29 @@ cobrindo 1, 2, 3 e 4 sílabas, cada uma com imagem e divisão silábica). Em por
 europeu os dígrafos `rr`/`ss` separam-se ao meio (`car-ro`, `di-nos-sau-ro`); em inglês
 a divisão é a inglesa (`but-ter-fly`, `wa-ter-mel-on`). A lâmpada mostra uma
 demonstração adaptada ao nível: no nível 4 demonstra a comparação.
+
+## Começa Por…
+
+**Começa Por…** (`#comeca`) treina a consciência fonémica e a correspondência som-letra.
+As opções mostram **só a imagem** (o nome ouve-se), e a resposta certa aparece com a
+palavra e a **primeira letra destacada** — nos dígrafos destaca-se o grafema inteiro
+(`ch` em `chave`, `sh` em `ship`).
+
+Os três níveis são: **1)** três imagens, sem letra, e a voz diz os nomes antes de
+perguntar *«Qual começa como gato?»* (modelo auditivo); **2)** a letra aparece em
+minúscula, grande, e ouve-se o **som** (não o nome da letra): *«Qual começa pelo som
+desta letra? Sss, como em sapo.»*; **3)** quatro imagens e mais sons, incluindo `c`
+(`casa`), `g` (`gato`), `j` (`janela`) e `ch` (`chave`) — em inglês também `k`, `j`,
+`ch` e `sh`. O modelo do som nunca é uma das opções dessa ronda: a resposta certa é
+outra palavra com o mesmo som inicial, e os distratores começam todos por sons
+diferentes.
+
+A resposta certa diz *«Sapo começa por s»*; a errada fica desactivada e a voz dá a dica
+*«Ouve outra vez: sss, como em sapo»*. O banco `SOM` vive em `PACKS.pt.SOM` (14 sons)
+e `PACKS.en.SOM` (15 sons), com pelo menos quatro palavras e imagem por som; cada som
+tem uma forma escrita pronunciável para a voz (`mmm`, `sss`, `fff`, …) e os plosivos
+apoiam-se no modelo, porque a síntese de fala lê mal consoantes isoladas. A lâmpada
+mostra uma demonstração adaptada ao nível.
 
 ## Progresso: fica no aparelho
 
