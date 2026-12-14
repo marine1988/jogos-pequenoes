@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { GAMES, gotoHome, startGame } from './helpers'
 
-test.describe('Os 8 jogos abrem e voltam ao início', () => {
+test.describe('Os 9 jogos abrem e voltam ao início', () => {
   for (const g of GAMES) {
     test(`jogo "${g.pt}" mostra a instrução e "Voltar ao início" regressa a casa`, async ({ page }) => {
       await gotoHome(page)
@@ -26,7 +26,7 @@ test.describe('Os 8 jogos abrem e voltam ao início', () => {
       await page.locator('#menuVoltar').click()
       await expect(page.locator('#inicio')).toBeVisible()
       await expect(page.locator('#jogo')).toBeHidden()
-      await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(8)
+      await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(9)
     })
   }
 })

@@ -1,11 +1,11 @@
 # Sabichão
 
-**Jogos para miúdos curiosos.** Oito minijogos educativos em português para crianças
+**Jogos para miúdos curiosos.** Nove minijogos educativos em português para crianças
 dos **3 aos 7 anos**. Corre no browser, funciona **offline** e instala-se como app
 (PWA) no telemóvel ou no tablet.
 
 Minijogos: **Caça às Letras**, **Juntar Letras**, **Contar**, **Encontrar Números**,
-**Mais ou Menos**, **Somar**, **Memória** e **Formas**, mais um **Duelo** a dois. Na
+**Mais ou Menos**, **Somar**, **Memória**, **Formas** e **Bater Palmas**, mais um **Duelo** a dois. Na
 primeira utilização a app faz **três perguntas** (quantas crianças, como se chamam e que
 idades têm) e ajusta a dificuldade — sem contas e sem servidor. Tem voz (síntese de fala
 do próprio browser), dois idiomas (PT/EN), painel dos pais (manter premido o botão) com
@@ -58,7 +58,7 @@ npm test
 
 A suite cobre: fumo (nome, lema, cartões, consola limpa), identidade visual
 (`--noite`, mocho, tipos de letra carregados), ausência do nome antigo na
-interface, os 8 jogos, **onboarding** (três passos, nomes, idades, Saltar,
+interface, os 9 jogos, **onboarding** (três passos, nomes, idades, Saltar,
 persistência, teclado e nomes escapados), **Duelo 1v1** (5+5 perguntas, turnos,
 empate, voz do vencedor verificada com um espião em `speechSynthesis`),
 **Memória** e **Formas** (`tests/novos-jogos.spec.ts`: pares iguais e diferentes,
@@ -78,12 +78,12 @@ BASE=http://127.0.0.1:4173 node scripts/shots.mjs docs/audit
 Ficam em `docs/audit/sabichao-*.png`; o script também falha se houver erros de
 consola ou pedidos falhados.
 
-Para confirmar o site publicado (questionário, os oito jogos, a Memória e o Duelo
+Para confirmar o site publicado (questionário, os nove jogos, a Memória e o Duelo
 a 390x844 e 1440x900, sem erros de consola), há um segundo script:
 
 ```bash
 node scripts/live-check.mjs https://sabichao-jogos.vercel.app docs/audit
-# → OK ... 2 viewports, 8 jogos, memória e duelo, 0 erros de consola
+# → OK ... 2 viewports, 9 jogos, memória e duelo, 0 erros de consola
 # capturas: docs/audit/live-sabichao-*.png
 ```
 
@@ -103,7 +103,7 @@ assets/
 scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
-  live-check.mjs        verifica o site publicado (8 jogos, onboarding, duelo, consola)
+  live-check.mjs        verifica o site publicado (9 jogos, onboarding, duelo, consola)
 tests/                  suite Playwright (smoke, onboarding, duelo, jogos, novos-jogos, pais, idiomas, PWA, axe)
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
@@ -166,6 +166,28 @@ certo ganha um visto e o errado uma cruz, ambos desenhados, além da frase de aj
 
 Nenhum dos dois depende só da cor: o estado das cartas é dito no nome acessível e
 anunciado na região `aria-live`, e as marcas de certo/errado são desenhos.
+
+## Bater Palmas
+
+**Bater Palmas** (`#palmas`) treina a consciência silábica: a imagem e a palavra
+aparecem em minúscula, a voz pergunta *"Quantas palmas tem sapato?"* e a criança escolhe
+entre quatro botões com **1 a 4 palmas desenhadas** (👏), cada um com nome acessível
+(*"1 palma"*, *"2 palmas"*, …). A resposta certa mostra a palavra dividida em sílabas
+(`sa · pa · to`), a voz diz *"Sa-pa-to: três palmas!"* e a ronda fecha; a errada fica
+desativada, a voz dá a dica (*"Ouve outra vez: sa-pa-to"*) e a criança tenta outra vez.
+O cartão certo ganha um visto e o errado uma cruz, ambos desenhados.
+
+Os quatro níveis são: **1–2 sílabas** (`pé`, `sol`, `bola`, `gato`), **3 sílabas**
+(`sapato`, `janela`, `banana`), **4 sílabas** (`borboleta`, `bicicleta`, `elefante`) e
+**1 a 4 sílabas misturadas**. No nível 4, uma em cada duas rondas é uma **comparação**:
+duas imagens lado a lado e a pergunta *"Qual tem mais sílabas: gato ou borboleta?"*; no
+fim mostra-se a divisão das duas palavras.
+
+O banco de palavras vive em `PACKS.pt.PAL` e `PACKS.en.PAL` (23 palavras por língua,
+cobrindo 1, 2, 3 e 4 sílabas, cada uma com imagem e divisão silábica). Em português
+europeu os dígrafos `rr`/`ss` separam-se ao meio (`car-ro`, `di-nos-sau-ro`); em inglês
+a divisão é a inglesa (`but-ter-fly`, `wa-ter-mel-on`). A lâmpada mostra uma
+demonstração adaptada ao nível: no nível 4 demonstra a comparação.
 
 ## Progresso: fica no aparelho
 
@@ -242,8 +264,8 @@ atualizam-se essas duas linhas.
 ## Atualizar a versão publicada
 
 O service worker serve tudo a partir da cache. Depois de alterar ficheiros, subir o
-número em `CACHE` no início do `sw.js` (`sabichao-v4` → `sabichao-v5`); caso
-contrário quem já tem a app instalada continua a ver a versão antiga.
+número em `CACHE` no início do `sw.js` (por exemplo `sabichao-v7` → `sabichao-v8`);
+caso contrário quem já tem a app instalada continua a ver a versão antiga.
 
 ## Tipos de letra
 

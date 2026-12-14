@@ -245,6 +245,46 @@ button.obj{min-width:44px;min-height:44px}
 .formaCarta.ok::after{left:41%;top:26%;width:20%;height:40%;border:solid var(--certo);
   border-width:0 6px 6px 0;transform:rotate(45deg)}
 
+/* Bater Palmas: a palavra com imagem, palmas desenhadas (1–4) e a divisão silábica.
+   O certo e o errado ganham marcas desenhadas (visto e cruz) para não depender só da cor. */
+.palmasPalavra{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(2px,1vmin,6px);
+  background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);
+  border-radius:26px 8px 26px 8px;padding:clamp(10px,2.4vmin,20px) clamp(18px,4vmin,32px);
+  box-shadow:0 8px 0 var(--sombra),inset 0 0 0 2px rgba(255,255,255,.5);animation:entra .4s cubic-bezier(.2,1.4,.4,1)}
+.palmasPalavra .emoji{font-size:clamp(50px,14vmin,104px);line-height:1.1}
+.palavra-p{font-family:var(--letras);font-weight:800;font-size:clamp(24px,6.2vmin,46px);line-height:1.05;color:var(--tinta);text-align:center}
+.silabas{display:none;font-family:var(--letras);font-weight:800;font-size:clamp(18px,4.4vmin,34px);line-height:1.1;color:var(--tecla);letter-spacing:.01em;white-space:nowrap}
+.silabas.ver{display:block;animation:entra .35s cubic-bezier(.2,1.4,.4,1)}
+/* ao mostrar a divisão, a palavra inteira sai: fica a palavra em sílabas */
+.palmasPalavra.ver .palavra-p{display:none}
+.palmas{display:flex;justify-content:center;align-items:center;gap:4px;line-height:1}
+.palmas span{font-size:clamp(20px,7vmin,40px)}
+@supports (width:1cqw){.palmaNum .palmas{gap:1cqw}.palmaNum .palmas span{font-size:min(calc(74cqw / var(--n,1)),58px)}}
+.palmaNum,.palmaOpt{position:relative}
+.palmaNum .palmas{width:100%}
+.palmaOpt{gap:2px;padding:6px 4px}
+.palmaOpt .emoji{font-size:clamp(32px,8.5vmin,68px)}
+.palmaOpt .palavra-p{font-size:clamp(15px,3.2vmin,24px)}
+.palmaOpt .silabas{font-size:clamp(11px,2.2vmin,17px)}
+.carta.no .palmas{opacity:.4}
+.palmaNum.no::after,.palmaOpt.no::after,.palmaNum.ok::after,.palmaOpt.ok::after{content:"";position:absolute;pointer-events:none}
+.palmaNum.no::after,.palmaOpt.no::after{right:11%;top:8%;width:13%;height:24%;
+  background:
+    linear-gradient(45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%),
+    linear-gradient(-45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%)}
+.palmaNum.ok::after,.palmaOpt.ok::after{right:9%;top:7%;width:13%;height:24%;border:solid var(--certo);
+  border-width:0 4px 4px 0;transform:rotate(45deg)}
+/* divisão das duas palavras da ronda de comparação */
+.palmasSplit{display:flex;flex-direction:column;gap:4px;align-items:center;background:rgba(251,247,236,.96);color:var(--tinta);
+  border-radius:18px 6px 18px 6px;padding:8px 16px;box-shadow:0 6px 0 var(--sombra);
+  font-family:var(--letras);font-weight:800;animation:entra .35s cubic-bezier(.2,1.4,.4,1)}
+.palmasSplit p{margin:0;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;justify-content:center;
+  font-size:clamp(15px,3.4vmin,24px);line-height:1.2}
+.palmasSplit b{color:var(--tinta)}
+.palmasSplit span{color:var(--tecla);white-space:nowrap}
+/* deitado: as quatro respostas em 2x2 continuam a caber na altura do palco */
+@media (min-aspect-ratio:5/4){.opcoes.palmasOps{width:min(46vw,60vh,470px)}}
+
 /* Juntar letras e sílabas */
 .vagas{display:flex;gap:clamp(6px,1.6vmin,12px);justify-content:center}
 .vaga{min-width:1.5em;height:1.5em;padding:0 .14em;border:4px dashed rgba(237,242,255,.38);border-radius:14px;display:grid;place-items:center;
