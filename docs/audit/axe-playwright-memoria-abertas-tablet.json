@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-14T22:19:49.186Z",
+  "timestamp": "2026-12-14T22:35:36.094Z",
   "url": "http://localhost:4173/#memoria",
   "toolOptions": {
     "runOnly": {
@@ -1027,46 +1027,6 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"uva\" aria-label=\"uva\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
-          "target": [
-            "button[aria-label=\"uva\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-allowed-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attributes are used correctly for the defined role"
-            },
-            {
-              "id": "aria-allowed-attr-elm",
-              "data": null,
-              "relatedNodes": [],
-              "message": "ARIA attributes are allowed for this element",
-              "impact": "critical"
-            },
-            {
-              "id": "aria-no-deprecated-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "No deprecated ARIA attributes are used"
-            }
-          ],
-          "none": [
-            {
-              "id": "aria-unsupported-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute is supported"
-            }
-          ],
-          "impact": null,
           "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"sol\" aria-label=\"sol\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
           "target": [
             "button[aria-label=\"sol\"]"
@@ -1147,6 +1107,46 @@
             }
           ],
           "impact": null,
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"peixe\" aria-label=\"peixe\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            "button[aria-label=\"peixe\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
             ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(4)"
@@ -1187,89 +1187,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-allowed-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attributes are used correctly for the defined role"
-            },
-            {
-              "id": "aria-allowed-attr-elm",
-              "data": null,
-              "relatedNodes": [],
-              "message": "ARIA attributes are allowed for this element",
-              "impact": "critical"
-            },
-            {
-              "id": "aria-no-deprecated-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "No deprecated ARIA attributes are used"
-            }
-          ],
-          "none": [
-            {
-              "id": "aria-unsupported-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute is supported"
-            }
-          ],
-          "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
-          "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-allowed-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attributes are used correctly for the defined role"
-            },
-            {
-              "id": "aria-allowed-attr-elm",
-              "data": null,
-              "relatedNodes": [],
-              "message": "ARIA attributes are allowed for this element",
-              "impact": "critical"
-            },
-            {
-              "id": "aria-no-deprecated-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "No deprecated ARIA attributes are used"
-            }
-          ],
-          "none": [
-            {
-              "id": "aria-unsupported-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute is supported"
-            }
-          ],
-          "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
-          "target": [
-            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
           ]
         },
         {
@@ -1309,7 +1229,87 @@
           "impact": null,
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"peixe\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            ".carta[data-item=\"peixe\"][aria-label=\"carta virada para baixo\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
+          "target": [
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ]
         },
         {
@@ -1387,7 +1387,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">sol</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">peixe</div>",
           "target": [
             "#vivo"
           ]
@@ -1477,24 +1477,6 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"uva\" aria-label=\"uva\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
-          "target": [
-            "button[aria-label=\"uva\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-conditional-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "ARIA attribute is allowed"
-            }
-          ],
-          "none": [],
-          "impact": null,
           "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"sol\" aria-label=\"sol\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
           "target": [
             "button[aria-label=\"sol\"]"
@@ -1531,6 +1513,24 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"peixe\" aria-label=\"peixe\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            "button[aria-label=\"peixe\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
             ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(4)"
@@ -1549,45 +1549,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-conditional-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "ARIA attribute is allowed"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
-          "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-conditional-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "ARIA attribute is allowed"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
-          "target": [
-            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
           ]
         },
         {
@@ -1605,7 +1569,43 @@
           "impact": null,
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"peixe\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            ".carta[data-item=\"peixe\"][aria-label=\"carta virada para baixo\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
+          "target": [
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ]
         },
         {
@@ -1639,7 +1639,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">sol</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">peixe</div>",
           "target": [
             "#vivo"
           ]
@@ -1675,7 +1675,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">sol</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">peixe</div>",
           "target": [
             "#vivo"
           ]
@@ -2599,70 +2599,6 @@
           "impact": null,
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            "button[aria-label=\"uva\"] > .costa[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"frente\" aria-hidden=\"true\">🍇</span>",
-          "target": [
-            "button[aria-label=\"uva\"] > .frente[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
-          "target": [
             "button[aria-label=\"sol\"] > .costa[aria-hidden=\"true\"]"
           ]
         },
@@ -2791,6 +2727,70 @@
           "impact": null,
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
+            "button[aria-label=\"peixe\"] > .costa[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"frente\" aria-hidden=\"true\">🐟</span>",
+          "target": [
+            "button[aria-label=\"peixe\"] > .frente[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
+          "target": [
             ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(4) > .costa[aria-hidden=\"true\"]"
           ]
         },
@@ -2855,199 +2855,7 @@
           "impact": null,
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(5) > .costa[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"frente\" aria-hidden=\"true\">🐱</span>",
-          "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(5) > .frente[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
-          "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(6) > .costa[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"frente\" aria-hidden=\"true\">🐱</span>",
-          "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(6) > .frente[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
-          "target": [
-            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(7) > .costa[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"frente\" aria-hidden=\"true\">🍎</span>",
-          "target": [
-            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(7) > .frente[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
-          "target": [
-            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"] > .costa[aria-hidden=\"true\"]"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(5) > .costa[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3079,7 +2887,199 @@
           "impact": null,
           "html": "<span class=\"frente\" aria-hidden=\"true\">🍇</span>",
           "target": [
-            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"] > .frente[aria-hidden=\"true\"]"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(5) > .frente[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
+          "target": [
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(6) > .costa[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"frente\" aria-hidden=\"true\">🍇</span>",
+          "target": [
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(6) > .frente[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
+          "target": [
+            ".carta[data-item=\"peixe\"][aria-label=\"carta virada para baixo\"] > .costa[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"frente\" aria-hidden=\"true\">🐟</span>",
+          "target": [
+            ".carta[data-item=\"peixe\"][aria-label=\"carta virada para baixo\"] > .frente[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
+          "target": [
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8) > .costa[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"frente\" aria-hidden=\"true\">🍎</span>",
+          "target": [
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8) > .frente[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3391,24 +3391,6 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"uva\" aria-label=\"uva\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
-          "target": [
-            "button[aria-label=\"uva\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "aria-prohibited-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "ARIA attribute is allowed"
-            }
-          ],
-          "impact": null,
           "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"sol\" aria-label=\"sol\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
           "target": [
             "button[aria-label=\"sol\"]"
@@ -3445,6 +3427,24 @@
             }
           ],
           "impact": null,
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"peixe\" aria-label=\"peixe\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            "button[aria-label=\"peixe\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
             ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(4)"
@@ -3463,45 +3463,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
-          ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "aria-prohibited-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "ARIA attribute is allowed"
-            }
-          ],
-          "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
-          "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
-          ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "aria-prohibited-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "ARIA attribute is allowed"
-            }
-          ],
-          "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
-          "target": [
-            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
           ]
         },
         {
@@ -3519,7 +3483,43 @@
           "impact": null,
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"peixe\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            ".carta[data-item=\"peixe\"][aria-label=\"carta virada para baixo\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
+          "target": [
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ]
         },
         {
@@ -3553,7 +3553,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">sol</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">peixe</div>",
           "target": [
             "#vivo"
           ]
@@ -3589,7 +3589,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">sol</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">peixe</div>",
           "target": [
             "#vivo"
           ]
@@ -3639,7 +3639,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">sol</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">peixe</div>",
           "target": [
             "#vivo"
           ]
@@ -3785,38 +3785,6 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"uva\" aria-label=\"uva\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
-          "target": [
-            "button[aria-label=\"uva\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-valid-attr-value",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute values are valid"
-            },
-            {
-              "id": "aria-errormessage",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
-            },
-            {
-              "id": "aria-level",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-level values are valid"
-            }
-          ],
-          "none": [],
-          "impact": null,
           "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"sol\" aria-label=\"sol\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
           "target": [
             "button[aria-label=\"sol\"]"
@@ -3881,6 +3849,38 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"peixe\" aria-label=\"peixe\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            "button[aria-label=\"peixe\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
             ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(4)"
@@ -3913,73 +3913,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-valid-attr-value",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute values are valid"
-            },
-            {
-              "id": "aria-errormessage",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
-            },
-            {
-              "id": "aria-level",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-level values are valid"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
-          "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-valid-attr-value",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute values are valid"
-            },
-            {
-              "id": "aria-errormessage",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
-            },
-            {
-              "id": "aria-level",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-level values are valid"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
-          "target": [
-            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
           ]
         },
         {
@@ -4011,7 +3947,71 @@
           "impact": null,
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"peixe\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            ".carta[data-item=\"peixe\"][aria-label=\"carta virada para baixo\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
+          "target": [
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ]
         },
         {
@@ -4073,7 +4073,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">sol</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">peixe</div>",
           "target": [
             "#vivo"
           ]
@@ -4163,24 +4163,6 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"uva\" aria-label=\"uva\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
-          "target": [
-            "button[aria-label=\"uva\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "aria-valid-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute name is valid"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
           "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"sol\" aria-label=\"sol\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
           "target": [
             "button[aria-label=\"sol\"]"
@@ -4217,6 +4199,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"peixe\" aria-label=\"peixe\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            "button[aria-label=\"peixe\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
             ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(4)"
@@ -4235,45 +4235,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "aria-valid-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute name is valid"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
-          "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "aria-valid-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute name is valid"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
-          "target": [
-            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
           ]
         },
         {
@@ -4291,7 +4255,43 @@
           "impact": null,
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"peixe\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            ".carta[data-item=\"peixe\"][aria-label=\"carta virada para baixo\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
+          "target": [
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ]
         },
         {
@@ -4325,7 +4325,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">sol</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">peixe</div>",
           "target": [
             "#vivo"
           ]
@@ -4469,24 +4469,6 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"uva\" aria-label=\"uva\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
-          "target": [
-            "button[aria-label=\"uva\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "aria-label",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-label attribute exists and is not empty"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
           "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"sol\" aria-label=\"sol\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
           "target": [
             "button[aria-label=\"sol\"]"
@@ -4523,6 +4505,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"peixe\" aria-label=\"peixe\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            "button[aria-label=\"peixe\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-label attribute exists and is not empty"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
             ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(4)"
@@ -4541,45 +4541,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "aria-label",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-label attribute exists and is not empty"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
-          "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "aria-label",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-label attribute exists and is not empty"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
-          "target": [
-            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
           ]
         },
         {
@@ -4597,7 +4561,43 @@
           "impact": null,
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-label attribute exists and is not empty"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"peixe\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            ".carta[data-item=\"peixe\"][aria-label=\"carta virada para baixo\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-label attribute exists and is not empty"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
+          "target": [
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ]
         },
         {
@@ -5088,24 +5088,6 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"uva\" aria-label=\"uva\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
-          "target": [
-            "button[aria-label=\"uva\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "no-focusable-content",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element does not have focusable descendants"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
           "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"sol\" aria-label=\"sol\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
           "target": [
             "button[aria-label=\"sol\"]"
@@ -5142,6 +5124,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"peixe\" aria-label=\"peixe\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            "button[aria-label=\"peixe\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
             ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(4)"
@@ -5160,45 +5160,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "no-focusable-content",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element does not have focusable descendants"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
-          "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "no-focusable-content",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element does not have focusable descendants"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
-          "target": [
-            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
           ]
         },
         {
@@ -5216,7 +5180,43 @@
           "impact": null,
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"peixe\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            ".carta[data-item=\"peixe\"][aria-label=\"carta virada para baixo\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
+          "target": [
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ]
         },
         {
@@ -5372,7 +5372,7 @@
           "impact": "serious",
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(5) > .costa[aria-hidden=\"true\"]"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(5) > .costa[aria-hidden=\"true\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
         },
@@ -5393,7 +5393,7 @@
           "impact": "serious",
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(6) > .costa[aria-hidden=\"true\"]"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(6) > .costa[aria-hidden=\"true\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
         },
@@ -5414,7 +5414,7 @@
           "impact": "serious",
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(7) > .costa[aria-hidden=\"true\"]"
+            ".carta[data-item=\"peixe\"][aria-label=\"carta virada para baixo\"] > .costa[aria-hidden=\"true\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
         },
@@ -5435,7 +5435,7 @@
           "impact": "serious",
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"] > .costa[aria-hidden=\"true\"]"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8) > .costa[aria-hidden=\"true\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
         },
@@ -5465,7 +5465,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">sol</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">peixe</p>",
           "target": [
             "#legenda"
           ],
@@ -5489,25 +5489,6 @@
       "help": "Elements must have their visible text as part of their accessible name",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
       "nodes": [
-        {
-          "any": [
-            {
-              "id": "label-content-name-mismatch",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Unable to determine if the visible text is part of the accessible name"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"uva\" aria-label=\"uva\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
-          "target": [
-            "button[aria-label=\"uva\"]"
-          ],
-          "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
-        },
         {
           "any": [
             {
@@ -5559,6 +5540,25 @@
           "all": [],
           "none": [],
           "impact": "serious",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"peixe\" aria-label=\"peixe\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            "button[aria-label=\"peixe\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Unable to determine if the visible text is part of the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
             ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(4)"
@@ -5578,47 +5578,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
-          ],
-          "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
-        },
-        {
-          "any": [
-            {
-              "id": "label-content-name-mismatch",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Unable to determine if the visible text is part of the accessible name"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"gato\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐱</span></button>",
-          "target": [
-            ".carta[data-item=\"gato\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
-          ],
-          "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
-        },
-        {
-          "any": [
-            {
-              "id": "label-content-name-mismatch",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Unable to determine if the visible text is part of the accessible name"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
-          "target": [
-            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -5637,7 +5599,45 @@
           "impact": "serious",
           "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"uva\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍇</span></button>",
           "target": [
-            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"uva\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Unable to determine if the visible text is part of the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"peixe\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🐟</span></button>",
+          "target": [
+            ".carta[data-item=\"peixe\"][aria-label=\"carta virada para baixo\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Unable to determine if the visible text is part of the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
+          "target": [
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

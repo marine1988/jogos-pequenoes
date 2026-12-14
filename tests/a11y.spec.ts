@@ -114,4 +114,20 @@ test.describe('Acessibilidade (axe)', () => {
     }, pergunta)
     await auditar(page, 'formas-erro', p)
   })
+
+  test('Bater Palmas: ronda normal e resposta errada sem violações', async ({ page }, testInfo) => {
+    const p = testInfo.project.name
+    await stubVoz(page)
+    await gotoHome(page)
+    await startGame(page, 'palmas')
+    await auditar(page, 'palmas', p)
+
+    // uma resposta errada: a opção fica desativada e a dica aparece
+    const silabas = await page.locator('#cena .palmasPalavra').getAttribute('data-silabas')
+    await page
+      .locator(`#opcoes .palmaNum:not([data-palmas="${silabas}"])`)
+      .first()
+      .click()
+    await auditar(page, 'palmas-erro', p)
+  })
 })

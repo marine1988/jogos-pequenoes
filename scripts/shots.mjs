@@ -175,8 +175,8 @@ for (const [w, h] of SIZES) {
     problemas.push(`${tag} aviso: não chegou ao ecrã final`)
   }
 
-  // 7. jogos novos: tabuleiro da memória e ronda das formas
-  for (const jogo of ['memoria', 'formas']) {
+  // 7. jogos de apoio: tabuleiro da memória, ronda das formas e Bater Palmas
+  for (const jogo of ['memoria', 'formas', 'palmas']) {
     await page.goto(BASE + '/', { waitUntil: 'load' })
     await page.locator(`#entrada a[href="#${jogo}"]`).click()
     await page.waitForSelector('#jogo:not([hidden]), #escolha:not([hidden])')
