@@ -181,6 +181,184 @@ export async function lerConta(page: Page): Promise<Conta> {
   return { texto, a, op: m[2], b, res: m[2] === '+' ? a + b : a - b }
 }
 
+/** Entra num jogo pelo ecrã de modo, escolhe «Com companhia» e começa com os jogadores selecionados. */
+export async function startCompanhia(page: Page, id: GameId): Promise<void> {
+  await page.locator(`#entrada a[href="#${id}"]`).click()
+  await expect(page.locator('#modo')).toBeVisible()
+  await page.locator('#modoCompanhia').click()
+  await expect(page.locator('#companhia')).toBeVisible()
+  await page.locator('#quemComecar').click()
+  await expect(page.locator('#jogo')).toBeVisible()
+}
+
+export type RespostaCompanhia = {
+  jogo: GameId
+  acertou: boolean
+  ronda: number
+  turno: number
+  pontosAntes: number[]
+  pontos: number[]
+  chave: string
+  certoOk: boolean
+  erradoNo: boolean
+  okCount: number
+  noCount: number
+  vagasCheias: number
+  vagasOk: number
+  disabled: boolean
+  locked: boolean
+  vivo: string
+  legenda: string
+}
+
+/**
+ * Responde a uma ronda do modo companhia (uma tentativa) e espera pela ronda seguinte
+ * ou pelo ecrã final. Usa a chave `G.key` do app para encontrar a opção certa e, quando
+ * `acertar` é falso, escolhe outra opção para provocar o erro.
+ */
+export async function responderCompanhia(
+  page: Page,
+  id: GameId,
+  acertar = true,
+): Promise<RespostaCompanhia> {
+  const antes = await page.evaluate(() => {
+    const G = (0, eval)('G') as { round: number; turn: number; pts: number[]; key: string | number }
+    return { round: G.round, turn: G.turn, pts: G.pts.slice(), key: String(G.key) }
+  })
+
+  let idx = -1
+  let outro = -1
+  if (id === 'juntar') {
+    const [a, b] = [antes.key[0], antes.key[1]]
+    if (acertar) {
+      await page.locator(`#opcoes .peca[aria-label="${a}"]`).click()
+      await page.locator(`#opcoes .peca[aria-label="${b}"]`).click()
+    } else {
+      const mau = await page.evaluate((primeira) => {
+        const ps = Array.from(document.querySelectorAll<HTMLButtonElement>('#opcoes .peca'))
+        return ps.findIndex((p) => p.getAttribute('aria-label') !== primeira)
+      }, a)
+      if (mau < 0) throw new Error('juntar: sem peça errada nesta ronda')
+      await page.locator('#opcoes .peca').nth(mau).click()
+    }
+  } else {
+    const info = await page.evaluate((g) => {
+      const G = (0, eval)('G') as { key: string | number }
+      const ops = Array.from(document.querySelectorAll<HTMLButtonElement>('#opcoes button'))
+      const key = String(G.key)
+      let i = -1
+      switch (g) {
+        case 'letras': {
+          // palavras acentuadas (árvore, óculos) começam pela mesma letra sem acento
+          const semAcento = (s: string) =>
+            s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()
+          i = ops.findIndex(
+            (b) => semAcento(b.querySelector('.palavra b')?.textContent ?? '') === semAcento(key),
+          )
+          break
+        }
+        case 'contar':
+        case 'numeros':
+        case 'somar':
+          i = ops.findIndex((b) => (b.querySelector('.letra')?.textContent ?? '') === key)
+          break
+        case 'mais':
+          i = ops.findIndex((b) => b.querySelectorAll('.mini > span').length === Number(key))
+          break
+        case 'formas':
+          i = ops.findIndex((b) => b.dataset.forma === key)
+          break
+        case 'palmas': {
+          const s = document.querySelector('#cena .palmasPalavra')?.getAttribute('data-silabas') ?? ''
+          i = ops.findIndex((b) => b.dataset.palmas === s)
+          break
+        }
+        case 'comeca':
+          i = ops.findIndex((b) => b.dataset.som === key)
+          break
+        case 'rimar':
+          i = ops.findIndex((b) => b.dataset.rima === '1')
+          break
+        case 'ler':
+        case 'pontinhos':
+        case 'falta':
+          i = ops.findIndex((b) => b.dataset.certo === '1')
+          break
+      }
+      return { idx: i, n: ops.length, key }
+    }, id)
+    idx = info.idx
+    if (idx < 0) throw new Error(`${id}: não encontrei a opção certa (chave ${info.key})`)
+    if (info.n < 2) throw new Error(`${id}: sem segunda opção para errar`)
+    outro = idx === 0 ? 1 : 0
+    await page.locator('#opcoes button').nth(acertar ? idx : outro).click()
+  }
+
+  const depois = await page.evaluate(
+    ({ g, acertar, idx, outro }) => {
+      const G = (0, eval)('G') as { pts: number[]; locked: boolean }
+      const ops = Array.from(document.querySelectorAll<HTMLButtonElement>('#opcoes button'))
+      const conta = (c: string) => ops.filter((b) => b.classList.contains(c)).length
+      const certo = idx < 0 ? null : ops[idx]
+      const errado = acertar || outro < 0 ? null : ops[outro]
+      const vagas = Array.from(document.querySelectorAll<HTMLElement>('#cena .vaga'))
+      return {
+        pts: G.pts.slice(),
+        locked: !!G.locked,
+        certoOk:
+          g === 'juntar'
+            ? vagas.filter((v) => v.classList.contains('cheia')).length === 2
+            : !!certo && certo.classList.contains('ok') && certo.classList.contains('vista'),
+        erradoNo:
+          g === 'juntar'
+            ? document.querySelectorAll('#opcoes .peca.err').length === 1
+            : !!errado && errado.classList.contains('no') && errado.classList.contains('vista'),
+        okCount: conta('ok'),
+        noCount: conta('no'),
+        vagasCheias: vagas.filter((v) => v.classList.contains('cheia')).length,
+        vagasOk: vagas.filter((v) => v.classList.contains('ok')).length,
+        disabled:
+          ops.length > 0 && ops.every((b) => b.disabled && b.getAttribute('aria-disabled') === 'true'),
+        vivo: document.getElementById('vivo')?.textContent ?? '',
+        legenda: document.getElementById('legenda')?.textContent ?? '',
+      }
+    },
+    { g: id, acertar, idx, outro },
+  )
+
+  // A ronda fecha ~0,9 s depois da resposta: espera pela ronda seguinte ou pelo ecrã final.
+  await page.waitForFunction(
+    (r0) => {
+      const fim = document.getElementById('dueloFim')
+      if (fim && !fim.hidden) return true
+      const G = (0, eval)('G') as { round: number; locked: boolean } | null
+      return !!G && G.round > r0 && !G.locked
+    },
+    antes.round,
+    { timeout: 20_000 },
+  )
+
+  return {
+    jogo: id,
+    acertou: acertar,
+    ronda: antes.round,
+    turno: antes.turn,
+    pontosAntes: antes.pts,
+    pontos: depois.pts,
+    chave: antes.key,
+    certoOk: depois.certoOk,
+    erradoNo: depois.erradoNo,
+    okCount: depois.okCount,
+    noCount: depois.noCount,
+    vagasCheias: depois.vagasCheias,
+    vagasOk: depois.vagasOk,
+    disabled: depois.disabled,
+    locked: depois.locked,
+    vivo: depois.vivo,
+    legenda: depois.legenda,
+  }
+}
+
 /**
  * Responde à pergunta do Duelo e espera pela pergunta seguinte (ou pelo ecrã final).
  * `acertar: false` escolhe de propósito um cartão errado.

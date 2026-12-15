@@ -9,6 +9,7 @@ import {
   gotoHome,
   longPress,
   openParents,
+  responderCompanhia,
   responderDuelo,
   startGame,
   stubVoz,
@@ -81,6 +82,33 @@ test.describe('Acessibilidade (axe)', () => {
     for (let i = 0; i < 9; i++) await responderDuelo(page, true)
     await expect(page.locator('#dueloFim')).toBeVisible()
     await auditar(page, 'duelo-fim', p)
+  })
+
+  test('modo, escolha de jogadores, ronda de companhia e ecrã final sem violações', async ({ page }, testInfo) => {
+    const p = testInfo.project.name
+    await stubVoz(page)
+    await gotoFirstRun(page)
+    await completarOnb(page, { nomes: ['Xavier', 'Maria'], sexos: ['m', 'f'] })
+
+    // ecrã de modo (jogo → quem vai jogar?)
+    await page.locator('#entrada a[href="#letras"]').click()
+    await expect(page.locator('#modo')).toBeVisible()
+    await auditar(page, 'companhia-modo', p)
+
+    // escolha de quem joga no modo companhia
+    await page.locator('#modoCompanhia').click()
+    await expect(page.locator('#companhia')).toBeVisible()
+    await auditar(page, 'companhia-escolha', p)
+
+    // ronda de companhia (5 rondas cada, por turnos)
+    await page.locator('#quemComecar').click()
+    await expect(page.locator('#jogo')).toBeVisible()
+    await auditar(page, 'companhia', p)
+
+    for (let r = 0; r < 10; r++) await responderCompanhia(page, 'letras', r % 4 === 0 || r % 4 === 3)
+    await expect(page.locator('#dueloFim')).toBeVisible()
+    await expect(page.locator('#dueloFimTitulo')).toHaveText('O Xavier ganhou!')
+    await auditar(page, 'companhia-fim', p)
   })
 
   test('memória e formas sem violações', async ({ page }, testInfo) => {

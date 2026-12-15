@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T22:08:11.955Z",
+  "timestamp": "2026-12-15T23:04:40.805Z",
   "url": "http://localhost:4173/#comeca",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"leão\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"fada\" data-som=\"f\" data-palavra=\"fada\"><span class=\"emoji\" aria-hidden=\"true\">🧚</span><span class=\"palavra\"><b>f</b>ada</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"casa\" data-som=\"c\" data-palavra=\"casa\"><span class=\"emoji\" aria-hidden=\"true\">🏠</span><span class=\"palavra\"><b>c</b>asa</span></button>",
           "target": [
-            "button[aria-label=\"fada\"]"
+            "button[aria-label=\"casa\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"violino\" data-som=\"v\" data-palavra=\"violino\"><span class=\"emoji\" aria-hidden=\"true\">🎻</span><span class=\"palavra\"><b>v</b>iolino</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"pão\" data-som=\"p\" data-palavra=\"pão\"><span class=\"emoji\" aria-hidden=\"true\">🍞</span><span class=\"palavra\"><b>p</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"violino\"]"
+            "button[aria-label=\"pão\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: laranja, fada, violino. Qual começa como vaca?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: leão, casa, pão. Qual começa como lua?</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,9 +1277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"leão\"]"
           ]
         },
         {
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"fada\" data-som=\"f\" data-palavra=\"fada\"><span class=\"emoji\" aria-hidden=\"true\">🧚</span><span class=\"palavra\"><b>f</b>ada</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"casa\" data-som=\"c\" data-palavra=\"casa\"><span class=\"emoji\" aria-hidden=\"true\">🏠</span><span class=\"palavra\"><b>c</b>asa</span></button>",
           "target": [
-            "button[aria-label=\"fada\"]"
+            "button[aria-label=\"casa\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"violino\" data-som=\"v\" data-palavra=\"violino\"><span class=\"emoji\" aria-hidden=\"true\">🎻</span><span class=\"palavra\"><b>v</b>iolino</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"pão\" data-som=\"p\" data-palavra=\"pão\"><span class=\"emoji\" aria-hidden=\"true\">🍞</span><span class=\"palavra\"><b>p</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"violino\"]"
+            "button[aria-label=\"pão\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: laranja, fada, violino. Qual começa como vaca?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: leão, casa, pão. Qual começa como lua?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: laranja, fada, violino. Qual começa como vaca?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: leão, casa, pão. Qual começa como lua?</div>",
           "target": [
             "#vivo"
           ]
@@ -2627,9 +2627,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🍊</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🦁</span>",
           "target": [
-            "button[aria-label=\"laranja\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"leão\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2659,9 +2659,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🧚</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🏠</span>",
           "target": [
-            "button[aria-label=\"fada\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"casa\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2691,9 +2691,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🎻</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🍞</span>",
           "target": [
-            "button[aria-label=\"violino\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"pão\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3005,9 +3005,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"leão\"]"
           ]
         },
         {
@@ -3023,9 +3023,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"fada\" data-som=\"f\" data-palavra=\"fada\"><span class=\"emoji\" aria-hidden=\"true\">🧚</span><span class=\"palavra\"><b>f</b>ada</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"casa\" data-som=\"c\" data-palavra=\"casa\"><span class=\"emoji\" aria-hidden=\"true\">🏠</span><span class=\"palavra\"><b>c</b>asa</span></button>",
           "target": [
-            "button[aria-label=\"fada\"]"
+            "button[aria-label=\"casa\"]"
           ]
         },
         {
@@ -3041,9 +3041,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"violino\" data-som=\"v\" data-palavra=\"violino\"><span class=\"emoji\" aria-hidden=\"true\">🎻</span><span class=\"palavra\"><b>v</b>iolino</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"pão\" data-som=\"p\" data-palavra=\"pão\"><span class=\"emoji\" aria-hidden=\"true\">🍞</span><span class=\"palavra\"><b>p</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"violino\"]"
+            "button[aria-label=\"pão\"]"
           ]
         },
         {
@@ -3077,7 +3077,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: laranja, fada, violino. Qual começa como vaca?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: leão, casa, pão. Qual começa como lua?</div>",
           "target": [
             "#vivo"
           ]
@@ -3113,7 +3113,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: laranja, fada, violino. Qual começa como vaca?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: leão, casa, pão. Qual começa como lua?</div>",
           "target": [
             "#vivo"
           ]
@@ -3163,7 +3163,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: laranja, fada, violino. Qual começa como vaca?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: leão, casa, pão. Qual começa como lua?</div>",
           "target": [
             "#vivo"
           ]
@@ -3309,9 +3309,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"leão\"]"
           ]
         },
         {
@@ -3341,9 +3341,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"fada\" data-som=\"f\" data-palavra=\"fada\"><span class=\"emoji\" aria-hidden=\"true\">🧚</span><span class=\"palavra\"><b>f</b>ada</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"casa\" data-som=\"c\" data-palavra=\"casa\"><span class=\"emoji\" aria-hidden=\"true\">🏠</span><span class=\"palavra\"><b>c</b>asa</span></button>",
           "target": [
-            "button[aria-label=\"fada\"]"
+            "button[aria-label=\"casa\"]"
           ]
         },
         {
@@ -3373,9 +3373,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"violino\" data-som=\"v\" data-palavra=\"violino\"><span class=\"emoji\" aria-hidden=\"true\">🎻</span><span class=\"palavra\"><b>v</b>iolino</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"pão\" data-som=\"p\" data-palavra=\"pão\"><span class=\"emoji\" aria-hidden=\"true\">🍞</span><span class=\"palavra\"><b>p</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"violino\"]"
+            "button[aria-label=\"pão\"]"
           ]
         },
         {
@@ -3437,7 +3437,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: laranja, fada, violino. Qual começa como vaca?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: leão, casa, pão. Qual começa como lua?</div>",
           "target": [
             "#vivo"
           ]
@@ -3527,9 +3527,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"leão\"]"
           ]
         },
         {
@@ -3545,9 +3545,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"fada\" data-som=\"f\" data-palavra=\"fada\"><span class=\"emoji\" aria-hidden=\"true\">🧚</span><span class=\"palavra\"><b>f</b>ada</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"casa\" data-som=\"c\" data-palavra=\"casa\"><span class=\"emoji\" aria-hidden=\"true\">🏠</span><span class=\"palavra\"><b>c</b>asa</span></button>",
           "target": [
-            "button[aria-label=\"fada\"]"
+            "button[aria-label=\"casa\"]"
           ]
         },
         {
@@ -3563,9 +3563,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"violino\" data-som=\"v\" data-palavra=\"violino\"><span class=\"emoji\" aria-hidden=\"true\">🎻</span><span class=\"palavra\"><b>v</b>iolino</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"pão\" data-som=\"p\" data-palavra=\"pão\"><span class=\"emoji\" aria-hidden=\"true\">🍞</span><span class=\"palavra\"><b>p</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"violino\"]"
+            "button[aria-label=\"pão\"]"
           ]
         },
         {
@@ -3599,7 +3599,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: laranja, fada, violino. Qual começa como vaca?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: leão, casa, pão. Qual começa como lua?</div>",
           "target": [
             "#vivo"
           ]
@@ -3743,9 +3743,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"leão\"]"
           ]
         },
         {
@@ -3761,9 +3761,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"fada\" data-som=\"f\" data-palavra=\"fada\"><span class=\"emoji\" aria-hidden=\"true\">🧚</span><span class=\"palavra\"><b>f</b>ada</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"casa\" data-som=\"c\" data-palavra=\"casa\"><span class=\"emoji\" aria-hidden=\"true\">🏠</span><span class=\"palavra\"><b>c</b>asa</span></button>",
           "target": [
-            "button[aria-label=\"fada\"]"
+            "button[aria-label=\"casa\"]"
           ]
         },
         {
@@ -3779,9 +3779,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"violino\" data-som=\"v\" data-palavra=\"violino\"><span class=\"emoji\" aria-hidden=\"true\">🎻</span><span class=\"palavra\"><b>v</b>iolino</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"pão\" data-som=\"p\" data-palavra=\"pão\"><span class=\"emoji\" aria-hidden=\"true\">🍞</span><span class=\"palavra\"><b>p</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"violino\"]"
+            "button[aria-label=\"pão\"]"
           ]
         },
         {
@@ -4219,9 +4219,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"leão\"]"
           ]
         },
         {
@@ -4237,9 +4237,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"fada\" data-som=\"f\" data-palavra=\"fada\"><span class=\"emoji\" aria-hidden=\"true\">🧚</span><span class=\"palavra\"><b>f</b>ada</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"casa\" data-som=\"c\" data-palavra=\"casa\"><span class=\"emoji\" aria-hidden=\"true\">🏠</span><span class=\"palavra\"><b>c</b>asa</span></button>",
           "target": [
-            "button[aria-label=\"fada\"]"
+            "button[aria-label=\"casa\"]"
           ]
         },
         {
@@ -4255,9 +4255,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"violino\" data-som=\"v\" data-palavra=\"violino\"><span class=\"emoji\" aria-hidden=\"true\">🎻</span><span class=\"palavra\"><b>v</b>iolino</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"pão\" data-som=\"p\" data-palavra=\"pão\"><span class=\"emoji\" aria-hidden=\"true\">🍞</span><span class=\"palavra\"><b>p</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"violino\"]"
+            "button[aria-label=\"pão\"]"
           ]
         },
         {
@@ -4527,7 +4527,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: laranja, fada, violino. Qual começa como vaca?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: leão, casa, pão. Qual começa como lua?</p>",
           "target": [
             "#legenda"
           ],
@@ -4564,9 +4564,28 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"leão\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Unable to determine if the visible text is part of the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"casa\" data-som=\"c\" data-palavra=\"casa\"><span class=\"emoji\" aria-hidden=\"true\">🏠</span><span class=\"palavra\"><b>c</b>asa</span></button>",
+          "target": [
+            "button[aria-label=\"casa\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

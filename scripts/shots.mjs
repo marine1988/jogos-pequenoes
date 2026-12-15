@@ -42,6 +42,31 @@ async function responder(page, acertar) {
   )
 }
 
+/** Responde a uma ronda de companhia no Caça às Letras e espera pela ronda seguinte ou pelo fim. */
+async function responderLetras(page, acertar) {
+  const antes = await page.evaluate(() => (0, eval)('G.round'))
+  const info = await page.evaluate(() => {
+    const G = (0, eval)('G')
+    const ops = [...document.querySelectorAll('#opcoes button')]
+    const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()
+    const key = semAcento(String(G.key))
+    const idx = ops.findIndex((b) => semAcento(b.querySelector('.palavra b')?.textContent ?? '') === key)
+    return { idx, n: ops.length }
+  })
+  if (info.idx < 0 || info.n < 2) throw new Error(`ronda de companhia sem opções: ${JSON.stringify(info)}`)
+  await page.locator('#opcoes button').nth(acertar ? info.idx : info.idx === 0 ? 1 : 0).click()
+  await page.waitForFunction(
+    (r0) => {
+      const fim = document.getElementById('dueloFim')
+      if (fim && !fim.hidden) return true
+      const G = (0, eval)('G')
+      return !!G && G.round > r0 && !G.locked
+    },
+    antes,
+    { timeout: 20_000 },
+  )
+}
+
 for (const [w, h] of SIZES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, locale: 'pt-PT' })
   const page = await ctx.newPage()
@@ -140,6 +165,25 @@ for (const [w, h] of SIZES) {
   await page.locator('#dueloFim').waitFor({ state: 'visible' })
   await page.waitForTimeout(700)
   await page.screenshot({ path: `${OUT}/sabichao-duelo-fim-${tag}.png` })
+
+  // 5b. Fluxo jogo → modo → companhia (2 jogadores): modo, escolha, ronda e ecrã final
+  await page.goto(BASE + '/', { waitUntil: 'load' })
+  await page.locator('#entrada a[href="#letras"]').click()
+  await page.locator('#modo').waitFor({ state: 'visible' })
+  await page.waitForTimeout(300)
+  await page.screenshot({ path: `${OUT}/sabichao-companhia-modo-${tag}.png` })
+  await page.locator('#modoCompanhia').click()
+  await page.locator('#companhia').waitFor({ state: 'visible' })
+  await page.waitForTimeout(300)
+  await page.screenshot({ path: `${OUT}/sabichao-companhia-escolha-${tag}.png` })
+  await page.locator('#quemComecar').click()
+  await page.locator('#jogo').waitFor({ state: 'visible' })
+  await page.waitForTimeout(900)
+  await page.screenshot({ path: `${OUT}/sabichao-companhia-${tag}.png` })
+  for (let i = 0; i < 10; i++) await responderLetras(page, i % 4 === 0 || i % 4 === 3)
+  await page.locator('#dueloFim').waitFor({ state: 'visible' })
+  await page.waitForTimeout(700)
+  await page.screenshot({ path: `${OUT}/sabichao-companhia-fim-${tag}.png` })
 
   // 6. ecrã final de um jogo: acerta nas rondas de "Contar"
   await page.goto(BASE + '/', { waitUntil: 'load' })

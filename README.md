@@ -90,12 +90,16 @@ volta a virar aos 800 ms, teclado, níveis 1–3, formas rodadas, PT/EN e a
 demonstração da lâmpada), os seis jogos de apoio à aprendizagem
 (`tests/palmas.spec.ts`, `tests/comeca.spec.ts`, `tests/rimar.spec.ts`,
 `tests/ler.spec.ts`, `tests/pontinhos.spec.ts`, `tests/falta.spec.ts`: regras,
-níveis, resposta errada e certa, demonstração, PT/EN e teclado), painel dos pais
+níveis, resposta errada e certa, demonstração, PT/EN e teclado), **fluxo jogo → modo
+e modo companhia** (`tests/companhia.spec.ts`: ecrã inicial sem etiquetas de idade nem
+cartão de Duelo, «Sozinho» como antes, companhia 2–4 jogadores por turnos,
+5 rondas cada, os 13 jogos, Memória com tabuleiro partilhado, progresso guardado
+intacto, PT/EN), painel dos pais
 (incluindo a regressão de foco/clique), idiomas PT/EN, PWA (manifest, ícones,
 service worker) e acessibilidade com `@axe-core/playwright` em todos os
 viewports.
 
-A suite tem **104 testes por viewport** — **312 no total** com mobile, tablet e
+A suite tem **126 testes por viewport** — **378 no total** com mobile, tablet e
 desktop —, todos verdes na última execução completa.
 
 Capturas novas (questionário, página inicial, menu, jogo, memória, formas, duelo,
@@ -136,7 +140,7 @@ scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
   live-check.mjs        verifica o site publicado (14 jogos, onboarding, Contas, consola)
-tests/                  suite Playwright (smoke, onboarding, duelo, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, idiomas, PWA, axe)
+tests/                  suite Playwright (smoke, onboarding, duelo, companhia, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, idiomas, PWA, axe)
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
 android-app/            app Android em Flutter (WebView + assets embutidos) — docs/android-app.md
@@ -381,9 +385,10 @@ painel dos pais) apaga o progresso; noutro aparelho começa-se do zero.
 
 O jogo é usado por crianças e por pais, muitas vezes em tablets, por isso a
 interface segue as WCAG 2.2 AA no que o axe consegue verificar automaticamente
-(`docs/audit/axe-playwright-*.json`: **0 violações** nos 72 relatórios — página
+(`docs/audit/axe-playwright-*.json`: **0 violações** nos 84 relatórios — página
 inicial, painel dos pais, os três passos do questionário, duelo, duelo com uma
-resposta errada, ecrã de resultado, memória, memória com duas cartas abertas,
+resposta errada, ecrã de resultado, ecrã de modo, escolha de jogadores, ronda de
+companhia, resultado de companhia, memória, memória com duas cartas abertas,
 formas, Bater Palmas, Começa Por…, Rimar, Lê e Escolhe, Pontinhos e Qual Falta?
 (estes seis últimos com a ronda normal e uma resposta errada), nos três
 viewports).
