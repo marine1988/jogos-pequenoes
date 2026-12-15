@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T02:11:19.419Z",
+  "timestamp": "2026-12-15T03:05:24.131Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -1730,6 +1730,38 @@
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-pontinhos\"></use></svg>",
           "target": [
             "a[data-jogo=\"pontinhos\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-falta\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"falta\"] > .av > .des"
           ]
         },
         {

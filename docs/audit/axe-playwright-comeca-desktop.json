@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T02:11:41.284Z",
+  "timestamp": "2026-12-15T03:05:47.318Z",
   "url": "http://localhost:4173/#comeca",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"macaco\" data-som=\"m\" data-palavra=\"macaco\"><span class=\"emoji\" aria-hidden=\"true\">🐵</span><span class=\"palavra\"><b>m</b>acaco</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"macaco\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cavalo\" data-som=\"c\" data-palavra=\"cavalo\"><span class=\"emoji\" aria-hidden=\"true\">🐴</span><span class=\"palavra\"><b>c</b>avalo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dinossauro\" data-som=\"d\" data-palavra=\"dinossauro\"><span class=\"emoji\" aria-hidden=\"true\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"cavalo\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"vaso\" data-som=\"v\" data-palavra=\"vaso\"><span class=\"emoji\" aria-hidden=\"true\">🏺</span><span class=\"palavra\"><b>v</b>aso</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gato\" data-som=\"g\" data-palavra=\"gato\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"vaso\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: rato, cavalo, vaso. Qual começa como cão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: macaco, dinossauro, gato. Qual começa como dedo?</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,9 +1277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"macaco\" data-som=\"m\" data-palavra=\"macaco\"><span class=\"emoji\" aria-hidden=\"true\">🐵</span><span class=\"palavra\"><b>m</b>acaco</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"macaco\"]"
           ]
         },
         {
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cavalo\" data-som=\"c\" data-palavra=\"cavalo\"><span class=\"emoji\" aria-hidden=\"true\">🐴</span><span class=\"palavra\"><b>c</b>avalo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dinossauro\" data-som=\"d\" data-palavra=\"dinossauro\"><span class=\"emoji\" aria-hidden=\"true\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"cavalo\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"vaso\" data-som=\"v\" data-palavra=\"vaso\"><span class=\"emoji\" aria-hidden=\"true\">🏺</span><span class=\"palavra\"><b>v</b>aso</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gato\" data-som=\"g\" data-palavra=\"gato\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"vaso\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: rato, cavalo, vaso. Qual começa como cão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: macaco, dinossauro, gato. Qual começa como dedo?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: rato, cavalo, vaso. Qual começa como cão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: macaco, dinossauro, gato. Qual começa como dedo?</div>",
           "target": [
             "#vivo"
           ]
@@ -2115,6 +2115,38 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-falta\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"falta\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg>",
           "target": [
             ".duelo > .av > .des"
@@ -2435,9 +2467,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐭</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐵</span>",
           "target": [
-            "button[aria-label=\"rato\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"macaco\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2467,9 +2499,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐴</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🦕</span>",
           "target": [
-            "button[aria-label=\"cavalo\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"dinossauro\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2499,9 +2531,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🏺</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐱</span>",
           "target": [
-            "button[aria-label=\"vaso\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"gato\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2813,9 +2845,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"macaco\" data-som=\"m\" data-palavra=\"macaco\"><span class=\"emoji\" aria-hidden=\"true\">🐵</span><span class=\"palavra\"><b>m</b>acaco</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"macaco\"]"
           ]
         },
         {
@@ -2831,9 +2863,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cavalo\" data-som=\"c\" data-palavra=\"cavalo\"><span class=\"emoji\" aria-hidden=\"true\">🐴</span><span class=\"palavra\"><b>c</b>avalo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dinossauro\" data-som=\"d\" data-palavra=\"dinossauro\"><span class=\"emoji\" aria-hidden=\"true\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"cavalo\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -2849,9 +2881,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"vaso\" data-som=\"v\" data-palavra=\"vaso\"><span class=\"emoji\" aria-hidden=\"true\">🏺</span><span class=\"palavra\"><b>v</b>aso</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gato\" data-som=\"g\" data-palavra=\"gato\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"vaso\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -2885,7 +2917,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: rato, cavalo, vaso. Qual começa como cão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: macaco, dinossauro, gato. Qual começa como dedo?</div>",
           "target": [
             "#vivo"
           ]
@@ -2921,7 +2953,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: rato, cavalo, vaso. Qual começa como cão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: macaco, dinossauro, gato. Qual começa como dedo?</div>",
           "target": [
             "#vivo"
           ]
@@ -2971,7 +3003,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: rato, cavalo, vaso. Qual começa como cão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: macaco, dinossauro, gato. Qual começa como dedo?</div>",
           "target": [
             "#vivo"
           ]
@@ -3117,9 +3149,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"macaco\" data-som=\"m\" data-palavra=\"macaco\"><span class=\"emoji\" aria-hidden=\"true\">🐵</span><span class=\"palavra\"><b>m</b>acaco</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"macaco\"]"
           ]
         },
         {
@@ -3149,9 +3181,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cavalo\" data-som=\"c\" data-palavra=\"cavalo\"><span class=\"emoji\" aria-hidden=\"true\">🐴</span><span class=\"palavra\"><b>c</b>avalo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dinossauro\" data-som=\"d\" data-palavra=\"dinossauro\"><span class=\"emoji\" aria-hidden=\"true\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"cavalo\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -3181,9 +3213,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"vaso\" data-som=\"v\" data-palavra=\"vaso\"><span class=\"emoji\" aria-hidden=\"true\">🏺</span><span class=\"palavra\"><b>v</b>aso</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gato\" data-som=\"g\" data-palavra=\"gato\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"vaso\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -3245,7 +3277,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: rato, cavalo, vaso. Qual começa como cão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: macaco, dinossauro, gato. Qual começa como dedo?</div>",
           "target": [
             "#vivo"
           ]
@@ -3335,9 +3367,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"macaco\" data-som=\"m\" data-palavra=\"macaco\"><span class=\"emoji\" aria-hidden=\"true\">🐵</span><span class=\"palavra\"><b>m</b>acaco</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"macaco\"]"
           ]
         },
         {
@@ -3353,9 +3385,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cavalo\" data-som=\"c\" data-palavra=\"cavalo\"><span class=\"emoji\" aria-hidden=\"true\">🐴</span><span class=\"palavra\"><b>c</b>avalo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dinossauro\" data-som=\"d\" data-palavra=\"dinossauro\"><span class=\"emoji\" aria-hidden=\"true\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"cavalo\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -3371,9 +3403,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"vaso\" data-som=\"v\" data-palavra=\"vaso\"><span class=\"emoji\" aria-hidden=\"true\">🏺</span><span class=\"palavra\"><b>v</b>aso</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gato\" data-som=\"g\" data-palavra=\"gato\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"vaso\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -3407,7 +3439,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: rato, cavalo, vaso. Qual começa como cão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: macaco, dinossauro, gato. Qual começa como dedo?</div>",
           "target": [
             "#vivo"
           ]
@@ -3551,9 +3583,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"macaco\" data-som=\"m\" data-palavra=\"macaco\"><span class=\"emoji\" aria-hidden=\"true\">🐵</span><span class=\"palavra\"><b>m</b>acaco</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"macaco\"]"
           ]
         },
         {
@@ -3569,9 +3601,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cavalo\" data-som=\"c\" data-palavra=\"cavalo\"><span class=\"emoji\" aria-hidden=\"true\">🐴</span><span class=\"palavra\"><b>c</b>avalo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dinossauro\" data-som=\"d\" data-palavra=\"dinossauro\"><span class=\"emoji\" aria-hidden=\"true\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"cavalo\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -3587,9 +3619,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"vaso\" data-som=\"v\" data-palavra=\"vaso\"><span class=\"emoji\" aria-hidden=\"true\">🏺</span><span class=\"palavra\"><b>v</b>aso</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gato\" data-som=\"g\" data-palavra=\"gato\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"vaso\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -4080,9 +4112,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"macaco\" data-som=\"m\" data-palavra=\"macaco\"><span class=\"emoji\" aria-hidden=\"true\">🐵</span><span class=\"palavra\"><b>m</b>acaco</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"macaco\"]"
           ]
         },
         {
@@ -4098,9 +4130,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cavalo\" data-som=\"c\" data-palavra=\"cavalo\"><span class=\"emoji\" aria-hidden=\"true\">🐴</span><span class=\"palavra\"><b>c</b>avalo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dinossauro\" data-som=\"d\" data-palavra=\"dinossauro\"><span class=\"emoji\" aria-hidden=\"true\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"cavalo\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -4116,9 +4148,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"vaso\" data-som=\"v\" data-palavra=\"vaso\"><span class=\"emoji\" aria-hidden=\"true\">🏺</span><span class=\"palavra\"><b>v</b>aso</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gato\" data-som=\"g\" data-palavra=\"gato\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"vaso\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -4388,7 +4420,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: rato, cavalo, vaso. Qual começa como cão?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: macaco, dinossauro, gato. Qual começa como dedo?</p>",
           "target": [
             "#legenda"
           ],
@@ -4425,9 +4457,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"macaco\" data-som=\"m\" data-palavra=\"macaco\"><span class=\"emoji\" aria-hidden=\"true\">🐵</span><span class=\"palavra\"><b>m</b>acaco</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"macaco\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -4444,9 +4476,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cavalo\" data-som=\"c\" data-palavra=\"cavalo\"><span class=\"emoji\" aria-hidden=\"true\">🐴</span><span class=\"palavra\"><b>c</b>avalo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dinossauro\" data-som=\"d\" data-palavra=\"dinossauro\"><span class=\"emoji\" aria-hidden=\"true\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"cavalo\"]"
+            "button[aria-label=\"dinossauro\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

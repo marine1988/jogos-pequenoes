@@ -319,11 +319,12 @@ painel dos pais) apaga o progresso; noutro aparelho começa-se do zero.
 
 O jogo é usado por crianças e por pais, muitas vezes em tablets, por isso a
 interface segue as WCAG 2.2 AA no que o axe consegue verificar automaticamente
-(`docs/audit/axe-playwright-*.json`: **0 violações** nos 66 relatórios — página
+(`docs/audit/axe-playwright-*.json`: **0 violações** nos 72 relatórios — página
 inicial, painel dos pais, os três passos do questionário, duelo, duelo com uma
 resposta errada, ecrã de resultado, memória, memória com duas cartas abertas,
-formas, Bater Palmas, Começa Por…, Rimar, Lê e Escolhe e Pontinhos (estes cinco
-últimos com a ronda normal e uma resposta errada), nos três viewports).
+formas, Bater Palmas, Começa Por…, Rimar, Lê e Escolhe, Pontinhos e Qual Falta?
+(estes seis últimos com a ronda normal e uma resposta errada), nos três
+viewports).
 
 - **Estrutura**: um `<main>` com os ecrãs, `<h1>` em todas as telas (nas de jogo é
   só para leitores de ecrã, com o nome do jogo), `lang` a acompanhar o idioma.

@@ -200,4 +200,17 @@ test.describe('Acessibilidade (axe)', () => {
     await expect(page.locator('#cena .pontosDica')).toHaveCount(1)
     await auditar(page, 'pontinhos-erro', p)
   })
+
+  test('Qual Falta?: ronda normal e resposta errada sem violações', async ({ page }, testInfo) => {
+    const p = testInfo.project.name
+    await stubVoz(page)
+    await gotoHome(page)
+    await startGame(page, 'falta')
+    await auditar(page, 'falta', p)
+
+    // uma resposta errada: a opção fica desativada e a dica entre os vizinhos aparece
+    await page.locator('#opcoes .faltaOpt[data-certo="0"]').first().click()
+    await expect(page.locator('#cena .faltaDica')).toHaveCount(1)
+    await auditar(page, 'falta-erro', p)
+  })
 })

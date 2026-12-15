@@ -175,8 +175,8 @@ for (const [w, h] of SIZES) {
     problemas.push(`${tag} aviso: não chegou ao ecrã final`)
   }
 
-  // 7. jogos de apoio: tabuleiro da memória, ronda das formas, Bater Palmas, Começa Por…, Rimar, Lê e Escolhe e Pontinhos
-  for (const jogo of ['memoria', 'formas', 'palmas', 'comeca', 'rimar', 'ler', 'pontinhos']) {
+  // 7. jogos de apoio: tabuleiro da memória, ronda das formas, Bater Palmas, Começa Por…, Rimar, Lê e Escolhe, Pontinhos e Qual Falta?
+  for (const jogo of ['memoria', 'formas', 'palmas', 'comeca', 'rimar', 'ler', 'pontinhos', 'falta']) {
     await page.goto(BASE + '/', { waitUntil: 'load' })
     await page.locator(`#entrada a[href="#${jogo}"]`).click()
     await page.waitForSelector('#jogo:not([hidden]), #escolha:not([hidden])')
