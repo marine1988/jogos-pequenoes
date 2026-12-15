@@ -146,4 +146,16 @@ test.describe('Acessibilidade (axe)', () => {
       .click()
     await auditar(page, 'comeca-erro', p)
   })
+
+  test('Rimar: ronda normal e resposta errada sem violações', async ({ page }, testInfo) => {
+    const p = testInfo.project.name
+    await stubVoz(page)
+    await gotoHome(page)
+    await startGame(page, 'rimar')
+    await auditar(page, 'rimar', p)
+
+    // uma resposta errada: a opção fica desativada e a dica é dita
+    await page.locator('#opcoes .rimaOpt[data-rima="0"]').first().click()
+    await auditar(page, 'rimar-erro', p)
+  })
 })
