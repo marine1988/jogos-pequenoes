@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T01:03:49.733Z",
+  "timestamp": "2026-12-15T02:06:29.058Z",
   "url": "http://localhost:4173/#palmas",
   "toolOptions": {
     "runOnly": {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"4 palmas\" data-palmas=\"4\"><span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"2 palmas\" data-palmas=\"2\"><span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
           "target": [
-            "button[aria-label=\"4 palmas\"]"
+            "button[aria-label=\"2 palmas\"]"
           ]
         },
         {
@@ -1147,9 +1147,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"2 palmas\" data-palmas=\"2\"><span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"4 palmas\" data-palmas=\"4\"><span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
           "target": [
-            "button[aria-label=\"2 palmas\"]"
+            "button[aria-label=\"4 palmas\"]"
           ]
         },
         {
@@ -1227,7 +1227,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem pato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem mão?</div>",
           "target": [
             "#vivo"
           ]
@@ -1335,9 +1335,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"4 palmas\" data-palmas=\"4\"><span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"2 palmas\" data-palmas=\"2\"><span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
           "target": [
-            "button[aria-label=\"4 palmas\"]"
+            "button[aria-label=\"2 palmas\"]"
           ]
         },
         {
@@ -1371,9 +1371,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"2 palmas\" data-palmas=\"2\"><span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"4 palmas\" data-palmas=\"4\"><span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
           "target": [
-            "button[aria-label=\"2 palmas\"]"
+            "button[aria-label=\"4 palmas\"]"
           ]
         },
         {
@@ -1407,7 +1407,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem pato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem mão?</div>",
           "target": [
             "#vivo"
           ]
@@ -1443,7 +1443,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem pato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem mão?</div>",
           "target": [
             "#vivo"
           ]
@@ -2141,6 +2141,38 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-pontinhos\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"pontinhos\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg>",
           "target": [
             ".duelo > .av > .des"
@@ -2461,7 +2493,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🦆</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">✋</span>",
           "target": [
             ".emoji"
           ]
@@ -2591,6 +2623,102 @@
           "impact": null,
           "html": "<span aria-hidden=\"true\">👏</span>",
           "target": [
+            "button[aria-label=\"2 palmas\"] > .palmas > span[aria-hidden=\"true\"]:nth-child(1)"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span aria-hidden=\"true\">👏</span>",
+          "target": [
+            "button[aria-label=\"2 palmas\"] > .palmas > span[aria-hidden=\"true\"]:nth-child(2)"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span aria-hidden=\"true\">👏</span>",
+          "target": [
+            "button[aria-label=\"1 palma\"] > .palmas > span[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span aria-hidden=\"true\">👏</span>",
+          "target": [
             "button[aria-label=\"4 palmas\"] > .palmas > span[aria-hidden=\"true\"]:nth-child(1)"
           ]
         },
@@ -2688,102 +2816,6 @@
           "html": "<span aria-hidden=\"true\">👏</span>",
           "target": [
             "span[aria-hidden=\"true\"]:nth-child(4)"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span aria-hidden=\"true\">👏</span>",
-          "target": [
-            "button[aria-label=\"1 palma\"] > .palmas > span[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span aria-hidden=\"true\">👏</span>",
-          "target": [
-            "button[aria-label=\"2 palmas\"] > .palmas > span[aria-hidden=\"true\"]:nth-child(1)"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span aria-hidden=\"true\">👏</span>",
-          "target": [
-            "button[aria-label=\"2 palmas\"] > .palmas > span[aria-hidden=\"true\"]:nth-child(2)"
           ]
         },
         {
@@ -3113,9 +3145,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"4 palmas\" data-palmas=\"4\"><span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"2 palmas\" data-palmas=\"2\"><span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
           "target": [
-            "button[aria-label=\"4 palmas\"]"
+            "button[aria-label=\"2 palmas\"]"
           ]
         },
         {
@@ -3149,9 +3181,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"2 palmas\" data-palmas=\"2\"><span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"4 palmas\" data-palmas=\"4\"><span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
           "target": [
-            "button[aria-label=\"2 palmas\"]"
+            "button[aria-label=\"4 palmas\"]"
           ]
         },
         {
@@ -3185,7 +3217,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem pato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem mão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3221,7 +3253,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem pato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem mão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3271,7 +3303,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem pato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem mão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3449,9 +3481,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"4 palmas\" data-palmas=\"4\"><span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"2 palmas\" data-palmas=\"2\"><span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
           "target": [
-            "button[aria-label=\"4 palmas\"]"
+            "button[aria-label=\"2 palmas\"]"
           ]
         },
         {
@@ -3513,9 +3545,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"2 palmas\" data-palmas=\"2\"><span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"4 palmas\" data-palmas=\"4\"><span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
           "target": [
-            "button[aria-label=\"2 palmas\"]"
+            "button[aria-label=\"4 palmas\"]"
           ]
         },
         {
@@ -3577,7 +3609,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem pato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem mão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3685,9 +3717,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"4 palmas\" data-palmas=\"4\"><span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"2 palmas\" data-palmas=\"2\"><span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
           "target": [
-            "button[aria-label=\"4 palmas\"]"
+            "button[aria-label=\"2 palmas\"]"
           ]
         },
         {
@@ -3721,9 +3753,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"2 palmas\" data-palmas=\"2\"><span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"4 palmas\" data-palmas=\"4\"><span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
           "target": [
-            "button[aria-label=\"2 palmas\"]"
+            "button[aria-label=\"4 palmas\"]"
           ]
         },
         {
@@ -3757,7 +3789,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem pato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Quantas palmas tem mão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3870,9 +3902,41 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span>",
+          "html": "<span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span>",
           "target": [
-            "button[aria-label=\"4 palmas\"] > .palmas"
+            "button[aria-label=\"2 palmas\"] > .palmas"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "important-letter-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-word-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-line-height",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"palmas\" style=\"--n:1\"><span aria-hidden=\"true\">👏</span></span>",
+          "target": [
+            "button[aria-label=\"1 palma\"] > .palmas"
           ]
         }
       ]
@@ -3983,9 +4047,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"4 palmas\" data-palmas=\"4\"><span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"2 palmas\" data-palmas=\"2\"><span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
           "target": [
-            "button[aria-label=\"4 palmas\"]"
+            "button[aria-label=\"2 palmas\"]"
           ]
         },
         {
@@ -4019,9 +4083,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"2 palmas\" data-palmas=\"2\"><span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"4 palmas\" data-palmas=\"4\"><span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
           "target": [
-            "button[aria-label=\"2 palmas\"]"
+            "button[aria-label=\"4 palmas\"]"
           ]
         },
         {
@@ -4530,9 +4594,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"4 palmas\" data-palmas=\"4\"><span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"2 palmas\" data-palmas=\"2\"><span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
           "target": [
-            "button[aria-label=\"4 palmas\"]"
+            "button[aria-label=\"2 palmas\"]"
           ]
         },
         {
@@ -4566,9 +4630,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"2 palmas\" data-palmas=\"2\"><span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"4 palmas\" data-palmas=\"4\"><span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
           "target": [
-            "button[aria-label=\"2 palmas\"]"
+            "button[aria-label=\"4 palmas\"]"
           ]
         },
         {
@@ -4825,7 +4889,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"palmasPalavra\" data-palavra=\"pato\" data-silabas=\"2\"><span class=\"emoji\" aria-hidden=\"true\">🦆</span><span class=\"palavra-p\">pato</span><span class=\"silabas\">pa · to</span></div>",
+                  "html": "<div class=\"palmasPalavra\" data-palavra=\"mão\" data-silabas=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra-p\">mão</span><span class=\"silabas\">mão</span></div>",
                   "target": [
                     ".palmasPalavra"
                   ]
@@ -4838,7 +4902,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"palavra-p\">pato</span>",
+          "html": "<span class=\"palavra-p\">mão</span>",
           "target": [
             ".palavra-p"
           ],
@@ -4870,7 +4934,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Quantas palmas tem pato?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Quantas palmas tem mão?</p>",
           "target": [
             "#legenda"
           ],
@@ -4926,9 +4990,28 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"4 palmas\" data-palmas=\"4\"><span class=\"palmas\" style=\"--n:4\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"2 palmas\" data-palmas=\"2\"><span class=\"palmas\" style=\"--n:2\"><span aria-hidden=\"true\">👏</span><span aria-hidden=\"true\">👏</span></span></button>",
           "target": [
-            "button[aria-label=\"4 palmas\"]"
+            "button[aria-label=\"2 palmas\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Unable to determine if the visible text is part of the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button class=\"carta palmaNum\" type=\"button\" aria-label=\"1 palma\" data-palmas=\"1\"><span class=\"palmas\" style=\"--n:1\"><span aria-hidden=\"true\">👏</span></span></button>",
+          "target": [
+            "button[aria-label=\"1 palma\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

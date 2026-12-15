@@ -7,6 +7,7 @@ import {
   completarOnb,
   gotoFirstRun,
   gotoHome,
+  longPress,
   openParents,
   responderDuelo,
   startGame,
@@ -169,5 +170,34 @@ test.describe('Acessibilidade (axe)', () => {
     // uma resposta errada: a opção fica desativada, a leitura devagar aparece e a dica é dita
     await page.locator('#opcoes .lerOpt[data-certo="0"]').first().click()
     await auditar(page, 'ler-erro', p)
+  })
+
+  test('Pontinhos: ronda normal e resposta errada sem violações', async ({ page }, testInfo) => {
+    const p = testInfo.project.name
+    // gerador determinístico: no nível 4 sai 8 = cinco e três (dois grupos, com dica à vista)
+    await page.addInitScript((seed) => {
+      let a = seed >>> 0
+      Math.random = () => {
+        a = (a + 0x6d2b79f5) | 0
+        let t = Math.imul(a ^ (a >>> 15), 1 | a)
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+      }
+    }, 8)
+    await stubVoz(page)
+    await gotoHome(page)
+    await startGame(page, 'pontinhos')
+    await auditar(page, 'pontinhos', p)
+
+    // nível 4 (ten-frame): uma resposta errada deixa à vista a dica dos grupos (5 + 3)
+    await longPress(page, page.locator('#nivel'))
+    await expect(page.locator('#nivelPainel')).toBeVisible()
+    await expect(page.locator('#nivelLista button')).toHaveCount(4)
+    await page.locator('#nivelLista button').nth(3).click()
+    await expect(page.locator('#nivelPainel')).toBeHidden()
+    await expect(page.locator('#cena .pontosCartao')).toHaveAttribute('data-padrao', 'tenframe')
+    await page.locator('#opcoes .pontosOpt[data-certo="0"]').first().click()
+    await expect(page.locator('#cena .pontosDica')).toHaveCount(1)
+    await auditar(page, 'pontinhos-erro', p)
   })
 })

@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T01:03:32.131Z",
+  "timestamp": "2026-12-15T02:06:09.829Z",
   "url": "http://localhost:4173/#duelo",
   "toolOptions": {
     "runOnly": {
@@ -963,9 +963,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"8\" aria-label=\"8, oito\"><span class=\"letra\">8</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"11\" aria-label=\"11, onze\"><span class=\"letra\">11</span></button>",
           "target": [
-            "button[data-v=\"8\"]"
+            "button[data-v=\"11\"]"
           ]
         },
         {
@@ -1003,9 +1003,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"9\" aria-label=\"9, nove\"><span class=\"letra\">9</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"12\" aria-label=\"12, doze\"><span class=\"letra\">12</span></button>",
           "target": [
-            "button[data-v=\"9\"]"
+            "button[data-v=\"12\"]"
           ]
         },
         {
@@ -1043,9 +1043,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"5\" aria-label=\"5, cinco\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"13\" aria-label=\"13, treze\"><span class=\"letra\">13</span></button>",
           "target": [
-            "button[data-v=\"5\"]"
+            "button[data-v=\"13\"]"
           ]
         },
         {
@@ -1083,7 +1083,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 1 mais 7. Quanto é?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 5 mais 8. Quanto é?</div>",
           "target": [
             "#vivo"
           ]
@@ -1137,9 +1137,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"8\" aria-label=\"8, oito\"><span class=\"letra\">8</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"11\" aria-label=\"11, onze\"><span class=\"letra\">11</span></button>",
           "target": [
-            "button[data-v=\"8\"]"
+            "button[data-v=\"11\"]"
           ]
         },
         {
@@ -1155,9 +1155,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"9\" aria-label=\"9, nove\"><span class=\"letra\">9</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"12\" aria-label=\"12, doze\"><span class=\"letra\">12</span></button>",
           "target": [
-            "button[data-v=\"9\"]"
+            "button[data-v=\"12\"]"
           ]
         },
         {
@@ -1173,9 +1173,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"5\" aria-label=\"5, cinco\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"13\" aria-label=\"13, treze\"><span class=\"letra\">13</span></button>",
           "target": [
-            "button[data-v=\"5\"]"
+            "button[data-v=\"13\"]"
           ]
         },
         {
@@ -1191,7 +1191,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 1 mais 7. Quanto é?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 5 mais 8. Quanto é?</div>",
           "target": [
             "#vivo"
           ]
@@ -1227,7 +1227,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 1 mais 7. Quanto é?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 5 mais 8. Quanto é?</div>",
           "target": [
             "#vivo"
           ]
@@ -1925,6 +1925,38 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-pontinhos\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"pontinhos\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg>",
           "target": [
             ".duelo > .av > .des"
@@ -2395,9 +2427,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"8\" aria-label=\"8, oito\"><span class=\"letra\">8</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"11\" aria-label=\"11, onze\"><span class=\"letra\">11</span></button>",
           "target": [
-            "button[data-v=\"8\"]"
+            "button[data-v=\"11\"]"
           ]
         },
         {
@@ -2413,9 +2445,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"9\" aria-label=\"9, nove\"><span class=\"letra\">9</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"12\" aria-label=\"12, doze\"><span class=\"letra\">12</span></button>",
           "target": [
-            "button[data-v=\"9\"]"
+            "button[data-v=\"12\"]"
           ]
         },
         {
@@ -2431,9 +2463,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"5\" aria-label=\"5, cinco\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"13\" aria-label=\"13, treze\"><span class=\"letra\">13</span></button>",
           "target": [
-            "button[data-v=\"5\"]"
+            "button[data-v=\"13\"]"
           ]
         },
         {
@@ -2449,7 +2481,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 1 mais 7. Quanto é?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 5 mais 8. Quanto é?</div>",
           "target": [
             "#vivo"
           ]
@@ -2485,7 +2517,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 1 mais 7. Quanto é?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 5 mais 8. Quanto é?</div>",
           "target": [
             "#vivo"
           ]
@@ -2535,7 +2567,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 1 mais 7. Quanto é?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 5 mais 8. Quanto é?</div>",
           "target": [
             "#vivo"
           ]
@@ -2617,9 +2649,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"8\" aria-label=\"8, oito\"><span class=\"letra\">8</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"11\" aria-label=\"11, onze\"><span class=\"letra\">11</span></button>",
           "target": [
-            "button[data-v=\"8\"]"
+            "button[data-v=\"11\"]"
           ]
         },
         {
@@ -2649,9 +2681,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"9\" aria-label=\"9, nove\"><span class=\"letra\">9</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"12\" aria-label=\"12, doze\"><span class=\"letra\">12</span></button>",
           "target": [
-            "button[data-v=\"9\"]"
+            "button[data-v=\"12\"]"
           ]
         },
         {
@@ -2681,9 +2713,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"5\" aria-label=\"5, cinco\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"13\" aria-label=\"13, treze\"><span class=\"letra\">13</span></button>",
           "target": [
-            "button[data-v=\"5\"]"
+            "button[data-v=\"13\"]"
           ]
         },
         {
@@ -2713,7 +2745,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 1 mais 7. Quanto é?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 5 mais 8. Quanto é?</div>",
           "target": [
             "#vivo"
           ]
@@ -2767,9 +2799,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"8\" aria-label=\"8, oito\"><span class=\"letra\">8</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"11\" aria-label=\"11, onze\"><span class=\"letra\">11</span></button>",
           "target": [
-            "button[data-v=\"8\"]"
+            "button[data-v=\"11\"]"
           ]
         },
         {
@@ -2785,9 +2817,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"9\" aria-label=\"9, nove\"><span class=\"letra\">9</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"12\" aria-label=\"12, doze\"><span class=\"letra\">12</span></button>",
           "target": [
-            "button[data-v=\"9\"]"
+            "button[data-v=\"12\"]"
           ]
         },
         {
@@ -2803,9 +2835,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"5\" aria-label=\"5, cinco\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"13\" aria-label=\"13, treze\"><span class=\"letra\">13</span></button>",
           "target": [
-            "button[data-v=\"5\"]"
+            "button[data-v=\"13\"]"
           ]
         },
         {
@@ -2821,7 +2853,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 1 mais 7. Quanto é?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. 5 mais 8. Quanto é?</div>",
           "target": [
             "#vivo"
           ]
@@ -2887,9 +2919,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"8\" aria-label=\"8, oito\"><span class=\"letra\">8</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"11\" aria-label=\"11, onze\"><span class=\"letra\">11</span></button>",
           "target": [
-            "button[data-v=\"8\"]"
+            "button[data-v=\"11\"]"
           ]
         },
         {
@@ -2912,9 +2944,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"9\" aria-label=\"9, nove\"><span class=\"letra\">9</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"12\" aria-label=\"12, doze\"><span class=\"letra\">12</span></button>",
           "target": [
-            "button[data-v=\"9\"]"
+            "button[data-v=\"12\"]"
           ]
         },
         {
@@ -2937,9 +2969,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"5\" aria-label=\"5, cinco\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"13\" aria-label=\"13, treze\"><span class=\"letra\">13</span></button>",
           "target": [
-            "button[data-v=\"5\"]"
+            "button[data-v=\"13\"]"
           ]
         }
       ]
@@ -3230,9 +3262,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"8\" aria-label=\"8, oito\"><span class=\"letra\">8</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"11\" aria-label=\"11, onze\"><span class=\"letra\">11</span></button>",
           "target": [
-            "button[data-v=\"8\"]"
+            "button[data-v=\"11\"]"
           ]
         },
         {
@@ -3248,9 +3280,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"9\" aria-label=\"9, nove\"><span class=\"letra\">9</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"12\" aria-label=\"12, doze\"><span class=\"letra\">12</span></button>",
           "target": [
-            "button[data-v=\"9\"]"
+            "button[data-v=\"12\"]"
           ]
         }
       ]
@@ -3341,9 +3373,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"8\" aria-label=\"8, oito\"><span class=\"letra\">8</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"11\" aria-label=\"11, onze\"><span class=\"letra\">11</span></button>",
           "target": [
-            "button[data-v=\"8\"]"
+            "button[data-v=\"11\"]"
           ]
         },
         {
@@ -3359,9 +3391,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"9\" aria-label=\"9, nove\"><span class=\"letra\">9</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"12\" aria-label=\"12, doze\"><span class=\"letra\">12</span></button>",
           "target": [
-            "button[data-v=\"9\"]"
+            "button[data-v=\"12\"]"
           ]
         },
         {
@@ -3377,9 +3409,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" data-v=\"5\" aria-label=\"5, cinco\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" data-v=\"13\" aria-label=\"13, treze\"><span class=\"letra\">13</span></button>",
           "target": [
-            "button[data-v=\"5\"]"
+            "button[data-v=\"13\"]"
           ]
         }
       ]
@@ -3647,7 +3679,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"dueloConta\" id=\"dueloConta\">1 + 7 = ?</p>",
+          "html": "<p class=\"dueloConta\" id=\"dueloConta\">5 + 8 = ?</p>",
           "target": [
             "#dueloConta"
           ],
@@ -3661,29 +3693,29 @@
                 "contrastRatio": 0,
                 "fontSize": "49.6pt (66.1312px)",
                 "fontWeight": "bold",
-                "messageKey": "shortTextContent",
+                "messageKey": "bgGradient",
                 "expectedContrastRatio": "3:1"
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta\" type=\"button\" data-v=\"8\" aria-label=\"8, oito\"><span class=\"letra\">8</span></button>",
+                  "html": "<button class=\"carta\" type=\"button\" data-v=\"11\" aria-label=\"11, onze\"><span class=\"letra\">11</span></button>",
                   "target": [
-                    "button[data-v=\"8\"]"
+                    "button[data-v=\"11\"]"
                   ]
                 }
               ],
               "impact": "serious",
-              "message": "Element content is too short to determine if it is actual text content"
+              "message": "Element's background color could not be determined due to a background gradient"
             }
           ],
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">8</span>",
+          "html": "<span class=\"letra\">11</span>",
           "target": [
-            "button[data-v=\"8\"] > .letra"
+            "button[data-v=\"11\"] > .letra"
           ],
-          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
         {
           "any": [
@@ -3693,29 +3725,29 @@
                 "contrastRatio": 0,
                 "fontSize": "49.6pt (66.1312px)",
                 "fontWeight": "bold",
-                "messageKey": "shortTextContent",
+                "messageKey": "bgGradient",
                 "expectedContrastRatio": "3:1"
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta\" type=\"button\" data-v=\"9\" aria-label=\"9, nove\"><span class=\"letra\">9</span></button>",
+                  "html": "<button class=\"carta\" type=\"button\" data-v=\"12\" aria-label=\"12, doze\"><span class=\"letra\">12</span></button>",
                   "target": [
-                    "button[data-v=\"9\"]"
+                    "button[data-v=\"12\"]"
                   ]
                 }
               ],
               "impact": "serious",
-              "message": "Element content is too short to determine if it is actual text content"
+              "message": "Element's background color could not be determined due to a background gradient"
             }
           ],
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">9</span>",
+          "html": "<span class=\"letra\">12</span>",
           "target": [
-            "button[data-v=\"9\"] > .letra"
+            "button[data-v=\"12\"] > .letra"
           ],
-          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
         {
           "any": [
@@ -3743,7 +3775,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"dueloLegenda\">Vez do Xavier. 1 mais 7. Quanto é?</p>",
+          "html": "<p class=\"legenda\" id=\"dueloLegenda\">Vez do Xavier. 5 mais 8. Quanto é?</p>",
           "target": [
             "#dueloLegenda"
           ],

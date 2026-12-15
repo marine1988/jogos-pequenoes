@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T01:07:40.745Z",
+  "timestamp": "2026-12-15T02:11:18.732Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -4959,6 +4959,38 @@
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-ler\"></use></svg>",
           "target": [
             "a[data-jogo=\"ler\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-pontinhos\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"pontinhos\"] > .av > .des"
           ]
         },
         {
@@ -11194,6 +11226,12 @@
                   ]
                 },
                 {
+                  "html": "<h4>Pontinhos · 3–6 anos</h4>",
+                  "target": [
+                    ".bloco:nth-child(13) > h4"
+                  ]
+                },
+                {
                   "html": "<h3 data-t=\"letrasH\">Letras em jogo na Caça às Letras</h3>",
                   "target": [
                     "h3[data-t=\"letrasH\"]"
@@ -12509,6 +12547,46 @@
           "target": [
             "#dif-ler-1"
           ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-pontinhos-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "target": [
+            "#dif-pontinhos-0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-pontinhos-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "target": [
+            "#dif-pontinhos-1"
+          ]
         }
       ]
     },
@@ -13051,6 +13129,42 @@
           "html": "<select id=\"dif-ler-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-ler-1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "dif-pontinhos-0",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-pontinhos-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "target": [
+            "#dif-pontinhos-0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "dif-pontinhos-1",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"dif-pontinhos-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "target": [
+            "#dif-pontinhos-1"
           ]
         }
       ]
@@ -13744,6 +13858,56 @@
           "target": [
             "#dif-ler-1"
           ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-pontinhos-0\">",
+                  "target": [
+                    "label[for=\"dif-pontinhos-0\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-pontinhos-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "target": [
+            "#dif-pontinhos-0"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-pontinhos-1\">",
+                  "target": [
+                    "label[for=\"dif-pontinhos-1\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-pontinhos-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "target": [
+            "#dif-pontinhos-1"
+          ]
         }
       ]
     },
@@ -14144,6 +14308,24 @@
           "html": "<ol><li>2 palavras muito diferentes, com a palavra dita</li><li>3 palavras, sem ouvir a palavra</li><li>Pares mínimos: gato, pato, rato</li><li>Palavras com dígrafos e 5–6 letras</li></ol>",
           "target": [
             ".bloco:nth-child(12) > ol"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "only-listitems",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List element only has direct children that are allowed inside <li> elements"
+            }
+          ],
+          "impact": null,
+          "html": "<ol><li>1 a 3 pontos</li><li>1 a 5 pontos, em dado</li><li>1 a 6 pontos, em dado</li><li>5 a 10 pontos, em ten-frame</li></ol>",
+          "target": [
+            ".bloco:nth-child(13) > ol"
           ]
         }
       ]
@@ -14936,6 +15118,78 @@
           "html": "<li>Palavras com dígrafos e 5–6 letras</li>",
           "target": [
             ".bloco:nth-child(12) > ol > li:nth-child(4)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>1 a 3 pontos</li>",
+          "target": [
+            ".bloco:nth-child(13) > ol > li:nth-child(1)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>1 a 5 pontos, em dado</li>",
+          "target": [
+            ".bloco:nth-child(13) > ol > li:nth-child(2)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>1 a 6 pontos, em dado</li>",
+          "target": [
+            ".bloco:nth-child(13) > ol > li:nth-child(3)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "listitem",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<li>5 a 10 pontos, em ten-frame</li>",
+          "target": [
+            ".bloco:nth-child(13) > ol > li:nth-child(4)"
           ]
         }
       ]
@@ -17258,6 +17512,186 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
+          "target": [
+            "#dif-pontinhos-0 > option[value=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"1\">Sempre no nível 1</option>",
+          "target": [
+            "#dif-pontinhos-0 > option[value=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"2\">Sempre no nível 2</option>",
+          "target": [
+            "#dif-pontinhos-0 > option[value=\"2\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"3\">Sempre no nível 3</option>",
+          "target": [
+            "#dif-pontinhos-0 > option[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-pontinhos-0 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"0\">Automático (agora no nível 1)</option>",
+          "target": [
+            "#dif-pontinhos-1 > option[value=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"1\">Sempre no nível 1</option>",
+          "target": [
+            "#dif-pontinhos-1 > option[value=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"2\">Sempre no nível 2</option>",
+          "target": [
+            "#dif-pontinhos-1 > option[value=\"2\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"3\">Sempre no nível 3</option>",
+          "target": [
+            "#dif-pontinhos-1 > option[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<option value=\"4\">Sempre no nível 4</option>",
+          "target": [
+            "#dif-pontinhos-1 > option[value=\"4\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"tecla\" type=\"button\" data-foco=\"gl-A\" aria-pressed=\"true\" aria-label=\"Letra A\"><span>A</span><i class=\"med j0\" style=\"--m: 0;\"></i><i class=\"med j1\" style=\"--m: 0;\"></i></button>",
           "target": [
             "button[data-foco=\"gl-A\"]"
@@ -19330,6 +19764,104 @@
           "html": "<select id=\"dif-ler-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-ler-1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Criança 1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-pontinhos-0\">",
+                  "target": [
+                    "label[for=\"dif-pontinhos-0\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-pontinhos-0\">",
+                  "target": [
+                    "label[for=\"dif-pontinhos-0\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-pontinhos-0\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "target": [
+            "#dif-pontinhos-0"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Criança 2"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-pontinhos-1\">",
+                  "target": [
+                    "label[for=\"dif-pontinhos-1\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            },
+            {
+              "id": "explicit-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"linha\" for=\"dif-pontinhos-1\">",
+                  "target": [
+                    "label[for=\"dif-pontinhos-1\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<select id=\"dif-pontinhos-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
+          "target": [
+            "#dif-pontinhos-1"
           ]
         }
       ]
