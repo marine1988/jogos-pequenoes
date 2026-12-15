@@ -158,4 +158,16 @@ test.describe('Acessibilidade (axe)', () => {
     await page.locator('#opcoes .rimaOpt[data-rima="0"]').first().click()
     await auditar(page, 'rimar-erro', p)
   })
+
+  test('Lê e Escolhe: ronda normal e resposta errada sem violações', async ({ page }, testInfo) => {
+    const p = testInfo.project.name
+    await stubVoz(page)
+    await gotoHome(page)
+    await startGame(page, 'ler')
+    await auditar(page, 'ler', p)
+
+    // uma resposta errada: a opção fica desativada, a leitura devagar aparece e a dica é dita
+    await page.locator('#opcoes .lerOpt[data-certo="0"]').first().click()
+    await auditar(page, 'ler-erro', p)
+  })
 })

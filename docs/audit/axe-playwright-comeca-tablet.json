@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T00:14:18.757Z",
+  "timestamp": "2026-12-15T01:03:50.718Z",
   "url": "http://localhost:4173/#comeca",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tambor\" data-som=\"t\" data-palavra=\"tambor\"><span class=\"emoji\" aria-hidden=\"true\">🥁</span><span class=\"palavra\"><b>t</b>ambor</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"carro\" data-som=\"c\" data-palavra=\"carro\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
           "target": [
-            "button[aria-label=\"tambor\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"galo\" data-som=\"g\" data-palavra=\"galo\"><span class=\"emoji\" aria-hidden=\"true\">🐓</span><span class=\"palavra\"><b>g</b>alo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gorro\" data-som=\"g\" data-palavra=\"gorro\"><span class=\"emoji\" aria-hidden=\"true\">🧢</span><span class=\"palavra\"><b>g</b>orro</span></button>",
           "target": [
-            "button[aria-label=\"galo\"]"
+            "button[aria-label=\"gorro\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"roda\" data-som=\"r\" data-palavra=\"roda\"><span class=\"emoji\" aria-hidden=\"true\">🛞</span><span class=\"palavra\"><b>r</b>oda</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"lua\" data-som=\"l\" data-palavra=\"lua\"><span class=\"emoji\" aria-hidden=\"true\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"roda\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tambor, galo, roda. Qual começa como gato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: carro, gorro, lua. Qual começa como gato?</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,9 +1277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tambor\" data-som=\"t\" data-palavra=\"tambor\"><span class=\"emoji\" aria-hidden=\"true\">🥁</span><span class=\"palavra\"><b>t</b>ambor</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"carro\" data-som=\"c\" data-palavra=\"carro\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
           "target": [
-            "button[aria-label=\"tambor\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"galo\" data-som=\"g\" data-palavra=\"galo\"><span class=\"emoji\" aria-hidden=\"true\">🐓</span><span class=\"palavra\"><b>g</b>alo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gorro\" data-som=\"g\" data-palavra=\"gorro\"><span class=\"emoji\" aria-hidden=\"true\">🧢</span><span class=\"palavra\"><b>g</b>orro</span></button>",
           "target": [
-            "button[aria-label=\"galo\"]"
+            "button[aria-label=\"gorro\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"roda\" data-som=\"r\" data-palavra=\"roda\"><span class=\"emoji\" aria-hidden=\"true\">🛞</span><span class=\"palavra\"><b>r</b>oda</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"lua\" data-som=\"l\" data-palavra=\"lua\"><span class=\"emoji\" aria-hidden=\"true\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"roda\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tambor, galo, roda. Qual começa como gato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: carro, gorro, lua. Qual começa como gato?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tambor, galo, roda. Qual começa como gato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: carro, gorro, lua. Qual começa como gato?</div>",
           "target": [
             "#vivo"
           ]
@@ -2051,6 +2051,38 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-ler\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"ler\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg>",
           "target": [
             ".duelo > .av > .des"
@@ -2371,9 +2403,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🥁</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🚗</span>",
           "target": [
-            "button[aria-label=\"tambor\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"carro\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2403,9 +2435,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐓</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🧢</span>",
           "target": [
-            "button[aria-label=\"galo\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"gorro\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2435,9 +2467,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🛞</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🌙</span>",
           "target": [
-            "button[aria-label=\"roda\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"lua\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2749,9 +2781,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tambor\" data-som=\"t\" data-palavra=\"tambor\"><span class=\"emoji\" aria-hidden=\"true\">🥁</span><span class=\"palavra\"><b>t</b>ambor</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"carro\" data-som=\"c\" data-palavra=\"carro\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
           "target": [
-            "button[aria-label=\"tambor\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -2767,9 +2799,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"galo\" data-som=\"g\" data-palavra=\"galo\"><span class=\"emoji\" aria-hidden=\"true\">🐓</span><span class=\"palavra\"><b>g</b>alo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gorro\" data-som=\"g\" data-palavra=\"gorro\"><span class=\"emoji\" aria-hidden=\"true\">🧢</span><span class=\"palavra\"><b>g</b>orro</span></button>",
           "target": [
-            "button[aria-label=\"galo\"]"
+            "button[aria-label=\"gorro\"]"
           ]
         },
         {
@@ -2785,9 +2817,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"roda\" data-som=\"r\" data-palavra=\"roda\"><span class=\"emoji\" aria-hidden=\"true\">🛞</span><span class=\"palavra\"><b>r</b>oda</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"lua\" data-som=\"l\" data-palavra=\"lua\"><span class=\"emoji\" aria-hidden=\"true\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"roda\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -2821,7 +2853,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tambor, galo, roda. Qual começa como gato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: carro, gorro, lua. Qual começa como gato?</div>",
           "target": [
             "#vivo"
           ]
@@ -2857,7 +2889,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tambor, galo, roda. Qual começa como gato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: carro, gorro, lua. Qual começa como gato?</div>",
           "target": [
             "#vivo"
           ]
@@ -2907,7 +2939,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tambor, galo, roda. Qual começa como gato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: carro, gorro, lua. Qual começa como gato?</div>",
           "target": [
             "#vivo"
           ]
@@ -3053,9 +3085,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tambor\" data-som=\"t\" data-palavra=\"tambor\"><span class=\"emoji\" aria-hidden=\"true\">🥁</span><span class=\"palavra\"><b>t</b>ambor</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"carro\" data-som=\"c\" data-palavra=\"carro\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
           "target": [
-            "button[aria-label=\"tambor\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -3085,9 +3117,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"galo\" data-som=\"g\" data-palavra=\"galo\"><span class=\"emoji\" aria-hidden=\"true\">🐓</span><span class=\"palavra\"><b>g</b>alo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gorro\" data-som=\"g\" data-palavra=\"gorro\"><span class=\"emoji\" aria-hidden=\"true\">🧢</span><span class=\"palavra\"><b>g</b>orro</span></button>",
           "target": [
-            "button[aria-label=\"galo\"]"
+            "button[aria-label=\"gorro\"]"
           ]
         },
         {
@@ -3117,9 +3149,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"roda\" data-som=\"r\" data-palavra=\"roda\"><span class=\"emoji\" aria-hidden=\"true\">🛞</span><span class=\"palavra\"><b>r</b>oda</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"lua\" data-som=\"l\" data-palavra=\"lua\"><span class=\"emoji\" aria-hidden=\"true\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"roda\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -3181,7 +3213,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tambor, galo, roda. Qual começa como gato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: carro, gorro, lua. Qual começa como gato?</div>",
           "target": [
             "#vivo"
           ]
@@ -3271,9 +3303,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tambor\" data-som=\"t\" data-palavra=\"tambor\"><span class=\"emoji\" aria-hidden=\"true\">🥁</span><span class=\"palavra\"><b>t</b>ambor</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"carro\" data-som=\"c\" data-palavra=\"carro\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
           "target": [
-            "button[aria-label=\"tambor\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -3289,9 +3321,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"galo\" data-som=\"g\" data-palavra=\"galo\"><span class=\"emoji\" aria-hidden=\"true\">🐓</span><span class=\"palavra\"><b>g</b>alo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gorro\" data-som=\"g\" data-palavra=\"gorro\"><span class=\"emoji\" aria-hidden=\"true\">🧢</span><span class=\"palavra\"><b>g</b>orro</span></button>",
           "target": [
-            "button[aria-label=\"galo\"]"
+            "button[aria-label=\"gorro\"]"
           ]
         },
         {
@@ -3307,9 +3339,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"roda\" data-som=\"r\" data-palavra=\"roda\"><span class=\"emoji\" aria-hidden=\"true\">🛞</span><span class=\"palavra\"><b>r</b>oda</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"lua\" data-som=\"l\" data-palavra=\"lua\"><span class=\"emoji\" aria-hidden=\"true\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"roda\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -3343,7 +3375,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tambor, galo, roda. Qual começa como gato?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: carro, gorro, lua. Qual começa como gato?</div>",
           "target": [
             "#vivo"
           ]
@@ -3487,9 +3519,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tambor\" data-som=\"t\" data-palavra=\"tambor\"><span class=\"emoji\" aria-hidden=\"true\">🥁</span><span class=\"palavra\"><b>t</b>ambor</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"carro\" data-som=\"c\" data-palavra=\"carro\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
           "target": [
-            "button[aria-label=\"tambor\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -3505,9 +3537,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"galo\" data-som=\"g\" data-palavra=\"galo\"><span class=\"emoji\" aria-hidden=\"true\">🐓</span><span class=\"palavra\"><b>g</b>alo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gorro\" data-som=\"g\" data-palavra=\"gorro\"><span class=\"emoji\" aria-hidden=\"true\">🧢</span><span class=\"palavra\"><b>g</b>orro</span></button>",
           "target": [
-            "button[aria-label=\"galo\"]"
+            "button[aria-label=\"gorro\"]"
           ]
         },
         {
@@ -3523,9 +3555,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"roda\" data-som=\"r\" data-palavra=\"roda\"><span class=\"emoji\" aria-hidden=\"true\">🛞</span><span class=\"palavra\"><b>r</b>oda</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"lua\" data-som=\"l\" data-palavra=\"lua\"><span class=\"emoji\" aria-hidden=\"true\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"roda\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -4016,9 +4048,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tambor\" data-som=\"t\" data-palavra=\"tambor\"><span class=\"emoji\" aria-hidden=\"true\">🥁</span><span class=\"palavra\"><b>t</b>ambor</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"carro\" data-som=\"c\" data-palavra=\"carro\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
           "target": [
-            "button[aria-label=\"tambor\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -4034,9 +4066,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"galo\" data-som=\"g\" data-palavra=\"galo\"><span class=\"emoji\" aria-hidden=\"true\">🐓</span><span class=\"palavra\"><b>g</b>alo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gorro\" data-som=\"g\" data-palavra=\"gorro\"><span class=\"emoji\" aria-hidden=\"true\">🧢</span><span class=\"palavra\"><b>g</b>orro</span></button>",
           "target": [
-            "button[aria-label=\"galo\"]"
+            "button[aria-label=\"gorro\"]"
           ]
         },
         {
@@ -4052,9 +4084,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"roda\" data-som=\"r\" data-palavra=\"roda\"><span class=\"emoji\" aria-hidden=\"true\">🛞</span><span class=\"palavra\"><b>r</b>oda</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"lua\" data-som=\"l\" data-palavra=\"lua\"><span class=\"emoji\" aria-hidden=\"true\">🌙</span><span class=\"palavra\"><b>l</b>ua</span></button>",
           "target": [
-            "button[aria-label=\"roda\"]"
+            "button[aria-label=\"lua\"]"
           ]
         },
         {
@@ -4324,7 +4356,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: tambor, galo, roda. Qual começa como gato?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: carro, gorro, lua. Qual começa como gato?</p>",
           "target": [
             "#legenda"
           ],
@@ -4361,9 +4393,28 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tambor\" data-som=\"t\" data-palavra=\"tambor\"><span class=\"emoji\" aria-hidden=\"true\">🥁</span><span class=\"palavra\"><b>t</b>ambor</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"carro\" data-som=\"c\" data-palavra=\"carro\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
           "target": [
-            "button[aria-label=\"tambor\"]"
+            "button[aria-label=\"carro\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Unable to determine if the visible text is part of the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gorro\" data-som=\"g\" data-palavra=\"gorro\"><span class=\"emoji\" aria-hidden=\"true\">🧢</span><span class=\"palavra\"><b>g</b>orro</span></button>",
+          "target": [
+            "button[aria-label=\"gorro\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

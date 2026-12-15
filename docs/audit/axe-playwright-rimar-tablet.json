@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T00:14:19.692Z",
+  "timestamp": "2026-12-15T01:03:51.714Z",
   "url": "http://localhost:4173/#rimar",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"mão\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"flor\" data-palavra=\"flor\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🌸</span><span class=\"palavra\">f<b>lor</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
-            "button[aria-label=\"flor\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Carro, rato ou flor.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pão? Mão, gato ou sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,9 +1277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"mão\"]"
           ]
         },
         {
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"flor\" data-palavra=\"flor\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🌸</span><span class=\"palavra\">f<b>lor</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
-            "button[aria-label=\"flor\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Carro, rato ou flor.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pão? Mão, gato ou sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Carro, rato ou flor.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pão? Mão, gato ou sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -2051,6 +2051,38 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-ler\"></use></svg>",
+          "target": [
+            "a[data-jogo=\"ler\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg>",
           "target": [
             ".duelo > .av > .des"
@@ -2371,7 +2403,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🦆</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🍞</span>",
           "target": [
             ".rimasAlvo > .emoji[aria-hidden=\"true\"]"
           ]
@@ -2403,9 +2435,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🚗</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">✋</span>",
           "target": [
-            "button[aria-label=\"carro\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"mão\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2435,9 +2467,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐭</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐱</span>",
           "target": [
-            "button[aria-label=\"rato\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"gato\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2467,9 +2499,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🌸</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">☀️</span>",
           "target": [
-            "button[aria-label=\"flor\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"sol\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2781,9 +2813,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"mão\"]"
           ]
         },
         {
@@ -2799,9 +2831,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -2817,9 +2849,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"flor\" data-palavra=\"flor\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🌸</span><span class=\"palavra\">f<b>lor</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
-            "button[aria-label=\"flor\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -2853,7 +2885,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Carro, rato ou flor.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pão? Mão, gato ou sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -2889,7 +2921,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Carro, rato ou flor.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pão? Mão, gato ou sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -2939,7 +2971,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Carro, rato ou flor.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pão? Mão, gato ou sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -3085,9 +3117,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"mão\"]"
           ]
         },
         {
@@ -3117,9 +3149,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -3149,9 +3181,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"flor\" data-palavra=\"flor\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🌸</span><span class=\"palavra\">f<b>lor</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
-            "button[aria-label=\"flor\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -3213,7 +3245,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Carro, rato ou flor.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pão? Mão, gato ou sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -3303,9 +3335,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"mão\"]"
           ]
         },
         {
@@ -3321,9 +3353,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -3339,9 +3371,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"flor\" data-palavra=\"flor\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🌸</span><span class=\"palavra\">f<b>lor</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
-            "button[aria-label=\"flor\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -3375,7 +3407,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Carro, rato ou flor.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pão? Mão, gato ou sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -3526,9 +3558,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"mão\"]"
           ]
         },
         {
@@ -3551,9 +3583,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -3576,9 +3608,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"flor\" data-palavra=\"flor\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🌸</span><span class=\"palavra\">f<b>lor</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
-            "button[aria-label=\"flor\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -3940,9 +3972,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"mão\"]"
           ]
         },
         {
@@ -3958,9 +3990,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -4105,9 +4137,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"mão\"]"
           ]
         },
         {
@@ -4123,9 +4155,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -4141,9 +4173,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"flor\" data-palavra=\"flor\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🌸</span><span class=\"palavra\">f<b>lor</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
-            "button[aria-label=\"flor\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -4400,7 +4432,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"rimasAlvo\" data-palavra=\"pato\" data-final=\"ato\"><span class=\"emoji\" aria-hidden=\"true\">🦆</span><span class=\"palavra-p\">p<b>ato</b></span></div>",
+                  "html": "<div class=\"rimasAlvo\" data-palavra=\"pão\" data-final=\"ão\"><span class=\"emoji\" aria-hidden=\"true\">🍞</span><span class=\"palavra-p\">p<b>ão</b></span></div>",
                   "target": [
                     ".rimasAlvo"
                   ]
@@ -4413,7 +4445,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"palavra-p\">p<b>ato</b></span>",
+          "html": "<span class=\"palavra-p\">p<b>ão</b></span>",
           "target": [
             ".palavra-p"
           ],
@@ -4432,7 +4464,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"rimasAlvo\" data-palavra=\"pato\" data-final=\"ato\"><span class=\"emoji\" aria-hidden=\"true\">🦆</span><span class=\"palavra-p\">p<b>ato</b></span></div>",
+                  "html": "<div class=\"rimasAlvo\" data-palavra=\"pão\" data-final=\"ão\"><span class=\"emoji\" aria-hidden=\"true\">🍞</span><span class=\"palavra-p\">p<b>ão</b></span></div>",
                   "target": [
                     ".rimasAlvo"
                   ]
@@ -4445,73 +4477,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<b>ato</b>",
+          "html": "<b>ão</b>",
           "target": [
             ".palavra-p > b"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "contrastRatio": 0,
-                "fontSize": "16.5pt (22px)",
-                "fontWeight": "normal",
-                "messageKey": "bgGradient",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
-                  "target": [
-                    "button[aria-label=\"carro\"]"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element's background color could not be determined due to a background gradient"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<span class=\"palavra\">ca<b>rro</b></span>",
-          "target": [
-            "button[aria-label=\"carro\"] > .palavra"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "contrastRatio": 0,
-                "fontSize": "16.5pt (22px)",
-                "fontWeight": "bold",
-                "messageKey": "bgGradient",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
-                  "target": [
-                    "button[aria-label=\"carro\"]"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element's background color could not be determined due to a background gradient"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<b>rro</b>",
-          "target": [
-            "button[aria-label=\"carro\"] > .palavra > b"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -4528,9 +4496,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
                   "target": [
-                    "button[aria-label=\"rato\"]"
+                    "button[aria-label=\"mão\"]"
                   ]
                 }
               ],
@@ -4541,9 +4509,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"palavra\">r<b>ato</b></span>",
+          "html": "<span class=\"palavra\">m<b>ão</b></span>",
           "target": [
-            "button[aria-label=\"rato\"] > .palavra"
+            "button[aria-label=\"mão\"] > .palavra"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },
@@ -4560,9 +4528,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
                   "target": [
-                    "button[aria-label=\"rato\"]"
+                    "button[aria-label=\"mão\"]"
                   ]
                 }
               ],
@@ -4573,9 +4541,73 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<b>ato</b>",
+          "html": "<b>ão</b>",
           "target": [
-            "button[aria-label=\"rato\"] > .palavra > b"
+            "button[aria-label=\"mão\"] > .palavra > b"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "16.5pt (22px)",
+                "fontWeight": "normal",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
+                  "target": [
+                    "button[aria-label=\"gato\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"palavra\">ga<b>to</b></span>",
+          "target": [
+            "button[aria-label=\"gato\"] > .palavra"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "16.5pt (22px)",
+                "fontWeight": "bold",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
+                  "target": [
+                    "button[aria-label=\"gato\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<b>to</b>",
+          "target": [
+            "button[aria-label=\"gato\"] > .palavra > b"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -4605,7 +4637,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Qual rima com pato? Carro, rato ou flor.</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Qual rima com pão? Mão, gato ou sol.</p>",
           "target": [
             "#legenda"
           ],
