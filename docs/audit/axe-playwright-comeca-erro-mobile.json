@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T02:54:24.357Z",
+  "timestamp": "2026-12-15T03:13:37.155Z",
   "url": "http://localhost:4173/#comeca",
   "toolOptions": {
     "runOnly": {
@@ -1027,7 +1027,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mão\" data-som=\"m\" data-palavra=\"mão\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"mão\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dado\" data-som=\"d\" data-palavra=\"dado\"><span class=\"emoji\" aria-hidden=\"true\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cão\" data-som=\"c\" data-palavra=\"cão\"><span class=\"emoji\" aria-hidden=\"true\">🐶</span><span class=\"palavra\"><b>c</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"dado\"]"
+            "button[aria-label=\"cão\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: d, como em dedo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mmm, como em mesa.</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,7 +1277,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mão\" data-som=\"m\" data-palavra=\"mão\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"mão\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dado\" data-som=\"d\" data-palavra=\"dado\"><span class=\"emoji\" aria-hidden=\"true\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cão\" data-som=\"c\" data-palavra=\"cão\"><span class=\"emoji\" aria-hidden=\"true\">🐶</span><span class=\"palavra\"><b>c</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"dado\"]"
+            "button[aria-label=\"cão\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: d, como em dedo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mmm, como em mesa.</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: d, como em dedo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mmm, como em mesa.</div>",
           "target": [
             "#vivo"
           ]
@@ -2467,7 +2467,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🦊</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🦁</span>",
           "target": [
             ".vista > .emoji[aria-hidden=\"true\"]"
           ]
@@ -2499,9 +2499,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🍊</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">✋</span>",
           "target": [
-            "button[aria-label=\"laranja\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"mão\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2531,9 +2531,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🎲</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐶</span>",
           "target": [
-            "button[aria-label=\"dado\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"cão\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2845,7 +2845,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -2863,9 +2863,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mão\" data-som=\"m\" data-palavra=\"mão\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"mão\"]"
           ]
         },
         {
@@ -2881,9 +2881,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dado\" data-som=\"d\" data-palavra=\"dado\"><span class=\"emoji\" aria-hidden=\"true\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cão\" data-som=\"c\" data-palavra=\"cão\"><span class=\"emoji\" aria-hidden=\"true\">🐶</span><span class=\"palavra\"><b>c</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"dado\"]"
+            "button[aria-label=\"cão\"]"
           ]
         },
         {
@@ -2917,7 +2917,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: d, como em dedo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mmm, como em mesa.</div>",
           "target": [
             "#vivo"
           ]
@@ -2953,7 +2953,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: d, como em dedo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mmm, como em mesa.</div>",
           "target": [
             "#vivo"
           ]
@@ -3003,7 +3003,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: d, como em dedo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mmm, como em mesa.</div>",
           "target": [
             "#vivo"
           ]
@@ -3149,7 +3149,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -3181,9 +3181,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mão\" data-som=\"m\" data-palavra=\"mão\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"mão\"]"
           ]
         },
         {
@@ -3213,9 +3213,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dado\" data-som=\"d\" data-palavra=\"dado\"><span class=\"emoji\" aria-hidden=\"true\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cão\" data-som=\"c\" data-palavra=\"cão\"><span class=\"emoji\" aria-hidden=\"true\">🐶</span><span class=\"palavra\"><b>c</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"dado\"]"
+            "button[aria-label=\"cão\"]"
           ]
         },
         {
@@ -3277,7 +3277,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: d, como em dedo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mmm, como em mesa.</div>",
           "target": [
             "#vivo"
           ]
@@ -3367,7 +3367,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -3385,9 +3385,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mão\" data-som=\"m\" data-palavra=\"mão\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"mão\"]"
           ]
         },
         {
@@ -3403,9 +3403,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dado\" data-som=\"d\" data-palavra=\"dado\"><span class=\"emoji\" aria-hidden=\"true\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cão\" data-som=\"c\" data-palavra=\"cão\"><span class=\"emoji\" aria-hidden=\"true\">🐶</span><span class=\"palavra\"><b>c</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"dado\"]"
+            "button[aria-label=\"cão\"]"
           ]
         },
         {
@@ -3439,7 +3439,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: d, como em dedo.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mmm, como em mesa.</div>",
           "target": [
             "#vivo"
           ]
@@ -3590,7 +3590,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -3608,9 +3608,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mão\" data-som=\"m\" data-palavra=\"mão\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"mão\"]"
           ]
         },
         {
@@ -3626,9 +3626,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dado\" data-som=\"d\" data-palavra=\"dado\"><span class=\"emoji\" aria-hidden=\"true\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cão\" data-som=\"c\" data-palavra=\"cão\"><span class=\"emoji\" aria-hidden=\"true\">🐶</span><span class=\"palavra\"><b>c</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"dado\"]"
+            "button[aria-label=\"cão\"]"
           ]
         },
         {
@@ -3937,7 +3937,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -4066,7 +4066,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"raposa\" data-som=\"r\" data-palavra=\"raposa\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦊</span><span class=\"palavra\"><b>r</b>aposa</span></button>",
+          "html": "<button class=\"carta somCarta vista no\" type=\"button\" aria-label=\"leão\" data-som=\"l\" data-palavra=\"leão\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🦁</span><span class=\"palavra\"><b>l</b>eão</span></button>",
           "target": [
             ".vista"
           ]
@@ -4084,9 +4084,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mão\" data-som=\"m\" data-palavra=\"mão\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"mão\"]"
           ]
         },
         {
@@ -4102,9 +4102,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dado\" data-som=\"d\" data-palavra=\"dado\"><span class=\"emoji\" aria-hidden=\"true\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cão\" data-som=\"c\" data-palavra=\"cão\"><span class=\"emoji\" aria-hidden=\"true\">🐶</span><span class=\"palavra\"><b>c</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"dado\"]"
+            "button[aria-label=\"cão\"]"
           ]
         },
         {
@@ -4374,7 +4374,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Ouve outra vez: d, como em dedo.</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Ouve outra vez: mmm, como em mesa.</p>",
           "target": [
             "#legenda"
           ],
@@ -4411,9 +4411,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"laranja\" data-som=\"l\" data-palavra=\"laranja\"><span class=\"emoji\" aria-hidden=\"true\">🍊</span><span class=\"palavra\"><b>l</b>aranja</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mão\" data-som=\"m\" data-palavra=\"mão\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"laranja\"]"
+            "button[aria-label=\"mão\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -4430,9 +4430,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"dado\" data-som=\"d\" data-palavra=\"dado\"><span class=\"emoji\" aria-hidden=\"true\">🎲</span><span class=\"palavra\"><b>d</b>ado</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"cão\" data-som=\"c\" data-palavra=\"cão\"><span class=\"emoji\" aria-hidden=\"true\">🐶</span><span class=\"palavra\"><b>c</b>ão</span></button>",
           "target": [
-            "button[aria-label=\"dado\"]"
+            "button[aria-label=\"cão\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

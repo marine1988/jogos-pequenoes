@@ -1,4 +1,4 @@
-// Verificação do site em produção: sabichão no ar, 14 jogos, onboarding e duelo.
+// Verificação do site em produção: sabichão no ar, catorze jogos, onboarding e duelo.
 // Uso: node scripts/live-check.mjs [URL] [pasta-de-saída]
 // Falha (exit 1) se houver erros de consola, pedidos falhados ou contagens erradas.
 import { chromium } from '@playwright/test'
@@ -11,6 +11,8 @@ const SIZES = [
   [1440, 900],
 ]
 const JOGOS = 14
+/** Os seis jogos novos da Fase 1, cada um aberto em produção à procura de uma ronda. */
+const NOVOS = ['palmas', 'comeca', 'rimar', 'ler', 'pontinhos', 'falta']
 mkdirSync(OUT, { recursive: true })
 
 const browser = await chromium.launch()
@@ -57,6 +59,23 @@ for (const [w, h] of SIZES) {
   await page.locator('#menuVoltar').click()
   await page.locator('#inicio').waitFor({ state: 'visible' })
 
+  // 3b. os seis jogos novos da Fase 1 abrem com uma ronda (pelo menos 1 opção)
+  for (const id of NOVOS) {
+    await page.locator(`#entrada a[href="#${id}"]`).click()
+    if (await page.locator('#escolha').isVisible()) {
+      await page.locator('#jogadores button.jogador').first().click()
+    }
+    await page.locator('#jogo').waitFor({ state: 'visible' })
+    await page.locator('#opcoes > *').first().waitFor({ state: 'visible', timeout: 10_000 })
+    const opcoesJogo = await page.locator('#opcoes > *').count()
+    if (opcoesJogo < 1) problemas.push(`${tag} ${id} abriu sem opções (${opcoesJogo})`)
+    await page.screenshot({ path: `${OUT}/live-sabichao-${id}-${tag}.png` })
+    await page.locator('#casa').click()
+    await page.locator('#menu').waitFor({ state: 'visible' })
+    await page.locator('#menuVoltar').click()
+    await page.locator('#inicio').waitFor({ state: 'visible' })
+  }
+
   // 4. duelo 1v1: pergunta com três opções
   await page.locator('#entrada a[data-duelo]').click()
   await page.locator('#dueloConta').waitFor({ state: 'visible', timeout: 15_000 })
@@ -73,5 +92,5 @@ if (problemas.length) {
   process.exit(1)
 }
 console.log(
-  `OK ${BASE} — ${SIZES.length} viewports, ${JOGOS} jogos, memória e duelo, 0 erros de consola`,
+  `OK ${BASE} — ${SIZES.length} viewports, catorze jogos (${JOGOS}), memória, 6 jogos novos e duelo, 0 erros de consola`,
 )

@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T02:59:52.840Z",
+  "timestamp": "2026-12-15T03:19:08.023Z",
   "url": "http://localhost:4173/#ler",
   "toolOptions": {
     "runOnly": {
@@ -1045,9 +1045,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -1085,9 +1085,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
+          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
           "target": [
-            "button[aria-label=\"sol\"]"
+            ".vista"
           ]
         },
         {
@@ -1273,9 +1273,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -1291,9 +1291,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
+          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
           "target": [
-            "button[aria-label=\"sol\"]"
+            ".vista"
           ]
         },
         {
@@ -2795,9 +2795,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -2813,9 +2813,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
+          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
           "target": [
-            "button[aria-label=\"sol\"]"
+            ".vista"
           ]
         },
         {
@@ -3163,9 +3163,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -3195,9 +3195,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
+          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
           "target": [
-            "button[aria-label=\"sol\"]"
+            ".vista"
           ]
         },
         {
@@ -3367,9 +3367,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -3385,9 +3385,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
+          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
           "target": [
-            "button[aria-label=\"sol\"]"
+            ".vista"
           ]
         },
         {
@@ -3473,6 +3473,102 @@
           "html": "<body style=\"--noite: #1F2E4E; --colina1: #172540; --colina2: #0C172A; --acento: #8FD8FF;\">",
           "target": [
             "body"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "important-letter-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-word-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-line-height",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"lerLetra\" style=\"--i:0\">s</span>",
+          "target": [
+            "button[aria-label=\"sol\"] > .lerPalavra > .lerLetra:nth-child(1)"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "important-letter-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-word-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-line-height",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"lerLetra\" style=\"--i:1\">o</span>",
+          "target": [
+            "button[aria-label=\"sol\"] > .lerPalavra > .lerLetra:nth-child(2)"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "important-letter-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-word-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-line-height",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"lerLetra\" style=\"--i:2\">l</span>",
+          "target": [
+            "button[aria-label=\"sol\"] > .lerPalavra > .lerLetra:nth-child(3)"
           ]
         },
         {
@@ -3602,102 +3698,6 @@
           "target": [
             ".lerLetra:nth-child(4)"
           ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "important-letter-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-word-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-line-height",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"lerLetra\" style=\"--i:0\">s</span>",
-          "target": [
-            "button[aria-label=\"sol\"] > .lerPalavra > .lerLetra:nth-child(1)"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "important-letter-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-word-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-line-height",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"lerLetra\" style=\"--i:1\">o</span>",
-          "target": [
-            "button[aria-label=\"sol\"] > .lerPalavra > .lerLetra:nth-child(2)"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "important-letter-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-word-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-line-height",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"lerLetra\" style=\"--i:2\">l</span>",
-          "target": [
-            "button[aria-label=\"sol\"] > .lerPalavra > .lerLetra:nth-child(3)"
-          ]
         }
       ]
     },
@@ -3796,9 +3796,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -3821,9 +3821,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
+          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
           "target": [
-            "button[aria-label=\"sol\"]"
+            ".vista"
           ]
         },
         {
@@ -4185,9 +4185,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -4203,9 +4203,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
+          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
           "target": [
-            "button[aria-label=\"sol\"]"
+            ".vista"
           ]
         },
         {
@@ -4368,9 +4368,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -4386,9 +4386,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
+          "html": "<button class=\"carta lerOpt vista no\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\" disabled=\"\">",
           "target": [
-            "button[aria-label=\"sol\"]"
+            ".vista"
           ]
         },
         {

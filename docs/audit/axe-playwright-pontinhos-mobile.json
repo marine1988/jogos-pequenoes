@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T02:54:26.984Z",
+  "timestamp": "2026-12-15T03:13:39.875Z",
   "url": "http://localhost:4173/#pontinhos",
   "toolOptions": {
     "runOnly": {
@@ -3891,6 +3891,24 @@
           "target": [
             "button[aria-label=\"3, três\"]"
           ]
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element contains visible text as part of its accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta pontosOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"0\"><span class=\"letra\">2</span></button>",
+          "target": [
+            "button[aria-label=\"2, dois\"]"
+          ]
         }
       ]
     },
@@ -4327,6 +4345,38 @@
           "html": "<span class=\"letra\">3</span>",
           "target": [
             "button[aria-label=\"3, três\"] > .letra"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "29.4pt (39.2px)",
+                "fontWeight": "bold",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<button class=\"carta pontosOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"0\"><span class=\"letra\">2</span></button>",
+                  "target": [
+                    "button[aria-label=\"2, dois\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"letra\">2</span>",
+          "target": [
+            "button[aria-label=\"2, dois\"] > .letra"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },

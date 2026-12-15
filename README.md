@@ -12,6 +12,10 @@ idades têm) e ajusta a dificuldade — sem contas e sem servidor. Tem voz (sín
 do próprio browser), dois idiomas (PT/EN), painel dos pais (manter premido o botão) com
 níveis, letras, voz e número de rondas, e vários jogadores no mesmo aparelho.
 
+Os seis jogos de apoio à aprendizagem da Fase 1 (Bater Palmas, Começa Por…, Rimar,
+Lê e Escolhe, Pontinhos e Qual Falta?) seguem o plano e as ideias de
+[`docs/ideias-jogos-apoio-aprendizagem.md`](docs/ideias-jogos-apoio-aprendizagem.md).
+
 ## Identidade
 
 | | |
@@ -64,9 +68,16 @@ persistência, teclado e nomes escapados), **Duelo 1v1** (5+5 perguntas, turnos,
 empate, voz do vencedor verificada com um espião em `speechSynthesis`),
 **Memória** e **Formas** (`tests/novos-jogos.spec.ts`: pares iguais e diferentes,
 volta a virar aos 800 ms, teclado, níveis 1–3, formas rodadas, PT/EN e a
-demonstração da lâmpada), painel dos pais (incluindo a regressão de foco/clique),
-idiomas PT/EN, PWA (manifest, ícones, service worker) e acessibilidade com
-`@axe-core/playwright` em todos os viewports.
+demonstração da lâmpada), os seis jogos de apoio à aprendizagem
+(`tests/palmas.spec.ts`, `tests/comeca.spec.ts`, `tests/rimar.spec.ts`,
+`tests/ler.spec.ts`, `tests/pontinhos.spec.ts`, `tests/falta.spec.ts`: regras,
+níveis, resposta errada e certa, demonstração, PT/EN e teclado), painel dos pais
+(incluindo a regressão de foco/clique), idiomas PT/EN, PWA (manifest, ícones,
+service worker) e acessibilidade com `@axe-core/playwright` em todos os
+viewports.
+
+A suite tem **104 testes por viewport** — **312 no total** com mobile, tablet e
+desktop —, todos verdes na última execução completa.
 
 Capturas novas (questionário, página inicial, menu, jogo, memória, formas, duelo,
 resultado, painel dos pais e ecrã final nos três viewports):
@@ -79,12 +90,13 @@ BASE=http://127.0.0.1:4173 node scripts/shots.mjs docs/audit
 Ficam em `docs/audit/sabichao-*.png`; o script também falha se houver erros de
 consola ou pedidos falhados.
 
-Para confirmar o site publicado (questionário, os catorze jogos, a Memória e o Duelo
-a 390x844 e 1440x900, sem erros de consola), há um segundo script:
+Para confirmar o site publicado (questionário, os catorze jogos, a Memória, os seis
+jogos novos e o Duelo a 390x844 e 1440x900, sem erros de consola), há um segundo
+script:
 
 ```bash
 node scripts/live-check.mjs https://sabichao-jogos.vercel.app docs/audit
-# → OK ... 2 viewports, 14 jogos, memória e duelo, 0 erros de consola
+# → OK ... 2 viewports, catorze jogos (14), memória, 6 jogos novos e duelo, 0 erros de consola
 # capturas: docs/audit/live-sabichao-*.png
 ```
 
@@ -105,7 +117,7 @@ scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
   live-check.mjs        verifica o site publicado (14 jogos, onboarding, duelo, consola)
-tests/                  suite Playwright (smoke, onboarding, duelo, jogos, novos-jogos, pais, idiomas, PWA, axe)
+tests/                  suite Playwright (smoke, onboarding, duelo, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, idiomas, PWA, axe)
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
 ```
@@ -354,8 +366,9 @@ viewports).
 (equipa `marine1988s-projects`), deploy automático por GitHub Actions a cada push
 para `main` (`.github/workflows/deploy-vercel.yml`, secrets `VERCEL_TOKEN`,
 `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID`). Repositório:
-<https://github.com/marine1988/sabichao> (o nome antigo `jogos-pequenoes` continua a
-redirecionar para lá, e `jogos-pequenoes.vercel.app` redireciona para o domínio novo).
+<https://github.com/marine1988/sabichao> (o nome antigo do repositório e o domínio
+antigo continuam a redirecionar para o domínio novo; o registo do rebrand está em
+`docs/audit/rebrand-sabichao.md`).
 
 O domínio `sabichao.vercel.app` **não está disponível**: pertence a outra conta
 Vercel (projeto alheio, «Sabichão — O Vidente Mágico»). Por isso o domínio de
