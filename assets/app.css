@@ -411,6 +411,44 @@ button.obj{min-width:44px;min-height:44px}
   .pontosDica{padding:4px 12px;font-size:clamp(18px,5vh,30px)}
 }
 
+/* Qual Falta?: fila de cartões com os números e um «?» no meio (nunca nas pontas); três
+   cartas com números. Ao acertar, o «?» passa a mostrar o número com o mesmo destaque das
+   respostas certas; ao errar, a dica diz entre que números está o que falta. Certo e errado
+   ganham marcas desenhadas (visto e cruz) para não depender só da cor. */
+.faltaFila{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:clamp(4px,1.4vmin,12px);max-width:100%}
+.faltaCard{display:grid;place-items:center;min-width:clamp(34px,10vmin,64px);
+  padding:clamp(4px,1.4vmin,10px) clamp(6px,1.8vmin,14px);
+  background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);
+  border-radius:18px 6px 18px 6px;box-shadow:0 6px 0 var(--sombra),inset 0 0 0 2px rgba(255,255,255,.5);
+  font-family:var(--letras);font-weight:800;font-size:clamp(22px,6vmin,46px);line-height:1;
+  font-variant-numeric:tabular-nums}
+.faltaCard:nth-child(even){border-radius:6px 18px 6px 18px}
+.faltaCard.faltaVazia{background:transparent;color:var(--luz);border:3px dashed rgba(237,242,255,.5);box-shadow:none}
+.faltaCard.faltaVazia.ok{background:var(--estrela);color:var(--tinta);border:0;box-shadow:0 6px 0 var(--sombra);
+  animation:entra .35s cubic-bezier(.2,1.4,.4,1)}
+.faltaDica{background:rgba(251,247,236,.96);color:var(--tinta);border-radius:18px 6px 18px 6px;
+  padding:6px 16px;box-shadow:0 6px 0 var(--sombra);font-family:var(--letras);font-weight:800;
+  font-size:clamp(15px,3.6vmin,24px);line-height:1.2;text-align:center;
+  animation:entra .35s cubic-bezier(.2,1.4,.4,1)}
+.faltaOpt{position:relative}
+.faltaOpt.no::after,.faltaOpt.ok::after{content:"";position:absolute;pointer-events:none}
+.faltaOpt.no::after{right:11%;top:8%;width:13%;height:24%;
+  background:
+    linear-gradient(45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%),
+    linear-gradient(-45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%)}
+.faltaOpt.ok::after{right:9%;top:7%;width:13%;height:24%;border:solid var(--certo);
+  border-width:0 4px 4px 0;transform:rotate(45deg)}
+/* ecrã estreito: a fila aperta o espaçamento e os algarismos para os 5 cartões caberem */
+@media (max-width:359px){
+  .faltaFila{gap:3px}
+  .faltaCard{min-width:30px;padding:4px 5px;font-size:clamp(19px,5.6vmin,30px)}
+}
+/* deitado: o palco tem pouca altura; a fila fica mais compacta */
+@media (min-aspect-ratio:5/4){
+  .faltaFila{gap:clamp(4px,1.2vmin,10px)}
+  .faltaCard{font-size:clamp(20px,5.4vmin,40px)}
+}
+
 /* Juntar letras e sílabas */
 .vagas{display:flex;gap:clamp(6px,1.6vmin,12px);justify-content:center}
 .vaga{min-width:1.5em;height:1.5em;padding:0 .14em;border:4px dashed rgba(237,242,255,.38);border-radius:14px;display:grid;place-items:center;

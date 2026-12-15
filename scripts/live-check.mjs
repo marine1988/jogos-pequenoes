@@ -1,4 +1,4 @@
-// Verificação do site em produção: sabichão no ar, 13 jogos, onboarding e duelo.
+// Verificação do site em produção: sabichão no ar, 14 jogos, onboarding e duelo.
 // Uso: node scripts/live-check.mjs [URL] [pasta-de-saída]
 // Falha (exit 1) se houver erros de consola, pedidos falhados ou contagens erradas.
 import { chromium } from '@playwright/test'
@@ -10,7 +10,7 @@ const SIZES = [
   [390, 844],
   [1440, 900],
 ]
-const JOGOS = 13
+const JOGOS = 14
 mkdirSync(OUT, { recursive: true })
 
 const browser = await chromium.launch()
@@ -35,7 +35,7 @@ for (const [w, h] of SIZES) {
   // Saltar usa os valores por omissão: duas crianças, 5–6 anos (faz aparecer o Duelo)
   await page.locator('#onbSaltar').click()
 
-  // 2. página inicial com os treze jogos
+  // 2. página inicial com os catorze jogos
   await page.locator('#inicio').waitFor({ state: 'visible' })
   const cartoes = await page.locator('#entrada a[data-jogo]').count()
   if (cartoes !== JOGOS) problemas.push(`${tag} esperava ${JOGOS} jogos, encontrei ${cartoes}`)

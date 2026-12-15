@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 
-/** Os treze jogos, pela ordem em que aparecem na página inicial. */
+/** Os catorze jogos, pela ordem em que aparecem na página inicial. */
 export const GAMES = [
   { id: 'letras', pt: 'Caça às Letras', en: 'Letter Hunt' },
   { id: 'juntar', pt: 'Juntar Letras', en: 'Build Words' },
@@ -15,6 +15,7 @@ export const GAMES = [
   { id: 'rimar', pt: 'Rimar', en: 'Rhyme Time' },
   { id: 'ler', pt: 'Lê e Escolhe', en: 'Read and Choose' },
   { id: 'pontinhos', pt: 'Pontinhos', en: 'Dots' },
+  { id: 'falta', pt: 'Qual Falta?', en: "What's Missing?" },
 ] as const
 
 export type GameId = (typeof GAMES)[number]['id']

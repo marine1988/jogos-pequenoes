@@ -1,12 +1,12 @@
 # Sabichão
 
-**Jogos para miúdos curiosos.** Treze minijogos educativos em português para crianças
+**Jogos para miúdos curiosos.** Catorze minijogos educativos em português para crianças
 dos **3 aos 7 anos**. Corre no browser, funciona **offline** e instala-se como app
 (PWA) no telemóvel ou no tablet.
 
 Minijogos: **Caça às Letras**, **Juntar Letras**, **Contar**, **Encontrar Números**,
 **Mais ou Menos**, **Somar**, **Memória**, **Formas**, **Bater Palmas**, **Começa Por…**,
-**Rimar**, **Lê e Escolhe** e **Pontinhos**, mais um **Duelo** a dois. Na
+**Rimar**, **Lê e Escolhe**, **Pontinhos** e **Qual Falta?**, mais um **Duelo** a dois. Na
 primeira utilização a app faz **três perguntas** (quantas crianças, como se chamam e que
 idades têm) e ajusta a dificuldade — sem contas e sem servidor. Tem voz (síntese de fala
 do próprio browser), dois idiomas (PT/EN), painel dos pais (manter premido o botão) com
@@ -59,7 +59,7 @@ npm test
 
 A suite cobre: fumo (nome, lema, cartões, consola limpa), identidade visual
 (`--noite`, mocho, tipos de letra carregados), ausência do nome antigo na
-interface, os 13 jogos, **onboarding** (três passos, nomes, idades, Saltar,
+interface, os 14 jogos, **onboarding** (três passos, nomes, idades, Saltar,
 persistência, teclado e nomes escapados), **Duelo 1v1** (5+5 perguntas, turnos,
 empate, voz do vencedor verificada com um espião em `speechSynthesis`),
 **Memória** e **Formas** (`tests/novos-jogos.spec.ts`: pares iguais e diferentes,
@@ -79,12 +79,12 @@ BASE=http://127.0.0.1:4173 node scripts/shots.mjs docs/audit
 Ficam em `docs/audit/sabichao-*.png`; o script também falha se houver erros de
 consola ou pedidos falhados.
 
-Para confirmar o site publicado (questionário, os treze jogos, a Memória e o Duelo
+Para confirmar o site publicado (questionário, os catorze jogos, a Memória e o Duelo
 a 390x844 e 1440x900, sem erros de consola), há um segundo script:
 
 ```bash
 node scripts/live-check.mjs https://sabichao-jogos.vercel.app docs/audit
-# → OK ... 2 viewports, 13 jogos, memória e duelo, 0 erros de consola
+# → OK ... 2 viewports, 14 jogos, memória e duelo, 0 erros de consola
 # capturas: docs/audit/live-sabichao-*.png
 ```
 
@@ -104,7 +104,7 @@ assets/
 scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
-  live-check.mjs        verifica o site publicado (13 jogos, onboarding, duelo, consola)
+  live-check.mjs        verifica o site publicado (14 jogos, onboarding, duelo, consola)
 tests/                  suite Playwright (smoke, onboarding, duelo, jogos, novos-jogos, pais, idiomas, PWA, axe)
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
@@ -287,6 +287,26 @@ em dado; **4)** **5 a 10 num ten-frame** (duas filas de 5 casas). Os grupos são
 4 = duas filas de 2, 5 = quatro cantos e o do meio, 6 = duas colunas de 3; no ten-frame,
 a fila de cima (5) e o resto. A lâmpada mostra uma demonstração adaptada ao nível (no
 nível 4, o sete = cinco e dois), com uma resposta errada e a certa.
+
+## Qual Falta?
+
+**Qual Falta?** (`#falta`) treina a ordem dos números, o antes e o depois e a contagem
+para a frente e para trás. O palco mostra uma **fila de 4 ou 5 cartões** com números e um
+cartão com **«?»** sempre no meio (nunca no primeiro nem no último, para haver pistas dos
+dois lados); a voz lê a sequência com uma pausa no espaço e pergunta *«Um, dois… quatro,
+cinco. Qual falta?»*. A criança escolhe entre **três botões com números** (cada um com o
+nome acessível «3, três»).
+
+Ao acertar, o **«?» passa a mostrar o número** (com visto) e a voz confirma *«Faltava o
+três.»*; ao errar, a opção fica desativada com uma cruz, aparece a dica à vista (*«O número
+que falta está entre 2 e 4.»*) e a voz repete a sequência com essa dica. Os distratores
+são números próximos da resposta certa e cada sequência só tem uma resposta possível.
+
+Os cinco níveis são: **1)** 1–5 a contar para a frente; **2)** 1–10; **3)** 1–20; **4)**
+contagem para trás, de 10 a 1; **5)** **saltos de 2, 5 e 10** (`2, 4, ?, 8, 10`; `5, 10, ?,
+20`; `10, 20, 30, ?, 50`) — os saltos de 10 vão até 50 e o cartão do nível avisa. Nunca
+sai a mesma sequência em duas rondas seguidas. A lâmpada mostra uma demonstração adaptada
+ao nível, com uma resposta errada e a certa.
 
 ## Progresso: fica no aparelho
 

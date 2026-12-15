@@ -17,7 +17,7 @@ const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
 const des=id=>'<svg class="des" aria-hidden="true"><use href="#'+id+'"/></svg>';
 /* objetos de contar (desenhos); o nome de cada um vem do idioma */
 const OBJ=['d-maca','d-bola','d-peixe','d-estrela','d-carro','d-joaninha','d-banana','d-pato','d-flor','d-balao','d-morango'];
-const GIDS=['letras','juntar','contar','numeros','mais','somar','memoria','formas','palmas','comeca','rimar','ler','pontinhos'];
+const GIDS=['letras','juntar','contar','numeros','mais','somar','memoria','formas','palmas','comeca','rimar','ler','pontinhos','falta'];
 /* Formas geométricas do jogo "Formas": SVG desenhado em casa (nunca emoji), com o mesmo traço
    escuro dos outros desenhos e as cores da paleta. */
 const TRACO='stroke="#101D33" stroke-width="3" stroke-linejoin="round"';
@@ -75,7 +75,9 @@ const NAMES={A:'á',B:'bê',C:'cê',D:'dê',E:'é',F:'éfe',G:'guê',I:'i',J:'jo
 const ALT={A:['á','ah','a'],B:['bê','bé'],C:['cê','sê'],D:['dê','dé'],E:['é','eh','e'],F:['éfe','efe'],G:['guê','gê'],I:['i','í','ih'],J:['jota'],
   L:['éle','ele'],M:['éme','eme'],N:['éne','ene'],O:['oó','ó','oh','ô','o'],P:['pê','pé'],R:['érre','erre'],S:['ésse','esse'],T:['tê','té'],U:['ú','uh','u'],V:['vê','vé']};
 const NUM=['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','catorze','quinze','dezasseis','dezassete','dezoito','dezanove','vinte',
-  'vinte e um','vinte e dois','vinte e três','vinte e quatro','vinte e cinco','vinte e seis','vinte e sete','vinte e oito','vinte e nove','trinta'];
+  'vinte e um','vinte e dois','vinte e três','vinte e quatro','vinte e cinco','vinte e seis','vinte e sete','vinte e oito','vinte e nove','trinta',
+  'trinta e um','trinta e dois','trinta e três','trinta e quatro','trinta e cinco','trinta e seis','trinta e sete','trinta e oito','trinta e nove','quarenta',
+  'quarenta e um','quarenta e dois','quarenta e três','quarenta e quatro','quarenta e cinco','quarenta e seis','quarenta e sete','quarenta e oito','quarenta e nove','cinquenta'];
 /* singular, plural, feminino */
 const objs={'d-maca':['maçã','maçãs',1],'d-bola':['bola','bolas',1],'d-peixe':['peixe','peixes',0],'d-estrela':['estrela','estrelas',1],'d-carro':['carro','carros',0],
   'd-joaninha':['joaninha','joaninhas',1],'d-banana':['banana','bananas',1],'d-pato':['pato','patos',0],'d-flor':['flor','flores',1],'d-balao':['balão','balões',0],'d-morango':['morango','morangos',0]};
@@ -329,6 +331,11 @@ const m={
   pontPrompt:'Quantos pontos? Olha bem.',
   pontOk:(n,g)=>g.length>1?cap(NUM[n])+' pontos: '+NUM[g[0]]+' e '+NUM[g[1]]+'.':cap(NUM[n])+(n===1?' ponto.':' pontos.'),
   pontDica:(n,g)=>g.length>1?'Olha para os grupos: '+NUM[g[0]]+' e mais '+NUM[g[1]]+'.':'Olha bem para os pontos e conta devagar.',
+  /* Qual Falta? */
+  faltaPrompt:f=>f+' Qual falta?',
+  faltaOk:n=>'Faltava o '+NUM[n]+'.',
+  faltaDica:(a,b)=>'O número que falta está entre '+a+' e '+b+'.',
+  faltaNo:(f,a,b)=>'Ouve outra vez: '+f+' O número que falta está entre o '+NUM[a]+' e o '+NUM[b]+'.',
   /* Duelo */
   vez:(n,s)=>'Vez '+(s==='f'?'da ':'do ')+n,
   dueloPergunta:(n,s,a,op,b)=>'Vez '+(s==='f'?'da ':'do ')+n+'. '+a+(op==='-'?' menos ':' mais ')+b+'. Quanto é?',
@@ -419,6 +426,7 @@ const jogos={
   rimar:{nome:'Rimar',idades:'4–7 anos',niveis:['Rimas claras e palavras conhecidas','Distratores que começam pelo mesmo som','Rimas de duas sílabas']},
   ler:{nome:'Lê e Escolhe',idades:'5–7 anos',niveis:['2 palavras muito diferentes, com a palavra dita','3 palavras, sem ouvir a palavra','Pares mínimos: gato, pato, rato','Palavras com dígrafos e 5–6 letras']},
   pontinhos:{nome:'Pontinhos',idades:'3–6 anos',niveis:['1 a 3 pontos','1 a 5 pontos, em dado','1 a 6 pontos, em dado','5 a 10 pontos, em ten-frame']},
+  falta:{nome:'Qual Falta?',idades:'4–7 anos',niveis:['1 a 5, a contar para a frente','1 a 10, a contar para a frente','1 a 20, a contar para a frente','Contagem para trás, de 10 a 1','Saltos de 2, 5 e 10, até 50']},
   duelo:{nome:'Duelo',idades:'2 jogadores'}
 };
 return{id:'pt',html:'pt-PT',fala:'pt-PT',vozes:[/^pt[-_]PT/i,/^pt/i],vkey:'sabichao-voz-v1',
@@ -462,7 +470,9 @@ const ALT={A:['A','ay','eh'],B:['B','bee'],C:['C','see'],D:['D','dee'],E:['E','e
   V:['V','vee'],W:['W','double you'],X:['X','ex'],Y:['Y','why'],Z:['Z','zed','zee']};
 const NAMES={};Object.keys(ALT).forEach(k=>NAMES[k]=k);
 const NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty',
-  'twenty-one','twenty-two','twenty-three','twenty-four','twenty-five','twenty-six','twenty-seven','twenty-eight','twenty-nine','thirty'];
+  'twenty-one','twenty-two','twenty-three','twenty-four','twenty-five','twenty-six','twenty-seven','twenty-eight','twenty-nine','thirty',
+  'thirty-one','thirty-two','thirty-three','thirty-four','thirty-five','thirty-six','thirty-seven','thirty-eight','thirty-nine','forty',
+  'forty-one','forty-two','forty-three','forty-four','forty-five','forty-six','forty-seven','forty-eight','forty-nine','fifty'];
 /* a voz escolhida diz se é inglês britânico ou americano (só muda uma palavra) */
 const uk=()=>!/[-_](US|CA)$/i.test((voice&&voice.lang)||navigator.language||'en-GB');
 const objs={'d-maca':['apple','apples'],'d-bola':['ball','balls'],'d-peixe':['fish','fish'],'d-estrela':['star','stars'],'d-carro':['car','cars'],
@@ -726,6 +736,11 @@ const m={
   pontPrompt:'How many dots? Look carefully.',
   pontOk:(n,g)=>g.length>1?cap(NUM[n])+' dots: '+NUM[g[0]]+' and '+NUM[g[1]]+'.':cap(NUM[n])+(n===1?' dot.':' dots.'),
   pontDica:(n,g)=>g.length>1?'Look at the groups: '+NUM[g[0]]+' and '+NUM[g[1]]+' more.':'Look carefully at the dots and count slowly.',
+  /* What's Missing? */
+  faltaPrompt:f=>f+" What's missing?",
+  faltaOk:n=>'The missing number was '+NUM[n]+'.',
+  faltaDica:(a,b)=>'The missing number is between '+a+' and '+b+'.',
+  faltaNo:(f,a,b)=>'Listen again: '+f+' The missing number is between '+NUM[a]+' and '+NUM[b]+'.',
   /* Duel */
   vez:n=>'Your turn, '+n,
   dueloPergunta:(n,s,a,op,b)=>'Your turn, '+n+'. '+a+(op==='-'?' minus ':' plus ')+b+'. How much is that?',
@@ -816,6 +831,7 @@ const jogos={
   rimar:{nome:'Rhyme Time',idades:'Ages 4–7',niveis:['Clear rhymes and familiar words','Distractors that start with the same sound','Two-syllable rhymes']},
   ler:{nome:'Read and Choose',idades:'Ages 5–7',niveis:['2 very different words, with the word spoken','3 words, without hearing the word','Minimal pairs: cat, hat, bat','Words with digraphs and 5–6 letters']},
   pontinhos:{nome:'Dots',idades:'Ages 3–6',niveis:['1 to 3 dots','1 to 5 dots, dice pattern','1 to 6 dots, dice pattern','5 to 10 dots, in a ten-frame']},
+  falta:{nome:"What's Missing?",idades:'Ages 4–7',niveis:['1 to 5, counting up','1 to 10, counting up','1 to 20, counting up','Counting back, from 10 to 1','Steps of 2, 5 and 10, up to 50']},
   duelo:{nome:'Duel',idades:'2 players'}
 };
 /* C e K soam igual no início das palavras: nunca aparecem juntos como resposta certa e distração */
@@ -998,6 +1014,76 @@ function pontosDicaEl(n,gs){
   box.textContent=gs.join(' + ');
   return box;
 }
+/* Qual Falta?: sequências numéricas com um único espaço («?») sempre no meio (nunca no
+   primeiro nem no último cartão), para haver pistas dos dois lados. Cada nível tem um banco
+   finito de sequências — subir de 1 em 1 (1–5, 1–10, 1–20), descer de 1 em 1 (10–1) e saltos
+   de 2, 5 e 10 (o de 10 vai até 50) — e a chave é a sequência com a posição do espaço, por
+   isso wpick() nunca repete a mesma ronda a seguir. */
+function faltaTermos(lo,hi,passo,dir){
+  const t=[];for(let x=lo;x<=hi;x+=passo)t.push(x);
+  return dir<0?t.reverse():t;
+}
+function faltaSeqBanco(lo,hi,passo,dir){
+  const t=faltaTermos(lo,hi,passo,dir),out=[];
+  [4,5].forEach(len=>{
+    for(let i=0;i+len<=t.length;i++){
+      const nums=t.slice(i,i+len);
+      /* o espaço nunca é o primeiro nem o último cartão */
+      for(let miss=1;miss<len-1;miss++)out.push({nums,miss})}
+  });
+  return out;
+}
+const FALTA_BANCO=[
+  faltaSeqBanco(1,5,1,1),
+  faltaSeqBanco(1,10,1,1),
+  faltaSeqBanco(1,20,1,1),
+  faltaSeqBanco(1,10,1,-1),
+  [].concat(faltaSeqBanco(2,20,2,1),faltaSeqBanco(5,30,5,1),faltaSeqBanco(10,50,10,1))
+];
+const faltaChave=s=>s.nums.join('-')+'@'+s.miss;
+/* a sequência dita pela voz, com uma pausa no espaço: «Um, dois… quatro, cinco.» */
+function faltaFrase(nums,miss){
+  let s=cap(P.NUM[nums[0]]);
+  for(let i=1;i<nums.length;i++){
+    if(i===miss)s+='…';
+    else s+=(i===miss+1?' ': ', ')+P.NUM[nums[i]];
+  }
+  return s+'.';
+}
+function faltaFilaLabel(nums,miss){
+  return nums.map((x,i)=>i===miss?'?':String(x)).join(', ');
+}
+function faltaFilaEl(nums,miss){
+  const box=el('div','faltaFila');box.dataset.miss=String(miss);
+  box.setAttribute('role','img');box.setAttribute('aria-label',faltaFilaLabel(nums,miss));
+  nums.forEach((x,i)=>{
+    const c=el('span','faltaCard'+(i===miss?' faltaVazia':''));
+    c.dataset.i=String(i);
+    if(i===miss)c.textContent='?';else{c.dataset.n=String(x);c.textContent=String(x)}
+    box.append(c)});
+  return box;
+}
+/* ao acertar, o «?» passa a mostrar o número e a fila ganha o visto (como as cartas certas) */
+function faltaOkFila(box,nums,miss){
+  const n=nums[miss],c=box.querySelector('.faltaCard.faltaVazia');
+  if(c){c.textContent=String(n);c.dataset.n=String(n);c.classList.add('ok')}
+  box.classList.add('ok');
+  box.setAttribute('aria-label',faltaFilaLabel(nums,-1));
+}
+function faltaDicaEl(a,b){
+  const box=el('div','faltaDica');
+  box.dataset.antes=String(a);box.dataset.depois=String(b);
+  box.textContent=P.m.faltaDica(a,b);
+  return box;
+}
+/* demonstração: sequência fixa por nível (o 5 mostra um salto de 2) */
+const FALTA_DEMO=[
+  {nums:[1,2,3,4,5],miss:2,no:[2,4]},
+  {nums:[3,4,5,6,7],miss:2,no:[4,6]},
+  {nums:[12,13,14,15,16],miss:2,no:[13,15]},
+  {nums:[5,4,3,2,1],miss:2,no:[4,2]},
+  {nums:[2,4,6,8,10],miss:2,no:[5,7]}
+];
 
 /* Os jogos. Cada round() desenha a ronda e define G.key (o que se treina) e G.prompt (o que a voz pede).
    As frases e as palavras vêm do idioma em uso (P). nv = número de níveis, igual nos dois idiomas.
@@ -1252,6 +1338,29 @@ pontinhos:{icon:'j-pontinhos',cor:['#1E3050','#162640','#0B1628','#FFD479'],nv:4
     G.onWrong=()=>{document.querySelectorAll('#opcoes .pontosOpt.no').forEach(b=>b.disabled=true);
       if(grupos.length>1&&!$('cena').querySelector('.pontosDica'))$('cena').append(pontosDicaEl(n,grupos))};
     G.prompt=m.pontPrompt;
+  }},
+falta:{icon:'j-falta',cor:['#1F3157','#172643','#0B172B','#C4A7FF'],nv:5,
+  round(gs,level){
+    const m=P.m,banco=FALTA_BANCO[level-1],chaves=banco.map(faltaChave);
+    const k=wpick(chaves,gs.m,G.last);G.last=k;G.key=k;
+    const seq=banco[chaves.indexOf(k)],{nums,miss}=seq;
+    const n=nums[miss],antes=nums[miss-1],depois=nums[miss+1];
+    const box=faltaFilaEl(nums,miss);
+    box.dataset.nivel=String(level);box.dataset.resposta=String(n);
+    $('cena').append(box);
+    const ops=$('opcoes');ops.classList.add('faltaOps');
+    /* distratores próximos do número certo e dentro da sequência (nunca outro valor do espaço) */
+    const lo=Math.min(...nums),hi=Math.max(...nums);
+    shuffle([n].concat(perto(n,lo,hi,2))).forEach(x=>{
+      const b=card(numHTML(x),x===n,
+        x===n?m.faltaOk(n):m.faltaNo(faltaFrase(nums,miss),antes,depois),numLabel(x));
+      b.classList.add('faltaOpt');b.dataset.n=String(x);b.dataset.certo=x===n?'1':'0';
+      ops.append(b)});
+    /* ao acertar, o «?» passa a mostrar o número; ao errar, fica a dica entre os dois vizinhos */
+    G.onOk=()=>{faltaOkFila(box,nums,miss);const d=$('cena').querySelector('.faltaDica');if(d)d.remove()};
+    G.onWrong=()=>{document.querySelectorAll('#opcoes .faltaOpt.no').forEach(b=>b.disabled=true);
+      if(!$('cena').querySelector('.faltaDica'))$('cena').append(faltaDicaEl(antes,depois))};
+    G.prompt=m.faltaPrompt(faltaFrase(nums,miss));
   }}
 };
 const meta=k=>P.jogos[k];
@@ -1837,6 +1946,27 @@ async pontinhos(level,step,cena){
   const d=cena.querySelector('.pontosDica');if(d)d.remove();
   box.classList.add('ok');
   await step(m.pontOk(n,grupos));
+},
+async falta(level,step,cena){
+  const m=P.m,{nums,miss}=FALTA_DEMO[level-1];
+  const n=nums[miss],antes=nums[miss-1],depois=nums[miss+1];
+  const fila=faltaFilaEl(nums,miss);fila.dataset.nivel=String(level);
+  const ops=el('div','opcoes faltaOps');ops.dataset.n='3';
+  let cAlvo=null;const errados=[];
+  shuffle([n].concat(FALTA_DEMO[level-1].no)).forEach(x=>{
+    const c=el('div','carta faltaOpt');c.dataset.n=String(x);c.dataset.certo=x===n?'1':'0';
+    c.innerHTML=numHTML(x);
+    if(x===n)cAlvo=c;else errados.push(c);
+    ops.append(c)});
+  cena.append(fila,ops);
+  await step(m.faltaPrompt(faltaFrase(nums,miss)));
+  errados[0].classList.add('vista','no');
+  cena.append(faltaDicaEl(antes,depois));
+  await step(m.faltaNo(faltaFrase(nums,miss),antes,depois));
+  const dica=cena.querySelector('.faltaDica');if(dica)dica.remove();
+  cAlvo.classList.add('vista','ok');
+  faltaOkFila(fila,nums,miss);
+  await step(m.faltaOk(n));
 }
 };
 async function runDemo(){
