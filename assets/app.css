@@ -334,6 +334,44 @@ button.obj{min-width:44px;min-height:44px}
   .rimasPar{padding:4px 12px}
 }
 
+/* Lê e Escolhe: imagem grande no palco e palavras em minúsculas, uma letra por <span>.
+   A classe própria não aplica text-transform: uppercase (é a minúscula dos livros, onde
+   b/d/p/q se distinguem). Ao acertar, as letras acendem-se uma a uma (transição com atraso
+   por letra); ao errar, a dica mostra a leitura devagar com a 1.ª letra destacada.
+   Certo e errado ganham marcas desenhadas (visto e cruz). */
+.lerAlvo{display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);
+  border-radius:26px 8px 26px 8px;padding:clamp(10px,2.4vmin,20px) clamp(18px,4vmin,32px);
+  box-shadow:0 8px 0 var(--sombra),inset 0 0 0 2px rgba(255,255,255,.5);animation:entra .4s cubic-bezier(.2,1.4,.4,1)}
+.lerAlvo .emoji{font-size:clamp(64px,17vmin,132px);line-height:1.1}
+.lerOpt{position:relative}
+.lerPalavra{display:inline-flex;align-items:baseline;justify-content:center;gap:.05em;
+  font-family:var(--letras);font-weight:800;text-transform:none;letter-spacing:.02em;line-height:1;color:var(--tinta);
+  font-size:clamp(18px,5vmin,44px);font-size:min(21cqw,48px);white-space:nowrap}
+.lerLetra{display:inline-block;border-radius:6px;padding:0 .06em;
+  transition:background-color .22s ease,color .22s ease,transform .22s ease;
+  transition-delay:calc(var(--i,0)*.11s)}
+.lerOpt.ok .lerLetra{background:var(--estrela);color:var(--tinta);transform:translateY(-2px)}
+.lerOpt.no::after,.lerOpt.ok::after{content:"";position:absolute;pointer-events:none}
+.lerOpt.no::after{right:11%;top:8%;width:13%;height:24%;
+  background:
+    linear-gradient(45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%),
+    linear-gradient(-45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%)}
+.lerOpt.ok::after{right:9%;top:7%;width:13%;height:24%;border:solid var(--certo);
+  border-width:0 4px 4px 0;transform:rotate(45deg)}
+/* leitura devagar depois de um erro: ga-to, com a primeira letra destacada */
+.lerDica{background:rgba(251,247,236,.96);color:var(--tinta);border-radius:18px 6px 18px 6px;
+  padding:6px 16px;box-shadow:0 6px 0 var(--sombra);font-family:var(--letras);font-weight:800;
+  font-size:clamp(20px,5vmin,36px);line-height:1.2;letter-spacing:.04em;text-transform:none;
+  animation:entra .35s cubic-bezier(.2,1.4,.4,1)}
+.lerDica b{color:#A32A16}
+/* deitado: as quatro palavras do nível 4 em 2x2 continuam a caber na altura do palco */
+@media (min-aspect-ratio:5/4){
+  .lerAlvo .emoji{font-size:clamp(44px,13vmin,86px)}
+  .opcoes.lerOps{width:min(42vw,52vh,440px)}
+  .opcoes.lerOps[data-n="3"]{width:min(46vw,74vh,520px)}
+}
+
 /* Juntar letras e sílabas */
 .vagas{display:flex;gap:clamp(6px,1.6vmin,12px);justify-content:center}
 .vaga{min-width:1.5em;height:1.5em;padding:0 .14em;border:4px dashed rgba(237,242,255,.38);border-radius:14px;display:grid;place-items:center;

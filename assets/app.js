@@ -17,7 +17,7 @@ const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
 const des=id=>'<svg class="des" aria-hidden="true"><use href="#'+id+'"/></svg>';
 /* objetos de contar (desenhos); o nome de cada um vem do idioma */
 const OBJ=['d-maca','d-bola','d-peixe','d-estrela','d-carro','d-joaninha','d-banana','d-pato','d-flor','d-balao','d-morango'];
-const GIDS=['letras','juntar','contar','numeros','mais','somar','memoria','formas','palmas','comeca','rimar'];
+const GIDS=['letras','juntar','contar','numeros','mais','somar','memoria','formas','palmas','comeca','rimar','ler'];
 /* Formas geométricas do jogo "Formas": SVG desenhado em casa (nunca emoji), com o mesmo traço
    escuro dos outros desenhos e as cores da paleta. */
 const TRACO='stroke="#101D33" stroke-width="3" stroke-linejoin="round"';
@@ -143,6 +143,66 @@ const RIM=[
   {n:3,p:'bicicleta',e:'🚲',fim:'eta',ok:['borboleta','🦋'],no:[['peixe','🐟'],['pato','🦆']],mesmo:[['bola','⚽'],['banana','🍌']]},
   {n:3,p:'borboleta',e:'🦋',fim:'eta',ok:['bicicleta','🚲'],no:[['sol','☀️'],['gato','🐱']],mesmo:[['bola','⚽'],['banana','🍌']]}
 ];
+/* Lê e Escolhe: banco por nível (`n` = nível). Cada ronda tem a imagem (emoji), a palavra
+   certa em minúsculas, as sílabas (para a leitura devagar da dica) e as opções (a certa e
+   os distratores, sem imagem). Nível 1: duas palavras muito diferentes (a voz diz a
+   palavra); nível 2: três palavras, sem ouvir a palavra; nível 3: pares mínimos; nível 4:
+   palavras com dígrafos e 5–6 letras. Português europeu: nos níveis 1 e 2 só palavras
+   regulares (sem h mudo, sem que/qui e sem c/g brandos). */
+const LER=[
+  /* nível 1 — 2 opções muito diferentes, a voz diz a palavra */
+  {n:1,e:'🐱',ok:'gato',s:['ga','to'],ops:['gato','casa']},
+  {n:1,e:'⚽',ok:'bola',s:['bo','la'],ops:['bola','lua']},
+  {n:1,e:'☀️',ok:'sol',s:['sol'],ops:['sol','sino']},
+  {n:1,e:'🦆',ok:'pato',s:['pa','to'],ops:['pato','vela']},
+  {n:1,e:'🏠',ok:'casa',s:['ca','sa'],ops:['casa','bolo']},
+  {n:1,e:'🎲',ok:'dado',s:['da','do'],ops:['dado','uva']},
+  {n:1,e:'🌙',ok:'lua',s:['lu','a'],ops:['lua','rosa']},
+  {n:1,e:'🍇',ok:'uva',s:['u','va'],ops:['uva','sino']},
+  {n:1,e:'🔔',ok:'sino',s:['si','no'],ops:['sino','pato']},
+  {n:1,e:'🌹',ok:'rosa',s:['ro','sa'],ops:['rosa','fogo']},
+  {n:1,e:'🔥',ok:'fogo',s:['fo','go'],ops:['fogo','lua']},
+  {n:1,e:'🕯️',ok:'vela',s:['ve','la'],ops:['vela','casa']},
+  /* nível 2 — 3 opções, sem ouvir a palavra-alvo */
+  {n:2,e:'🐱',ok:'gato',s:['ga','to'],ops:['gato','casa','sol']},
+  {n:2,e:'🏠',ok:'casa',s:['ca','sa'],ops:['casa','pato','bola']},
+  {n:2,e:'⚽',ok:'bola',s:['bo','la'],ops:['bola','uva','sino']},
+  {n:2,e:'🦆',ok:'pato',s:['pa','to'],ops:['pato','lua','dado']},
+  {n:2,e:'☀️',ok:'sol',s:['sol'],ops:['sol','vela','fogo']},
+  {n:2,e:'🌙',ok:'lua',s:['lu','a'],ops:['lua','rosa','sino']},
+  {n:2,e:'🍇',ok:'uva',s:['u','va'],ops:['uva','gato','vela']},
+  {n:2,e:'🔔',ok:'sino',s:['si','no'],ops:['sino','casa','bola']},
+  {n:2,e:'🌹',ok:'rosa',s:['ro','sa'],ops:['rosa','pato','uva']},
+  {n:2,e:'🔥',ok:'fogo',s:['fo','go'],ops:['fogo','gato','lua']},
+  {n:2,e:'🕯️',ok:'vela',s:['ve','la'],ops:['vela','dado','rosa']},
+  {n:2,e:'🐮',ok:'vaca',s:['va','ca'],ops:['vaca','sino','pato']},
+  /* nível 3 — pares mínimos */
+  {n:3,e:'🐱',ok:'gato',s:['ga','to'],ops:['gato','pato','rato']},
+  {n:3,e:'🐭',ok:'rato',s:['ra','to'],ops:['rato','gato','pato']},
+  {n:3,e:'⚽',ok:'bola',s:['bo','la'],ops:['bola','bolo','bala']},
+  {n:3,e:'🎂',ok:'bolo',s:['bo','lo'],ops:['bolo','bola','bala']},
+  {n:3,e:'🍬',ok:'bala',s:['ba','la'],ops:['bala','bola','bolo']},
+  {n:3,e:'🏠',ok:'casa',s:['ca','sa'],ops:['casa','cama','capa']},
+  {n:3,e:'🛏️',ok:'cama',s:['ca','ma'],ops:['cama','casa','capa']},
+  {n:3,e:'🐮',ok:'vaca',s:['va','ca'],ops:['vaca','faca','fada']},
+  {n:3,e:'🧚',ok:'fada',s:['fa','da'],ops:['fada','faca','vaca']},
+  {n:3,e:'🐓',ok:'galo',s:['ga','lo'],ops:['galo','gato','gelo']},
+  {n:3,e:'🎲',ok:'dado',s:['da','do'],ops:['dado','dedo','gado']},
+  {n:3,e:'👄',ok:'boca',s:['bo','ca'],ops:['boca','bota','bola']},
+  /* nível 4 — dígrafos e palavras de 5–6 letras */
+  {n:4,e:'🚗',ok:'carro',s:['car','ro'],ops:['carro','caro','corro','barro']},
+  {n:4,e:'🐟',ok:'peixe',s:['pei','xe'],ops:['peixe','caixa','chave','carro']},
+  {n:4,e:'🐰',ok:'coelho',s:['co','e','lho'],ops:['coelho','ovelha','abelha','agulha']},
+  {n:4,e:'🪟',ok:'janela',s:['ja','ne','la'],ops:['janela','panela','canela','caneca']},
+  {n:4,e:'🔑',ok:'chave',s:['cha','ve'],ops:['chave','chuva','capa','carro']},
+  {n:4,e:'🌧️',ok:'chuva',s:['chu','va'],ops:['chuva','chave','luva','uva']},
+  {n:4,e:'🍃',ok:'folha',s:['fo','lha'],ops:['folha','filho','velha','ilha']},
+  {n:4,e:'👦',ok:'filho',s:['fi','lho'],ops:['filho','folha','velho','ilha']},
+  {n:4,e:'🌍',ok:'terra',s:['ter','ra'],ops:['terra','torre','barro','carro']},
+  {n:4,e:'🏺',ok:'jarra',s:['jar','ra'],ops:['jarra','barra','carro','terra']},
+  {n:4,e:'🧀',ok:'queijo',s:['quei','jo'],ops:['queijo','peixe','carro','janela']},
+  {n:4,e:'📦',ok:'caixa',s:['cai','xa'],ops:['caixa','peixe','chave','carro']}
+];
 /* Juntar Letras: sílaba, como se diz, palavra de exemplo, imagem */
 const SIL=[['PA','pá','pato','🦆'],['BO','bó','bola','⚽'],['GA','gá','gato','🐱'],['LU','lu','lua','🌙'],['VA','vá','vaca','🐮'],
 ['FO','fô','fogo','🔥'],['DA','dá','dado','🎲'],['MO','mó','mota','🏍️'],['PE','pê','pera','🍐'],['CA','cá','casa','🏠'],
@@ -260,6 +320,11 @@ const m={
   rimaPrompt:(alvo,n)=>'Qual rima com '+alvo+'? '+cap(n[0])+', '+n[1]+' ou '+n[2]+'.',
   rimaOk:(a,b,fim)=>cap(a)+' e '+b+' rimam: os dois acabam em -'+fim+'.',
   rimaNo:(alvo,n)=>'Ouve outra vez: '+cap(n[0])+', '+n[1]+' ou '+n[2]+'. Qual rima com '+alvo+'?',
+  /* Lê e Escolhe */
+  lerPrompt:'Lê e escolhe a palavra que está na imagem.',
+  lerPrompt1:w=>'Lê e escolhe a palavra que está na imagem. '+cap(w)+'.',
+  lerOk:w=>'Muito bem! '+cap(w)+'.',
+  lerNo:s=>'Quase. Lê devagar: '+s+'.',
   /* Duelo */
   vez:(n,s)=>'Vez '+(s==='f'?'da ':'do ')+n,
   dueloPergunta:(n,s,a,op,b)=>'Vez '+(s==='f'?'da ':'do ')+n+'. '+a+(op==='-'?' menos ':' mais ')+b+'. Quanto é?',
@@ -331,6 +396,8 @@ const ui={
   memVolta:'Não é par. As cartas voltam a virar.',
   /* Bater Palmas */
   palma:n=>n===1?'1 palma':n+' palmas',
+  /* Lê e Escolhe */
+  lerImagem:'Imagem para ler',
   outraLingua:'English',outraLinguaAria:'English — mudar para inglês',outraBandeira:'b-en',
   idiomaAria:'Idioma'
 };
@@ -346,11 +413,12 @@ const jogos={
   palmas:{nome:'Bater Palmas',idades:'3–7 anos',niveis:['Palavras de 1 e 2 sílabas','Palavras de 3 sílabas','Palavras de 4 sílabas','1 a 4 sílabas e «qual tem mais?»']},
   comeca:{nome:'Começa Por…',idades:'4–7 anos',niveis:['Qual começa como…? 3 imagens, sem letra','A letra aparece e ouve-se o som','4 imagens, mais sons: j, ch, c, g']},
   rimar:{nome:'Rimar',idades:'4–7 anos',niveis:['Rimas claras e palavras conhecidas','Distratores que começam pelo mesmo som','Rimas de duas sílabas']},
+  ler:{nome:'Lê e Escolhe',idades:'5–7 anos',niveis:['2 palavras muito diferentes, com a palavra dita','3 palavras, sem ouvir a palavra','Pares mínimos: gato, pato, rato','Palavras com dígrafos e 5–6 letras']},
   duelo:{nome:'Duelo',idades:'2 jogadores'}
 };
 return{id:'pt',html:'pt-PT',fala:'pt-PT',vozes:[/^pt[-_]PT/i,/^pt/i],vkey:'sabichao-voz-v1',
   W:W,BANK:Object.keys(W),NAMES:NAMES,ALT:ALT,NUM:NUM,conf:{},letras0:['A','E','I','O','U','M','P','B'],
-  MEM:MEMPT,FORM:FORM,PAL:PAL,PALN:PALN,SOM:SOM,RIM:RIM,
+  MEM:MEMPT,FORM:FORM,PAL:PAL,PALN:PALN,SOM:SOM,RIM:RIM,LER:LER,
   obj1:o=>objs[o][0],qt:qt,juntar:juntar,m:m,ui:ui,jogos:jogos};
 }
 
@@ -462,6 +530,65 @@ const RIM=[
   {n:3,p:'pancake',e:'🥞',fim:'cake',ok:['cupcake','🧁'],no:[['tree','🌳'],['boat','⛵']],mesmo:[['panda','🐼'],['pear','🍐']]},
   {n:3,p:'teapot',e:'🫖',fim:'ot',ok:['robot','🤖'],no:[['fish','🐟'],['star','⭐']],mesmo:[['tiger','🐯'],['train','🚂']]},
   {n:3,p:'robot',e:'🤖',fim:'ot',ok:['teapot','🫖'],no:[['cake','🎂'],['bee','🐝']],mesmo:[['rabbit','🐰'],['rain','🌧️']]}
+];
+/* Read and Choose: bank by level (`n` = level). Each round has the picture (emoji), the right
+   word in lowercase, the syllables (for the slow reading hint) and the options (the right one
+   and the distractors, no picture). Level 1: two very different words (the voice says the
+   word); level 2: three words, without hearing the word; level 3: minimal pairs; level 4:
+   words with digraphs and 5–6 letters. English words of its own, not translations. */
+const LER=[
+  /* level 1 — 2 very different options, the voice says the word */
+  {n:1,e:'🐱',ok:'cat',s:['cat'],ops:['cat','house']},
+  {n:1,e:'🐶',ok:'dog',s:['dog'],ops:['dog','sun']},
+  {n:1,e:'☀️',ok:'sun',s:['sun'],ops:['sun','fish']},
+  {n:1,e:'🐟',ok:'fish',s:['fish'],ops:['fish','car']},
+  {n:1,e:'🚗',ok:'car',s:['car'],ops:['car','duck']},
+  {n:1,e:'🦆',ok:'duck',s:['duck'],ops:['duck','star']},
+  {n:1,e:'⭐',ok:'star',s:['star'],ops:['star','bed']},
+  {n:1,e:'🛏️',ok:'bed',s:['bed'],ops:['bed','cake']},
+  {n:1,e:'🎂',ok:'cake',s:['cake'],ops:['cake','moon']},
+  {n:1,e:'🌙',ok:'moon',s:['moon'],ops:['moon','hat']},
+  {n:1,e:'🎩',ok:'hat',s:['hat'],ops:['hat','frog']},
+  {n:1,e:'🐸',ok:'frog',s:['frog'],ops:['frog','ball']},
+  /* level 2 — 3 options, without hearing the target word */
+  {n:2,e:'🐱',ok:'cat',s:['cat'],ops:['cat','dog','sun']},
+  {n:2,e:'🐶',ok:'dog',s:['dog'],ops:['dog','fish','hat']},
+  {n:2,e:'☀️',ok:'sun',s:['sun'],ops:['sun','bed','cake']},
+  {n:2,e:'🐟',ok:'fish',s:['fish'],ops:['fish','car','star']},
+  {n:2,e:'🚗',ok:'car',s:['car'],ops:['car','duck','moon']},
+  {n:2,e:'🦆',ok:'duck',s:['duck'],ops:['duck','frog','ball']},
+  {n:2,e:'⭐',ok:'star',s:['star'],ops:['star','cake','fish']},
+  {n:2,e:'🛏️',ok:'bed',s:['bed'],ops:['bed','sun','car']},
+  {n:2,e:'🎂',ok:'cake',s:['cake'],ops:['cake','moon','duck']},
+  {n:2,e:'🌙',ok:'moon',s:['moon'],ops:['moon','hat','dog']},
+  {n:2,e:'🎩',ok:'hat',s:['hat'],ops:['hat','star','frog']},
+  {n:2,e:'🐸',ok:'frog',s:['frog'],ops:['frog','ball','cat']},
+  /* level 3 — minimal pairs */
+  {n:3,e:'🐱',ok:'cat',s:['cat'],ops:['cat','hat','bat']},
+  {n:3,e:'🎩',ok:'hat',s:['hat'],ops:['hat','cat','bat']},
+  {n:3,e:'🦇',ok:'bat',s:['bat'],ops:['bat','cat','hat']},
+  {n:3,e:'🐶',ok:'dog',s:['dog'],ops:['dog','log','fog']},
+  {n:3,e:'🐟',ok:'fish',s:['fish'],ops:['fish','dish','wish']},
+  {n:3,e:'🎂',ok:'cake',s:['cake'],ops:['cake','lake','bake']},
+  {n:3,e:'☀️',ok:'sun',s:['sun'],ops:['sun','bun','run']},
+  {n:3,e:'🛏️',ok:'bed',s:['bed'],ops:['bed','red','led']},
+  {n:3,e:'🚗',ok:'car',s:['car'],ops:['car','far','jar']},
+  {n:3,e:'🌙',ok:'moon',s:['moon'],ops:['moon','soon','noon']},
+  {n:3,e:'🦆',ok:'duck',s:['duck'],ops:['duck','luck','buck']},
+  {n:3,e:'⭐',ok:'star',s:['star'],ops:['star','scar','stay']},
+  /* level 4 — digraphs and 5–6 letter words */
+  {n:4,e:'🐑',ok:'sheep',s:['sheep'],ops:['sheep','ship','sheet','shoe']},
+  {n:4,e:'🪑',ok:'chair',s:['chair'],ops:['chair','chick','cheese','chain']},
+  {n:4,e:'🚂',ok:'train',s:['train'],ops:['train','truck','tree','trail']},
+  {n:4,e:'🌸',ok:'flower',s:['flow','er'],ops:['flower','floor','flour','flow']},
+  {n:4,e:'🚀',ok:'rocket',s:['rock','et'],ops:['rocket','pocket','racket','bucket']},
+  {n:4,e:'🐰',ok:'rabbit',s:['rab','bit'],ops:['rabbit','carrot','basket','rocket']},
+  {n:4,e:'🧀',ok:'cheese',s:['cheese'],ops:['cheese','cherry','chick','chair']},
+  {n:4,e:'🦈',ok:'shark',s:['shark'],ops:['shark','shirt','shell','share']},
+  {n:4,e:'👑',ok:'queen',s:['queen'],ops:['queen','quick','quilt','queue']},
+  {n:4,e:'3️⃣',ok:'three',s:['three'],ops:['three','throw','thread','thick']},
+  {n:4,e:'👍',ok:'thumb',s:['thumb'],ops:['thumb','thick','three','thorn']},
+  {n:4,e:'👻',ok:'ghost',s:['ghost'],ops:['ghost','glass','glove','grass']}
 ];
 const qt=(n,o)=>NUM[n]+' '+(n===1?ob(o)[0]:ob(o)[1]);
 const ha=(n,o)=>'There '+(n===1?'is ':'are ')+qt(n,o);
@@ -585,6 +712,11 @@ const m={
   rimaPrompt:(alvo,n)=>'Which one rhymes with '+alvo+'? '+cap(n[0])+', '+n[1]+' or '+n[2]+'.',
   rimaOk:(a,b,fim)=>cap(a)+' and '+b+' rhyme: they both end in -'+fim+'.',
   rimaNo:(alvo,n)=>'Listen again: '+cap(n[0])+', '+n[1]+' or '+n[2]+'. Which one rhymes with '+alvo+'?',
+  /* Read and Choose */
+  lerPrompt:'Read and choose the word in the picture.',
+  lerPrompt1:w=>'Read and choose the word in the picture. '+cap(w)+'.',
+  lerOk:w=>'Well done! '+cap(w)+'.',
+  lerNo:s=>'Nearly. Read it slowly: '+s+'.',
   /* Duel */
   vez:n=>'Your turn, '+n,
   dueloPergunta:(n,s,a,op,b)=>'Your turn, '+n+'. '+a+(op==='-'?' minus ':' plus ')+b+'. How much is that?',
@@ -656,6 +788,8 @@ const ui={
   memVolta:'Not a pair. The cards turn back over.',
   /* Clap the Syllables */
   palma:n=>n===1?'1 clap':n+' claps',
+  /* Read and Choose */
+  lerImagem:'Picture to read',
   outraLingua:'Português',outraLinguaAria:'Português — mudar para português',outraBandeira:'b-pt',
   idiomaAria:'Language'
 };
@@ -671,12 +805,13 @@ const jogos={
   palmas:{nome:'Clap the Syllables',idades:'Ages 3–7',niveis:['Words with 1 and 2 syllables','Words with 3 syllables','Words with 4 syllables','1 to 4 syllables, and “which has more?”']},
   comeca:{nome:'Starts With…',idades:'Ages 4–7',niveis:['Which one starts like…? 3 pictures, no letter','The letter appears and you hear the sound','4 pictures, more sounds: j, ch, sh']},
   rimar:{nome:'Rhyme Time',idades:'Ages 4–7',niveis:['Clear rhymes and familiar words','Distractors that start with the same sound','Two-syllable rhymes']},
+  ler:{nome:'Read and Choose',idades:'Ages 5–7',niveis:['2 very different words, with the word spoken','3 words, without hearing the word','Minimal pairs: cat, hat, bat','Words with digraphs and 5–6 letters']},
   duelo:{nome:'Duel',idades:'2 players'}
 };
 /* C e K soam igual no início das palavras: nunca aparecem juntos como resposta certa e distração */
 return{id:'en',html:'en',fala:'en-GB',vozes:[/^en[-_]GB/i,/^en[-_]US/i,/^en/i],vkey:'sabichao-voz-en-v1',
   W:W,BANK:Object.keys(W),NAMES:NAMES,ALT:ALT,NUM:NUM,conf:{C:'K',K:'C'},letras0:['S','A','T','P','I','N','M','D'],
-  MEM:MEMEN,FORM:FORM,PAL:PAL,PALN:PALN,SOM:SOM,RIM:RIM,
+  MEM:MEMEN,FORM:FORM,PAL:PAL,PALN:PALN,SOM:SOM,RIM:RIM,LER:LER,
   obj1:o=>ob(o)[0],qt:qt,juntar:juntar,m:m,ui:ui,jogos:jogos};
 }
 const PACKS={pt:packPT(),en:packEN()};
@@ -807,6 +942,18 @@ function rimaParEl(set){
     '<span class="rimaMais" aria-hidden="true">+</span>'+
     '<p><span class="emoji" aria-hidden="true">'+set.ok[1]+'</span><span class="palavra-p">'+rimaPalavra(set.ok[0],set.fim)+'</span></p>'+
     '<p class="rimaFim">-'+set.fim+'</p>';
+  return box;
+}
+/* Lê e Escolhe: banco por nível; a palavra em minúsculas tem uma letra por <span> (para as
+   letras acenderem uma a uma) e a dica mostra a leitura devagar (sílabas com hífen, primeira
+   letra destacada). As opções não têm imagem; a imagem grande fica só no palco. */
+const lerPool=level=>P.LER.filter(r=>r.n===level);
+const lerSilabas=set=>(set.s&&set.s.length?set.s:[set.ok]);
+const lerLento=set=>lerSilabas(set).join('-');
+const lerLetras=w=>'<span class="lerPalavra">'+w.split('').map((c,i)=>'<span class="lerLetra" style="--i:'+i+'">'+c+'</span>').join('')+'</span>';
+function lerDicaEl(set){
+  const box=el('div','lerDica');box.dataset.palavra=set.ok;
+  box.innerHTML=lerSilabas(set).map((sil,i)=>i===0?'<b>'+sil[0]+'</b>'+sil.slice(1):sil).join('-');
   return box;
 }
 
@@ -1017,6 +1164,30 @@ rimar:{icon:'j-rimar',cor:['#223159','#1A2646','#101A30','#FF8A6B'],nv:3,
     /* a opção errada fica desativada; a voz repete as opções */
     G.onWrong=()=>{document.querySelectorAll('#opcoes .rimaOpt.no').forEach(b=>b.disabled=true)};
     G.prompt=m.rimaPrompt(set.p,nomes);
+  }},
+ler:{icon:'j-ler',cor:['#1F2E4E','#172540','#0C172A','#8FD8FF'],nv:4,
+  round(gs,level){
+    const m=P.m,u=P.ui,pool=lerPool(level),keys=pool.map(r=>r.ok);
+    const k=wpick(keys,gs.m,G.last);G.last=k;
+    const set=pool[keys.indexOf(k)];G.key=k;
+    /* só a imagem grande no palco; as opções são palavras em minúsculas, sem imagem */
+    const box=el('div','lerAlvo');box.dataset.palavra=set.ok;box.dataset.nivel=String(level);
+    box.setAttribute('role','img');box.setAttribute('aria-label',u.lerImagem);
+    box.innerHTML='<span class="emoji" aria-hidden="true">'+set.e+'</span>';
+    $('cena').append(box);
+    const ops=$('opcoes');ops.classList.add('lerOps');
+    shuffle(set.ops.slice()).forEach(w=>{
+      const b=card(lerLetras(w),w===set.ok,
+        w===set.ok?m.lerOk(w):m.lerNo(lerLento(set)),w);
+      b.classList.add('lerOpt');b.dataset.palavra=w;b.dataset.certo=w===set.ok?'1':'0';
+      ops.append(b)});
+    /* ao acertar, a dica sai e as letras acendem-se uma a uma (transição em app.css) */
+    G.onOk=()=>{const d=$('cena').querySelector('.lerDica');if(d)d.remove()};
+    /* ao errar, a opção fica desativada e aparece a leitura devagar com a 1.ª letra destacada */
+    G.onWrong=()=>{document.querySelectorAll('#opcoes .lerOpt.no').forEach(b=>b.disabled=true);
+      if(!$('cena').querySelector('.lerDica'))$('cena').append(lerDicaEl(set))};
+    /* nos níveis 2–4 a voz não diz a palavra-alvo (daria a resposta); só lê a pergunta */
+    G.prompt=level===1?m.lerPrompt1(set.ok):m.lerPrompt;
   }}
 };
 const meta=k=>P.jogos[k];
@@ -1560,6 +1731,24 @@ async rimar(level,step,cena){
   cAlvo.classList.add('vista','ok');
   cena.append(rimaParEl(set));
   await step(m.rimaOk(set.p,set.ok[0],set.fim));
+},
+async ler(level,step,cena){
+  const m=P.m,set=pick(lerPool(level)),ops=el('div','opcoes lerOps');
+  ops.dataset.n=String(set.ops.length);
+  const box=el('div','lerAlvo');box.dataset.palavra=set.ok;box.dataset.nivel=String(level);
+  box.innerHTML='<span class="emoji" aria-hidden="true">'+set.e+'</span>';
+  let cAlvo=null;const errados=[];
+  shuffle(set.ops.slice()).forEach(w=>{
+    const c=el('div','carta lerOpt');c.dataset.palavra=w;c.innerHTML=lerLetras(w);
+    if(w===set.ok)cAlvo=c;else errados.push(c);
+    ops.append(c)});
+  cena.append(box,ops);
+  await step(level===1?m.lerPrompt1(set.ok):m.lerPrompt);
+  errados[0].classList.add('vista','no');
+  cena.append(lerDicaEl(set));
+  await step(m.lerNo(lerLento(set)));
+  cAlvo.classList.add('vista','ok');
+  await step(m.lerOk(set.ok));
 }
 };
 async function runDemo(){

@@ -1,12 +1,12 @@
 # Sabichão
 
-**Jogos para miúdos curiosos.** Onze minijogos educativos em português para crianças
+**Jogos para miúdos curiosos.** Doze minijogos educativos em português para crianças
 dos **3 aos 7 anos**. Corre no browser, funciona **offline** e instala-se como app
 (PWA) no telemóvel ou no tablet.
 
 Minijogos: **Caça às Letras**, **Juntar Letras**, **Contar**, **Encontrar Números**,
-**Mais ou Menos**, **Somar**, **Memória**, **Formas**, **Bater Palmas**, **Começa Por…**
-e **Rimar**, mais um **Duelo** a dois. Na
+**Mais ou Menos**, **Somar**, **Memória**, **Formas**, **Bater Palmas**, **Começa Por…**,
+**Rimar** e **Lê e Escolhe**, mais um **Duelo** a dois. Na
 primeira utilização a app faz **três perguntas** (quantas crianças, como se chamam e que
 idades têm) e ajusta a dificuldade — sem contas e sem servidor. Tem voz (síntese de fala
 do próprio browser), dois idiomas (PT/EN), painel dos pais (manter premido o botão) com
@@ -59,7 +59,7 @@ npm test
 
 A suite cobre: fumo (nome, lema, cartões, consola limpa), identidade visual
 (`--noite`, mocho, tipos de letra carregados), ausência do nome antigo na
-interface, os 11 jogos, **onboarding** (três passos, nomes, idades, Saltar,
+interface, os 12 jogos, **onboarding** (três passos, nomes, idades, Saltar,
 persistência, teclado e nomes escapados), **Duelo 1v1** (5+5 perguntas, turnos,
 empate, voz do vencedor verificada com um espião em `speechSynthesis`),
 **Memória** e **Formas** (`tests/novos-jogos.spec.ts`: pares iguais e diferentes,
@@ -79,12 +79,12 @@ BASE=http://127.0.0.1:4173 node scripts/shots.mjs docs/audit
 Ficam em `docs/audit/sabichao-*.png`; o script também falha se houver erros de
 consola ou pedidos falhados.
 
-Para confirmar o site publicado (questionário, os onze jogos, a Memória e o Duelo
+Para confirmar o site publicado (questionário, os doze jogos, a Memória e o Duelo
 a 390x844 e 1440x900, sem erros de consola), há um segundo script:
 
 ```bash
 node scripts/live-check.mjs https://sabichao-jogos.vercel.app docs/audit
-# → OK ... 2 viewports, 11 jogos, memória e duelo, 0 erros de consola
+# → OK ... 2 viewports, 12 jogos, memória e duelo, 0 erros de consola
 # capturas: docs/audit/live-sabichao-*.png
 ```
 
@@ -104,7 +104,7 @@ assets/
 scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
-  live-check.mjs        verifica o site publicado (11 jogos, onboarding, duelo, consola)
+  live-check.mjs        verifica o site publicado (12 jogos, onboarding, duelo, consola)
 tests/                  suite Playwright (smoke, onboarding, duelo, jogos, novos-jogos, pais, idiomas, PWA, axe)
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
@@ -238,6 +238,33 @@ que rima e os distratores (`no` para os níveis 1 e 3; `mesmo` para o nível 2).
 europeu a rima é pelo som (nunca quase-rimas); no inglês britânico também
 (`bear`/`chair` rimam em `-air`). A lâmpada mostra uma demonstração adaptada ao nível, com
 uma resposta errada e a certa.
+
+## Lê e Escolhe
+
+**Lê e Escolhe** (`#ler`) treina a leitura por descodificação: uma **imagem grande** no
+palco e 2 a 4 botões com palavras escritas em **minúsculas** (sem imagem), para a criança
+juntar as letras e escolher a palavra que corresponde à imagem. A pergunta é sempre *«Lê e
+escolhe a palavra que está na imagem.»*; no **nível 1** a voz diz também a palavra-alvo
+(duas opções muito diferentes, como `gato`/`casa`), e nos **níveis 2–4** a voz lê só a
+pergunta — dizer a palavra daria a resposta.
+
+Ao acertar, as **letras acendem-se uma a uma** e a voz diz a palavra (*«Muito bem! Gato.»*);
+ao errar, a opção fica desativada com uma cruz, aparece a leitura devagar com a primeira
+letra destacada (`ga-to`) e a voz diz *«Quase. Lê devagar: ga-to.»*. O cartão certo ganha um
+visto desenhado, além do destaque das letras (nada depende só da cor).
+
+Os quatro níveis são: **1)** duas opções muito diferentes, com a palavra dita; **2)** três
+opções, sem ouvir a palavra; **3)** **pares mínimos** (`gato`/`pato`/`rato`,
+`bola`/`bolo`/`bala`, `casa`/`cama`/`capa`); **4)** palavras com **dígrafos** e 5–6 letras
+(`carro`, `peixe`, `coelho`, `janela`, `chave`, `folha`).
+
+O banco `LER` vive em `PACKS.pt.LER` e `PACKS.en.LER` (12 rondas por nível e por língua, 48
+por língua). Cada ronda define a imagem (emoji), a palavra certa em minúsculas, as sílabas
+da leitura devagar e as opções (a certa e os distratores), o que permite controlar a
+qualidade de cada distractor. Em português europeu os níveis 1–2 usam só palavras
+regulares (sem `h` mudo, sem `que`/`qui` e sem `c`/`g` brandos); o inglês tem palavras
+próprias, não traduzidas. A lâmpada mostra uma demonstração adaptada ao nível, com uma
+resposta errada e a certa.
 
 ## Progresso: fica no aparelho
 
