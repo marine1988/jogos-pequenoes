@@ -382,7 +382,7 @@ const ui={
   onbNomeDica:'Até 12 letras. Podes deixar como está.',
   onbIdadeH:'Que idade têm?',onbIdadeH1:'Que idade tem?',
   onbIdade1:'3 a 4 anos',onbIdade2:'5 a 6 anos',onbIdade3:'7 anos ou mais',
-  onbIdadeP:'Cada criança começa no nível da sua idade. A idade muda o ponto de partida dos jogos e as perguntas do Duelo.',
+  onbIdadeP:'Cada criança começa no nível da sua idade. A idade muda o ponto de partida dos jogos e as contas (somar e subtrair).',
   onbIdadeDe:n=>'Idade de '+n,
   onbSaltar:'Saltar',onbVoltar:'Voltar',onbSeguir:'Seguir',onbComecar:'Começar a jogar',
   onbAnuncio:(a,b,t)=>'Passo '+a+' de '+b+'. '+t,
@@ -392,8 +392,17 @@ const ui={
   dueloOutra:'Jogar outra vez',dueloHist:(a,pa,b,pb)=>'Último duelo: '+a+' '+pa+' – '+b+' '+pb+'.',
   dueloSem:'Ainda não houve nenhum duelo.',
   faixaH:'Idade das crianças',
-  faixaP:'Cada criança tem a sua idade. Muda o ponto de partida da dificuldade e as perguntas do Duelo; cada jogo continua a subir e a descer sozinho.',
-  duelFaltam:'Para o Duelo são precisos dois jogadores. Um adulto pode adicionar um jogador aqui no painel.',
+  faixaP:'Cada criança tem a sua idade. Muda o ponto de partida da dificuldade e as contas; cada jogo continua a subir e a descer sozinho.',
+  duelFaltam:'Para jogar com companhia são precisos dois jogadores. Um adulto pode adicionar um jogador aqui no painel.',
+  /* Escolha de modo (jogo -> modo) */
+  modoH:'Quem vai jogar?',modoSozinho:'Sozinho',modoSozinhoP:'1 jogador',
+  modoCompanhia:'Com companhia',modoCompanhiaP:'2 a 4 jogadores',
+  modoContas:'Contas (somar e subtrair)',modoContasP:'2 a 4 jogadores',
+  quemSoH:'Quem joga sozinho?',
+  compH:'Quem joga?',compSub:'Escolhe de 2 a 4 jogadores.',compComecar:'Começar',
+  compMin:'É preciso escolher pelo menos 2 jogadores.',compMax:'No máximo 4 jogadores.',
+  compSel:n=>n===1?'1 jogador escolhido':n+' jogadores escolhidos',
+  voltarBtn:'Voltar',nivelAtual:(L,mx)=>'Nível '+L+' de '+mx,
   remover:'Remover',removerConf:'Confirmar: remover?',
   auto:n=>'Automático (agora no nível '+n+')',sempre:n=>'Sempre no nível '+n,
   letraAria:L=>'Letra '+L,min3:'Mantém pelo menos 3 letras em jogo.',
@@ -413,21 +422,21 @@ const ui={
   idiomaAria:'Idioma'
 };
 const jogos={
-  letras:{nome:'Caça às Letras',idades:'4–7 anos',niveis:['2 imagens, com palavra de ajuda','3 imagens, com palavra de ajuda','4 imagens, sem ajuda','Também da imagem para a letra']},
-  juntar:{nome:'Juntar Letras',idades:'5–7 anos',niveis:['Sílabas: juntar 2 letras','Sílabas: escolher 2 letras entre 4','Palavras com 2 sílabas','Palavras com 3 sílabas','Palavras letra a letra']},
-  contar:{nome:'Contar',idades:'3–6 anos',niveis:['Contar até 5','Contar até 10','Contar de 6 a 20']},
-  numeros:{nome:'Encontrar Números',idades:'4–6 anos',niveis:['Ouvir e encontrar, de 1 a 5','Ouvir e encontrar, de 1 a 10','Do número para a quantidade, até 10','Ouvir e encontrar, de 11 a 20']},
-  mais:{nome:'Mais ou Menos',idades:'3–5 anos',niveis:['Onde há mais, até 5','Onde há mais ou menos, até 10','Número maior ou menor, até 10','Número maior ou menor, até 20']},
-  somar:{nome:'Somar',idades:'5–7 anos',niveis:['Mais um, até 5','Somas até 5','Somas de 6 a 10']},
-  memoria:{nome:'Memória',idades:'3–6 anos',niveis:['4 pares','6 pares','8 pares']},
-  formas:{nome:'Formas',idades:'3–6 anos',niveis:['Círculo, quadrado e triângulo','Juntam-se o retângulo e a estrela','Formas rodadas, em tamanhos diferentes']},
-  palmas:{nome:'Bater Palmas',idades:'3–7 anos',niveis:['Palavras de 1 e 2 sílabas','Palavras de 3 sílabas','Palavras de 4 sílabas','1 a 4 sílabas e «qual tem mais?»']},
-  comeca:{nome:'Começa Por…',idades:'4–7 anos',niveis:['Qual começa como…? 3 imagens, sem letra','A letra aparece e ouve-se o som','4 imagens, mais sons: j, ch, c, g']},
-  rimar:{nome:'Rimar',idades:'4–7 anos',niveis:['Rimas claras e palavras conhecidas','Distratores que começam pelo mesmo som','Rimas de duas sílabas']},
-  ler:{nome:'Lê e Escolhe',idades:'5–7 anos',niveis:['2 palavras muito diferentes, com a palavra dita','3 palavras, sem ouvir a palavra','Pares mínimos: gato, pato, rato','Palavras com dígrafos e 5–6 letras']},
-  pontinhos:{nome:'Pontinhos',idades:'3–6 anos',niveis:['1 a 3 pontos','1 a 5 pontos, em dado','1 a 6 pontos, em dado','5 a 10 pontos, em ten-frame']},
-  falta:{nome:'Qual Falta?',idades:'4–7 anos',niveis:['1 a 5, a contar para a frente','1 a 10, a contar para a frente','1 a 20, a contar para a frente','Contagem para trás, de 10 a 1','Saltos de 2, 5 e 10, até 50']},
-  duelo:{nome:'Duelo',idades:'2 jogadores'}
+  letras:{nome:'Caça às Letras',niveis:['2 imagens, com palavra de ajuda','3 imagens, com palavra de ajuda','4 imagens, sem ajuda','Também da imagem para a letra']},
+  juntar:{nome:'Juntar Letras',niveis:['Sílabas: juntar 2 letras','Sílabas: escolher 2 letras entre 4','Palavras com 2 sílabas','Palavras com 3 sílabas','Palavras letra a letra']},
+  contar:{nome:'Contar',niveis:['Contar até 5','Contar até 10','Contar de 6 a 20']},
+  numeros:{nome:'Encontrar Números',niveis:['Ouvir e encontrar, de 1 a 5','Ouvir e encontrar, de 1 a 10','Do número para a quantidade, até 10','Ouvir e encontrar, de 11 a 20']},
+  mais:{nome:'Mais ou Menos',niveis:['Onde há mais, até 5','Onde há mais ou menos, até 10','Número maior ou menor, até 10','Número maior ou menor, até 20']},
+  somar:{nome:'Somar',niveis:['Mais um, até 5','Somas até 5','Somas de 6 a 10']},
+  memoria:{nome:'Memória',niveis:['4 pares','6 pares','8 pares']},
+  formas:{nome:'Formas',niveis:['Círculo, quadrado e triângulo','Juntam-se o retângulo e a estrela','Formas rodadas, em tamanhos diferentes']},
+  palmas:{nome:'Bater Palmas',niveis:['Palavras de 1 e 2 sílabas','Palavras de 3 sílabas','Palavras de 4 sílabas','1 a 4 sílabas e «qual tem mais?»']},
+  comeca:{nome:'Começa Por…',niveis:['Qual começa como…? 3 imagens, sem letra','A letra aparece e ouve-se o som','4 imagens, mais sons: j, ch, c, g']},
+  rimar:{nome:'Rimar',niveis:['Rimas claras e palavras conhecidas','Distratores que começam pelo mesmo som','Rimas de duas sílabas']},
+  ler:{nome:'Lê e Escolhe',niveis:['2 palavras muito diferentes, com a palavra dita','3 palavras, sem ouvir a palavra','Pares mínimos: gato, pato, rato','Palavras com dígrafos e 5–6 letras']},
+  pontinhos:{nome:'Pontinhos',niveis:['1 a 3 pontos','1 a 5 pontos, em dado','1 a 6 pontos, em dado','5 a 10 pontos, em ten-frame']},
+  falta:{nome:'Qual Falta?',niveis:['1 a 5, a contar para a frente','1 a 10, a contar para a frente','1 a 20, a contar para a frente','Contagem para trás, de 10 a 1','Saltos de 2, 5 e 10, até 50']},
+  duelo:{nome:'Contas'}
 };
 return{id:'pt',html:'pt-PT',fala:'pt-PT',vozes:[/^pt[-_]PT/i,/^pt/i],vkey:'sabichao-voz-v1',
   W:W,BANK:Object.keys(W),NAMES:NAMES,ALT:ALT,NUM:NUM,conf:{},letras0:['A','E','I','O','U','M','P','B'],
@@ -787,7 +796,7 @@ const ui={
   onbNomeDica:'Up to 12 letters. You can leave it as it is.',
   onbIdadeH:'How old are they?',onbIdadeH1:'How old is the child?',
   onbIdade1:'3 to 4 years',onbIdade2:'5 to 6 years',onbIdade3:'7 years or older',
-  onbIdadeP:'Each child starts at the level for their age. The age sets the starting difficulty of the games and the questions in the Duel.',
+  onbIdadeP:'Each child starts at the level for their age. The age sets the starting difficulty of the games and the sums (add and take away).',
   onbIdadeDe:n=>'Age of '+n,
   onbSaltar:'Skip',onbVoltar:'Back',onbSeguir:'Next',onbComecar:'Start playing',
   onbAnuncio:(a,b,t)=>'Step '+a+' of '+b+'. '+t,
@@ -797,8 +806,17 @@ const ui={
   dueloOutra:'Play again',dueloHist:(a,pa,b,pb)=>'Last duel: '+a+' '+pa+' – '+b+' '+pb+'.',
   dueloSem:'There have been no duels yet.',
   faixaH:'Children\u2019s age',
-  faixaP:'Each child has their own age. It changes the starting difficulty and the Duel questions; each game still goes up and down by itself.',
-  duelFaltam:'The Duel needs two players. A grown-up can add a player in this panel.',
+  faixaP:'Each child has their own age. It changes the starting difficulty and the sums; each game still goes up and down by itself.',
+  duelFaltam:'Playing with company needs two players. A grown-up can add a player in this panel.',
+  /* Mode choice (game -> mode) */
+  modoH:'Who is playing?',modoSozinho:'Alone',modoSozinhoP:'1 player',
+  modoCompanhia:'With company',modoCompanhiaP:'2 to 4 players',
+  modoContas:'Sums (add and take away)',modoContasP:'2 to 4 players',
+  quemSoH:'Who is playing alone?',
+  compH:'Who is playing?',compSub:'Choose 2 to 4 players.',compComecar:'Start',
+  compMin:'Choose at least 2 players.',compMax:'At most 4 players.',
+  compSel:n=>n===1?'1 player chosen':n+' players chosen',
+  voltarBtn:'Back',nivelAtual:(L,mx)=>'Level '+L+' of '+mx,
   remover:'Remove',removerConf:'Confirm: remove?',
   auto:n=>'Automatic (now at level '+n+')',sempre:n=>'Always at level '+n,
   letraAria:L=>'Letter '+L,min3:'Keep at least 3 letters in play.',
@@ -818,21 +836,21 @@ const ui={
   idiomaAria:'Language'
 };
 const jogos={
-  letras:{nome:'Letter Hunt',idades:'Ages 4–7',niveis:['2 pictures, with a helper word','3 pictures, with a helper word','4 pictures, no help','Also from picture to letter']},
-  juntar:{nome:'Build Words',idades:'Ages 5–7',niveis:['Word endings: join 2 letters','Word endings: choose 2 letters out of 4','Short words: first letter and ending','Longer words in two parts','Short words, letter by letter']},
-  contar:{nome:'Counting',idades:'Ages 3–6',niveis:['Count up to 5','Count up to 10','Count from 6 to 20']},
-  numeros:{nome:'Find the Number',idades:'Ages 4–6',niveis:['Listen and find, 1 to 5','Listen and find, 1 to 10','From number to amount, up to 10','Listen and find, 11 to 20']},
-  mais:{nome:'More or Less',idades:'Ages 3–5',niveis:['Which has more, up to 5','More or fewer, up to 10','Bigger or smaller number, up to 10','Bigger or smaller number, up to 20']},
-  somar:{nome:'Adding',idades:'Ages 5–7',niveis:['One more, up to 5','Sums up to 5','Sums from 6 to 10']},
-  memoria:{nome:'Memory',idades:'Ages 3–6',niveis:['4 pairs','6 pairs','8 pairs']},
-  formas:{nome:'Shapes',idades:'Ages 3–6',niveis:['Circle, square and triangle','Rectangle and star join in','Turned shapes, different sizes']},
-  palmas:{nome:'Clap the Syllables',idades:'Ages 3–7',niveis:['Words with 1 and 2 syllables','Words with 3 syllables','Words with 4 syllables','1 to 4 syllables, and “which has more?”']},
-  comeca:{nome:'Starts With…',idades:'Ages 4–7',niveis:['Which one starts like…? 3 pictures, no letter','The letter appears and you hear the sound','4 pictures, more sounds: j, ch, sh']},
-  rimar:{nome:'Rhyme Time',idades:'Ages 4–7',niveis:['Clear rhymes and familiar words','Distractors that start with the same sound','Two-syllable rhymes']},
-  ler:{nome:'Read and Choose',idades:'Ages 5–7',niveis:['2 very different words, with the word spoken','3 words, without hearing the word','Minimal pairs: cat, hat, bat','Words with digraphs and 5–6 letters']},
-  pontinhos:{nome:'Dots',idades:'Ages 3–6',niveis:['1 to 3 dots','1 to 5 dots, dice pattern','1 to 6 dots, dice pattern','5 to 10 dots, in a ten-frame']},
-  falta:{nome:"What's Missing?",idades:'Ages 4–7',niveis:['1 to 5, counting up','1 to 10, counting up','1 to 20, counting up','Counting back, from 10 to 1','Steps of 2, 5 and 10, up to 50']},
-  duelo:{nome:'Duel',idades:'2 players'}
+  letras:{nome:'Letter Hunt',niveis:['2 pictures, with a helper word','3 pictures, with a helper word','4 pictures, no help','Also from picture to letter']},
+  juntar:{nome:'Build Words',niveis:['Word endings: join 2 letters','Word endings: choose 2 letters out of 4','Short words: first letter and ending','Longer words in two parts','Short words, letter by letter']},
+  contar:{nome:'Counting',niveis:['Count up to 5','Count up to 10','Count from 6 to 20']},
+  numeros:{nome:'Find the Number',niveis:['Listen and find, 1 to 5','Listen and find, 1 to 10','From number to amount, up to 10','Listen and find, 11 to 20']},
+  mais:{nome:'More or Less',niveis:['Which has more, up to 5','More or fewer, up to 10','Bigger or smaller number, up to 10','Bigger or smaller number, up to 20']},
+  somar:{nome:'Adding',niveis:['One more, up to 5','Sums up to 5','Sums from 6 to 10']},
+  memoria:{nome:'Memory',niveis:['4 pairs','6 pairs','8 pairs']},
+  formas:{nome:'Shapes',niveis:['Circle, square and triangle','Rectangle and star join in','Turned shapes, different sizes']},
+  palmas:{nome:'Clap the Syllables',niveis:['Words with 1 and 2 syllables','Words with 3 syllables','Words with 4 syllables','1 to 4 syllables, and “which has more?”']},
+  comeca:{nome:'Starts With…',niveis:['Which one starts like…? 3 pictures, no letter','The letter appears and you hear the sound','4 pictures, more sounds: j, ch, sh']},
+  rimar:{nome:'Rhyme Time',niveis:['Clear rhymes and familiar words','Distractors that start with the same sound','Two-syllable rhymes']},
+  ler:{nome:'Read and Choose',niveis:['2 very different words, with the word spoken','3 words, without hearing the word','Minimal pairs: cat, hat, bat','Words with digraphs and 5–6 letters']},
+  pontinhos:{nome:'Dots',niveis:['1 to 3 dots','1 to 5 dots, dice pattern','1 to 6 dots, dice pattern','5 to 10 dots, in a ten-frame']},
+  falta:{nome:"What's Missing?",niveis:['1 to 5, counting up','1 to 10, counting up','1 to 20, counting up','Counting back, from 10 to 1','Steps of 2, 5 and 10, up to 50']},
+  duelo:{nome:'Sums'}
 };
 /* C e K soam igual no início das palavras: nunca aparecem juntos como resposta certa e distração */
 return{id:'en',html:'en',fala:'en-GB',vozes:[/^en[-_]GB/i,/^en[-_]US/i,/^en/i],vkey:'sabichao-voz-en-v1',
@@ -904,7 +922,14 @@ function pecas(box,d){
       if(!G||G.locked||b.classList.contains('usada'))return;
       if(pc[0]===d.alvo[pos][0]){b.classList.add('usada');const v=vagas.children[pos];v.textContent=pc[0];v.classList.add('cheia');pos++;
         if(pos===d.alvo.length)win(P.m.bem+' '+d.fim,vagas);else{say('['+pc[0]+'|'+pc[1]+']');arm()}}
-      else{G.tries++;b.classList.remove('err');void b.offsetWidth;b.classList.add('err');say(d.wrong(pc));arm()}
+      else{G.tries++;b.classList.remove('err');void b.offsetWidth;b.classList.add('err');
+        if(G.mode==='companhia'){
+          /* uma tentativa só: mostra a palavra certa e passa a vez */
+          const tok=G.tok;G.locked=true;disarm();
+          d.alvo.forEach((p,i)=>{const v=vagas.children[i];if(!v.classList.contains('cheia')){v.textContent=p[0];v.classList.add('cheia','ok')}});
+          $('opcoes').querySelectorAll('button').forEach(x=>{x.disabled=true;x.setAttribute('aria-disabled','true')});
+          say(d.wrong(pc)).then(()=>{if(G&&G.tok===tok)proximaVez()});
+        }else{say(d.wrong(pc));arm()}}
     });
     $('opcoes').append(b)});
 }
@@ -926,8 +951,12 @@ function viraMem(b,item){
     mem.pares++;
     [x,y].forEach(c=>{c.b.classList.add('par');c.b.setAttribute('aria-label',c.item+', '+u.memPar)});
     $('vivo').textContent=u.memPar;
-    /* deixa ver o par antes de fechar a ronda */
-    if(mem.pares===mem.total){mem.bloq=true;setTimeout(()=>memFim(y.b),700)}
+    if(G.mode==='companhia'){
+      /* par encontrado: ponto para quem está a jogar e mantém a vez */
+      G.pts[G.turn]++;drawPlacar();
+      if(mem.pares===mem.total){mem.bloq=true;setTimeout(()=>memFim(y.b),700)}
+      else{const n=nomeJ(CUR),p=S.players[CUR];G.prompt=P.m.vez(n,p.sexo);say(G.prompt)}
+    }else if(mem.pares===mem.total){mem.bloq=true;setTimeout(()=>memFim(y.b),700)}
   }else{
     G.tries++;mem.bloq=true;
     setTimeout(()=>{
@@ -935,12 +964,22 @@ function viraMem(b,item){
       [x,y].forEach(c=>{c.b.classList.remove('vista');c.b.setAttribute('aria-label',u.memBaixo)});
       mem.bloq=false;
       $('legenda').textContent=u.memVolta;$('vivo').textContent=u.memVolta;
+      if(G.mode==='companhia'){
+        G.turn=(G.turn+1)%G.jog.length;CUR=G.jog[G.turn];setQuem();drawNivel();drawPlacar();
+        const n=nomeJ(CUR),p=S.players[CUR];
+        G.prompt=P.m.vez(n,p.sexo)+'. '+P.m.memPrompt;
+        say(G.prompt);
+      }
     },800);
   }
 }
 /* fim do tabuleiro: uma estrela, o anúncio "Encontraste todos os pares!" e o ecrã final */
 function memFim(origem){
   if(!G||G.game!=='memoria'||!G.mem||G.locked)return;
+  if(G.mode==='companhia'){
+    G.locked=true;disarm();festa(2,origem);
+    return fimCompanhia();
+  }
   const first=G.tries===0;
   festa(first?2:0,origem);
   G.locked=true;disarm();
@@ -1381,13 +1420,18 @@ function fixP(p,i){
     ?p.duelos.filter(d=>d&&typeof d==='object'&&isFinite(d.pontos)).slice(-10).map(d=>(
       {t:+d.t||0,pontos:Math.max(0,Math.min(5,d.pontos|0)),rival:String(d.rival||'').slice(0,NOME_MAX),venceu:!!d.venceu}))
     :[];
+  /* histórico do modo companhia: resultados dos jogos a 2–4, por jogador */
+  p.companhia=Array.isArray(p.companhia)
+    ?p.companhia.filter(d=>d&&typeof d==='object'&&isFinite(d.pontos)).slice(-10).map(d=>(
+      {t:+d.t||0,jogo:GIDS.includes(d.jogo)?d.jogo:'letras',pontos:Math.max(0,Math.min(20,d.pontos|0)),max:Math.max(1,Math.min(20,d.max|0))||5,jogadores:Array.isArray(d.jogadores)?d.jogadores.slice(0,4).map(x=>String(x).slice(0,NOME_MAX)):[],venceu:!!d.venceu}))
+    :[];
   if(!p.g){p.g={letras:{level:p.level||1,up:p.up||0,down:p.down||0,fixed:0,m:p.m||{}}};delete p.level;delete p.up;delete p.down;delete p.m}
   ['g','ge'].forEach(c=>{if(!p[c]||typeof p[c]!=='object')p[c]={};
     GIDS.forEach(k=>{if(!p[c][k])p[c][k]=gs0();const g=p[c][k],mx=GAMES[k].nv;
       g.level=Math.min(Math.max(1,g.level|0),mx);g.fixed=Math.min(Math.max(0,g.fixed|0),mx);g.up=g.up|0;g.down=g.down|0;g.m=g.m||{}})});
   return p;
 }
-const def=()=>({t:0,players:[fixP({},0),fixP({},1)],letters:PACKS.pt.letras0.slice(),lettersEn:PACKS.en.letras0.slice(),rounds:8,faixa:'5-6'});
+const def=()=>({t:0,players:[fixP({},0),fixP({},1)],letters:PACKS.pt.letras0.slice(),lettersEn:PACKS.en.letras0.slice(),rounds:8,faixa:'5-6',lastGame:''});
 /* valida e completa um estado lido do aparelho ou da conta; devolve null se não servir */
 function limpa(r){try{
   if(r&&Array.isArray(r.players)&&r.players.length&&Array.isArray(r.letters)){
@@ -1402,6 +1446,7 @@ function limpa(r){try{
       return q});
     r.rounds=[6,8,10].includes(r.rounds)?r.rounds:8;r.t=+r.t||1;
     r.faixa=FAIXAS.includes(r.faixa)?r.faixa:'5-6';
+    r.lastGame=GIDS.includes(r.lastGame)?r.lastGame:'';
     if(r.letters.length>=3)return r}}catch(e){}
   return null}
 function load(){let r=null;try{r=JSON.parse(localStorage.getItem(KEY))}catch(e){}return limpa(r)||def()}
@@ -1486,37 +1531,101 @@ document.addEventListener('keydown',e=>{
 });
 
 /* Ecrãs */
-let G=null,TOK=0,CUR=0,PEND=null,DT=0,IDLE=null,VSEL=null;
+let G=null,TOK=0,CUR=0,PEND=null,DT=0,IDLE=null,VSEL=null,QUEM=null,REPLAY=null;
 /* Se a criança ficar parada, o botão de ouvir chama a atenção */
 function disarm(){clearTimeout(IDLE);$('repetir').classList.remove('chama')}
 function arm(){disarm();if(G&&!G.locked&&$('demo').hidden)IDLE=setTimeout(()=>$('repetir').classList.add('chama'),12000)}
 function show(id){DT++;
   if(!$('demo').hidden){$('demo').hidden=true;fecharModal($('demo'),false)}
   if(!$('nivelPainel').hidden){$('nivelPainel').hidden=true;fecharModal($('nivelPainel'),false)}
-  disarm();FP=[];BIG=null;['inicio','escolha','menu','jogo','fim','onboarding','duelo','dueloFim'].forEach(x=>$(x).hidden=x!==id);
+  disarm();FP=[];BIG=null;['inicio','modo','companhia','escolha','menu','jogo','fim','onboarding','duelo','dueloFim'].forEach(x=>$(x).hidden=x!==id);
   /* no questionário a lua decorativa esconderia o título */
   document.body.classList.toggle('em-onb',id==='onboarding');}
 function gameCard(k,tag){const d=GAMES[k],t=meta(k),b=el(tag,'jogador');
-  /* a cor do jogo pinta a barra do cartão e a etiqueta das idades */
+  /* a cor do jogo pinta a barra do cartão */
   b.style.setProperty('--a',d.cor[3]);b.dataset.jogo=k;
-  const a=el('span','av');a.innerHTML=des(d.icon);const n=el('span');n.textContent=t.nome;const s=el('span','idade');s.textContent=t.idades;
-  b.append(a,n,s);return b}
-/* Cartão do Duelo: só aparece quando há dois jogadores (sem eles não há duelo) */
-function duelCard(tag){
-  if(S.players.length<2)return null;
-  const b=el(tag,'jogador duelo');b.dataset.duelo='1';b.style.setProperty('--a','#8FD8FF');
-  const a=el('span','av');a.innerHTML=des('j-duelo');
-  const n=el('span');n.textContent=meta('duelo').nome;
-  const s=el('span','idade');s.textContent=meta('duelo').idades;
-  b.append(a,n,s);return b}
-function duelAbre(){quiet();G=null;DU=null;TOK++;setHash('duelo');startDuel()}
+  const a=el('span','av');a.innerHTML=des(d.icon);const n=el('span');n.textContent=t.nome;
+  b.append(a,n);return b}
 function renderHome(){
   const box=$('entrada');box.innerHTML='';
   GIDS.forEach(k=>{const b=gameCard(k,'a');b.href='#'+k;
-    b.addEventListener('click',e=>{e.preventDefault();chooseGame(k)});box.append(b)});
-  const d=duelCard('a');if(d){d.href='#duelo';
-    d.addEventListener('click',e=>{e.preventDefault();duelAbre()});box.append(d)}
+    b.addEventListener('click',e=>{e.preventDefault();openModo(k)});box.append(b)});
 }
+/* Ecrã de modo: escolher o jogo leva primeiro a «Quem vai jogar?» (sozinho, companhia ou Contas) */
+function openModo(k,silent){
+  if(!GIDS.includes(k))k='letras';
+  quiet();G=null;DU=null;TOK++;PEND=k;
+  S.lastGame=k;save();
+  tema(k);setHash(k);
+  $('modoJogo').textContent=meta(k).nome;
+  show('modo');
+  try{$('modoSozinho').focus({preventScroll:true})}catch(e){}
+  if(!silent)say(P.ui.modoH);
+}
+/* Escolha de quem joga no modo companhia / Contas (2 a 4 jogadores) */
+function openQuem(tipo){
+  quiet();
+  const k=PEND||S.lastGame||'letras';
+  QUEM={tipo,jogo:k,sel:new Set(S.players.map((_,i)=>i))};
+  $('compH').textContent=P.ui.compH;
+  renderQuem();
+  show('companhia');
+  say(P.ui.compH+'. '+P.ui.compSub);
+  try{$('quemComecar').focus({preventScroll:true})}catch(e){}
+}
+function renderQuem(){
+  const box=$('quemLista');box.innerHTML='';
+  S.players.forEach((p,i)=>{
+    const on=QUEM.sel.has(i);
+    const b=el('button','jogador quemJogador');b.type='button';b.dataset.jogador=String(i);
+    b.setAttribute('aria-pressed',String(on));if(on)b.classList.add('sel');
+    const a=el('span','av');a.innerHTML=avHTML(p.av);a.setAttribute('aria-hidden','true');
+    const n=el('span');n.textContent=nomeJ(i);
+    const m=el('span','quemMar');m.setAttribute('aria-hidden','true');m.textContent=on?'✓':'';
+    b.append(a,n,m);
+    b.addEventListener('click',()=>toggleQuem(i));
+    box.append(b)});
+  $('quemComecar').disabled=QUEM.sel.size<2;
+}
+function toggleQuem(i){
+  if(!QUEM)return;
+  if(QUEM.sel.has(i)){
+    if(QUEM.sel.size<=2){$('vivo').textContent=P.ui.compMin;return}
+    QUEM.sel.delete(i);
+  }else{
+    if(QUEM.sel.size>=4){$('vivo').textContent=P.ui.compMax;return}
+    QUEM.sel.add(i);
+  }
+  renderQuem();
+  const b=$('quemLista').querySelector('[data-jogador="'+i+'"]');
+  if(b)b.focus({preventScroll:true});
+  $('vivo').textContent=P.ui.compSel(QUEM.sel.size);
+}
+$('modoSozinho').addEventListener('click',()=>chooseGame(PEND||S.lastGame||'letras'));
+$('modoCompanhia').addEventListener('click',()=>{
+  if(S.players.length<2){say(P.ui.duelFaltam);openPais();return}
+  openQuem('companhia');
+});
+$('modoContas').addEventListener('click',()=>{
+  if(S.players.length<2){say(P.ui.duelFaltam);openPais();return}
+  if(S.players.length===2)startDuel([0,1]);
+  else openQuem('contas');
+});
+$('modoVoltar').addEventListener('click',goHome);
+$('quemVoltar').addEventListener('click',()=>openQuemVoltar());
+function openQuemVoltar(){
+  const k=(QUEM&&QUEM.jogo)||PEND||S.lastGame||'letras';
+  QUEM=null;openModo(k);
+}
+$('quemComecar').addEventListener('click',()=>{
+  if(!QUEM)return;
+  const jog=Array.from(QUEM.sel).sort((a,b)=>a-b).slice(0,4);
+  if(jog.length<2)return;
+  const tipo=QUEM.tipo,jogo=QUEM.jogo;
+  QUEM=null;
+  if(tipo==='contas')startDuel(jog);
+  else startCompanhia(jogo,jog);
+});
 /* Nome e lema vêm de APP_NAME/APP_TAGLINE: a marca muda-se num só sítio */
 function aplicaMarca(){
   document.title=APP_NAME;
@@ -1549,11 +1658,12 @@ function setHash(k){try{if(location.hash.slice(1)!==k)location.hash=k}catch(e){}
 function tema(k){const st=document.body.style,c=k&&GAMES[k]?GAMES[k].cor:null;
   ['--noite','--colina1','--colina2','--acento'].forEach((v,i)=>{if(c)st.setProperty(v,c[i]);else st.removeProperty(v)})}
 function setQuem(){const q=$('quem');q.innerHTML=avHTML(S.players[CUR].av);q.append(nomeJ(CUR))}
-function goHome(){quiet();G=null;PEND=null;DU=null;TOK++;tema(null);setHash('');renderHome();show('inicio')}
+function goHome(){quiet();G=null;PEND=null;DU=null;QUEM=null;TOK++;tema(null);setHash('');renderHome();
+  $('placarJogo').hidden=true;$('placarJogo').innerHTML='';$('estrelas').hidden=false;$('nivel').disabled=false;show('inicio')}
 function chooseGame(k,silent){
-  quiet();G=null;TOK++;PEND=k;tema(k);setHash(k);
+  quiet();G=null;TOK++;PEND=k;S.lastGame=k;save();tema(k);setHash(k);
   if(S.players.length===1){CUR=0;return startGame(k)}
-  const t=meta(k);$('escolhaJogo').textContent=t.nome+' · '+t.idades;
+  const t=meta(k);$('escolhaJogo').textContent=t.nome;
   const box=$('jogadores');box.innerHTML='';
   S.players.forEach((p,i)=>{const b=el('button','jogador');b.type='button';
     const a=el('span','av');a.innerHTML=avHTML(p.av);const n=el('span');n.textContent=nomeJ(i);
@@ -1561,16 +1671,20 @@ function chooseGame(k,silent){
   show('escolha');if(!silent)say(P.m.quem);
 }
 function route(first){const k=location.hash.slice(1);
-  if(GAMES[k]){if(!(G&&G.game===k)&&PEND!==k)chooseGame(k,true)}
-  else if(k==='duelo'){if(S.players.length>=2&&!(DU&&DU.on))startDuel()}
+  if(k==='duelo'){
+    /* #duelo passou a ser o ecrã de modo do último jogo (ou o início) */
+    if(S.lastGame&&GIDS.includes(S.lastGame))openModo(S.lastGame,true);
+    else goHome();
+  }
+  else if(GIDS.includes(k)){if(!(G&&G.game===k)&&PEND!==k)chooseGame(k,true)}
   else if(!first&&$('inicio').hidden&&$('onboarding').hidden)goHome()}
 function openMenu(pi){
   tema(null);
   quiet();G=null;DU=null;TOK++;CUR=Math.min(pi,S.players.length-1);
+  $('placarJogo').hidden=true;$('placarJogo').innerHTML='';$('estrelas').hidden=false;$('nivel').disabled=false;
   $('menuTitulo').textContent=P.m.menu(nomeJ(CUR));
   const box=$('jogos');box.innerHTML='';
   GIDS.forEach(k=>{const b=gameCard(k,'button');b.type='button';b.addEventListener('click',()=>startGame(k));box.append(b)});
-  const d=duelCard('button');if(d){d.type='button';d.addEventListener('click',duelAbre);box.append(d)}
   show('menu');say(P.m.menu(nomeJ(CUR)));
 }
 
@@ -1620,27 +1734,107 @@ function quadro(t){
 }
 
 /* Motor comum das rondas */
+const COMP_RONDAS=5;
 const gsAtual=()=>gsDe(S.players[CUR],G.game);
-function startGame(game){PEND=game;tema(game);setHash(game);G={game,round:0,stars:[],last:null,tok:0,count:0};
+function startGame(game){PEND=game;tema(game);setHash(game);
+  G={game,mode:'solo',round:0,stars:[],last:null,tok:0,count:0,okCard:null};
   $('jogoTitulo').textContent=meta(game).nome;
+  $('estrelas').hidden=false;$('nivel').disabled=false;
+  $('placarJogo').hidden=true;$('placarJogo').innerHTML='';
   setQuem();show('jogo');nextRound()}
-function nextRound(){
-  const gs=gsAtual();
-  if(G.round>=rondasDe(G.game))return endGame();
-  G.round++;G.tries=0;G.locked=false;G.count=0;G.onOk=null;G.onWrong=null;G.tok=++TOK;
-  G.fimTitulo=null;G.fimFala=null;
+function resetRonda(){
+  G.tries=0;G.locked=false;G.count=0;G.onOk=null;G.onWrong=null;G.okCard=null;
+  G.fimTitulo=null;G.fimFala=null;G.tok=++TOK;
   $('cena').innerHTML='';$('opcoes').innerHTML='';
   $('opcoes').className='opcoes';delete $('opcoes').dataset.n;
-  delete $('opcoes').dataset.som;delete $('opcoes').dataset.modelo;
+  delete $('opcoes').dataset.som;delete $('opcoes').dataset.modelo;delete $('opcoes').dataset.formas;
+}
+function nextRound(){
+  if(G.mode==='companhia')return nextRoundComp();
+  const gs=gsAtual();
+  if(G.round>=rondasDe(G.game))return endGame();
+  G.round++;resetRonda();
   GAMES[G.game].round(gs,gs.fixed||gs.level);
   $('opcoes').dataset.n=$('opcoes').children.length;
   drawNivel();drawStars();say(G.prompt);arm();
+}
+/* ---- Modo companhia: rondas do jogo escolhido, 2 a 4 jogadores por turnos ----
+   Não mexe nos níveis nem no progresso guardado de cada jogador. */
+function drawPlacar(){
+  const box=$('placarJogo');if(!box)return;
+  if(!G||G.mode!=='companhia'){box.hidden=true;box.innerHTML='';return}
+  box.hidden=false;box.innerHTML='';
+  G.jog.forEach((pi,slot)=>{
+    const s=el('span','placarItem'+(slot===G.turn?' agora':''));
+    const a=el('span','av');a.innerHTML=avHTML(S.players[pi].av);
+    const n=el('span','placarNome');n.textContent=nomeJ(pi);
+    const p=el('b');p.textContent=G.pts[slot];
+    s.append(a,n,p);box.append(s)});
+}
+function startCompanhia(game,jog){
+  if(!jog||jog.length<2)return false;
+  jog=jog.slice(0,4);quiet();TOK++;PEND=null;QUEM=null;
+  S.lastGame=game;save();
+  CUR=jog[0];tema(game);setHash(game);
+  G={game,mode:'companhia',jog,turn:0,cnt:jog.map(()=>0),pts:jog.map(()=>0),round:0,stars:[],last:null,tok:0,count:0,okCard:null};
+  $('jogoTitulo').textContent=meta(game).nome;
+  $('estrelas').hidden=true;$('nivel').disabled=true;
+  setQuem();drawNivel();drawPlacar();
+  show('jogo');
+  if(game==='memoria'){
+    /* tabuleiro partilhado: nível mais baixo entre os jogadores, par = ponto e mantém a vez */
+    const minL=Math.min(...jog.map(pi=>{const g=gsDe(S.players[pi],game);return g.fixed||g.level}));
+    resetRonda();
+    GAMES.memoria.round({level:minL,fixed:minL,m:{}},minL);
+    $('opcoes').dataset.n=$('opcoes').children.length;
+    G.prompt=P.m.vez(nomeJ(CUR),S.players[CUR].sexo)+'. '+G.prompt;
+    drawPlacar();say(G.prompt);arm();
+    return true;
+  }
+  nextRoundComp();
+  return true;
+}
+function nextRoundComp(){
+  if(!G||G.mode!=='companhia'||G.game==='memoria')return;
+  if(G.cnt.every(c=>c>=COMP_RONDAS))return fimCompanhia();
+  let k=0;while(G.cnt[G.turn]>=COMP_RONDAS&&k++<G.jog.length)G.turn=(G.turn+1)%G.jog.length;
+  G.round++;G.cnt[G.turn]++;CUR=G.jog[G.turn];
+  resetRonda();
+  const gs=gsAtual();
+  GAMES[G.game].round(gs,gs.fixed||gs.level);
+  $('opcoes').dataset.n=$('opcoes').children.length;
+  setQuem();drawNivel();drawPlacar();
+  G.prompt=P.m.vez(nomeJ(CUR),S.players[CUR].sexo)+'. '+G.prompt;
+  say(G.prompt);arm();
+}
+function proximaVez(){
+  if(!G||G.mode!=='companhia'||G.game==='memoria')return;
+  if(G.cnt.every(c=>c>=COMP_RONDAS))return fimCompanhia();
+  G.turn=(G.turn+1)%G.jog.length;
+  nextRoundComp();
+}
+/* errou: uma tentativa só — mostra a certa e passa a vez */
+function perdeu(msg){
+  if(!G||G.mode!=='companhia')return;
+  const tok=G.tok;
+  G.locked=true;disarm();
+  if(G.okCard)G.okCard.classList.add('vista','ok');
+  $('opcoes').querySelectorAll('button').forEach(b=>{b.disabled=true;b.setAttribute('aria-disabled','true')});
+  say(msg).then(()=>{if(G&&G.tok===tok)proximaVez()});
 }
 function win(msg,origem){
   const tok=G.tok,first=G.tries===0,gs=gsAtual(),mx=GAMES[G.game].nv;
   /* à primeira, a festa cresce com o nível (1 a 4, o 4 é o nível mais alto do jogo); com erros, é discreta */
   festa(first?Math.round(1+3*((gs.fixed||gs.level)-1)/(mx-1)):0,origem);
-  G.locked=true;disarm();score(first);G.stars.push(first);drawStars();
+  G.locked=true;disarm();
+  if(G.mode==='companhia'){
+    if(first)G.pts[G.turn]++;
+    drawPlacar();
+    if(G.onOk)G.onOk();
+    say(msg).then(()=>{if(G&&G.tok===tok)proximaVez()});
+    return;
+  }
+  score(first);G.stars.push(first);drawStars();
   if(G.onOk)G.onOk();
   say(msg).then(()=>{if(G&&G.tok===tok)nextRound()});
 }
@@ -1648,15 +1842,15 @@ function win(msg,origem){
 function drawNivel(){
   const gs=gsAtual(),mx=GAMES[G.game].nv,L=gs.fixed||gs.level,b=$('nivel');
   b.innerHTML='';for(let i=1;i<=mx;i++){const d=el('i',i<=L?'on':'');b.append(d)}
-  b.setAttribute('aria-label',P.ui.nivelAria(L,mx));
+  b.setAttribute('aria-label',G.mode==='companhia'?P.ui.nivelAtual(L,mx):P.ui.nivelAria(L,mx));
   b.classList.remove('mudou');if(G.lv&&G.lv!==L){void b.offsetWidth;b.classList.add('mudou')}
   G.lv=L;
 }
 function openNivel(){
-  if(!G||G.locked||!$('demo').hidden)return;
+  if(!G||G.locked||G.mode==='companhia'||!$('demo').hidden)return;
   quiet();disarm();
   const t=meta(G.game),gs=gsAtual(),L=gs.fixed||gs.level,box=$('nivelLista');
-  $('nivelJogo').textContent=t.nome+' · '+t.idades+' · '+nomeJ(CUR);
+  $('nivelJogo').textContent=t.nome+' · '+nomeJ(CUR);
   box.innerHTML='';
   t.niveis.forEach((txt,j)=>{const b=el('button');b.type='button';b.setAttribute('aria-pressed',j+1===L);
     const n=el('b');n.textContent=j+1;const s=el('span');s.textContent=txt;b.append(n,s);
@@ -1674,11 +1868,13 @@ function closeNivel(mudou){
 }
 function card(html,ok,msg,label){
   const b=el('button','carta');b.type='button';b.innerHTML=html;b.setAttribute('aria-label',label);
+  if(ok&&G)G.okCard=b;
   b.addEventListener('click',()=>{
     if(!G||G.locked||b.classList.contains('no'))return;
     b.classList.add('vista');
     if(ok){b.classList.add('ok');win(msg,b)}
-    else{G.tries++;b.classList.add('no');if(G.onWrong)G.onWrong();say(msg);arm()}
+    else{G.tries++;b.classList.add('no');if(G.onWrong)G.onWrong();
+      if(G.mode==='companhia')perdeu(msg);else{say(msg);arm()}}
   });
   return b;
 }
@@ -1702,6 +1898,43 @@ function endGame(){
   G.stars.forEach(x=>{const s=el(x?'span':'i');s.textContent='★';pr.append(s)});
   $('trocar').hidden=S.players.length<2;show('fim');
   say(G.fimFala||P.m.fimS(nomeJ(CUR),n));
+}
+/* Ecrã final comum a Contas e ao modo companhia: ranking com todos os jogadores.
+   Devolve o slot vencedor (ou -1 em caso de empate). */
+function fimRanking(o){
+  const jog=o.jog,pts=o.pts,maxP=Math.max(...pts);
+  const tops=jog.map((_,s)=>s).filter(s=>pts[s]===maxP);
+  const venc=tops.length===1?tops[0]:-1;
+  const titulo=venc<0?P.m.dueloEmpate:P.m.dueloVenceu(nomeJ(jog[venc]),S.players[jog[venc]].sexo);
+  const box=$('dueloPlacarFim');box.innerHTML='';
+  const ordem=jog.map((_,s)=>s).sort((a,b)=>pts[b]-pts[a]||a-b);
+  ordem.forEach(s=>{
+    const pi=jog[s];
+    const c=el('div','placarLado'+(venc===s?' venceu':''));
+    const a=el('span','av');a.innerHTML=avHTML(S.players[pi].av);
+    const n=el('span','placarNome');n.textContent=nomeJ(pi);
+    const p=el('span','placarPontos');p.textContent=pts[s]+'/'+o.max;
+    c.append(a,n,p);
+    if(venc===s){const m=el('span','medalha');m.textContent='🏆';m.setAttribute('aria-hidden','true');c.append(m)}
+    box.append(c)});
+  $('dueloFimTitulo').textContent=titulo;
+  show('dueloFim');
+  festa(venc<0?2:3,$('dueloFimTitulo'));
+  say(titulo);
+  try{$('dueloOutra').focus({preventScroll:true})}catch(e){}
+  return venc;
+}
+function fimCompanhia(){
+  if(!G)return;
+  const game=G.game,jog=G.jog.slice(),pts=G.pts.slice();
+  const max=game==='memoria'?(G.mem?G.mem.total:4):COMP_RONDAS;
+  G.tok=++TOK;G.locked=true;disarm();
+  REPLAY={tipo:'jogo',game,jog:jog.slice()};
+  const venc=fimRanking({jog,pts,max});
+  const t=Date.now(),nomes=jog.map(pi=>nomeJ(pi));
+  jog.forEach((pi,slot)=>{const p=S.players[pi];
+    p.companhia=(p.companhia||[]).concat({t,jogo:game,pontos:pts[slot],max,jogadores:nomes,venceu:venc===slot}).slice(-10)});
+  save();
 }
 $('casa').addEventListener('click',()=>openMenu(CUR));
 $('menuVoltar').addEventListener('click',goHome);
@@ -2109,9 +2342,10 @@ $('onbVoltar').addEventListener('click',()=>{if(ONBST>1)renderOnb(ONBST-1)});
 $('onbSaltar').addEventListener('click',()=>{
   aplicarOnb({n:2,nomes:['',''],sexos:['m','m'],faixas:['5-6','5-6']})});
 
-/* ===== Duelo 1v1 =====
-   Dois jogadores, 5 perguntas de matemática cada, uma tentativa por pergunta.
-   As perguntas dependem da faixa de idade e nunca se repetem entre os dois jogadores. */
+/* ===== Contas (antigo Duelo) =====
+   Modo «Contas» dentro de cada jogo: 2 a 4 jogadores, 5 perguntas de matemática cada,
+   uma tentativa por pergunta. As perguntas dependem da faixa de idade e nunca se repetem
+   entre os jogadores. Mantém os ids #duelo* para reaproveitar os testes. */
 let DU=null;
 const DUELO_PERGUNTAS=5;
 const duelMax=i=>{const f=(S.players[i]&&S.players[i].faixa)||S.faixa;return f==='3-4'?10:f==='5-6'?20:30};
@@ -2123,7 +2357,7 @@ function duelPergunta(max,forcado){
   const op=sub?'-':'+';
   return{a,b,op,res,key:a+op+b,opcoes:shuffle([res].concat(perto(res,0,max,2)))};
 }
-/* cada criança leva 5 perguntas diferentes e nunca repete as do outro jogador;
+/* cada criança leva 5 perguntas diferentes e nunca repete as dos outros jogadores;
    a primeira é sempre uma soma e a segunda uma subtração (para treinar as duas) */
 function duelBaralho(max,usadas){
   const out=[];let volta=0;
@@ -2138,18 +2372,24 @@ function duelBaralho(max,usadas){
 function renderPlacar(){
   const box=$('dueloPlacar');if(!box||!DU)return;
   box.innerHTML='';
-  [0,1].forEach(i=>{
-    const s=el('span','placarItem'+(DU.p===i?' agora':''));
-    const a=el('span','av');a.innerHTML=avHTML(S.players[i].av);
-    const n=el('span','placarNome');n.textContent=nomeJ(i);
-    const p=el('b');p.textContent=DU.pts[i];
+  DU.jog.forEach((pi,slot)=>{
+    const s=el('span','placarItem'+(DU.p===slot?' agora':''));
+    const a=el('span','av');a.innerHTML=avHTML(S.players[pi].av);
+    const n=el('span','placarNome');n.textContent=nomeJ(pi);
+    const p=el('b');p.textContent=DU.pts[slot];
     s.append(a,n,p);box.append(s)});
 }
-function startDuel(){
-  if(S.players.length<2)return false;
-  quiet();G=null;PEND=null;TOK++;tema(null);
+function startDuel(jog){
+  if(!jog){
+    if(S.players.length<2)return false;
+    jog=S.players.map((_,i)=>i).slice(0,4);
+  }
+  jog=jog.slice(0,4);
+  if(jog.length<2)return false;
+  quiet();G=null;PEND=null;QUEM=null;TOK++;tema(null);
   const usadas=new Set();
-  DU={qs:[duelBaralho(duelMax(0),usadas),duelBaralho(duelMax(1),usadas)],p:0,i:0,pts:[0,0],on:true,tok:0,atual:null,bloq:true};
+  DU={jog,qs:jog.map(pi=>duelBaralho(duelMax(pi),usadas)),p:0,i:0,pts:jog.map(()=>0),on:true,tok:0,atual:null,bloq:true};
+  REPLAY={tipo:'contas',jog:jog.slice()};
   $('dueloTitulo').textContent=meta('duelo').nome;
   show('duelo');
   proximaPergunta();
@@ -2158,10 +2398,10 @@ function startDuel(){
 function proximaPergunta(){
   const du=DU;if(!du||!du.on)return;
   if(du.i>=DUELO_PERGUNTAS){
-    if(du.p===0){du.p=1;du.i=0}
+    if(du.p<du.jog.length-1){du.p++;du.i=0}
     else return fimDuelo();
   }
-  const q=du.qs[du.p][du.i],p=S.players[du.p],n=nomeJ(du.p);
+  const pi=du.jog[du.p],q=du.qs[du.p][du.i],p=S.players[pi],n=nomeJ(pi);
   du.atual=q;du.bloq=false;du.tok++;
   $('dueloQuem').textContent=P.m.vez(n,p.sexo);
   renderPlacar();
@@ -2181,7 +2421,7 @@ function proximaPergunta(){
 function responderDuelo(v){
   const du=DU;if(!du||!du.on||du.bloq||!du.atual)return;
   du.bloq=true;
-  const q=du.atual,ok=v===q.res,n=nomeJ(du.p);
+  const q=du.atual,ok=v===q.res,n=nomeJ(du.jog[du.p]);
   Array.from($('dueloOpcoes').children).forEach(b=>{
     const bv=+b.dataset.v;
     b.setAttribute('aria-disabled','true');
@@ -2201,32 +2441,23 @@ function responderDuelo(v){
 function fimDuelo(){
   const du=DU;if(!du)return;
   du.on=false;du.bloq=true;
-  const pts=du.pts;
-  const venc=pts[0]===pts[1]?-1:pts[0]>pts[1]?0:1;
-  const titulo=venc<0?P.m.dueloEmpate:P.m.dueloVenceu(nomeJ(venc),S.players[venc].sexo);
-  const box=$('dueloPlacarFim');box.innerHTML='';
-  [0,1].forEach(i=>{
-    const c=el('div','placarLado'+(venc===i?' venceu':''));
-    const a=el('span','av');a.innerHTML=avHTML(S.players[i].av);
-    const n=el('span','placarNome');n.textContent=nomeJ(i);
-    const p=el('span','placarPontos');p.textContent=pts[i]+'/'+DUELO_PERGUNTAS;
-    c.append(a,n,p);
-    if(venc===i){const m=el('span','medalha');m.textContent='🏆';m.setAttribute('aria-hidden','true');c.append(m)}
-    box.append(c)});
-  $('dueloFimTitulo').textContent=titulo;
+  const jog=du.jog.slice(),pts=du.pts.slice();
+  REPLAY={tipo:'contas',jog:jog.slice()};
+  const venc=fimRanking({jog,pts,max:DUELO_PERGUNTAS});
   /* histórico simples por jogador (fica no progresso local deste aparelho) */
-  const t=Date.now();
-  [0,1].forEach(i=>{const p=S.players[i];
-    p.duelos=(p.duelos||[]).concat({t,pontos:pts[i],rival:nomeJ(1-i),venceu:venc===i}).slice(-10)});
+  const t=Date.now(),nomes=jog.map(pi=>nomeJ(pi));
+  jog.forEach((pi,slot)=>{const p=S.players[pi];
+    const rival=nomes.filter((_,s)=>s!==slot).join(', ');
+    p.duelos=(p.duelos||[]).concat({t,pontos:pts[slot],rival,venceu:venc===slot}).slice(-10)});
   save();
-  show('dueloFim');
-  festa(venc<0?2:3,$('dueloFimTitulo'));
-  say(titulo);
-  try{$('dueloOutra').focus({preventScroll:true})}catch(e){}
 }
 $('dueloCasa').addEventListener('click',()=>goHome());
 $('dueloFimCasa').addEventListener('click',()=>goHome());
-$('dueloOutra').addEventListener('click',()=>{DU=null;startDuel()});
+$('dueloOutra').addEventListener('click',()=>{
+  DU=null;
+  if(REPLAY&&REPLAY.tipo==='jogo')startCompanhia(REPLAY.game,REPLAY.jog);
+  else startDuel(REPLAY&&REPLAY.jog);
+});
 
 /* Painel dos pais.
    Os blocos são redesenhados a cada alteração: depois de redesenhar, o foco volta para o
@@ -2295,7 +2526,7 @@ function renderPais(foco){
 
   const dif=$('dif');dif.innerHTML='';
   GIDS.forEach(k=>{const t=meta(k),box=el('div','bloco');
-    const h=el('h4');h.textContent=t.nome+' · '+t.idades;const ol=el('ol');
+    const h=el('h4');h.textContent=t.nome;const ol=el('ol');
     t.niveis.forEach(x=>{const li=el('li');li.textContent=x;ol.append(li)});box.append(h,ol);
     S.players.forEach((p,i)=>{const g=gsDe(p,k),row=el('label','linha');row.htmlFor='dif-'+k+'-'+i;
       const c=el('span','cor j'+i),n=el('span','quemdif');n.textContent=nomeJ(i);

@@ -128,10 +128,44 @@
   </div>
 </section>
 
+<section class="ecra" id="modo" hidden aria-labelledby="modoH">
+  <div class="cabecaMenu">
+    <span class="mascote miudo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mocho"/></svg></span>
+    <h1 id="modoH" data-t="modoH"></h1>
+  </div>
+  <p class="sub" id="modoJogo"></p>
+  <div class="modos" id="modos">
+    <button class="jogador modoBtn" id="modoSozinho" type="button">
+      <span class="av" aria-hidden="true"><svg class="des" aria-hidden="true"><use href="#a-raposa"/></svg></span>
+      <span class="modoTxt"><span class="modoNome" data-t="modoSozinho"></span><span class="modoSub" data-t="modoSozinhoP"></span></span>
+    </button>
+    <button class="jogador modoBtn" id="modoCompanhia" type="button">
+      <span class="av" aria-hidden="true"><svg class="des" aria-hidden="true"><use href="#j-duelo"/></svg></span>
+      <span class="modoTxt"><span class="modoNome" data-t="modoCompanhia"></span><span class="modoSub" data-t="modoCompanhiaP"></span></span>
+    </button>
+    <button class="jogador modoBtn" id="modoContas" type="button">
+      <span class="av" aria-hidden="true"><svg class="des" aria-hidden="true"><use href="#j-somar"/></svg></span>
+      <span class="modoTxt"><span class="modoNome" data-t="modoContas"></span><span class="modoSub" data-t="modoContasP"></span></span>
+    </button>
+  </div>
+  <button class="fino" id="modoVoltar" type="button" data-t="voltar"></button>
+</section>
+
+<section class="ecra" id="companhia" hidden aria-labelledby="compH">
+  <div class="cabecaMenu">
+    <span class="mascote miudo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mocho"/></svg></span>
+    <h1 id="compH" data-t="compH"></h1>
+  </div>
+  <p class="sub" id="compSub" data-t="compSub"></p>
+  <div class="jogadores" id="quemLista"></div>
+  <button class="grande" id="quemComecar" type="button" data-t="compComecar"></button>
+  <button class="fino" id="quemVoltar" type="button" data-t="voltarBtn"></button>
+</section>
+
 <section class="ecra" id="escolha" hidden>
   <div class="cabecaMenu">
     <span class="mascote miudo" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mocho"/></svg></span>
-    <h1 data-t="quemH"></h1>
+    <h1 data-t="quemSoH"></h1>
   </div>
   <p class="sub" id="escolhaJogo"></p>
   <div class="jogadores" id="jogadores"></div>
@@ -158,6 +192,7 @@
     <div class="estrelas" id="estrelas" aria-hidden="true"></div>
     <button class="redondo" id="ajuda" type="button" data-ta="comoJogar"><svg class="des" aria-hidden="true"><use href="#i-ideia"/></svg></button>
   </div>
+  <div class="placar placarJogo" id="placarJogo" aria-hidden="true" hidden></div>
   <div class="palco">
     <span class="mascote marca-agua" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#mocho"/></svg></span>
     <div class="cena" id="cena"></div>

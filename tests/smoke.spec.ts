@@ -13,15 +13,18 @@ test.describe('Fumo: página inicial', () => {
     await expect(page.locator('#inicio .sub')).toContainText(APP_TAGLINE)
   })
 
-  test('mostra os 14 cartões de jogo e o cartão do Duelo', async ({ page }) => {
+  test('mostra os 14 cartões de jogo, sem etiqueta de idade e sem cartão de Duelo', async ({ page }) => {
     await gotoHome(page)
     await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(14)
     for (const g of GAMES) {
-      await expect(page.locator(`#entrada a[href="#${g.id}"]`)).toContainText(g.pt)
+      const cartao = page.locator(`#entrada a[href="#${g.id}"]`)
+      await expect(cartao).toContainText(g.pt)
+      // só ícone e nome: a etiqueta das idades saiu dos cartões
+      await expect(cartao).toHaveText(g.pt)
+      await expect(cartao.locator('.idade')).toHaveCount(0)
     }
-    // com dois jogadores há lugar a duelo
-    await expect(page.locator('#entrada a[data-duelo]')).toHaveCount(1)
-    await expect(page.locator('#entrada a[data-duelo]')).toContainText('Duelo')
+    // o Duelo deixou de ser cartão no ecrã inicial (vive no ecrã de modo de cada jogo)
+    await expect(page.locator('#entrada a[data-duelo]')).toHaveCount(0)
   })
 
   test('identidade visual nova: noite índigo, mocho e tipos de letra locais', async ({ page }) => {

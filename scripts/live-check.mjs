@@ -34,7 +34,7 @@ for (const [w, h] of SIZES) {
   await page.goto(BASE + '/', { waitUntil: 'load' })
   await page.locator('#onboarding').waitFor({ state: 'visible', timeout: 15_000 })
   await page.screenshot({ path: `${OUT}/live-sabichao-onboarding-${tag}.png` })
-  // Saltar usa os valores por omissão: duas crianças, 5–6 anos (faz aparecer o Duelo)
+  // Saltar usa os valores por omissão: duas crianças, 5–6 anos (já podem jogar com companhia)
   await page.locator('#onbSaltar').click()
 
   // 2. página inicial com os catorze jogos
@@ -47,6 +47,8 @@ for (const [w, h] of SIZES) {
 
   // 3. um jogo novo (Memória) abre com tabuleiro
   await page.locator('#entrada a[href="#memoria"]').click()
+  await page.locator('#modo').waitFor({ state: 'visible' })
+  await page.locator('#modoSozinho').click()
   if (await page.locator('#escolha').isVisible()) {
     await page.locator('#jogadores button.jogador').first().click()
   }
@@ -62,6 +64,8 @@ for (const [w, h] of SIZES) {
   // 3b. os seis jogos novos da Fase 1 abrem com uma ronda (pelo menos 1 opção)
   for (const id of NOVOS) {
     await page.locator(`#entrada a[href="#${id}"]`).click()
+    await page.locator('#modo').waitFor({ state: 'visible' })
+    await page.locator('#modoSozinho').click()
     if (await page.locator('#escolha').isVisible()) {
       await page.locator('#jogadores button.jogador').first().click()
     }
@@ -76,8 +80,10 @@ for (const [w, h] of SIZES) {
     await page.locator('#inicio').waitFor({ state: 'visible' })
   }
 
-  // 4. duelo 1v1: pergunta com três opções
-  await page.locator('#entrada a[data-duelo]').click()
+  // 4. Contas (antigo Duelo): pergunta com três opções
+  await page.locator('#entrada a[href="#letras"]').click()
+  await page.locator('#modo').waitFor({ state: 'visible' })
+  await page.locator('#modoContas').click()
   await page.locator('#dueloConta').waitFor({ state: 'visible', timeout: 15_000 })
   const opcoes = await page.locator('#dueloOpcoes button').count()
   if (opcoes !== 3) problemas.push(`${tag} duelo com ${opcoes} opções (esperava 3)`)

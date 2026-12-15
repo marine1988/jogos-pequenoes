@@ -201,17 +201,27 @@ test.describe('Duelo 1v1', () => {
     await expect(page.locator('#dueloPasso')).toHaveText('Pergunta 2 de 5')
   })
 
-  test('o Duelo também está no menu do jogo e volta ao início', async ({ page }) => {
+  test('as Contas abrem pelo ecrã de modo do jogo e voltam ao início', async ({ page }) => {
     await stubVoz(page)
     await gotoHome(page)
     await page.locator('#entrada a[href="#letras"]').click()
+    await expect(page.locator('#modo')).toBeVisible()
+    await page.locator('#modoSozinho').click()
     await page.locator('#jogadores button.jogador').first().click()
     await expect(page.locator('#jogo')).toBeVisible()
 
+    // o menu do jogador já não tem cartão de Duelo
     await page.locator('#casa').click()
     await expect(page.locator('#menu')).toBeVisible()
-    await expect(page.locator('#jogos button[data-duelo]')).toHaveCount(1)
-    await page.locator('#jogos button[data-duelo]').click()
+    await expect(page.locator('#jogos button[data-duelo]')).toHaveCount(0)
+    await page.locator('#menuVoltar').click()
+    await expect(page.locator('#inicio')).toBeVisible()
+
+    // no ecrã de modo de qualquer jogo há a opção «Contas»
+    await page.locator('#entrada a[href="#letras"]').click()
+    await expect(page.locator('#modo')).toBeVisible()
+    await expect(page.locator('#modoContas')).toContainText('Contas')
+    await page.locator('#modoContas').click()
 
     await expect(page.locator('#duelo')).toBeVisible()
     await expect(page.locator('#dueloQuem')).toHaveText(/^Vez d/)

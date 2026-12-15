@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T03:19:05.275Z",
+  "timestamp": "2026-12-15T22:13:44.964Z",
   "url": "http://localhost:4173/#comeca",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tartaruga\" data-som=\"t\" data-palavra=\"tartaruga\"><span class=\"emoji\" aria-hidden=\"true\">🐢</span><span class=\"palavra\"><b>t</b>artaruga</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"porta\" data-som=\"p\" data-palavra=\"porta\"><span class=\"emoji\" aria-hidden=\"true\">🚪</span><span class=\"palavra\"><b>p</b>orta</span></button>",
           "target": [
-            "button[aria-label=\"tartaruga\"]"
+            "button[aria-label=\"porta\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mala\" data-som=\"m\" data-palavra=\"mala\"><span class=\"emoji\" aria-hidden=\"true\">🧳</span><span class=\"palavra\"><b>m</b>ala</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"trem\" data-som=\"t\" data-palavra=\"trem\"><span class=\"emoji\" aria-hidden=\"true\">🚂</span><span class=\"palavra\"><b>t</b>rem</span></button>",
           "target": [
-            "button[aria-label=\"mala\"]"
+            "button[aria-label=\"trem\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gato\" data-som=\"g\" data-palavra=\"gato\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"vela\" data-som=\"v\" data-palavra=\"vela\"><span class=\"emoji\" aria-hidden=\"true\">🕯️</span><span class=\"palavra\"><b>v</b>ela</span></button>",
           "target": [
-            "button[aria-label=\"gato\"]"
+            "button[aria-label=\"vela\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tartaruga, mala, gato. Qual começa como galo?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: porta, trem, vela. Qual começa como violino?</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,9 +1277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tartaruga\" data-som=\"t\" data-palavra=\"tartaruga\"><span class=\"emoji\" aria-hidden=\"true\">🐢</span><span class=\"palavra\"><b>t</b>artaruga</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"porta\" data-som=\"p\" data-palavra=\"porta\"><span class=\"emoji\" aria-hidden=\"true\">🚪</span><span class=\"palavra\"><b>p</b>orta</span></button>",
           "target": [
-            "button[aria-label=\"tartaruga\"]"
+            "button[aria-label=\"porta\"]"
           ]
         },
         {
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mala\" data-som=\"m\" data-palavra=\"mala\"><span class=\"emoji\" aria-hidden=\"true\">🧳</span><span class=\"palavra\"><b>m</b>ala</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"trem\" data-som=\"t\" data-palavra=\"trem\"><span class=\"emoji\" aria-hidden=\"true\">🚂</span><span class=\"palavra\"><b>t</b>rem</span></button>",
           "target": [
-            "button[aria-label=\"mala\"]"
+            "button[aria-label=\"trem\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gato\" data-som=\"g\" data-palavra=\"gato\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"vela\" data-som=\"v\" data-palavra=\"vela\"><span class=\"emoji\" aria-hidden=\"true\">🕯️</span><span class=\"palavra\"><b>v</b>ela</span></button>",
           "target": [
-            "button[aria-label=\"gato\"]"
+            "button[aria-label=\"vela\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tartaruga, mala, gato. Qual começa como galo?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: porta, trem, vela. Qual começa como violino?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tartaruga, mala, gato. Qual começa como galo?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: porta, trem, vela. Qual começa como violino?</div>",
           "target": [
             "#vivo"
           ]
@@ -2147,9 +2147,137 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg>",
+          "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
-            ".duelo > .av > .des"
+            "#modo > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span>",
+          "target": [
+            "#modoSozinho > .av[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg></span>",
+          "target": [
+            "#modoCompanhia > .av[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span>",
+          "target": [
+            "#modoContas > .av[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            "#companhia > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2213,7 +2341,7 @@
           "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg>",
           "target": [
-            ".jogador[type=\"button\"]:nth-child(1) > .av > .des"
+            "#jogadores > .jogador[type=\"button\"]:nth-child(1) > .av > .des"
           ]
         },
         {
@@ -2245,7 +2373,7 @@
           "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg>",
           "target": [
-            ".jogador[type=\"button\"]:nth-child(2) > .av > .des"
+            "#jogadores > .jogador[type=\"button\"]:nth-child(2) > .av > .des"
           ]
         },
         {
@@ -2435,6 +2563,38 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<div class=\"placar placarJogo\" id=\"placarJogo\" aria-hidden=\"true\" hidden=\"\"></div>",
+          "target": [
+            "#placarJogo"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<span class=\"mascote marca-agua\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             ".marca-agua"
@@ -2467,9 +2627,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐢</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🚪</span>",
           "target": [
-            "button[aria-label=\"tartaruga\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"porta\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2499,9 +2659,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🧳</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🚂</span>",
           "target": [
-            "button[aria-label=\"mala\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"trem\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2531,9 +2691,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐱</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🕯️</span>",
           "target": [
-            "button[aria-label=\"gato\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"vela\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2845,9 +3005,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tartaruga\" data-som=\"t\" data-palavra=\"tartaruga\"><span class=\"emoji\" aria-hidden=\"true\">🐢</span><span class=\"palavra\"><b>t</b>artaruga</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"porta\" data-som=\"p\" data-palavra=\"porta\"><span class=\"emoji\" aria-hidden=\"true\">🚪</span><span class=\"palavra\"><b>p</b>orta</span></button>",
           "target": [
-            "button[aria-label=\"tartaruga\"]"
+            "button[aria-label=\"porta\"]"
           ]
         },
         {
@@ -2863,9 +3023,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mala\" data-som=\"m\" data-palavra=\"mala\"><span class=\"emoji\" aria-hidden=\"true\">🧳</span><span class=\"palavra\"><b>m</b>ala</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"trem\" data-som=\"t\" data-palavra=\"trem\"><span class=\"emoji\" aria-hidden=\"true\">🚂</span><span class=\"palavra\"><b>t</b>rem</span></button>",
           "target": [
-            "button[aria-label=\"mala\"]"
+            "button[aria-label=\"trem\"]"
           ]
         },
         {
@@ -2881,9 +3041,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gato\" data-som=\"g\" data-palavra=\"gato\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"vela\" data-som=\"v\" data-palavra=\"vela\"><span class=\"emoji\" aria-hidden=\"true\">🕯️</span><span class=\"palavra\"><b>v</b>ela</span></button>",
           "target": [
-            "button[aria-label=\"gato\"]"
+            "button[aria-label=\"vela\"]"
           ]
         },
         {
@@ -2917,7 +3077,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tartaruga, mala, gato. Qual começa como galo?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: porta, trem, vela. Qual começa como violino?</div>",
           "target": [
             "#vivo"
           ]
@@ -2953,7 +3113,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tartaruga, mala, gato. Qual começa como galo?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: porta, trem, vela. Qual começa como violino?</div>",
           "target": [
             "#vivo"
           ]
@@ -3003,7 +3163,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tartaruga, mala, gato. Qual começa como galo?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: porta, trem, vela. Qual começa como violino?</div>",
           "target": [
             "#vivo"
           ]
@@ -3149,9 +3309,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tartaruga\" data-som=\"t\" data-palavra=\"tartaruga\"><span class=\"emoji\" aria-hidden=\"true\">🐢</span><span class=\"palavra\"><b>t</b>artaruga</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"porta\" data-som=\"p\" data-palavra=\"porta\"><span class=\"emoji\" aria-hidden=\"true\">🚪</span><span class=\"palavra\"><b>p</b>orta</span></button>",
           "target": [
-            "button[aria-label=\"tartaruga\"]"
+            "button[aria-label=\"porta\"]"
           ]
         },
         {
@@ -3181,9 +3341,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mala\" data-som=\"m\" data-palavra=\"mala\"><span class=\"emoji\" aria-hidden=\"true\">🧳</span><span class=\"palavra\"><b>m</b>ala</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"trem\" data-som=\"t\" data-palavra=\"trem\"><span class=\"emoji\" aria-hidden=\"true\">🚂</span><span class=\"palavra\"><b>t</b>rem</span></button>",
           "target": [
-            "button[aria-label=\"mala\"]"
+            "button[aria-label=\"trem\"]"
           ]
         },
         {
@@ -3213,9 +3373,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gato\" data-som=\"g\" data-palavra=\"gato\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"vela\" data-som=\"v\" data-palavra=\"vela\"><span class=\"emoji\" aria-hidden=\"true\">🕯️</span><span class=\"palavra\"><b>v</b>ela</span></button>",
           "target": [
-            "button[aria-label=\"gato\"]"
+            "button[aria-label=\"vela\"]"
           ]
         },
         {
@@ -3277,7 +3437,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tartaruga, mala, gato. Qual começa como galo?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: porta, trem, vela. Qual começa como violino?</div>",
           "target": [
             "#vivo"
           ]
@@ -3367,9 +3527,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tartaruga\" data-som=\"t\" data-palavra=\"tartaruga\"><span class=\"emoji\" aria-hidden=\"true\">🐢</span><span class=\"palavra\"><b>t</b>artaruga</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"porta\" data-som=\"p\" data-palavra=\"porta\"><span class=\"emoji\" aria-hidden=\"true\">🚪</span><span class=\"palavra\"><b>p</b>orta</span></button>",
           "target": [
-            "button[aria-label=\"tartaruga\"]"
+            "button[aria-label=\"porta\"]"
           ]
         },
         {
@@ -3385,9 +3545,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mala\" data-som=\"m\" data-palavra=\"mala\"><span class=\"emoji\" aria-hidden=\"true\">🧳</span><span class=\"palavra\"><b>m</b>ala</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"trem\" data-som=\"t\" data-palavra=\"trem\"><span class=\"emoji\" aria-hidden=\"true\">🚂</span><span class=\"palavra\"><b>t</b>rem</span></button>",
           "target": [
-            "button[aria-label=\"mala\"]"
+            "button[aria-label=\"trem\"]"
           ]
         },
         {
@@ -3403,9 +3563,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gato\" data-som=\"g\" data-palavra=\"gato\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"vela\" data-som=\"v\" data-palavra=\"vela\"><span class=\"emoji\" aria-hidden=\"true\">🕯️</span><span class=\"palavra\"><b>v</b>ela</span></button>",
           "target": [
-            "button[aria-label=\"gato\"]"
+            "button[aria-label=\"vela\"]"
           ]
         },
         {
@@ -3439,7 +3599,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: tartaruga, mala, gato. Qual começa como galo?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: porta, trem, vela. Qual começa como violino?</div>",
           "target": [
             "#vivo"
           ]
@@ -3583,9 +3743,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tartaruga\" data-som=\"t\" data-palavra=\"tartaruga\"><span class=\"emoji\" aria-hidden=\"true\">🐢</span><span class=\"palavra\"><b>t</b>artaruga</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"porta\" data-som=\"p\" data-palavra=\"porta\"><span class=\"emoji\" aria-hidden=\"true\">🚪</span><span class=\"palavra\"><b>p</b>orta</span></button>",
           "target": [
-            "button[aria-label=\"tartaruga\"]"
+            "button[aria-label=\"porta\"]"
           ]
         },
         {
@@ -3601,9 +3761,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mala\" data-som=\"m\" data-palavra=\"mala\"><span class=\"emoji\" aria-hidden=\"true\">🧳</span><span class=\"palavra\"><b>m</b>ala</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"trem\" data-som=\"t\" data-palavra=\"trem\"><span class=\"emoji\" aria-hidden=\"true\">🚂</span><span class=\"palavra\"><b>t</b>rem</span></button>",
           "target": [
-            "button[aria-label=\"mala\"]"
+            "button[aria-label=\"trem\"]"
           ]
         },
         {
@@ -3619,9 +3779,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gato\" data-som=\"g\" data-palavra=\"gato\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"vela\" data-som=\"v\" data-palavra=\"vela\"><span class=\"emoji\" aria-hidden=\"true\">🕯️</span><span class=\"palavra\"><b>v</b>ela</span></button>",
           "target": [
-            "button[aria-label=\"gato\"]"
+            "button[aria-label=\"vela\"]"
           ]
         },
         {
@@ -3836,6 +3996,42 @@
           "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Vamos começar?</h1>",
           "target": [
             "#onbTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "modoH",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h1 id=\"modoH\" data-t=\"modoH\">Quem vai jogar?</h1>",
+          "target": [
+            "#modoH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "compH",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h1 id=\"compH\" data-t=\"compH\">Quem joga?</h1>",
+          "target": [
+            "#compH"
           ]
         },
         {
@@ -4112,9 +4308,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tartaruga\" data-som=\"t\" data-palavra=\"tartaruga\"><span class=\"emoji\" aria-hidden=\"true\">🐢</span><span class=\"palavra\"><b>t</b>artaruga</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"porta\" data-som=\"p\" data-palavra=\"porta\"><span class=\"emoji\" aria-hidden=\"true\">🚪</span><span class=\"palavra\"><b>p</b>orta</span></button>",
           "target": [
-            "button[aria-label=\"tartaruga\"]"
+            "button[aria-label=\"porta\"]"
           ]
         },
         {
@@ -4130,9 +4326,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mala\" data-som=\"m\" data-palavra=\"mala\"><span class=\"emoji\" aria-hidden=\"true\">🧳</span><span class=\"palavra\"><b>m</b>ala</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"trem\" data-som=\"t\" data-palavra=\"trem\"><span class=\"emoji\" aria-hidden=\"true\">🚂</span><span class=\"palavra\"><b>t</b>rem</span></button>",
           "target": [
-            "button[aria-label=\"mala\"]"
+            "button[aria-label=\"trem\"]"
           ]
         },
         {
@@ -4148,9 +4344,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"gato\" data-som=\"g\" data-palavra=\"gato\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\"><b>g</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"vela\" data-som=\"v\" data-palavra=\"vela\"><span class=\"emoji\" aria-hidden=\"true\">🕯️</span><span class=\"palavra\"><b>v</b>ela</span></button>",
           "target": [
-            "button[aria-label=\"gato\"]"
+            "button[aria-label=\"vela\"]"
           ]
         },
         {
@@ -4285,7 +4481,7 @@
           "impact": "serious",
           "html": "<span>★</span>",
           "target": [
-            "#estrelas > span:nth-child(3)"
+            "span:nth-child(3)"
           ],
           "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
         },
@@ -4420,7 +4616,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: tartaruga, mala, gato. Qual começa como galo?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: porta, trem, vela. Qual começa como violino?</p>",
           "target": [
             "#legenda"
           ],
@@ -4457,9 +4653,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tartaruga\" data-som=\"t\" data-palavra=\"tartaruga\"><span class=\"emoji\" aria-hidden=\"true\">🐢</span><span class=\"palavra\"><b>t</b>artaruga</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"porta\" data-som=\"p\" data-palavra=\"porta\"><span class=\"emoji\" aria-hidden=\"true\">🚪</span><span class=\"palavra\"><b>p</b>orta</span></button>",
           "target": [
-            "button[aria-label=\"tartaruga\"]"
+            "button[aria-label=\"porta\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -4476,9 +4672,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"mala\" data-som=\"m\" data-palavra=\"mala\"><span class=\"emoji\" aria-hidden=\"true\">🧳</span><span class=\"palavra\"><b>m</b>ala</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"trem\" data-som=\"t\" data-palavra=\"trem\"><span class=\"emoji\" aria-hidden=\"true\">🚂</span><span class=\"palavra\"><b>t</b>rem</span></button>",
           "target": [
-            "button[aria-label=\"mala\"]"
+            "button[aria-label=\"trem\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

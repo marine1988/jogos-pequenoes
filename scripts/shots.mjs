@@ -83,8 +83,12 @@ for (const [w, h] of SIZES) {
   // 1. página inicial
   await page.screenshot({ path: `${OUT}/sabichao-home-${tag}.png` })
 
-  // 2. ecrã de jogo
+  // 2. ecrã de modo + ecrã de jogo
   await page.locator('#entrada a[href="#letras"]').click()
+  await page.locator('#modo').waitFor({ state: 'visible' })
+  await page.waitForTimeout(250)
+  await page.screenshot({ path: `${OUT}/sabichao-modo-${tag}.png` })
+  await page.locator('#modoSozinho').click()
   if (await ver('#jogadores button.jogador')) await page.locator('#jogadores button.jogador').first().click()
   await page.waitForTimeout(900)
   await page.screenshot({ path: `${OUT}/sabichao-jogo-${tag}.png` })
@@ -124,8 +128,10 @@ for (const [w, h] of SIZES) {
   await page.locator('#fecharPais').click()
   await page.waitForTimeout(300)
 
-  // 5. Duelo: uma pergunta à vista e o ecrã de resultado
-  await page.locator('#entrada a[data-duelo]').click()
+  // 5. Contas (antigo Duelo): uma pergunta à vista e o ecrã de resultado
+  await page.locator('#entrada a[href="#letras"]').click()
+  await page.locator('#modo').waitFor({ state: 'visible' })
+  await page.locator('#modoContas').click()
   await page.locator('#dueloConta').waitFor()
   await page.waitForTimeout(900)
   await page.screenshot({ path: `${OUT}/sabichao-duelo-${tag}.png` })
@@ -138,6 +144,8 @@ for (const [w, h] of SIZES) {
   // 6. ecrã final de um jogo: acerta nas rondas de "Contar"
   await page.goto(BASE + '/', { waitUntil: 'load' })
   await page.locator('#entrada a[href="#contar"]').click()
+  await page.locator('#modo').waitFor({ state: 'visible' })
+  await page.locator('#modoSozinho').click()
   if (await ver('#jogadores button.jogador')) await page.locator('#jogadores button.jogador').first().click()
   await page.locator('#jogo').waitFor()
   for (let ronda = 0; ronda < 8; ronda++) {
@@ -179,7 +187,8 @@ for (const [w, h] of SIZES) {
   for (const jogo of ['memoria', 'formas', 'palmas', 'comeca', 'rimar', 'ler', 'pontinhos', 'falta']) {
     await page.goto(BASE + '/', { waitUntil: 'load' })
     await page.locator(`#entrada a[href="#${jogo}"]`).click()
-    await page.waitForSelector('#jogo:not([hidden]), #escolha:not([hidden])')
+    await page.waitForSelector('#modo:not([hidden])')
+    await page.locator('#modoSozinho').click()
     if (await ver('#escolha')) await page.locator('#jogadores button.jogador').first().click()
     await page.locator('#jogo').waitFor()
     await page.waitForTimeout(700)

@@ -59,7 +59,7 @@ test.describe('Onboarding (primeira utilização)', () => {
     await expect(page.locator('#inicio')).toBeVisible()
     await expect(page.locator('#onboarding')).toBeHidden()
     await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(14)
-    await expect(page.locator('#entrada a[data-duelo]')).toHaveCount(1)
+    await expect(page.locator('#entrada a[data-duelo]')).toHaveCount(0)
 
     // ficou tudo guardado no aparelho
     const estado = await page.evaluate(
@@ -134,7 +134,8 @@ test.describe('Onboarding (primeira utilização)', () => {
     expect(estado.players.map((p: { faixa: string }) => p.faixa)).toEqual(['5-6', '5-6'])
     expect(await page.evaluate((k) => localStorage.getItem(k), ONB_KEY)).toBe('1')
     // sem nomes, os jogadores são apresentados como "Criança 1"/"Criança 2"
-    await expect(page.locator('#entrada a[data-duelo]')).toHaveCount(1)
+    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(14)
+    await expect(page.locator('#entrada a[data-duelo]')).toHaveCount(0)
 
     await page.reload({ waitUntil: 'load' })
     await expect(page.locator('#inicio')).toBeVisible()
@@ -165,8 +166,11 @@ test.describe('Onboarding (primeira utilização)', () => {
     expect(estado.players[0].name).toBe('Zoé')
     expect(estado.players[1].name).toBe('<b>Ana</b>')
 
-    // a ecrã de escolha de jogador mostra o texto tal e qual, sem criar elementos
+    // no ecrã de modo escolhe-se «Sozinho» e depois o ecrã de escolha de jogador
+    // mostra o nome tal e qual, sem criar elementos
     await page.locator('#entrada a[href="#letras"]').click()
+    await expect(page.locator('#modo')).toBeVisible()
+    await page.locator('#modoSozinho').click()
     await expect(page.locator('#escolha')).toBeVisible()
     await expect(page.locator('#jogadores')).toContainText('<b>Ana</b>')
     expect(await page.locator('#jogadores b').count(), 'HTML do nome não pode ser interpretado').toBe(0)
@@ -207,7 +211,8 @@ test.describe('Onboarding (primeira utilização)', () => {
 
     await expect(page.locator('#inicio')).toBeVisible()
     await expect(page.locator('#inicio .sub')).toContainText('Games for curious kids')
-    await expect(page.locator('#entrada a[data-duelo]')).toContainText('Duel')
+    await expect(page.locator('#entrada a[href="#letras"]')).toContainText('Letter Hunt')
+    await expect(page.locator('#entrada a[data-duelo]')).toHaveCount(0)
   })
 
   test('painel dos pais: nomes, menino/menina e idade por criança editáveis', async ({ page }) => {

@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T03:24:13.943Z",
+  "timestamp": "2026-12-15T22:19:02.186Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -5052,9 +5052,137 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg>",
+          "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
-            ".duelo > .av > .des"
+            "#modo > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></span>",
+          "target": [
+            "#modoSozinho > .av[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-duelo\"></use></svg></span>",
+          "target": [
+            "#modoCompanhia > .av[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span>",
+          "target": [
+            "#modoContas > .av[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            "#companhia > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -5215,6 +5343,38 @@
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-ideia\"></use></svg>",
           "target": [
             "#ajuda > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<div class=\"placar placarJogo\" id=\"placarJogo\" aria-hidden=\"true\" hidden=\"\"></div>",
+          "target": [
+            "#placarJogo"
           ]
         },
         {
@@ -11186,85 +11346,85 @@
                   ]
                 },
                 {
-                  "html": "<h4>Caça às Letras · 4–7 anos</h4>",
+                  "html": "<h4>Caça às Letras</h4>",
                   "target": [
                     ".bloco:nth-child(1) > h4"
                   ]
                 },
                 {
-                  "html": "<h4>Juntar Letras · 5–7 anos</h4>",
+                  "html": "<h4>Juntar Letras</h4>",
                   "target": [
                     ".bloco:nth-child(2) > h4"
                   ]
                 },
                 {
-                  "html": "<h4>Contar · 3–6 anos</h4>",
+                  "html": "<h4>Contar</h4>",
                   "target": [
                     ".bloco:nth-child(3) > h4"
                   ]
                 },
                 {
-                  "html": "<h4>Encontrar Números · 4–6 anos</h4>",
+                  "html": "<h4>Encontrar Números</h4>",
                   "target": [
                     ".bloco:nth-child(4) > h4"
                   ]
                 },
                 {
-                  "html": "<h4>Mais ou Menos · 3–5 anos</h4>",
+                  "html": "<h4>Mais ou Menos</h4>",
                   "target": [
                     ".bloco:nth-child(5) > h4"
                   ]
                 },
                 {
-                  "html": "<h4>Somar · 5–7 anos</h4>",
+                  "html": "<h4>Somar</h4>",
                   "target": [
                     ".bloco:nth-child(6) > h4"
                   ]
                 },
                 {
-                  "html": "<h4>Memória · 3–6 anos</h4>",
+                  "html": "<h4>Memória</h4>",
                   "target": [
                     ".bloco:nth-child(7) > h4"
                   ]
                 },
                 {
-                  "html": "<h4>Formas · 3–6 anos</h4>",
+                  "html": "<h4>Formas</h4>",
                   "target": [
                     ".bloco:nth-child(8) > h4"
                   ]
                 },
                 {
-                  "html": "<h4>Bater Palmas · 3–7 anos</h4>",
+                  "html": "<h4>Bater Palmas</h4>",
                   "target": [
                     ".bloco:nth-child(9) > h4"
                   ]
                 },
                 {
-                  "html": "<h4>Começa Por… · 4–7 anos</h4>",
+                  "html": "<h4>Começa Por…</h4>",
                   "target": [
                     ".bloco:nth-child(10) > h4"
                   ]
                 },
                 {
-                  "html": "<h4>Rimar · 4–7 anos</h4>",
+                  "html": "<h4>Rimar</h4>",
                   "target": [
                     ".bloco:nth-child(11) > h4"
                   ]
                 },
                 {
-                  "html": "<h4>Lê e Escolhe · 5–7 anos</h4>",
+                  "html": "<h4>Lê e Escolhe</h4>",
                   "target": [
                     ".bloco:nth-child(12) > h4"
                   ]
                 },
                 {
-                  "html": "<h4>Pontinhos · 3–6 anos</h4>",
+                  "html": "<h4>Pontinhos</h4>",
                   "target": [
                     ".bloco:nth-child(13) > h4"
                   ]
                 },
                 {
-                  "html": "<h4>Qual Falta? · 4–7 anos</h4>",
+                  "html": "<h4>Qual Falta?</h4>",
                   "target": [
                     ".bloco:nth-child(14) > h4"
                   ]
@@ -11816,7 +11976,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p data-t=\"faixaP\">Cada criança tem a sua idade. Muda o ponto de partida da dificuldade e as perguntas do Duelo; cada jogo continua a subir e a descer sozinho.</p>",
+          "html": "<p data-t=\"faixaP\">Cada criança tem a sua idade. Muda o ponto de partida da dificuldade e as contas; cada jogo continua a subir e a descer sozinho.</p>",
           "target": [
             "p[data-t=\"faixaP\"]"
           ]
@@ -11916,7 +12076,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h4>Caça às Letras · 4–7 anos</h4>",
+          "html": "<h4>Caça às Letras</h4>",
           "target": [
             ".bloco:nth-child(1) > h4"
           ]
@@ -12141,7 +12301,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h4>Juntar Letras · 5–7 anos</h4>",
+          "html": "<h4>Juntar Letras</h4>",
           "target": [
             ".bloco:nth-child(2) > h4"
           ]
@@ -12739,6 +12899,42 @@
           "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Vamos começar?</h1>",
           "target": [
             "#onbTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "modoH",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h1 id=\"modoH\" data-t=\"modoH\">Quem vai jogar?</h1>",
+          "target": [
+            "#modoH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "compH",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h1 id=\"compH\" data-t=\"compH\">Quem joga?</h1>",
+          "target": [
+            "#compH"
           ]
         },
         {

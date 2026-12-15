@@ -75,10 +75,12 @@ export async function openParents(page: Page): Promise<void> {
   await expect(page.locator('#pais')).toBeVisible()
 }
 
-/** Entra num jogo a partir do cartão da página inicial e escolhe o 1.º jogador. */
+/** Entra num jogo a partir do cartão da página inicial: modo «Sozinho» e 1.º jogador. */
 export async function startGame(page: Page, id: GameId): Promise<void> {
   await page.locator(`#entrada a[href="#${id}"]`).click()
-  // Com mais de um jogador a app pergunta primeiro "Quem vai jogar?".
+  await expect(page.locator('#modo')).toBeVisible()
+  await page.locator('#modoSozinho').click()
+  // Com mais de um jogador a app pergunta primeiro qual deles joga sozinho.
   if (await page.locator('#escolha').isVisible()) {
     await page.locator('#jogadores button.jogador').first().click()
   }
@@ -155,9 +157,14 @@ export async function falado(page: Page): Promise<string[]> {
   return page.evaluate(() => (window as unknown as { __falado: string[] }).__falado ?? [])
 }
 
-/** Abre o Duelo pelo cartão da página inicial. */
+/** Abre as Contas pelo ecrã de modo de um jogo (antigo Duelo). */
 export async function abrirDuelo(page: Page): Promise<void> {
-  await page.locator('#entrada a[data-duelo]').click()
+  await page.locator('#entrada a[href="#letras"]').click()
+  await expect(page.locator('#modo')).toBeVisible()
+  await page.locator('#modoContas').click()
+  if (await page.locator('#companhia').isVisible()) {
+    await page.locator('#quemComecar').click()
+  }
   await expect(page.locator('#duelo')).toBeVisible()
   await expect(page.locator('#dueloConta')).toBeVisible()
 }

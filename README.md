@@ -6,7 +6,9 @@ dos **3 aos 7 anos**. Corre no browser, funciona **offline** e instala-se como a
 
 Minijogos: **Caça às Letras**, **Juntar Letras**, **Contar**, **Encontrar Números**,
 **Mais ou Menos**, **Somar**, **Memória**, **Formas**, **Bater Palmas**, **Começa Por…**,
-**Rimar**, **Lê e Escolhe**, **Pontinhos** e **Qual Falta?**, mais um **Duelo** a dois. Na
+**Rimar**, **Lê e Escolhe**, **Pontinhos** e **Qual Falta?**. Cada jogo abre primeiro um
+ecrã de modo: **sozinho** ou **com companhia** (2 a 4 jogadores, por turnos), mais
+**Contas** (somar e subtrair) a 2–4 jogadores. Na
 primeira utilização a app faz **três perguntas** (quantas crianças, como se chamam e que
 idades têm) e ajusta a dificuldade — sem contas e sem servidor. Tem voz (síntese de fala
 do próprio browser), dois idiomas (PT/EN), painel dos pais (manter premido o botão) com
@@ -78,10 +80,10 @@ npx playwright install chromium
 npm test
 ```
 
-A suite cobre: fumo (nome, lema, cartões, consola limpa), identidade visual
+A suite cobre: fumo (nome, lema, cartões sem idade e sem Duelo, consola limpa), identidade visual
 (`--noite`, mocho, tipos de letra carregados), ausência do nome antigo na
 interface, os 14 jogos, **onboarding** (três passos, nomes, idades, Saltar,
-persistência, teclado e nomes escapados), **Duelo 1v1** (5+5 perguntas, turnos,
+persistência, teclado e nomes escapados), **Contas** (o antigo Duelo: 5+5 perguntas, turnos,
 empate, voz do vencedor verificada com um espião em `speechSynthesis`),
 **Memória** e **Formas** (`tests/novos-jogos.spec.ts`: pares iguais e diferentes,
 volta a virar aos 800 ms, teclado, níveis 1–3, formas rodadas, PT/EN e a
@@ -133,7 +135,7 @@ assets/
 scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
-  live-check.mjs        verifica o site publicado (14 jogos, onboarding, duelo, consola)
+  live-check.mjs        verifica o site publicado (14 jogos, onboarding, Contas, consola)
 tests/                  suite Playwright (smoke, onboarding, duelo, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, idiomas, PWA, axe)
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
@@ -160,24 +162,53 @@ A primeira vez que a app abre mostra **"Vamos começar?"**, com três passos:
    ganhou!").
 3. **Que idades têm** — 3 a 4, 5 a 6 ou 7+. A idade dá o ponto de partida da
    dificuldade de cada jogo (nível 1, 2 ou 3, limitado aos níveis que o jogo tem)
-   e as perguntas do Duelo.
+   e as perguntas das Contas.
 
 **Saltar** usa os valores por omissão (duas crianças sem nome, 5–6 anos). Tudo fica
 no aparelho: a marca do questionário em `sabichao-onb-v1` e os nomes/idade no
 estado do jogo (`caca-letras-v1`). Nomes, menino/menina e idade voltam a ser
 editáveis na secção **Jogadores** do painel dos pais.
 
-## Duelo 1v1
+## Escolher o jogo e depois o modo
 
-Um cartão no menu (só aparece quando há dois jogadores): cada criança responde a
-**cinco perguntas de matemática**, à vez, com o nome de quem joga à vista ("Vez do
-Xavier"). Três opções por pergunta, **uma tentativa**, feedback imediato (visual e
-falado). As perguntas saem da faixa de idade — somas e subtrações até 10, até 20 ou
-até 30 —, nunca se repetem entre as duas crianças e têm sempre pelo menos uma soma
-e uma subtração. No fim há placar (X/5), vencedor ou empate, confetes (desligados
-com `prefers-reduced-motion`) e o anúncio falado: *"O Xavier ganhou!"*, *"A Maria
-ganhou!"* ou *"Empate!"*. O resultado fica no progresso local, por jogador
-(`players[i].duelos`, últimos 10), e o painel dos pais mostra o último duelo.
+O ecrã inicial tem **catorze cartões**, só com o ícone e o nome (a etiqueta das idades
+saiu dos cartões e do menu). Tocar num jogo abre o ecrã **«Quem vai jogar?»**:
+
+- **Sozinho** — o modo de sempre, com o progresso e os níveis por jogador (com mais de
+  uma criança pergunta primeiro qual delas joga).
+- **Com companhia** — **2 a 4 jogadores** escolhidos entre as crianças registadas (mínimo
+  2, máximo 4; com uma só criança o botão explica o que falta e abre o painel dos pais
+  para acrescentar um nome).
+- **Contas (somar e subtrair)** — o antigo Duelo, agora um modo dentro de cada jogo.
+- **Voltar** ao início.
+
+O endereço direto continua a funcionar: `#letras`, `#contar`… abrem o jogo no modo
+sozinho; `#duelo` leva ao ecrã de modo do último jogo (ou ao início se ainda não houver
+nenhum).
+
+### Modo companhia (2–4 jogadores)
+
+Rondas do jogo escolhido, **5 por jogador**, **por turnos** (J1, J2, J1, J2… e o mesmo
+ciclo para 3 ou 4), **uma tentativa por ronda** — quem erra perde a ronda, vê a resposta
+certa e passa a vez. A voz anuncia quem joga (*«Vez do Xavier»*) e o placar à cabeça do
+palco mostra todos. Cada jogador joga ao seu nível, mas **o modo companhia não altera os
+níveis nem o progresso guardado**. A **Memória** é um tabuleiro partilhado, com turnos:
+par encontrado é ponto e mantém a vez, falha passa ao seguinte; o nível do tabuleiro é o
+mais baixo entre os jogadores. O ecrã final tem um ranking com a pontuação de cada um
+(X/5, ou pares/4 na Memória), vencedor ou empate, e o resultado fica no progresso local
+de cada jogador (`players[i].companhia`, últimos 10).
+
+### Contas (2–4 jogadores)
+
+O antigo Duelo. Cada criança responde a **cinco perguntas de matemática**, umas atrás das
+outras (no 1v1: 5 de cada), com o nome de quem joga à vista (*«Vez do Xavier»*). Três
+opções por pergunta, **uma tentativa**, feedback imediato (visual e falado). As perguntas
+saem da faixa de idade — somas e subtrações até 10, até 20 ou até 30 —, nunca se repetem
+entre os jogadores e começam por uma soma e uma subtração. No fim há ranking (X/5) com
+todos os jogadores, vencedor ou empate, confetes (desligados com `prefers-reduced-motion`)
+e o anúncio falado: *«O Xavier ganhou!»*, *«A Maria ganhou!»* ou *«Empate!»*. O resultado
+fica no progresso local, por jogador (`players[i].duelos`, últimos 10), e o painel dos
+pais mostra o último duelo.
 
 ## Memória e Formas
 

@@ -80,7 +80,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .marca-agua{position:absolute;left:1%;bottom:0;width:clamp(44px,9vmin,76px);opacity:.16;pointer-events:none}
 
 /* Início e menu */
-#inicio,#fim,#menu,#escolha{align-items:center;justify-content:center;text-align:center;gap:20px}
+#inicio,#fim,#menu,#escolha,#modo,#companhia{align-items:center;justify-content:center;text-align:center;gap:20px}
 .heroi{display:flex;flex-direction:column;align-items:center;gap:8px}
 .heroi-mascote{width:clamp(82px,21vmin,130px)}
 .cabecaMenu{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
@@ -88,7 +88,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mascote.festeiro{width:clamp(62px,15vmin,104px)}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,10vmin,84px);line-height:.95;margin:0;text-wrap:balance;letter-spacing:.005em;color:#fff}
 h1 span{color:var(--estrela)}
-#menu h1,#fim h1,#escolha h1{font-size:clamp(26px,6vmin,46px)}
+#menu h1,#fim h1,#escolha h1,#modo h1,#companhia h1{font-size:clamp(26px,6vmin,46px)}
 .sub{font-family:var(--letras);font-weight:600;font-size:clamp(17px,3.2vmin,24px);line-height:1.35;margin:0;color:var(--luz-fraca)}
 .jogadores{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
 .jogos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,540px)}
@@ -116,9 +116,22 @@ a.jogador{text-decoration:none}
    declarada cai nos 150 px por omissão do SVG e transborda para cima do nome */
 .jogos .av,.jogos .av .des{width:clamp(54px,12vmin,76px);height:clamp(54px,12vmin,76px)}
 .jogos .av .des{vertical-align:0;border-radius:16px}
-/* a etiqueta das idades usa a cor do jogo, com tinta escura por cima (contraste AA) */
-.idade{background:var(--a,var(--acento));color:var(--tinta);border-radius:99px;padding:3px 10px;
-  font-family:var(--letras);font-weight:800;font-size:13px;white-space:nowrap}
+/* a etiqueta das idades sai dos cartões; a cor do jogo fica na barra do cartão */
+.modos{display:flex;flex-direction:column;gap:14px;width:min(100%,460px)}
+.modoBtn{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;text-align:left;
+  width:100%;min-width:0;min-height:64px;padding:12px 18px}
+.modoBtn .av{line-height:0;display:grid;place-items:center}
+.modoBtn .av .des{width:clamp(44px,9vmin,58px);height:clamp(44px,9vmin,58px);vertical-align:0;border-radius:14px}
+.modoTxt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.modoNome{font-family:var(--display);font-weight:800;line-height:1.1}
+.modoSub{font-family:var(--letras);font-weight:700;font-size:14px;color:var(--tecla)}
+.quemJogador{flex-direction:row;align-items:center;gap:10px;min-width:150px;min-height:64px;padding:10px 16px}
+.quemJogador .av{line-height:0;display:grid;place-items:center}
+.quemJogador .av .des{width:44px;height:44px;vertical-align:0}
+.quemJogador .quemMar{font-family:var(--display);font-weight:800;font-size:22px;width:1.2em;text-align:center;color:var(--tecla)}
+.quemJogador.sel{box-shadow:0 8px 0 var(--sombra),inset 0 0 0 4px var(--estrela)}
+.nivelbtn[disabled]{opacity:.55;cursor:default}
+.placar.placarJogo{flex-wrap:wrap;row-gap:6px;margin:0;justify-content:center;width:100%}
 .jogador:active,.carta:active,.grande:active{transform:translateY(4px);box-shadow:0 3px 0 var(--sombra)}
 .paisinfo{background:linear-gradient(180deg,rgba(251,247,236,.97),rgba(240,232,214,.94));color:var(--tinta);
   border-radius:22px 22px 22px 8px;padding:16px 20px 18px;width:min(100%,560px);text-align:left;
@@ -631,7 +644,6 @@ body.em-onb #cenario .c-lua{display:none}
   .jogador{padding:12px 8px;border-radius:8px 24px 8px 24px;font-size:clamp(16px,4.8vmin,21px);gap:4px}
   .jogador:nth-child(even){border-radius:24px 8px 24px 8px}
   .jogos .av{width:clamp(40px,11vmin,54px)}
-  .idade{font-size:12px;padding:2px 8px}
   .paisinfo{padding:12px 14px;font-size:14px}
   .topo{gap:6px}
   .redondo{width:44px;height:44px;font-size:24px}
