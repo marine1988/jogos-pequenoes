@@ -49,6 +49,23 @@ Não é preciso build nem dependências: é HTML, CSS e JavaScript simples. O se
 worker só se regista por `http(s)`; abrir o `index.html` diretamente por `file://`
 também funciona, mas sem instalação como app.
 
+## App Android
+
+Há uma app Android nativa em **Flutter** que embrulha o site num WebView, com os ficheiros
+embutidos no APK e sem rede: voz nativa (`flutter_tts`) com um shim de `speechSynthesis`,
+tema índigo, ícone do mocho e botão voltar que não sai da app por engano. O código está em
+[`android-app/`](android-app/); decisões, build, instalação, assinatura e limitações em
+[`docs/android-app.md`](docs/android-app.md). O APK de sideload fica em
+`dist/sabichao-android-1.0.0.apk` (fora do git). Os testes Playwright da web continuam a ser
+a fonte de verdade dos jogos.
+
+Depois de alterar ficheiros do site, sincronizar a cópia embutida na app Android:
+
+```bash
+python3 android-app/tool/sync_web_assets.py          # copia index.html, sw.js, manifest e assets/
+python3 android-app/tool/sync_web_assets.py --check  # só verifica (usado nos testes)
+```
+
 ## Testes
 
 End-to-end com Playwright (chromium) em três viewports: mobile 390×844, tablet
@@ -120,6 +137,8 @@ scripts/
 tests/                  suite Playwright (smoke, onboarding, duelo, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, idiomas, PWA, axe)
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
+android-app/            app Android em Flutter (WebView + assets embutidos) — docs/android-app.md
+dist/                   APKs gerados (ignorado pelo git)
 ```
 
 Os ícones PNG geram-se a partir do SVG:

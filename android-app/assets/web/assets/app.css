@@ -1,0 +1,682 @@
+/* Tipos de letra locais (SIL Open Font License, ver assets/fonts/OFL-*.txt).
+   Sem pedidos externos: as duas famílias são variáveis, num único ficheiro cada. */
+@font-face{font-family:"Baloo 2";src:url("fonts/baloo2.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito";src:url("fonts/nunito.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap}
+
+:root{
+  /* Noite alta: céu índigo, estrelas, lua e colinas escuras. Cada jogo tinge a noite da sua cor. */
+  --noite:#1B2A4A;
+  --noite-alto:#243A63;
+  --colina1:#16233D;
+  --colina2:#0C1526;
+  --estrela:#FFD479;
+  --acento:#2EC4B6;
+  --coral:#FF8A6B;
+  --papel:#FBF7EC;
+  --papel2:#F0E8D6;
+  --tinta:#101D33;
+  --luz:#EDF2FF;
+  --luz-fraca:rgba(237,242,255,.76);
+  --linha:rgba(237,242,255,.22);
+  --certo:#1B8A57;
+  --tecla:#0E6B60;
+  --sombra:rgba(6,11,22,.45);
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --letras:"Nunito","Trebuchet MS",sans-serif;
+  color-scheme:only light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  color:var(--luz);font-family:var(--display);font-weight:600;overflow:auto;
+  background:radial-gradient(130% 95% at 50% -12%,var(--noite-alto) 0%,var(--noite) 54%,#0D172B 100%) no-repeat;
+  background-color:var(--noite);
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+}
+[hidden]{display:none!important}
+/* texto só para leitores de ecrã (títulos das telas de jogo, avisos falados) */
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+button{font:inherit;color:inherit;cursor:pointer}
+/* dois tons: o halo escuro mantém o anel dourado visível sobre papel e sobre a noite */
+:focus-visible{outline:3px solid var(--estrela);outline-offset:3px;box-shadow:0 0 0 7px rgba(8,14,26,.6)}
+/* o palco e os ecrãs vivem dentro de <main>: ocupa a altura toda para o jogo não saltar */
+#principal{height:100%;min-height:0}
+.ecra{
+  position:relative;z-index:1;min-height:100%;height:100%;display:flex;flex-direction:column;gap:14px;
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+}
+
+/* Cenário: noite parada e de pouco contraste, atrás de tudo */
+#cenario{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#cenario i{position:absolute;display:block}
+/* campo de estrelas: quatro pontos por ladrilho de 180px, dois ladrilhos desencontrados */
+.c-ceu{inset:0;opacity:.75;
+  background-image:
+    radial-gradient(1.6px 1.6px at 26px 34px,#fff 99%,transparent),
+    radial-gradient(1.2px 1.2px at 96px 12px,#fff 99%,transparent),
+    radial-gradient(1.9px 1.9px at 148px 96px,#fff 99%,transparent),
+    radial-gradient(1.2px 1.2px at 58px 150px,#fff 99%,transparent);
+  background-size:180px 180px}
+.c-lua{right:11vmin;top:calc(84px + 3vh);width:11vmin;height:11vmin;border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#FFFDF2,#FFEDBE 62%,#F3D89F 100%);
+  box-shadow:0 0 4.5vmin 1.6vmin rgba(255,232,160,.26),inset -1.2vmin -1.1vmin 0 rgba(206,168,104,.35)}
+.c-estrela{width:4px;height:4px;border-radius:50%;background:#fff;
+  box-shadow:0 0 10px 2px rgba(255,255,255,.75);animation:cintila 4.5s ease-in-out infinite}
+.c-estrela.e1{left:14%;top:24%}
+.c-estrela.e2{left:72%;top:16%;width:3px;height:3px;animation-delay:-1.2s}
+.c-estrela.e3{left:40%;top:38%;width:5px;height:5px;animation-delay:-2.4s}
+.c-estrela.e4{left:87%;top:46%;width:3px;height:3px;animation-delay:-3.1s}
+.c-colina{border-radius:50%;transition:background-color .5s}
+.c-c1{left:-18vw;bottom:-27vmin;width:86vw;height:44vmin;background:var(--colina1)}
+.c-c2{right:-22vw;bottom:-31vmin;width:92vw;height:46vmin;background:var(--colina2)}
+
+/* Desenhos próprios (ícones, animais dos jogadores, objetos de contar) */
+.des{width:1.25em;height:1.25em;display:inline-block;vertical-align:-.28em;overflow:visible;flex:none}
+.av .des,.redondo .des,.ouvir .des,.avbtn .des{width:1em;height:1em;vertical-align:-.14em}
+.quem .des{width:1.35em;height:1.35em;margin-right:.3em;vertical-align:-.32em}
+/* o mocho: desenho da casa, dimensionado pelo contentor */
+.mascote{display:block;line-height:0;flex:none}
+.mascote svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 16px rgba(3,8,18,.5))}
+.marca-agua{position:absolute;left:1%;bottom:0;width:clamp(44px,9vmin,76px);opacity:.16;pointer-events:none}
+
+/* Início e menu */
+#inicio,#fim,#menu,#escolha{align-items:center;justify-content:center;text-align:center;gap:20px}
+.heroi{display:flex;flex-direction:column;align-items:center;gap:8px}
+.heroi-mascote{width:clamp(82px,21vmin,130px)}
+.cabecaMenu{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.mascote.miudo{width:clamp(44px,9.5vmin,62px)}
+.mascote.festeiro{width:clamp(62px,15vmin,104px)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,10vmin,84px);line-height:.95;margin:0;text-wrap:balance;letter-spacing:.005em;color:#fff}
+h1 span{color:var(--estrela)}
+#menu h1,#fim h1,#escolha h1{font-size:clamp(26px,6vmin,46px)}
+.sub{font-family:var(--letras);font-weight:600;font-size:clamp(17px,3.2vmin,24px);line-height:1.35;margin:0;color:var(--luz-fraca)}
+.jogadores{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.jogos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,540px)}
+@media (min-aspect-ratio:5/4){.jogos{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,720px);gap:18px}}
+/* Cartões "autocolante": canto oposto cortado, barra da cor do jogo em cima e inclinação alternada */
+.jogador{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--papel) 0%,var(--papel2) 100%);color:var(--tinta);
+  border:0;border-radius:10px 32px 10px 32px;padding:16px 12px 14px;min-width:140px;min-height:44px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  font-family:var(--display);font-weight:800;font-size:clamp(17px,3.4vmin,25px);line-height:1.05;
+  box-shadow:0 8px 0 var(--sombra),inset 0 0 0 2px rgba(255,255,255,.5);
+  overflow-wrap:anywhere;text-wrap:balance;text-align:center;
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.jogador::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--a,var(--acento))}
+.jogador:nth-child(odd){transform:rotate(-1.1deg)}
+.jogador:nth-child(even){transform:rotate(1.1deg);border-radius:32px 10px 32px 10px}
+.jogos .jogador{min-width:0}
+a.jogador{text-decoration:none}
+#inicio,#menu{height:auto}
+#inicio .sub{max-width:34ch;text-wrap:balance}
+.jogador .av{line-height:1;display:grid;place-items:center}
+/* o <svg> gerado pelo JS não tem viewBox (o desenho vem do <symbol>): sem altura
+   declarada cai nos 150 px por omissão do SVG e transborda para cima do nome */
+.jogos .av,.jogos .av .des{width:clamp(54px,12vmin,76px);height:clamp(54px,12vmin,76px)}
+.jogos .av .des{vertical-align:0;border-radius:16px}
+/* a etiqueta das idades usa a cor do jogo, com tinta escura por cima (contraste AA) */
+.idade{background:var(--a,var(--acento));color:var(--tinta);border-radius:99px;padding:3px 10px;
+  font-family:var(--letras);font-weight:800;font-size:13px;white-space:nowrap}
+.jogador:active,.carta:active,.grande:active{transform:translateY(4px);box-shadow:0 3px 0 var(--sombra)}
+.paisinfo{background:linear-gradient(180deg,rgba(251,247,236,.97),rgba(240,232,214,.94));color:var(--tinta);
+  border-radius:22px 22px 22px 8px;padding:16px 20px 18px;width:min(100%,560px);text-align:left;
+  font-family:var(--letras);font-weight:600;font-size:15px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;
+  box-shadow:0 10px 0 rgba(6,11,22,.32)}
+.paisinfo h2{font-family:var(--display);font-weight:800;font-size:19px;margin:0;color:var(--tinta)}
+.paisinfo ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:5px}
+.nota{font-size:15px;margin:0;font-family:var(--letras)}
+.pais{position:relative;overflow:hidden;background:transparent;border:2px solid rgba(16,29,51,.45);color:var(--tinta);border-radius:99px;padding:8px 18px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.pais::before,.nivelbtn::before{content:"";position:absolute;inset:0;background:rgba(46,196,182,.35);transform:scaleX(0);transform-origin:left}
+.pais.premir::before,.nivelbtn.premir::before{transform:scaleX(1);transition:transform 1.2s linear}
+
+/* Jogo */
+.topo{display:flex;align-items:center;gap:10px}
+.redondo{width:52px;height:52px;flex:none;border-radius:50%;border:0;background:var(--papel);color:var(--tinta);font-size:28px;display:grid;place-items:center;box-shadow:0 4px 0 var(--sombra)}
+.quem{font-family:var(--display);font-weight:800;font-size:20px;color:var(--luz);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.quemcol{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+/* nível: bolinhas discretas por baixo do nome; os pais mantêm premido para mudar.
+   A área de toque tem 44 px (mínimo recomendado) mas as bolinhas são discretas: as margens
+   negativas devolvem o espaço extra para o cabeçalho não crescer (e o alvo cresce para baixo,
+   para não apanhar o nome do jogador que está por cima). */
+.nivelbtn{position:relative;overflow:hidden;background:none;border:0;border-radius:99px;padding:0 8px;min-width:44px;min-height:44px;
+  display:flex;align-items:center;gap:5px;margin:-6px 0 -18px -8px}
+.nivelbtn i{width:9px;height:9px;border-radius:50%;border:2px solid rgba(237,242,255,.4)}
+.nivelbtn i.on{background:var(--acento);border-color:transparent}
+.nivelbtn.mudou i.on{animation:salto .6s}
+.estrelas{flex:1;display:flex;justify-content:center;flex-wrap:wrap;gap:4px;font-size:clamp(20px,4.6vmin,34px);line-height:1}
+.estrelas span{color:rgba(237,242,255,.26)}
+.estrelas .cheia{color:var(--estrela)}
+.estrelas .meia{color:rgba(255,212,121,.55)}
+.palco{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:18px}
+@media (min-aspect-ratio:5/4){.palco{flex-direction:row;justify-content:center;gap:5vw}}
+.cena{display:grid;place-items:center;min-width:0;max-width:100%}
+/* jogos sem nada no palco (a memória usa só as cartas): sem isto o gap empurrava o tabuleiro
+   para a direita em ecrãs largos */
+.cena:empty{display:none}
+/* "lua" onde aparece o que está em jogo: disco de luz quente, sem cabo */
+.lupa{position:relative;width:clamp(140px,34vmin,270px);aspect-ratio:1;flex:none;animation:flutua 7s ease-in-out infinite}
+.cabo{display:none}
+.lente{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 38% 30%,#FFFDF4,#F7ECD4 66%,#E7D9BA 100%);
+  border:clamp(8px,2vmin,14px) solid rgba(255,255,255,.14);
+  display:grid;place-items:center;animation:entra .45s cubic-bezier(.2,1.4,.4,1);
+  box-shadow:0 0 0 clamp(3px,0.9vmin,6px) rgba(46,196,182,.34),0 16px 32px rgba(4,9,20,.5),inset -12px -14px 0 rgba(198,178,138,.3)}
+.letra{font-family:var(--letras);font-weight:800;color:var(--tinta);line-height:1;font-size:clamp(64px,17vmin,136px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.letra small{font-size:.58em;font-weight:600;margin-left:.1em}
+.emoji{font-size:clamp(46px,12vmin,92px);line-height:1.15}
+.lente .emoji{font-size:clamp(60px,15vmin,116px)}
+
+/* Objetos para contar */
+.grupo{display:grid;gap:clamp(4px,1.4vmin,10px);justify-content:center;background:rgba(251,247,236,.94);border-radius:20px;padding:clamp(8px,2vmin,16px);animation:entra .4s cubic-bezier(.2,1.4,.4,1);box-shadow:0 8px 0 rgba(6,11,22,.35)}
+.obj{display:inline-block;text-align:center;background:none;border:0;padding:0;font-size:var(--tam);line-height:1.2;min-width:1.3em;position:relative;border-radius:14px}
+button.obj{min-width:44px;min-height:44px}
+/* à espera de serem contados, balançam devagar e desencontrados */
+.obj span{display:inline-block;animation:balanca 2.8s ease-in-out infinite;animation-delay:calc(var(--k,0)*-.56s)}
+.obj:nth-child(5n+2){--k:1}.obj:nth-child(5n+3){--k:2}.obj:nth-child(5n+4){--k:3}.obj:nth-child(5n){--k:4}
+.obj.contado span{opacity:.28;animation:none}
+/* visto desenhado, para não depender do tipo de letra do aparelho */
+.obj.contado::after{content:"";position:absolute;left:50%;top:46%;width:.3em;height:.56em;border:solid var(--certo);border-width:0 .13em .13em 0;transform:translate(-50%,-50%) rotate(45deg)}
+.soma{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(8px,2vmin,16px)}
+.mais{font-family:var(--display);font-size:clamp(36px,9vmin,64px);font-weight:800;color:var(--estrela);line-height:1}
+.conta{flex-basis:100%;text-align:center;font-family:var(--letras);font-weight:800;font-size:clamp(30px,8vmin,56px);line-height:1;color:var(--luz);visibility:hidden;font-variant-numeric:tabular-nums}
+.conta.ver{visibility:visible}
+
+.opcoes{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,46vh,470px)}
+.opcoes[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,560px)}
+@media (min-aspect-ratio:5/4){.opcoes,.opcoes[data-n="3"]{width:min(46vw,74vh,520px)}}
+/* cartões de resposta: papel claro com um canto cortado, o oposto do cartão de menu */
+.carta{
+  aspect-ratio:1;min-width:0;background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);border:0;border-radius:26px 8px 26px 8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;
+  box-shadow:0 7px 0 rgba(6,11,22,.45);transition:opacity .2s,transform .15s;
+  container-type:inline-size
+}
+.carta:nth-child(even){border-radius:8px 26px 8px 26px}
+/* os cartões chegam um a um no início de cada ronda */
+.opcoes .carta{animation:chega .38s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i,0)*.09s)}
+.opcoes .carta:nth-child(2){--i:1}.opcoes .carta:nth-child(3){--i:2}.opcoes .carta:nth-child(4){--i:3}
+.carta .letra{font-size:clamp(30px,8vmin,56px);font-size:min(40cqw,96px)}
+.mini{display:grid;grid-template-columns:repeat(var(--c,5),auto);gap:2px;justify-content:center;font-size:clamp(11px,2.4vmin,17px);line-height:1.2}
+@supports (width:1cqw){.mini{grid-template-columns:repeat(var(--c,5),17cqw);gap:1cqw;font-size:13cqw}}
+.mini span{text-align:center}
+.palavra{font-family:var(--letras);font-weight:600;font-size:clamp(15px,3.2vmin,24px);visibility:hidden;overflow-wrap:anywhere;text-align:center;line-height:1.1}
+.palavra b{color:#A32A16}
+.carta.vista .palavra{visibility:visible}
+.carta.ok{box-shadow:0 0 0 7px var(--certo),0 7px 0 7px rgba(6,11,22,.4);animation:salto .5s}
+/* errado: cartão encolhe e o desenho esbate; o texto fica legível (contraste) */
+.carta.no{background:#F0EADB;transform:scale(.94);box-shadow:0 7px 0 rgba(6,11,22,.28);animation:abana .35s}
+.carta.no .emoji,.carta.no .mini{opacity:.4}
+.legenda{min-height:2.8em;margin:0;text-align:center;font-family:var(--letras);font-weight:600;font-size:clamp(15px,2.6vmin,20px);color:var(--luz);text-wrap:balance}
+
+/* Memória: tabuleiro de pares em quatro colunas. As cartas começam viradas para baixo
+   (estrela discreta) e viram ao toque. O par encontrado tem um visto desenhado: o estado
+   nunca depende só da cor. */
+.opcoes.memoria{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.8vmin,14px);width:min(100%,min(46vh,470px))}
+.opcoes.memoria .carta{border-radius:18px;padding:0;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#243A63,#16233D);
+  box-shadow:0 6px 0 rgba(6,11,22,.45),inset 0 0 0 2px rgba(237,242,255,.16)}
+.opcoes.memoria .carta .costa,.opcoes.memoria .carta .frente{position:absolute;inset:0;display:grid;place-items:center;line-height:1}
+.opcoes.memoria .carta .costa{font-family:var(--display);font-weight:800;font-size:clamp(17px,4.6vmin,32px);color:#4C6DA0}
+.opcoes.memoria .carta .frente{display:none;font-size:clamp(24px,7vmin,52px)}
+.opcoes.memoria .carta.vista{background:linear-gradient(180deg,var(--papel),var(--papel2));
+  box-shadow:0 6px 0 rgba(6,11,22,.4);animation:entra .3s cubic-bezier(.2,1.4,.4,1)}
+.opcoes.memoria .carta.vista .costa{display:none}
+.opcoes.memoria .carta.vista .frente{display:grid}
+.opcoes.memoria .carta.par{box-shadow:0 0 0 4px var(--certo),0 6px 0 4px rgba(6,11,22,.4)}
+.opcoes.memoria .carta.par::after{content:"";position:absolute;right:8%;bottom:14%;width:.3em;height:.52em;
+  border:solid var(--certo);border-width:0 .14em .14em 0;transform:rotate(45deg);font-size:clamp(18px,4.6vmin,30px)}
+/* deitado manda a altura: com 46vh as cartas ficavam abaixo dos 44 px mínimos.
+   A 58vh as quatro filas cabem e o rodapé continua à vista. */
+@media (min-aspect-ratio:5/4){.opcoes.memoria{width:min(100%,58vh)}}
+
+/* Formas: SVG desenhado em casa, sempre na mesma cor por forma. O certo e o errado ganham
+   uma marca desenhada (visto e cruz), para o feedback não depender só da cor. */
+.formaCarta{position:relative}
+.formaCarta .forma{width:76%;height:76%;display:block}
+.carta.no .forma{opacity:.4}
+.formaCarta.no{transform:scale(.9)}
+.formaCarta.no::after,.formaCarta.ok::after{content:"";position:absolute;pointer-events:none}
+.formaCarta.no::after{inset:24%;
+  background:
+    linear-gradient(45deg,transparent 43%,#A32A16 43%,#A32A16 57%,transparent 57%),
+    linear-gradient(-45deg,transparent 43%,#A32A16 43%,#A32A16 57%,transparent 57%)}
+.formaCarta.ok::after{left:41%;top:26%;width:20%;height:40%;border:solid var(--certo);
+  border-width:0 6px 6px 0;transform:rotate(45deg)}
+
+/* Bater Palmas: a palavra com imagem, palmas desenhadas (1–4) e a divisão silábica.
+   O certo e o errado ganham marcas desenhadas (visto e cruz) para não depender só da cor. */
+.palmasPalavra{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(2px,1vmin,6px);
+  background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);
+  border-radius:26px 8px 26px 8px;padding:clamp(10px,2.4vmin,20px) clamp(18px,4vmin,32px);
+  box-shadow:0 8px 0 var(--sombra),inset 0 0 0 2px rgba(255,255,255,.5);animation:entra .4s cubic-bezier(.2,1.4,.4,1)}
+.palmasPalavra .emoji{font-size:clamp(50px,14vmin,104px);line-height:1.1}
+.palavra-p{font-family:var(--letras);font-weight:800;font-size:clamp(24px,6.2vmin,46px);line-height:1.05;color:var(--tinta);text-align:center}
+.silabas{display:none;font-family:var(--letras);font-weight:800;font-size:clamp(18px,4.4vmin,34px);line-height:1.1;color:var(--tecla);letter-spacing:.01em;white-space:nowrap}
+.silabas.ver{display:block;animation:entra .35s cubic-bezier(.2,1.4,.4,1)}
+/* ao mostrar a divisão, a palavra inteira sai: fica a palavra em sílabas */
+.palmasPalavra.ver .palavra-p{display:none}
+.palmas{display:flex;justify-content:center;align-items:center;gap:4px;line-height:1}
+.palmas span{font-size:clamp(20px,7vmin,40px)}
+@supports (width:1cqw){.palmaNum .palmas{gap:1cqw}.palmaNum .palmas span{font-size:min(calc(74cqw / var(--n,1)),58px)}}
+.palmaNum,.palmaOpt{position:relative}
+.palmaNum .palmas{width:100%}
+.palmaOpt{gap:2px;padding:6px 4px}
+.palmaOpt .emoji{font-size:clamp(32px,8.5vmin,68px)}
+.palmaOpt .palavra-p{font-size:clamp(15px,3.2vmin,24px)}
+.palmaOpt .silabas{font-size:clamp(11px,2.2vmin,17px)}
+.carta.no .palmas{opacity:.4}
+.palmaNum.no::after,.palmaOpt.no::after,.palmaNum.ok::after,.palmaOpt.ok::after{content:"";position:absolute;pointer-events:none}
+.palmaNum.no::after,.palmaOpt.no::after{right:11%;top:8%;width:13%;height:24%;
+  background:
+    linear-gradient(45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%),
+    linear-gradient(-45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%)}
+.palmaNum.ok::after,.palmaOpt.ok::after{right:9%;top:7%;width:13%;height:24%;border:solid var(--certo);
+  border-width:0 4px 4px 0;transform:rotate(45deg)}
+/* divisão das duas palavras da ronda de comparação */
+.palmasSplit{display:flex;flex-direction:column;gap:4px;align-items:center;background:rgba(251,247,236,.96);color:var(--tinta);
+  border-radius:18px 6px 18px 6px;padding:8px 16px;box-shadow:0 6px 0 var(--sombra);
+  font-family:var(--letras);font-weight:800;animation:entra .35s cubic-bezier(.2,1.4,.4,1)}
+.palmasSplit p{margin:0;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;justify-content:center;
+  font-size:clamp(15px,3.4vmin,24px);line-height:1.2}
+.palmasSplit b{color:var(--tinta)}
+.palmasSplit span{color:var(--tecla);white-space:nowrap}
+/* deitado: as quatro respostas em 2x2 continuam a caber na altura do palco */
+@media (min-aspect-ratio:5/4){.opcoes.palmasOps{width:min(46vw,60vh,470px)}}
+
+/* Começa Por…: as cartas mostram só a imagem; a palavra com a primeira letra destacada
+   aparece ao responder. Certo e errado ganham marcas desenhadas (visto e cruz). */
+.somCarta{position:relative}
+.somCarta .palavra{display:none;visibility:visible}
+.somCarta.vista .palavra{display:block;animation:entra .3s cubic-bezier(.2,1.4,.4,1)}
+.somCarta.no::after,.somCarta.ok::after{content:"";position:absolute;pointer-events:none}
+.somCarta.no::after{right:11%;top:8%;width:13%;height:24%;
+  background:
+    linear-gradient(45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%),
+    linear-gradient(-45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%)}
+.somCarta.ok::after{right:9%;top:7%;width:13%;height:24%;border:solid var(--certo);
+  border-width:0 4px 4px 0;transform:rotate(45deg)}
+
+/* Rimar: a palavra-alvo com imagem no palco e três cartas com imagem + palavra; o final
+   que se ouve fica destacado nas duas palavras e, ao acertar, aparece a comparação dos
+   dois finais (-ato). Certo e errado ganham marcas desenhadas (visto e cruz). */
+.rimasAlvo{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(2px,1vmin,6px);
+  background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);
+  border-radius:26px 8px 26px 8px;padding:clamp(10px,2.4vmin,20px) clamp(18px,4vmin,32px);
+  box-shadow:0 8px 0 var(--sombra),inset 0 0 0 2px rgba(255,255,255,.5);animation:entra .4s cubic-bezier(.2,1.4,.4,1)}
+.rimasAlvo .emoji{font-size:clamp(46px,12vmin,92px);line-height:1.1}
+.rimaOpt{position:relative;gap:2px}
+.rimaOpt .emoji{font-size:clamp(30px,8vmin,62px)}
+.rimaOpt .palavra{visibility:visible;font-size:clamp(13px,3vmin,22px)}
+.rimaOpt.no::after,.rimaOpt.ok::after{content:"";position:absolute;pointer-events:none}
+.rimaOpt.no::after{right:11%;top:8%;width:13%;height:24%;
+  background:
+    linear-gradient(45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%),
+    linear-gradient(-45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%)}
+.rimaOpt.ok::after{right:9%;top:7%;width:13%;height:24%;border:solid var(--certo);
+  border-width:0 4px 4px 0;transform:rotate(45deg)}
+.palavra-p b{color:#A32A16}
+.rimasPar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 10px;margin-top:6px;
+  background:rgba(251,247,236,.96);color:var(--tinta);border-radius:18px 6px 18px 6px;padding:6px 14px;
+  box-shadow:0 6px 0 var(--sombra);font-family:var(--letras);font-weight:800;
+  animation:entra .35s cubic-bezier(.2,1.4,.4,1)}
+.rimasPar p{margin:0;display:flex;align-items:center;gap:6px;font-size:clamp(15px,3.4vmin,24px);line-height:1.2}
+.rimasPar .emoji{font-size:clamp(22px,5vmin,36px);line-height:1}
+.rimasPar .palavra-p{font-size:clamp(15px,3.4vmin,24px)}
+.rimaMais{font-size:clamp(18px,4vmin,28px);color:var(--tecla)}
+.rimaFim{color:var(--tecla);white-space:nowrap}
+/* deitado: o palco tem pouca altura; a palavra-alvo e o par ficam mais compactos */
+@media (min-aspect-ratio:5/4){
+  .rimasAlvo{padding:6px 14px}
+  .rimasAlvo .emoji{font-size:clamp(34px,11vmin,60px)}
+  .rimasAlvo .palavra-p{font-size:clamp(20px,5.6vmin,34px)}
+  .rimasPar{padding:4px 12px}
+}
+
+/* Lê e Escolhe: imagem grande no palco e palavras em minúsculas, uma letra por <span>.
+   A classe própria não aplica text-transform: uppercase (é a minúscula dos livros, onde
+   b/d/p/q se distinguem). Ao acertar, as letras acendem-se uma a uma (transição com atraso
+   por letra); ao errar, a dica mostra a leitura devagar com a 1.ª letra destacada.
+   Certo e errado ganham marcas desenhadas (visto e cruz). */
+.lerAlvo{display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);
+  border-radius:26px 8px 26px 8px;padding:clamp(10px,2.4vmin,20px) clamp(18px,4vmin,32px);
+  box-shadow:0 8px 0 var(--sombra),inset 0 0 0 2px rgba(255,255,255,.5);animation:entra .4s cubic-bezier(.2,1.4,.4,1)}
+.lerAlvo .emoji{font-size:clamp(64px,17vmin,132px);line-height:1.1}
+.lerOpt{position:relative}
+.lerPalavra{display:inline-flex;align-items:baseline;justify-content:center;gap:.05em;
+  font-family:var(--letras);font-weight:800;text-transform:none;letter-spacing:.02em;line-height:1;color:var(--tinta);
+  font-size:clamp(18px,5vmin,44px);font-size:min(21cqw,48px);white-space:nowrap}
+.lerLetra{display:inline-block;border-radius:6px;padding:0 .06em;
+  transition:background-color .22s ease,color .22s ease,transform .22s ease;
+  transition-delay:calc(var(--i,0)*.11s)}
+.lerOpt.ok .lerLetra{background:var(--estrela);color:var(--tinta);transform:translateY(-2px)}
+.lerOpt.no::after,.lerOpt.ok::after{content:"";position:absolute;pointer-events:none}
+.lerOpt.no::after{right:11%;top:8%;width:13%;height:24%;
+  background:
+    linear-gradient(45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%),
+    linear-gradient(-45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%)}
+.lerOpt.ok::after{right:9%;top:7%;width:13%;height:24%;border:solid var(--certo);
+  border-width:0 4px 4px 0;transform:rotate(45deg)}
+/* leitura devagar depois de um erro: ga-to, com a primeira letra destacada */
+.lerDica{background:rgba(251,247,236,.96);color:var(--tinta);border-radius:18px 6px 18px 6px;
+  padding:6px 16px;box-shadow:0 6px 0 var(--sombra);font-family:var(--letras);font-weight:800;
+  font-size:clamp(20px,5vmin,36px);line-height:1.2;letter-spacing:.04em;text-transform:none;
+  animation:entra .35s cubic-bezier(.2,1.4,.4,1)}
+.lerDica b{color:#A32A16}
+/* deitado: as quatro palavras do nível 4 em 2x2 continuam a caber na altura do palco */
+@media (min-aspect-ratio:5/4){
+  .lerAlvo .emoji{font-size:clamp(44px,13vmin,86px)}
+  .opcoes.lerOps{width:min(42vw,52vh,440px)}
+  .opcoes.lerOps[data-n="3"]{width:min(46vw,74vh,520px)}
+}
+
+/* Pontinhos: cartão com pontos desenhados em HTML/CSS (nunca emoji), em padrão de dado
+   (grelha 3x3, 1–6) ou num ten-frame (duas filas de 5 casas, 5–10). Ao acertar, os pontos
+   acendem em grupos (a transição espera pelo grupo: --g * .38s; com reduced-motion é
+   imediata); ao errar, a dica mostra a divisão dos grupos. Certo e errado ganham marcas
+   desenhadas (visto e cruz) para não depender só da cor. */
+.pontosCartao{display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);
+  border-radius:26px 8px 26px 8px;padding:clamp(10px,2.4vmin,22px);
+  box-shadow:0 8px 0 var(--sombra),inset 0 0 0 2px rgba(255,255,255,.5);animation:entra .4s cubic-bezier(.2,1.4,.4,1)}
+.pontosTab{display:grid;gap:clamp(3px,1vmin,9px)}
+.pontosTab.dado{grid-template-columns:repeat(3,auto)}
+.pontosTab.tenframe{grid-template-columns:repeat(5,auto)}
+.pontoCasa{width:clamp(24px,7.6vmin,48px);aspect-ratio:1;display:grid;place-items:center;border-radius:12px}
+.pontosTab.dado .pontoCasa{width:clamp(30px,10vmin,60px)}
+.pontosTab.tenframe .pontoCasa{background:rgba(16,29,51,.06);box-shadow:inset 0 0 0 2px rgba(16,29,51,.14)}
+.ponto{display:block;width:66%;aspect-ratio:1;border-radius:50%;background:var(--tinta);
+  transition:background-color .3s ease,transform .3s ease,box-shadow .3s ease;
+  transition-delay:calc(var(--g,0)*.38s)}
+.pontosCartao.ok .ponto{background:var(--estrela);box-shadow:0 0 0 3px rgba(16,29,51,.28);transform:scale(1.12)}
+/* dica à vista depois de um erro: a divisão dos grupos (5 + 2) */
+.pontosDica{background:rgba(251,247,236,.96);color:var(--tinta);border-radius:18px 6px 18px 6px;
+  padding:6px 16px;box-shadow:0 6px 0 var(--sombra);font-family:var(--letras);font-weight:800;
+  font-size:clamp(20px,5vmin,36px);line-height:1.2;font-variant-numeric:tabular-nums;
+  animation:entra .35s cubic-bezier(.2,1.4,.4,1)}
+.pontosOpt{position:relative}
+.pontosOpt.no::after,.pontosOpt.ok::after{content:"";position:absolute;pointer-events:none}
+.pontosOpt.no::after{right:11%;top:8%;width:13%;height:24%;
+  background:
+    linear-gradient(45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%),
+    linear-gradient(-45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%)}
+.pontosOpt.ok::after{right:9%;top:7%;width:13%;height:24%;border:solid var(--certo);
+  border-width:0 4px 4px 0;transform:rotate(45deg)}
+/* deitado: o palco tem pouca altura; os pontos e a dica ficam mais compactos */
+@media (min-aspect-ratio:5/4){
+  .pontosTab.dado .pontoCasa{width:clamp(24px,10vh,52px)}
+  .pontosTab.tenframe .pontoCasa{width:clamp(20px,7.6vh,44px)}
+  .pontosDica{padding:4px 12px;font-size:clamp(18px,5vh,30px)}
+}
+
+/* Qual Falta?: fila de cartões com os números e um «?» no meio (nunca nas pontas); três
+   cartas com números. Ao acertar, o «?» passa a mostrar o número com o mesmo destaque das
+   respostas certas; ao errar, a dica diz entre que números está o que falta. Certo e errado
+   ganham marcas desenhadas (visto e cruz) para não depender só da cor. */
+.faltaFila{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:clamp(4px,1.4vmin,12px);max-width:100%}
+.faltaCard{display:grid;place-items:center;min-width:clamp(34px,10vmin,64px);
+  padding:clamp(4px,1.4vmin,10px) clamp(6px,1.8vmin,14px);
+  background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);
+  border-radius:18px 6px 18px 6px;box-shadow:0 6px 0 var(--sombra),inset 0 0 0 2px rgba(255,255,255,.5);
+  font-family:var(--letras);font-weight:800;font-size:clamp(22px,6vmin,46px);line-height:1;
+  font-variant-numeric:tabular-nums}
+.faltaCard:nth-child(even){border-radius:6px 18px 6px 18px}
+.faltaCard.faltaVazia{background:transparent;color:var(--luz);border:3px dashed rgba(237,242,255,.5);box-shadow:none}
+.faltaCard.faltaVazia.ok{background:var(--estrela);color:var(--tinta);border:0;box-shadow:0 6px 0 var(--sombra);
+  animation:entra .35s cubic-bezier(.2,1.4,.4,1)}
+.faltaDica{background:rgba(251,247,236,.96);color:var(--tinta);border-radius:18px 6px 18px 6px;
+  padding:6px 16px;box-shadow:0 6px 0 var(--sombra);font-family:var(--letras);font-weight:800;
+  font-size:clamp(15px,3.6vmin,24px);line-height:1.2;text-align:center;
+  animation:entra .35s cubic-bezier(.2,1.4,.4,1)}
+.faltaOpt{position:relative}
+.faltaOpt.no::after,.faltaOpt.ok::after{content:"";position:absolute;pointer-events:none}
+.faltaOpt.no::after{right:11%;top:8%;width:13%;height:24%;
+  background:
+    linear-gradient(45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%),
+    linear-gradient(-45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%)}
+.faltaOpt.ok::after{right:9%;top:7%;width:13%;height:24%;border:solid var(--certo);
+  border-width:0 4px 4px 0;transform:rotate(45deg)}
+/* ecrã estreito: a fila aperta o espaçamento e os algarismos para os 5 cartões caberem */
+@media (max-width:359px){
+  .faltaFila{gap:3px}
+  .faltaCard{min-width:30px;padding:4px 5px;font-size:clamp(19px,5.6vmin,30px)}
+}
+/* deitado: o palco tem pouca altura; a fila fica mais compacta */
+@media (min-aspect-ratio:5/4){
+  .faltaFila{gap:clamp(4px,1.2vmin,10px)}
+  .faltaCard{font-size:clamp(20px,5.4vmin,40px)}
+}
+
+/* Juntar letras e sílabas */
+.vagas{display:flex;gap:clamp(6px,1.6vmin,12px);justify-content:center}
+.vaga{min-width:1.5em;height:1.5em;padding:0 .14em;border:4px dashed rgba(237,242,255,.38);border-radius:14px;display:grid;place-items:center;
+  font-family:var(--letras);font-weight:800;font-size:clamp(34px,9vmin,68px);line-height:1;color:var(--luz)}
+.vaga.cheia{background:var(--estrela);border-style:solid;border-color:var(--papel);color:var(--tinta);animation:entra .3s cubic-bezier(.2,1.4,.4,1)}
+.carta.peca .letra{font-size:clamp(26px,6.5vmin,46px);font-size:min(30cqw,80px)}
+.peca.usada{visibility:hidden}
+.peca.err{animation:treme .35s}
+
+/* Ouvir a pergunta outra vez */
+.pe{display:flex;align-items:center;justify-content:center;gap:12px}
+.pe .legenda{flex:0 1 34ch;text-align:left}
+.ouvir{flex:none;display:flex;align-items:center;gap:8px;background:var(--coral);color:var(--tinta);border:0;border-radius:99px;padding:10px 18px;font-family:var(--display);font-weight:800;font-size:18px;box-shadow:0 5px 0 rgba(6,11,22,.4);min-height:44px}
+.ouvir span:first-child{font-size:26px;line-height:1;display:grid}
+.ouvir:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(6,11,22,.4)}
+.ouvir.chama{box-shadow:0 0 0 5px var(--estrela),0 5px 0 5px rgba(6,11,22,.4);animation:chama 1.1s ease-in-out infinite}
+@media (max-width:420px){.ouvir .rot{display:none}}
+
+/* Demonstração */
+#demo{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;gap:14px;overflow:auto;
+  background:radial-gradient(130% 95% at 50% -12%,var(--noite-alto) 0%,var(--noite) 58%,#0D172B 100%);
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#demo .quem{flex:1;text-align:left}
+#demoFechar{font-size:18px;padding:10px 20px}
+.pilha{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.4vmin,18px)}
+.total{font-family:var(--letras);font-weight:800;font-size:clamp(44px,11vmin,84px);line-height:1;color:var(--luz);visibility:hidden;font-variant-numeric:tabular-nums}
+.total.ver{visibility:visible;animation:entra .4s cubic-bezier(.2,1.4,.4,1)}
+.tira{display:grid;grid-template-columns:repeat(5,auto);gap:clamp(6px,1.6vmin,12px);justify-content:center}
+.tira span{background:var(--papel);color:var(--tinta);border-radius:16px 6px 16px 6px;min-width:1.7em;padding:.12em .2em;text-align:center;box-shadow:0 4px 0 var(--sombra);
+  font-family:var(--letras);font-weight:800;font-size:clamp(28px,7.5vmin,58px);line-height:1.15;opacity:.4;font-variant-numeric:tabular-nums;transition:opacity .2s,transform .2s}
+.tira .feito{opacity:1}
+.tira .ativo{opacity:1;background:var(--estrela);transform:scale(1.1)}
+
+/* Celebração */
+#festa{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+
+/* Fim */
+.premio{font-family:var(--display);font-size:clamp(34px,9vmin,72px);color:var(--estrela);letter-spacing:.06em;line-height:1.1;max-width:12em}
+.premio i{font-style:normal;color:rgba(237,242,255,.26)}
+.grande{background:var(--coral);color:var(--tinta);border:0;border-radius:99px;padding:16px 32px;font-family:var(--display);font-weight:800;font-size:clamp(22px,4.4vmin,30px);box-shadow:0 7px 0 rgba(6,11,22,.4)}
+.fino{background:transparent;border:0;color:var(--luz);text-decoration:underline;font-family:var(--letras);font-weight:600;font-size:18px;padding:8px 10px;min-height:44px}
+
+/* Onboarding (primeira utilização) */
+/* a lua decorativa cai em cima do título "Vamos começar?": fica escondida neste ecrã
+   (o seletor precisa do #cenario para ganhar ao `#cenario i{display:block}`) */
+body.em-onb #cenario .c-lua{display:none}
+/* "safe center": em ecrãs baixos o conteúdo cresce para baixo (e faz scroll) em vez de
+   ficar cortado em cima, onde não se consegue chegar */
+#onboarding{align-items:center;justify-content:safe center;text-align:center;gap:14px}
+#onboarding h1{font-size:clamp(28px,6.4vmin,46px)}
+.onbPasso{font-family:var(--letras);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--estrela);margin:0}
+#onbForm{display:flex;flex-direction:column;gap:16px;width:min(100%,560px);align-items:center}
+.onbGrupo{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;align-items:center;min-width:0;width:100%}
+.onbGrupo legend{font-family:var(--display);font-weight:800;font-size:clamp(20px,4.4vmin,28px);color:#fff;margin-bottom:14px;text-align:center;width:100%;padding:0}
+.onbOpcoes{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;width:100%}
+.onbOpcao{position:relative;flex:1 1 40%;min-width:130px;background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);
+  border-radius:10px 26px 10px 26px;padding:18px 14px;display:grid;place-items:center;min-height:64px;
+  font-family:var(--display);font-weight:800;font-size:clamp(16px,3.4vmin,21px);line-height:1.15;text-wrap:balance;cursor:pointer;
+  box-shadow:0 6px 0 var(--sombra),inset 0 0 0 2px rgba(255,255,255,.5);transition:transform .14s ease}
+.onbOpcao:nth-child(even){border-radius:26px 10px 26px 10px}
+.onbOpcao input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.onbOpcao span{pointer-events:none}
+.onbOpcao.sel{background:linear-gradient(180deg,var(--estrela),#F2B93A);box-shadow:0 6px 0 var(--sombra),inset 0 0 0 3px var(--tinta);transform:translateY(-2px)}
+.onbOpcao:focus-within{outline:3px solid var(--estrela);outline-offset:4px}
+.onbCampo{display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:min(100%,320px);text-align:left;
+  font-family:var(--letras);font-weight:600;font-size:15px;color:var(--luz-fraca)}
+.onbCampo input{font-family:var(--display);font-weight:700;font-size:20px;width:100%;padding:12px 14px;border-radius:14px;
+  border:3px solid rgba(237,242,255,.35);background:#fff;color:var(--tinta);min-height:52px}
+.onbCampo input:focus{border-color:var(--estrela)}
+.onbDica{font-family:var(--letras);font-size:14px;line-height:1.35;color:var(--luz-fraca);margin:0;max-width:42ch}
+.onbPessoa{display:flex;flex-direction:column;gap:8px;align-items:flex-start;width:min(100%,340px)}
+.onbPessoa .onbCampo{width:100%}
+.onbSexo button{font-family:var(--letras);font-weight:800;font-size:15px;padding:6px 16px}
+/* passo 3 com duas crianças: um grupo de idades por criança */
+.onbIdade{display:flex;flex-direction:column;gap:8px;align-items:center;width:100%}
+.onbIdadeQuem{font-family:var(--letras);font-weight:800;font-size:16px;color:var(--luz);margin:0}
+.onbIdades .onbOpcao{flex:1 1 28%;min-width:92px;padding:12px 8px;font-size:clamp(14px,3vmin,18px)}
+.onbRodape{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+
+/* Duelo */
+#duelo .topo{flex-wrap:wrap;row-gap:8px}
+#duelo .quemcol{flex:1 1 auto}
+.placar{display:flex;gap:8px;justify-content:center;align-items:center;flex:1 1 100%;width:100%}
+@media (min-width:640px){.placar{flex:0 0 auto;width:auto;justify-content:flex-end;margin-left:auto}}
+.placarItem{display:inline-flex;align-items:center;gap:6px;background:rgba(251,247,236,.12);border:2px solid transparent;
+  border-radius:99px;padding:3px 10px 3px 6px;font-family:var(--letras);font-weight:800;font-size:14px;color:var(--luz)}
+.placarItem.agora{border-color:var(--estrela);background:rgba(255,212,121,.16)}
+.placarItem .av{line-height:0;display:inline-grid;place-items:center}
+.placarItem .av .des{width:22px;height:22px;vertical-align:0}
+.placarItem .placarNome{max-width:7ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.placarItem b{font-family:var(--display);font-size:18px;color:var(--estrela)}
+#dueloCena{display:flex;flex-direction:column;gap:8px;align-items:center;min-width:0;max-width:100%}
+.dueloPasso{font-family:var(--letras);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--estrela);margin:0;text-align:center}
+.dueloConta{font-family:var(--display);font-weight:800;font-size:clamp(40px,11vmin,84px);line-height:1.05;color:#fff;margin:0;
+  text-align:center;font-variant-numeric:tabular-nums;text-shadow:0 4px 0 rgba(6,11,22,.5)}
+#dueloFim{align-items:center;justify-content:safe center;text-align:center;gap:16px}
+#dueloFim h1{font-size:clamp(26px,6.6vmin,50px)}
+.placarFim{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.placarLado{position:relative;background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);
+  border-radius:16px 30px 16px 30px;padding:14px 22px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  min-width:132px;box-shadow:0 8px 0 var(--sombra)}
+.placarLado:nth-child(even){border-radius:30px 16px 30px 16px}
+.placarLado .av{line-height:0}
+.placarLado .av .des{width:44px;height:44px;vertical-align:0}
+.placarLado.venceu{box-shadow:0 0 0 5px var(--estrela),0 8px 0 5px rgba(6,11,22,.4)}
+.placarNome{font-family:var(--display);font-weight:800;font-size:20px;max-width:9ch;overflow-wrap:anywhere}
+.placarPontos{font-family:var(--letras);font-weight:800;font-size:26px;color:var(--tecla);font-variant-numeric:tabular-nums}
+.medalha{position:absolute;top:-16px;right:-8px;font-size:26px;line-height:1}
+#pais #dueloHist{font-size:15px;color:var(--tinta);min-height:1.2em}
+
+/* Pais */
+#pais,#nivelPainel{position:fixed;inset:0;z-index:6;background:rgba(5,9,18,.7);display:grid;justify-items:center;align-items:start;overflow:auto;
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.painel{background:var(--papel);color:var(--tinta);border-radius:22px;padding:22px;width:min(100%,660px);display:flex;flex-direction:column;gap:20px;font-family:var(--letras);user-select:text;-webkit-user-select:text;box-shadow:0 18px 40px rgba(3,7,15,.55)}
+.painel h2{font-family:var(--display);font-weight:800;margin:0;font-size:26px}
+.painel h3{font-family:var(--display);font-weight:800;margin:0 0 8px;font-size:19px}
+.painel h4{font-family:var(--display);font-weight:800;margin:0 0 4px;font-size:16px}
+.painel p{margin:0 0 8px;font-size:15px;max-width:65ch}
+.painel ol{margin:0 0 8px;padding-left:1.4em;font-size:14px}
+.bloco{border-top:2px solid rgba(16,29,51,.12);padding-top:10px;margin-top:10px}
+.linha{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.linha input,.linha select{font:inherit;font-size:16px;padding:8px 10px;border:2px solid rgba(16,29,51,.4);border-radius:12px;background:#fff;color:var(--tinta);max-width:100%;min-height:44px}
+.linha input{width:10em}
+.quemdif{min-width:6em;font-size:15px}
+.cor{width:14px;height:14px;border-radius:50%;flex:none}
+.j0{background:var(--coral)}.j1{background:var(--tecla)}.j2{background:#7A5BD6}.j3{background:#2F7FD1}
+.avbtn{font-size:30px;line-height:1;background:#fff;border:2px solid rgba(16,29,51,.4);border-radius:12px;padding:4px 7px;display:grid;min-width:44px;min-height:44px;place-items:center}
+.teclas{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
+.tecla{background:#fff;border:2px solid #CFC5B0;border-radius:12px;padding:6px 6px 8px;display:flex;flex-direction:column;gap:3px;align-items:stretch;color:#3C4A62;min-height:44px}
+.tecla span{font-family:var(--letras);font-weight:800;font-size:22px;text-align:center}
+.tecla small{font-family:var(--letras);font-size:13px;text-align:center}
+#vl{margin-bottom:10px}
+.acao[aria-pressed="true"]{background:var(--tecla);color:#fff}
+.tecla[aria-pressed="true"]{background:var(--estrela);border-color:var(--tinta);color:var(--tinta)}
+.med{display:block;height:4px;border-radius:2px;background:rgba(16,29,51,.14)!important;position:relative;overflow:hidden}
+.med::after{content:"";position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--m,0))}
+.med.j0::after{background:var(--coral)}.med.j1::after{background:var(--tecla)}.med.j2::after{background:#7A5BD6}.med.j3::after{background:#2F7FD1}
+.niveis{display:flex;flex-direction:column;gap:8px}
+.niveis button{display:flex;gap:12px;align-items:baseline;text-align:left;background:#fff;border:2px solid rgba(16,29,51,.4);border-radius:12px;padding:10px 14px;font-size:16px;color:var(--tinta);min-height:44px}
+.niveis button b{font-family:var(--display);font-size:18px}
+.niveis button[aria-pressed="true"]{background:var(--tecla);color:#fff}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+/* painel dos pais: a idade é por criança, uma linha por jogador */
+#faixa{display:flex;flex-direction:column;gap:10px;flex:1 1 100%;width:100%}
+.faixaJ{margin-bottom:0}
+.faixaJ .seg{flex:1 1 auto}
+.seg button,.acao{background:#fff;border:2px solid rgba(16,29,51,.4);border-radius:12px;padding:8px 14px;font-size:15px;color:var(--tinta);min-height:44px;min-width:44px}
+.seg button[aria-pressed="true"]{background:var(--tecla);color:#fff}
+.acao.perigo{border-color:#A32A16;color:#A32A16}
+.acao.cheio{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.rodape{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#aviso{color:#A32A16;min-height:1.2em;font-size:14px}
+
+/* Idioma: dois botões (PT/EN) com a língua ativa destacada, só no ecrã inicial */
+.lingua{align-self:flex-end;display:flex;gap:4px;background:rgba(251,247,236,.14);border-radius:99px;padding:4px}
+.lingua button{display:flex;align-items:center;gap:7px;border:0;border-radius:99px;background:transparent;color:var(--luz);font-family:var(--display);font-weight:600;font-size:15px;padding:6px 12px 6px 8px;min-height:40px;cursor:pointer}
+.lingua button[aria-pressed="true"]{background:var(--papel);color:var(--tinta);box-shadow:0 3px 0 var(--sombra)}
+.lingua button:focus-visible{outline:3px solid var(--estrela);outline-offset:2px}
+.bandeira{width:26px;height:18px;border-radius:5px;display:block;flex:none;box-shadow:0 0 0 1px rgba(16,29,51,.22)}
+/* peças com 4 ou mais letras (partes de palavras em inglês) */
+.carta.peca.longa .letra{font-size:min(24cqw,64px)}
+
+@keyframes entra{from{transform:scale(.6) rotate(-8deg)}to{transform:none}}
+@keyframes chega{from{opacity:0;transform:translateY(22px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes balanca{0%,100%{transform:translateY(0)}50%{transform:translateY(-.09em)}}
+@keyframes flutua{0%,100%{transform:translateY(-1.5%) rotate(-1.6deg)}50%{transform:translateY(1.5%) rotate(1.6deg)}}
+@keyframes cintila{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes treme{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes chama{50%{transform:scale(1.08)}}
+@keyframes salto{40%{transform:translateY(-14px) scale(1.05)}}
+@keyframes abana{25%{transform:translateX(-7px) scale(.93)}75%{transform:translateX(7px) scale(.93)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Ecrãs estreitos: 320 px de largura (telemóvel antigo, ou 200% de zoom num tablet) */
+@media (max-width:359px){
+  .ecra{gap:10px}
+  .jogos{gap:10px}
+  .heroi-mascote{width:66px}
+  .jogador{padding:12px 8px;border-radius:8px 24px 8px 24px;font-size:clamp(16px,4.8vmin,21px);gap:4px}
+  .jogador:nth-child(even){border-radius:24px 8px 24px 8px}
+  .jogos .av{width:clamp(40px,11vmin,54px)}
+  .idade{font-size:12px;padding:2px 8px}
+  .paisinfo{padding:12px 14px;font-size:14px}
+  .topo{gap:6px}
+  .redondo{width:44px;height:44px;font-size:24px}
+  .opcoes{gap:8px}
+  .carta{border-radius:20px 6px 20px 6px}
+  .ouvir{padding:8px 12px;font-size:16px;gap:6px}
+  .painel{padding:14px;border-radius:16px}
+  .premio{font-size:clamp(26px,8vmin,44px)}
+  /* o questionário também tem de caber num telemóvel estreito */
+  #onbForm{gap:10px}
+  #onboarding h1{font-size:clamp(24px,7vmin,34px)}
+  .onbGrupo legend{font-size:19px;margin-bottom:6px}
+  .onbOpcao{padding:12px 10px;min-height:52px}
+  .onbPessoa{gap:4px}
+  .onbCampo input{min-height:46px;padding:10px 12px;font-size:18px}
+  .onbDica,#onboarding .sub{font-size:13px}
+  /* os três botões do rodapé numa só linha */
+  .onbRodape{gap:8px}
+  #onbSeguir{padding:12px 20px;font-size:20px}
+  #onboarding .fino{font-size:16px;padding:6px}
+}
+/* Ecrã curto deitado (844x390 e afins): menos respiro, tudo continua visível */
+@media (max-height:430px){
+  .ecra{gap:8px;
+    padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  .redondo{width:44px;height:44px;font-size:24px}
+  .pe .legenda{font-size:15px;min-height:0}
+  .ouvir{padding:8px 14px}
+  .lupa{width:clamp(120px,30vmin,220px)}
+  .opcoes{gap:10px}
+  .heroi-mascote{width:56px}
+  h1{font-size:clamp(30px,7vmin,48px)}
+  /* deitado e baixo: o questionário não pode empurrar os botões para fora do ecrã */
+  #onboarding{gap:8px}
+  #onboarding .heroi-mascote,#onboarding .mascote{width:40px}
+  #onboarding .sub{display:none}
+  .onbGrupo legend{font-size:18px;margin-bottom:6px}
+  .onbOpcao{padding:8px 12px;min-height:44px;font-size:16px}
+  .onbPessoa{gap:4px}
+  .onbCampo{font-size:14px}
+  .onbCampo input{min-height:42px;padding:8px 12px;font-size:18px}
+  .onbSexo button{padding:4px 12px;min-height:38px}
+  .onbDica{display:none}
+  #onbForm{gap:10px}
+  /* os dois nomes lado a lado poupam a altura toda de uma linha (sem :has, fica em coluna) */
+  .onbGrupo:has(.onbPessoa){flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10px}
+  .onbPessoa{flex:1 1 220px;width:auto}
+}

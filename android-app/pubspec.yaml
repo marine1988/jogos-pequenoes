@@ -1,0 +1,46 @@
+name: sabichao
+description: "Sabichão — app Android (Flutter + WebView) com os catorze minijogos do site, voz nativa e uso offline."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  flutter_inappwebview: ^6.1.5
+  flutter_tts: ^4.2.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+# Cópia local do flutter_inappwebview_android 1.1.3 com o build.gradle do Android
+# adaptado ao AGP 9 / Gradle 9 (o publicado não compila no Flutter 3.50.3).
+dependency_overrides:
+  flutter_inappwebview_android:
+    path: third_party/flutter_inappwebview_android
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/tts_shim.js
+    - assets/web/
+    - assets/web/assets/
+    - assets/web/assets/fonts/
+
+# Ícone: assets/icon-full.png (assets/icon-512.png do site achatado sobre #1B2A4A
+# para preencher o quadrado; o launcher aplica a máscara). Regenerar com:
+#   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon-full.png"
+  adaptive_icon_background: "#1B2A4A"
+  adaptive_icon_foreground: "assets/icon-full.png"
+  adaptive_icon_foreground_inset: 0
+  min_sdk_android: 24
