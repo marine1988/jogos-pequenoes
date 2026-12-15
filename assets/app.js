@@ -17,7 +17,7 @@ const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
 const des=id=>'<svg class="des" aria-hidden="true"><use href="#'+id+'"/></svg>';
 /* objetos de contar (desenhos); o nome de cada um vem do idioma */
 const OBJ=['d-maca','d-bola','d-peixe','d-estrela','d-carro','d-joaninha','d-banana','d-pato','d-flor','d-balao','d-morango'];
-const GIDS=['letras','juntar','contar','numeros','mais','somar','memoria','formas','palmas','comeca','rimar','ler'];
+const GIDS=['letras','juntar','contar','numeros','mais','somar','memoria','formas','palmas','comeca','rimar','ler','pontinhos'];
 /* Formas geométricas do jogo "Formas": SVG desenhado em casa (nunca emoji), com o mesmo traço
    escuro dos outros desenhos e as cores da paleta. */
 const TRACO='stroke="#101D33" stroke-width="3" stroke-linejoin="round"';
@@ -325,6 +325,10 @@ const m={
   lerPrompt1:w=>'Lê e escolhe a palavra que está na imagem. '+cap(w)+'.',
   lerOk:w=>'Muito bem! '+cap(w)+'.',
   lerNo:s=>'Quase. Lê devagar: '+s+'.',
+  /* Pontinhos */
+  pontPrompt:'Quantos pontos? Olha bem.',
+  pontOk:(n,g)=>g.length>1?cap(NUM[n])+' pontos: '+NUM[g[0]]+' e '+NUM[g[1]]+'.':cap(NUM[n])+(n===1?' ponto.':' pontos.'),
+  pontDica:(n,g)=>g.length>1?'Olha para os grupos: '+NUM[g[0]]+' e mais '+NUM[g[1]]+'.':'Olha bem para os pontos e conta devagar.',
   /* Duelo */
   vez:(n,s)=>'Vez '+(s==='f'?'da ':'do ')+n,
   dueloPergunta:(n,s,a,op,b)=>'Vez '+(s==='f'?'da ':'do ')+n+'. '+a+(op==='-'?' menos ':' mais ')+b+'. Quanto é?',
@@ -414,6 +418,7 @@ const jogos={
   comeca:{nome:'Começa Por…',idades:'4–7 anos',niveis:['Qual começa como…? 3 imagens, sem letra','A letra aparece e ouve-se o som','4 imagens, mais sons: j, ch, c, g']},
   rimar:{nome:'Rimar',idades:'4–7 anos',niveis:['Rimas claras e palavras conhecidas','Distratores que começam pelo mesmo som','Rimas de duas sílabas']},
   ler:{nome:'Lê e Escolhe',idades:'5–7 anos',niveis:['2 palavras muito diferentes, com a palavra dita','3 palavras, sem ouvir a palavra','Pares mínimos: gato, pato, rato','Palavras com dígrafos e 5–6 letras']},
+  pontinhos:{nome:'Pontinhos',idades:'3–6 anos',niveis:['1 a 3 pontos','1 a 5 pontos, em dado','1 a 6 pontos, em dado','5 a 10 pontos, em ten-frame']},
   duelo:{nome:'Duelo',idades:'2 jogadores'}
 };
 return{id:'pt',html:'pt-PT',fala:'pt-PT',vozes:[/^pt[-_]PT/i,/^pt/i],vkey:'sabichao-voz-v1',
@@ -717,6 +722,10 @@ const m={
   lerPrompt1:w=>'Read and choose the word in the picture. '+cap(w)+'.',
   lerOk:w=>'Well done! '+cap(w)+'.',
   lerNo:s=>'Nearly. Read it slowly: '+s+'.',
+  /* Dots */
+  pontPrompt:'How many dots? Look carefully.',
+  pontOk:(n,g)=>g.length>1?cap(NUM[n])+' dots: '+NUM[g[0]]+' and '+NUM[g[1]]+'.':cap(NUM[n])+(n===1?' dot.':' dots.'),
+  pontDica:(n,g)=>g.length>1?'Look at the groups: '+NUM[g[0]]+' and '+NUM[g[1]]+' more.':'Look carefully at the dots and count slowly.',
   /* Duel */
   vez:n=>'Your turn, '+n,
   dueloPergunta:(n,s,a,op,b)=>'Your turn, '+n+'. '+a+(op==='-'?' minus ':' plus ')+b+'. How much is that?',
@@ -806,6 +815,7 @@ const jogos={
   comeca:{nome:'Starts With…',idades:'Ages 4–7',niveis:['Which one starts like…? 3 pictures, no letter','The letter appears and you hear the sound','4 pictures, more sounds: j, ch, sh']},
   rimar:{nome:'Rhyme Time',idades:'Ages 4–7',niveis:['Clear rhymes and familiar words','Distractors that start with the same sound','Two-syllable rhymes']},
   ler:{nome:'Read and Choose',idades:'Ages 5–7',niveis:['2 very different words, with the word spoken','3 words, without hearing the word','Minimal pairs: cat, hat, bat','Words with digraphs and 5–6 letters']},
+  pontinhos:{nome:'Dots',idades:'Ages 3–6',niveis:['1 to 3 dots','1 to 5 dots, dice pattern','1 to 6 dots, dice pattern','5 to 10 dots, in a ten-frame']},
   duelo:{nome:'Duel',idades:'2 players'}
 };
 /* C e K soam igual no início das palavras: nunca aparecem juntos como resposta certa e distração */
@@ -954,6 +964,38 @@ const lerLetras=w=>'<span class="lerPalavra">'+w.split('').map((c,i)=>'<span cla
 function lerDicaEl(set){
   const box=el('div','lerDica');box.dataset.palavra=set.ok;
   box.innerHTML=lerSilabas(set).map((sil,i)=>i===0?'<b>'+sil[0]+'</b>'+sil.slice(1):sil).join('-');
+  return box;
+}
+/* Pontinhos: pontos desenhados em HTML/CSS (nunca emoji), sempre em disposição estruturada.
+   `DADO_G` são as posições da face do dado (grelha 3x3, índices 0–8) já agrupadas como a
+   criança as pode ver: 4 = duas filas de 2, 5 = quatro cantos e o do meio, 6 = duas colunas
+   de 3. No ten-frame (duas filas de 5 casas) o grupo é a fila de cima (5) e o resto. */
+const DADO_G={1:[[4]],2:[[0,8]],3:[[0,4,8]],4:[[0,2],[6,8]],5:[[0,2,6,8],[4]],6:[[0,3,6],[2,5,8]]};
+const PONT_LIM=[[1,3],[1,5],[1,6],[5,10]];
+const pontGrupos=(n,padrao)=>padrao==='tenframe'?(n<=5?[n]:[5,n-5]):DADO_G[n].map(g=>g.length);
+function pontosHTML(n,padrao){
+  const ten=padrao==='tenframe';
+  let s='<span class="pontosTab '+(ten?'tenframe':'dado')+'" aria-hidden="true">';
+  if(ten){
+    for(let i=0;i<10;i++){
+      const g=i<5?0:1,cheia=i<n;
+      s+='<span class="pontoCasa'+(cheia?' cheia':'')+'" data-casa="'+i+'">'+
+        (cheia?'<i class="ponto" data-g="'+g+'" style="--g:'+g+'"></i>':'')+'</span>';
+    }
+    return s+'</span>';
+  }
+  const grelha={};DADO_G[n].forEach((gs,gi)=>gs.forEach(c=>{grelha[c]=gi}));
+  for(let i=0;i<9;i++){
+    const g=grelha[i];
+    s+='<span class="pontoCasa'+(g===undefined?'':' cheia')+'" data-casa="'+i+'">'+
+      (g===undefined?'':'<i class="ponto" data-g="'+g+'" style="--g:'+g+'"></i>')+'</span>';
+  }
+  return s+'</span>';
+}
+/* dica à vista depois de um erro: a divisão dos grupos (5 + 2) */
+function pontosDicaEl(n,gs){
+  const box=el('div','pontosDica');box.dataset.n=String(n);
+  box.textContent=gs.join(' + ');
   return box;
 }
 
@@ -1188,6 +1230,28 @@ ler:{icon:'j-ler',cor:['#1F2E4E','#172540','#0C172A','#8FD8FF'],nv:4,
       if(!$('cena').querySelector('.lerDica'))$('cena').append(lerDicaEl(set))};
     /* nos níveis 2–4 a voz não diz a palavra-alvo (daria a resposta); só lê a pergunta */
     G.prompt=level===1?m.lerPrompt1(set.ok):m.lerPrompt;
+  }},
+pontinhos:{icon:'j-pontinhos',cor:['#1E3050','#162640','#0B1628','#FFD479'],nv:4,
+  round(gs,level){
+    const m=P.m,lim=PONT_LIM[level-1],padrao=level>=4?'tenframe':'dado';
+    const n=wpick(range(lim[0],lim[1]),gs.m,G.last);G.last=n;G.key=n;
+    const grupos=pontGrupos(n,padrao);
+    /* só o cartão com os pontos no palco; as opções são os números (com a voz a dizer o algarismo) */
+    const box=el('div','pontosCartao');
+    box.dataset.n=String(n);box.dataset.padrao=padrao;box.dataset.nivel=String(level);
+    box.innerHTML=pontosHTML(n,padrao);$('cena').append(box);
+    const ops=$('opcoes');ops.classList.add('pontosOps');
+    shuffle([n].concat(perto(n,lim[0],lim[1],2))).forEach(x=>{
+      const b=card(numHTML(x),x===n,
+        x===n?m.pontOk(n,grupos):m.pontDica(n,grupos),numLabel(x));
+      b.classList.add('pontosOpt');b.dataset.n=String(x);b.dataset.certo=x===n?'1':'0';
+      ops.append(b)});
+    /* ao acertar, os pontos acendem em grupos (transição com atraso por grupo, em app.css) */
+    G.onOk=()=>{box.classList.add('ok');const d=$('cena').querySelector('.pontosDica');if(d)d.remove()};
+    /* ao errar, a opção fica desativada e a divisão dos grupos fica à vista (5 + 2) */
+    G.onWrong=()=>{document.querySelectorAll('#opcoes .pontosOpt.no').forEach(b=>b.disabled=true);
+      if(grupos.length>1&&!$('cena').querySelector('.pontosDica'))$('cena').append(pontosDicaEl(n,grupos))};
+    G.prompt=m.pontPrompt;
   }}
 };
 const meta=k=>P.jogos[k];
@@ -1749,6 +1813,30 @@ async ler(level,step,cena){
   await step(m.lerNo(lerLento(set)));
   cAlvo.classList.add('vista','ok');
   await step(m.lerOk(set.ok));
+},
+async pontinhos(level,step,cena){
+  const m=P.m,lim=PONT_LIM[level-1],padrao=level>=4?'tenframe':'dado';
+  /* número fixo por nível: 3 (só um grupo), 4 e 6 (em dado) e 7 = cinco e dois (ten-frame) */
+  const n=[3,4,6,7][level-1],grupos=pontGrupos(n,padrao);
+  const box=el('div','pontosCartao');
+  box.dataset.n=String(n);box.dataset.padrao=padrao;box.dataset.nivel=String(level);
+  box.innerHTML=pontosHTML(n,padrao);
+  const ops=el('div','opcoes pontosOps');ops.dataset.n='3';
+  let cAlvo=null;const errados=[];
+  shuffle([n].concat(perto(n,lim[0],lim[1],2))).forEach(x=>{
+    const c=el('div','carta pontosOpt');c.dataset.n=String(x);c.dataset.certo=x===n?'1':'0';
+    c.innerHTML=numHTML(x);
+    if(x===n)cAlvo=c;else errados.push(c);
+    ops.append(c)});
+  cena.append(box,ops);
+  await step(m.pontPrompt);
+  errados[0].classList.add('vista','no');
+  if(grupos.length>1)cena.append(pontosDicaEl(n,grupos));
+  await step(m.pontDica(n,grupos));
+  cAlvo.classList.add('vista','ok');
+  const d=cena.querySelector('.pontosDica');if(d)d.remove();
+  box.classList.add('ok');
+  await step(m.pontOk(n,grupos));
 }
 };
 async function runDemo(){

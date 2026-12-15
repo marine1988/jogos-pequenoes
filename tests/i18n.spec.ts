@@ -21,8 +21,8 @@ test.describe('Idiomas PT/EN', () => {
     await expect(page.locator('#entrada a[href="#letras"]')).toContainText('Letter Hunt')
     await expect(page.locator('#lingua [data-lang="en"]')).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('#lingua [data-lang="pt"]')).toHaveAttribute('aria-pressed', 'false')
-    // os 12 cartões continuam lá, na outra língua
-    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(12)
+    // os 13 cartões continuam lá, na outra língua
+    await expect(page.locator('#entrada a[data-jogo]')).toHaveCount(13)
 
     // EN -> PT
     await page.locator('#lingua [data-lang="pt"]').click()

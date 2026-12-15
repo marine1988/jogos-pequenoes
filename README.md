@@ -1,12 +1,12 @@
 # Sabichão
 
-**Jogos para miúdos curiosos.** Doze minijogos educativos em português para crianças
+**Jogos para miúdos curiosos.** Treze minijogos educativos em português para crianças
 dos **3 aos 7 anos**. Corre no browser, funciona **offline** e instala-se como app
 (PWA) no telemóvel ou no tablet.
 
 Minijogos: **Caça às Letras**, **Juntar Letras**, **Contar**, **Encontrar Números**,
 **Mais ou Menos**, **Somar**, **Memória**, **Formas**, **Bater Palmas**, **Começa Por…**,
-**Rimar** e **Lê e Escolhe**, mais um **Duelo** a dois. Na
+**Rimar**, **Lê e Escolhe** e **Pontinhos**, mais um **Duelo** a dois. Na
 primeira utilização a app faz **três perguntas** (quantas crianças, como se chamam e que
 idades têm) e ajusta a dificuldade — sem contas e sem servidor. Tem voz (síntese de fala
 do próprio browser), dois idiomas (PT/EN), painel dos pais (manter premido o botão) com
@@ -59,7 +59,7 @@ npm test
 
 A suite cobre: fumo (nome, lema, cartões, consola limpa), identidade visual
 (`--noite`, mocho, tipos de letra carregados), ausência do nome antigo na
-interface, os 12 jogos, **onboarding** (três passos, nomes, idades, Saltar,
+interface, os 13 jogos, **onboarding** (três passos, nomes, idades, Saltar,
 persistência, teclado e nomes escapados), **Duelo 1v1** (5+5 perguntas, turnos,
 empate, voz do vencedor verificada com um espião em `speechSynthesis`),
 **Memória** e **Formas** (`tests/novos-jogos.spec.ts`: pares iguais e diferentes,
@@ -79,12 +79,12 @@ BASE=http://127.0.0.1:4173 node scripts/shots.mjs docs/audit
 Ficam em `docs/audit/sabichao-*.png`; o script também falha se houver erros de
 consola ou pedidos falhados.
 
-Para confirmar o site publicado (questionário, os doze jogos, a Memória e o Duelo
+Para confirmar o site publicado (questionário, os treze jogos, a Memória e o Duelo
 a 390x844 e 1440x900, sem erros de consola), há um segundo script:
 
 ```bash
 node scripts/live-check.mjs https://sabichao-jogos.vercel.app docs/audit
-# → OK ... 2 viewports, 12 jogos, memória e duelo, 0 erros de consola
+# → OK ... 2 viewports, 13 jogos, memória e duelo, 0 erros de consola
 # capturas: docs/audit/live-sabichao-*.png
 ```
 
@@ -104,7 +104,7 @@ assets/
 scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
-  live-check.mjs        verifica o site publicado (12 jogos, onboarding, duelo, consola)
+  live-check.mjs        verifica o site publicado (13 jogos, onboarding, duelo, consola)
 tests/                  suite Playwright (smoke, onboarding, duelo, jogos, novos-jogos, pais, idiomas, PWA, axe)
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
@@ -265,6 +265,28 @@ qualidade de cada distractor. Em português europeu os níveis 1–2 usam só pa
 regulares (sem `h` mudo, sem `que`/`qui` e sem `c`/`g` brandos); o inglês tem palavras
 próprias, não traduzidas. A lâmpada mostra uma demonstração adaptada ao nível, com uma
 resposta errada e a certa.
+
+## Pontinhos
+
+**Pontinhos** (`#pontinhos`) treina a **subitização** — reconhecer uma quantidade de
+relance, sem contar um a um. O palco mostra um cartão com **pontos desenhados em
+HTML/CSS** (nunca emoji), sempre em disposição **estruturada**: no **padrão de dado**
+(grelha 3×3, 1 a 6) ou num **ten-frame** (duas filas de 5 casas, 5 a 10). A voz pergunta
+*«Quantos pontos? Olha bem.»* e a criança escolhe entre **três botões com números**
+(`7`, com o nome acessível «7, sete»). **Sem cronómetro**: quem quiser contar um a um
+também acerta — o padrão é que ensina a ver grupos.
+
+Ao acertar, os **pontos acendem em grupos** (o grupo de cima acende primeiro, o resto
+depois) e a voz diz a divisão: *«Sete pontos: cinco e dois.»*; ao errar, a opção fica
+desativada com uma cruz, aparece a divisão à vista (`5 + 2`) e a voz dá a dica *«Olha
+para os grupos: cinco e mais dois.»*. O cartão certo ganha um visto desenhado, além do
+destaque dos pontos (nada depende só da cor).
+
+Os quatro níveis são: **1)** 1 a 3 pontos, em dado; **2)** 1 a 5, em dado; **3)** 1 a 6,
+em dado; **4)** **5 a 10 num ten-frame** (duas filas de 5 casas). Os grupos são: no dado,
+4 = duas filas de 2, 5 = quatro cantos e o do meio, 6 = duas colunas de 3; no ten-frame,
+a fila de cima (5) e o resto. A lâmpada mostra uma demonstração adaptada ao nível (no
+nível 4, o sete = cinco e dois), com uma resposta errada e a certa.
 
 ## Progresso: fica no aparelho
 
