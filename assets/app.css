@@ -298,6 +298,42 @@ button.obj{min-width:44px;min-height:44px}
 .somCarta.ok::after{right:9%;top:7%;width:13%;height:24%;border:solid var(--certo);
   border-width:0 4px 4px 0;transform:rotate(45deg)}
 
+/* Rimar: a palavra-alvo com imagem no palco e três cartas com imagem + palavra; o final
+   que se ouve fica destacado nas duas palavras e, ao acertar, aparece a comparação dos
+   dois finais (-ato). Certo e errado ganham marcas desenhadas (visto e cruz). */
+.rimasAlvo{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(2px,1vmin,6px);
+  background:linear-gradient(180deg,var(--papel),var(--papel2));color:var(--tinta);
+  border-radius:26px 8px 26px 8px;padding:clamp(10px,2.4vmin,20px) clamp(18px,4vmin,32px);
+  box-shadow:0 8px 0 var(--sombra),inset 0 0 0 2px rgba(255,255,255,.5);animation:entra .4s cubic-bezier(.2,1.4,.4,1)}
+.rimasAlvo .emoji{font-size:clamp(46px,12vmin,92px);line-height:1.1}
+.rimaOpt{position:relative;gap:2px}
+.rimaOpt .emoji{font-size:clamp(30px,8vmin,62px)}
+.rimaOpt .palavra{visibility:visible;font-size:clamp(13px,3vmin,22px)}
+.rimaOpt.no::after,.rimaOpt.ok::after{content:"";position:absolute;pointer-events:none}
+.rimaOpt.no::after{right:11%;top:8%;width:13%;height:24%;
+  background:
+    linear-gradient(45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%),
+    linear-gradient(-45deg,transparent 40%,#A32A16 40%,#A32A16 60%,transparent 60%)}
+.rimaOpt.ok::after{right:9%;top:7%;width:13%;height:24%;border:solid var(--certo);
+  border-width:0 4px 4px 0;transform:rotate(45deg)}
+.palavra-p b{color:#A32A16}
+.rimasPar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 10px;margin-top:6px;
+  background:rgba(251,247,236,.96);color:var(--tinta);border-radius:18px 6px 18px 6px;padding:6px 14px;
+  box-shadow:0 6px 0 var(--sombra);font-family:var(--letras);font-weight:800;
+  animation:entra .35s cubic-bezier(.2,1.4,.4,1)}
+.rimasPar p{margin:0;display:flex;align-items:center;gap:6px;font-size:clamp(15px,3.4vmin,24px);line-height:1.2}
+.rimasPar .emoji{font-size:clamp(22px,5vmin,36px);line-height:1}
+.rimasPar .palavra-p{font-size:clamp(15px,3.4vmin,24px)}
+.rimaMais{font-size:clamp(18px,4vmin,28px);color:var(--tecla)}
+.rimaFim{color:var(--tecla);white-space:nowrap}
+/* deitado: o palco tem pouca altura; a palavra-alvo e o par ficam mais compactos */
+@media (min-aspect-ratio:5/4){
+  .rimasAlvo{padding:6px 14px}
+  .rimasAlvo .emoji{font-size:clamp(34px,11vmin,60px)}
+  .rimasAlvo .palavra-p{font-size:clamp(20px,5.6vmin,34px)}
+  .rimasPar{padding:4px 12px}
+}
+
 /* Juntar letras e sílabas */
 .vagas{display:flex;gap:clamp(6px,1.6vmin,12px);justify-content:center}
 .vaga{min-width:1.5em;height:1.5em;padding:0 .14em;border:4px dashed rgba(237,242,255,.38);border-radius:14px;display:grid;place-items:center;

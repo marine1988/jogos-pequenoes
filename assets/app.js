@@ -17,7 +17,7 @@ const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
 const des=id=>'<svg class="des" aria-hidden="true"><use href="#'+id+'"/></svg>';
 /* objetos de contar (desenhos); o nome de cada um vem do idioma */
 const OBJ=['d-maca','d-bola','d-peixe','d-estrela','d-carro','d-joaninha','d-banana','d-pato','d-flor','d-balao','d-morango'];
-const GIDS=['letras','juntar','contar','numeros','mais','somar','memoria','formas','palmas','comeca'];
+const GIDS=['letras','juntar','contar','numeros','mais','somar','memoria','formas','palmas','comeca','rimar'];
 /* Formas geométricas do jogo "Formas": SVG desenhado em casa (nunca emoji), com o mesmo traço
    escuro dos outros desenhos e as cores da paleta. */
 const TRACO='stroke="#101D33" stroke-width="3" stroke-linejoin="round"';
@@ -114,6 +114,34 @@ const SOM=[
   {l:'c',fala:'c',pal:[['casa','🏠'],['cavalo','🐴'],['carro','🚗'],['cão','🐶']]},
   {l:'j',fala:'j',pal:[['janela','🪟'],['jacaré','🐊'],['jipe','🚙'],['jardim','🏡']]},
   {l:'ch',fala:'chhh',pal:[['chave','🔑'],['chá','🍵'],['chuva','🌧️'],['chapéu','🎩']]}
+];
+/* Rimar: palavra-alvo (com imagem), final escrito (os sons finais são também os últimos
+   caracteres escritos), a única opção que rima e dois distratores por nível. `n:1` são rimas
+   claras (níveis 1 e 2) e `n:3` rimas de duas sílabas (nível 3). `no` são os distratores dos
+   níveis 1 e 3; `mesmo` são os do nível 2, que começam pelo mesmo som da palavra-alvo para
+   obrigar a olhar para o fim. Palavras revistas para português europeu: rima pelo som, nunca
+   quase-rimas, e todas com imagem reconhecível. */
+const RIM=[
+  {n:1,p:'gato',e:'🐱',fim:'ato',ok:['pato','🦆'],no:[['bola','⚽'],['peixe','🐟']],mesmo:[['galo','🐓'],['guitarra','🎸']]},
+  {n:1,p:'pão',e:'🍞',fim:'ão',ok:['mão','✋'],no:[['sol','☀️'],['gato','🐱']],mesmo:[['pato','🦆'],['pera','🍐']]},
+  {n:1,p:'sol',e:'☀️',fim:'ol',ok:['caracol','🐌'],no:[['lua','🌙'],['estrela','⭐']],mesmo:[['sapo','🐸'],['sapato','👟']]},
+  {n:1,p:'balão',e:'🎈',fim:'ão',ok:['leão','🦁'],no:[['uva','🍇'],['carro','🚗']],mesmo:[['bola','⚽'],['banana','🍌']]},
+  {n:1,p:'avião',e:'✈️',fim:'ão',ok:['leão','🦁'],no:[['peixe','🐟'],['bola','⚽']],mesmo:[['abelha','🐝'],['aranha','🕷️']]},
+  {n:1,p:'pato',e:'🦆',fim:'ato',ok:['rato','🐭'],no:[['flor','🌸'],['carro','🚗']],mesmo:[['pão','🍞'],['peixe','🐟']]},
+  {n:1,p:'rato',e:'🐭',fim:'ato',ok:['gato','🐱'],no:[['lua','🌙'],['banana','🍌']],mesmo:[['raposa','🦊'],['roda','🛞']]},
+  {n:1,p:'uva',e:'🍇',fim:'uva',ok:['chuva','🌧️'],no:[['gato','🐱'],['flor','🌸']],mesmo:[['urso','🐻'],['unicórnio','🦄']]},
+  {n:1,p:'chuva',e:'🌧️',fim:'uva',ok:['uva','🍇'],no:[['sol','☀️'],['bola','⚽']],mesmo:[['chave','🔑'],['chapéu','🎩']]},
+  {n:1,p:'caracol',e:'🐌',fim:'ol',ok:['sol','☀️'],no:[['pato','🦆'],['uva','🍇']],mesmo:[['casa','🏠'],['cão','🐶']]},
+  {n:1,p:'leão',e:'🦁',fim:'ão',ok:['balão','🎈'],no:[['uva','🍇'],['sol','☀️']],mesmo:[['lua','🌙'],['lápis','✏️']]},
+  {n:3,p:'janela',e:'🪟',fim:'ela',ok:['panela','🍲'],no:[['bola','⚽'],['pato','🦆']],mesmo:[['jardim','🏡'],['jacaré','🐊']]},
+  {n:3,p:'panela',e:'🍲',fim:'ela',ok:['janela','🪟'],no:[['uva','🍇'],['carro','🚗']],mesmo:[['pato','🦆'],['peixe','🐟']]},
+  {n:3,p:'menino',e:'👦',fim:'ino',ok:['sino','🔔'],no:[['bola','⚽'],['flor','🌸']],mesmo:[['mão','✋'],['maçã','🍎']]},
+  {n:3,p:'sino',e:'🔔',fim:'ino',ok:['menino','👦'],no:[['gato','🐱'],['flor','🌸']],mesmo:[['sol','☀️'],['sapato','👟']]},
+  {n:3,p:'cavalo',e:'🐴',fim:'alo',ok:['galo','🐓'],no:[['peixe','🐟'],['uva','🍇']],mesmo:[['casa','🏠'],['cão','🐶']]},
+  {n:3,p:'galo',e:'🐓',fim:'alo',ok:['cavalo','🐴'],no:[['uva','🍇'],['peixe','🐟']],mesmo:[['gato','🐱'],['guitarra','🎸']]},
+  {n:3,p:'caneta',e:'🖊️',fim:'eta',ok:['bicicleta','🚲'],no:[['pato','🦆'],['uva','🍇']],mesmo:[['casa','🏠'],['carro','🚗']]},
+  {n:3,p:'bicicleta',e:'🚲',fim:'eta',ok:['borboleta','🦋'],no:[['peixe','🐟'],['pato','🦆']],mesmo:[['bola','⚽'],['banana','🍌']]},
+  {n:3,p:'borboleta',e:'🦋',fim:'eta',ok:['bicicleta','🚲'],no:[['sol','☀️'],['gato','🐱']],mesmo:[['bola','⚽'],['banana','🍌']]}
 ];
 /* Juntar Letras: sílaba, como se diz, palavra de exemplo, imagem */
 const SIL=[['PA','pá','pato','🦆'],['BO','bó','bola','⚽'],['GA','gá','gato','🐱'],['LU','lu','lua','🌙'],['VA','vá','vaca','🐮'],
@@ -228,6 +256,10 @@ const m={
   somPrompt2:(nomes,fala,modelo)=>'Ouve bem: '+nomes.join(', ')+'. Qual começa pelo som desta letra? '+cap(fala)+', como em '+modelo+'.',
   somOk:(w,l)=>cap(w)+' começa por '+l+'.',
   somNo:(fala,modelo)=>'Ouve outra vez: '+fala+', como em '+modelo+'.',
+  /* Rimar */
+  rimaPrompt:(alvo,n)=>'Qual rima com '+alvo+'? '+cap(n[0])+', '+n[1]+' ou '+n[2]+'.',
+  rimaOk:(a,b,fim)=>cap(a)+' e '+b+' rimam: os dois acabam em -'+fim+'.',
+  rimaNo:(alvo,n)=>'Ouve outra vez: '+cap(n[0])+', '+n[1]+' ou '+n[2]+'. Qual rima com '+alvo+'?',
   /* Duelo */
   vez:(n,s)=>'Vez '+(s==='f'?'da ':'do ')+n,
   dueloPergunta:(n,s,a,op,b)=>'Vez '+(s==='f'?'da ':'do ')+n+'. '+a+(op==='-'?' menos ':' mais ')+b+'. Quanto é?',
@@ -313,11 +345,12 @@ const jogos={
   formas:{nome:'Formas',idades:'3–6 anos',niveis:['Círculo, quadrado e triângulo','Juntam-se o retângulo e a estrela','Formas rodadas, em tamanhos diferentes']},
   palmas:{nome:'Bater Palmas',idades:'3–7 anos',niveis:['Palavras de 1 e 2 sílabas','Palavras de 3 sílabas','Palavras de 4 sílabas','1 a 4 sílabas e «qual tem mais?»']},
   comeca:{nome:'Começa Por…',idades:'4–7 anos',niveis:['Qual começa como…? 3 imagens, sem letra','A letra aparece e ouve-se o som','4 imagens, mais sons: j, ch, c, g']},
+  rimar:{nome:'Rimar',idades:'4–7 anos',niveis:['Rimas claras e palavras conhecidas','Distratores que começam pelo mesmo som','Rimas de duas sílabas']},
   duelo:{nome:'Duelo',idades:'2 jogadores'}
 };
 return{id:'pt',html:'pt-PT',fala:'pt-PT',vozes:[/^pt[-_]PT/i,/^pt/i],vkey:'sabichao-voz-v1',
   W:W,BANK:Object.keys(W),NAMES:NAMES,ALT:ALT,NUM:NUM,conf:{},letras0:['A','E','I','O','U','M','P','B'],
-  MEM:MEMPT,FORM:FORM,PAL:PAL,PALN:PALN,SOM:SOM,
+  MEM:MEMPT,FORM:FORM,PAL:PAL,PALN:PALN,SOM:SOM,RIM:RIM,
   obj1:o=>objs[o][0],qt:qt,juntar:juntar,m:m,ui:ui,jogos:jogos};
 }
 
@@ -392,6 +425,43 @@ const SOM=[
   {l:'j',fala:'juh',pal:[['juice','🧃'],['jacket','🧥'],['jaguar','🐆'],['jeep','🚙']]},
   {l:'ch',fala:'chuh',pal:[['cheese','🧀'],['chair','🪑'],['cherry','🍒'],['chick','🐤']]},
   {l:'sh',fala:'shh',pal:[['ship','🚢'],['shoe','👟'],['sheep','🐑'],['shark','🦈'],['shell','🐚']]}
+];
+/* Rhyme Time: target word (with a picture), written ending, the one option that rhymes and two
+   distractors per level. `n:1` are clear rhymes (levels 1 and 2) and `n:3` two-syllable rhymes
+   (level 3). `no` are the level 1 and 3 distractors; `mesmo` are the level 2 ones, which start
+   with the same sound as the target word so the child has to listen to the end. All rhymes
+   checked by sound (British English), never near-rhymes, all with a recognisable picture. */
+const RIM=[
+  {n:1,p:'cat',e:'🐱',fim:'at',ok:['hat','🎩'],no:[['dog','🐶'],['fish','🐟']],mesmo:[['cow','🐮'],['cake','🎂']]},
+  {n:1,p:'hat',e:'🎩',fim:'at',ok:['cat','🐱'],no:[['sun','☀️'],['fish','🐟']],mesmo:[['house','🏠'],['horse','🐴']]},
+  {n:1,p:'dog',e:'🐶',fim:'og',ok:['frog','🐸'],no:[['star','⭐'],['bee','🐝']],mesmo:[['door','🚪'],['duck','🦆']]},
+  {n:1,p:'frog',e:'🐸',fim:'og',ok:['dog','🐶'],no:[['cake','🎂'],['moon','🌙']],mesmo:[['fish','🐟'],['flower','🌸']]},
+  {n:1,p:'cake',e:'🎂',fim:'ake',ok:['snake','🐍'],no:[['dog','🐶'],['star','⭐']],mesmo:[['car','🚗'],['cat','🐱']]},
+  {n:1,p:'snake',e:'🐍',fim:'ake',ok:['cake','🎂'],no:[['moon','🌙'],['fish','🐟']],mesmo:[['star','⭐'],['sun','☀️']]},
+  {n:1,p:'bee',e:'🐝',fim:'ee',ok:['tree','🌳'],no:[['dog','🐶'],['car','🚗']],mesmo:[['bear','🐻'],['ball','⚽']]},
+  {n:1,p:'tree',e:'🌳',fim:'ee',ok:['bee','🐝'],no:[['fish','🐟'],['moon','🌙']],mesmo:[['train','🚂'],['tiger','🐯']]},
+  {n:1,p:'moon',e:'🌙',fim:'oon',ok:['spoon','🥄'],no:[['star','⭐'],['hat','🎩']],mesmo:[['mouse','🐭'],['monkey','🐵']]},
+  {n:1,p:'spoon',e:'🥄',fim:'oon',ok:['moon','🌙'],no:[['dog','🐶'],['tree','🌳']],mesmo:[['star','⭐'],['snake','🐍']]},
+  {n:1,p:'star',e:'⭐',fim:'ar',ok:['car','🚗'],no:[['fish','🐟'],['tree','🌳']],mesmo:[['snake','🐍'],['spoon','🥄']]},
+  {n:1,p:'car',e:'🚗',fim:'ar',ok:['star','⭐'],no:[['dog','🐶'],['bee','🐝']],mesmo:[['cake','🎂'],['cow','🐮']]},
+  {n:1,p:'fish',e:'🐟',fim:'ish',ok:['dish','🍽️'],no:[['dog','🐶'],['tree','🌳']],mesmo:[['flower','🌸'],['frog','🐸']]},
+  {n:1,p:'dish',e:'🍽️',fim:'ish',ok:['fish','🐟'],no:[['star','⭐'],['moon','🌙']],mesmo:[['dog','🐶'],['duck','🦆']]},
+  {n:1,p:'bear',e:'🐻',fim:'air',ok:['chair','🪑'],no:[['fish','🐟'],['star','⭐']],mesmo:[['ball','⚽'],['bee','🐝']]},
+  {n:1,p:'chair',e:'🪑',fim:'air',ok:['bear','🐻'],no:[['moon','🌙'],['car','🚗']],mesmo:[['cheese','🧀'],['cherry','🍒']]},
+  {n:1,p:'mouse',e:'🐭',fim:'ouse',ok:['house','🏠'],no:[['star','⭐'],['tree','🌳']],mesmo:[['moon','🌙'],['monkey','🐵']]},
+  {n:1,p:'house',e:'🏠',fim:'ouse',ok:['mouse','🐭'],no:[['fish','🐟'],['cake','🎂']],mesmo:[['hat','🎩'],['horse','🐴']]},
+  {n:1,p:'goat',e:'🐐',fim:'oat',ok:['boat','⛵'],no:[['fish','🐟'],['moon','🌙']],mesmo:[['grapes','🍇'],['guitar','🎸']]},
+  {n:1,p:'boat',e:'⛵',fim:'oat',ok:['goat','🐐'],no:[['star','⭐'],['bee','🐝']],mesmo:[['bear','🐻'],['ball','⚽']]},
+  {n:3,p:'flower',e:'🌸',fim:'ower',ok:['shower','🚿'],no:[['dog','🐶'],['star','⭐']],mesmo:[['fish','🐟'],['frog','🐸']]},
+  {n:3,p:'shower',e:'🚿',fim:'ower',ok:['flower','🌸'],no:[['cake','🎂'],['moon','🌙']],mesmo:[['shoe','👟'],['sheep','🐑']]},
+  {n:3,p:'carrot',e:'🥕',fim:'arrot',ok:['parrot','🦜'],no:[['dog','🐶'],['bee','🐝']],mesmo:[['cake','🎂'],['cat','🐱']]},
+  {n:3,p:'parrot',e:'🦜',fim:'arrot',ok:['carrot','🥕'],no:[['star','⭐'],['fish','🐟']],mesmo:[['panda','🐼'],['pear','🍐']]},
+  {n:3,p:'wizard',e:'🧙',fim:'izard',ok:['lizard','🦎'],no:[['cake','🎂'],['star','⭐']],mesmo:[['window','🪟'],['wolf','🐺']]},
+  {n:3,p:'lizard',e:'🦎',fim:'izard',ok:['wizard','🧙'],no:[['moon','🌙'],['bee','🐝']],mesmo:[['lion','🦁'],['leaf','🍃']]},
+  {n:3,p:'cupcake',e:'🧁',fim:'cake',ok:['pancake','🥞'],no:[['star','⭐'],['fish','🐟']],mesmo:[['cat','🐱'],['car','🚗']]},
+  {n:3,p:'pancake',e:'🥞',fim:'cake',ok:['cupcake','🧁'],no:[['tree','🌳'],['boat','⛵']],mesmo:[['panda','🐼'],['pear','🍐']]},
+  {n:3,p:'teapot',e:'🫖',fim:'ot',ok:['robot','🤖'],no:[['fish','🐟'],['star','⭐']],mesmo:[['tiger','🐯'],['train','🚂']]},
+  {n:3,p:'robot',e:'🤖',fim:'ot',ok:['teapot','🫖'],no:[['cake','🎂'],['bee','🐝']],mesmo:[['rabbit','🐰'],['rain','🌧️']]}
 ];
 const qt=(n,o)=>NUM[n]+' '+(n===1?ob(o)[0]:ob(o)[1]);
 const ha=(n,o)=>'There '+(n===1?'is ':'are ')+qt(n,o);
@@ -511,6 +581,10 @@ const m={
   somPrompt2:(nomes,fala,modelo)=>'Listen: '+nomes.join(', ')+'. Which one starts with the sound of this letter? '+cap(fala)+', as in '+modelo+'.',
   somOk:(w,l)=>cap(w)+' starts with '+l+'.',
   somNo:(fala,modelo)=>'Listen again: '+fala+', as in '+modelo+'.',
+  /* Rhyme Time */
+  rimaPrompt:(alvo,n)=>'Which one rhymes with '+alvo+'? '+cap(n[0])+', '+n[1]+' or '+n[2]+'.',
+  rimaOk:(a,b,fim)=>cap(a)+' and '+b+' rhyme: they both end in -'+fim+'.',
+  rimaNo:(alvo,n)=>'Listen again: '+cap(n[0])+', '+n[1]+' or '+n[2]+'. Which one rhymes with '+alvo+'?',
   /* Duel */
   vez:n=>'Your turn, '+n,
   dueloPergunta:(n,s,a,op,b)=>'Your turn, '+n+'. '+a+(op==='-'?' minus ':' plus ')+b+'. How much is that?',
@@ -596,12 +670,13 @@ const jogos={
   formas:{nome:'Shapes',idades:'Ages 3–6',niveis:['Circle, square and triangle','Rectangle and star join in','Turned shapes, different sizes']},
   palmas:{nome:'Clap the Syllables',idades:'Ages 3–7',niveis:['Words with 1 and 2 syllables','Words with 3 syllables','Words with 4 syllables','1 to 4 syllables, and “which has more?”']},
   comeca:{nome:'Starts With…',idades:'Ages 4–7',niveis:['Which one starts like…? 3 pictures, no letter','The letter appears and you hear the sound','4 pictures, more sounds: j, ch, sh']},
+  rimar:{nome:'Rhyme Time',idades:'Ages 4–7',niveis:['Clear rhymes and familiar words','Distractors that start with the same sound','Two-syllable rhymes']},
   duelo:{nome:'Duel',idades:'2 players'}
 };
 /* C e K soam igual no início das palavras: nunca aparecem juntos como resposta certa e distração */
 return{id:'en',html:'en',fala:'en-GB',vozes:[/^en[-_]GB/i,/^en[-_]US/i,/^en/i],vkey:'sabichao-voz-en-v1',
   W:W,BANK:Object.keys(W),NAMES:NAMES,ALT:ALT,NUM:NUM,conf:{C:'K',K:'C'},letras0:['S','A','T','P','I','N','M','D'],
-  MEM:MEMEN,FORM:FORM,PAL:PAL,PALN:PALN,SOM:SOM,
+  MEM:MEMEN,FORM:FORM,PAL:PAL,PALN:PALN,SOM:SOM,RIM:RIM,
   obj1:o=>ob(o)[0],qt:qt,juntar:juntar,m:m,ui:ui,jogos:jogos};
 }
 const PACKS={pt:packPT(),en:packEN()};
@@ -721,6 +796,19 @@ const palmasCartao=w=>'<span class="emoji" aria-hidden="true">'+w.e+'</span><spa
 const somPool=level=>P.SOM.filter(s=>level>=3||!['j','ch','sh'].includes(s.l));
 const somParte=(p,l)=>'<span class="emoji" aria-hidden="true">'+p[1]+'</span><span class="palavra"><b>'+
   p[0].slice(0,l.length)+'</b>'+p[0].slice(l.length)+'</span>';
+/* Rimar: banco por nível (1–2 rimas claras, 3 rimas de duas sílabas), palavra com o final
+   destacado e o par que rima no fim da ronda. */
+const rimPool=level=>P.RIM.filter(r=>r.n===(level===3?3:1));
+const rimaPalavra=(w,fim)=>w.slice(0,w.length-fim.length)+'<b>'+w.slice(w.length-fim.length)+'</b>';
+const rimaCartao=(w,e,fim,cls)=>'<span class="emoji" aria-hidden="true">'+e+'</span><span class="'+cls+'">'+rimaPalavra(w,fim)+'</span>';
+function rimaParEl(set){
+  const box=el('div','rimasPar');box.dataset.final=set.fim;
+  box.innerHTML='<p><span class="emoji" aria-hidden="true">'+set.e+'</span><span class="palavra-p">'+rimaPalavra(set.p,set.fim)+'</span></p>'+
+    '<span class="rimaMais" aria-hidden="true">+</span>'+
+    '<p><span class="emoji" aria-hidden="true">'+set.ok[1]+'</span><span class="palavra-p">'+rimaPalavra(set.ok[0],set.fim)+'</span></p>'+
+    '<p class="rimaFim">-'+set.fim+'</p>';
+  return box;
+}
 
 /* Os jogos. Cada round() desenha a ronda e define G.key (o que se treina) e G.prompt (o que a voz pede).
    As frases e as palavras vêm do idioma em uso (P). nv = número de níveis, igual nos dois idiomas.
@@ -905,6 +993,30 @@ comeca:{icon:'j-comeca',cor:['#1D2F4E','#15253E','#0B1628','#FFD479'],nv:3,
     G.onWrong=()=>{document.querySelectorAll('#opcoes .somCarta.no').forEach(b=>{b.disabled=true})};
     const nomes=itens.map(o=>o.p[0]);
     G.prompt=level===1?m.somPrompt1(nomes,modelo[0]):m.somPrompt2(nomes,alvo.fala,modelo[0]);
+  }},
+rimar:{icon:'j-rimar',cor:['#223159','#1A2646','#101A30','#FF8A6B'],nv:3,
+  round(gs,level){
+    const m=P.m,pool=rimPool(level),keys=pool.map(r=>r.p);
+    const k=wpick(keys,gs.m,G.last);G.last=k;
+    const set=pool[keys.indexOf(k)];G.key=k;
+    /* nível 2: os distratores começam pelo mesmo som da palavra-alvo (obriga a ouvir o fim) */
+    const no=level===2?set.mesmo:set.no;
+    const itens=shuffle([{p:set.ok,ok:true}].concat(no.map(p=>({p,ok:false}))));
+    const nomes=itens.map(o=>o.p[0]);
+    const box=el('div','rimasAlvo');
+    box.dataset.palavra=set.p;box.dataset.final=set.fim;
+    box.innerHTML=rimaCartao(set.p,set.e,set.fim,'palavra-p');
+    $('cena').append(box);
+    itens.forEach(o=>{
+      const b=card(rimaCartao(o.p[0],o.p[1],set.fim,'palavra'),o.ok,
+        o.ok?m.rimaOk(set.p,o.p[0],set.fim):m.rimaNo(set.p,nomes),o.p[0]);
+      b.classList.add('rimaOpt');b.dataset.palavra=o.p[0];b.dataset.rima=o.ok?'1':'0';
+      $('opcoes').append(b)});
+    /* ao acertar, o par que rima aparece no palco com o final destacado nos dois */
+    G.onOk=()=>{$('cena').append(rimaParEl(set))};
+    /* a opção errada fica desativada; a voz repete as opções */
+    G.onWrong=()=>{document.querySelectorAll('#opcoes .rimaOpt.no').forEach(b=>b.disabled=true)};
+    G.prompt=m.rimaPrompt(set.p,nomes);
   }}
 };
 const meta=k=>P.jogos[k];
@@ -1426,6 +1538,28 @@ async comeca(level,step,cena){
   await step(m.somNo(alvo.fala,modelo[0]));
   cAlvo.classList.add('vista','ok');
   await step(m.somOk(alvoP[0],alvo.l));
+},
+async rimar(level,step,cena){
+  const m=P.m,set=pick(rimPool(level));
+  const no=level===2?set.mesmo:set.no;
+  const itens=shuffle([{p:set.ok,ok:true}].concat(no.map(p=>({p,ok:false}))));
+  const nomes=itens.map(o=>o.p[0]);
+  const box=el('div','rimasAlvo');box.dataset.palavra=set.p;box.dataset.final=set.fim;
+  box.innerHTML=rimaCartao(set.p,set.e,set.fim,'palavra-p');
+  const ops=el('div','opcoes');ops.dataset.n='3';
+  let cAlvo=null;const errados=[];
+  itens.forEach(o=>{
+    const c=el('div','carta rimaOpt');c.dataset.palavra=o.p[0];c.dataset.rima=o.ok?'1':'0';
+    c.innerHTML=rimaCartao(o.p[0],o.p[1],set.fim,'palavra');
+    if(o.ok)cAlvo=c;else errados.push(c);
+    ops.append(c)});
+  cena.append(box,ops);
+  await step(m.rimaPrompt(set.p,nomes));
+  errados[0].classList.add('vista','no');
+  await step(m.rimaNo(set.p,nomes));
+  cAlvo.classList.add('vista','ok');
+  cena.append(rimaParEl(set));
+  await step(m.rimaOk(set.p,set.ok[0],set.fim));
 }
 };
 async function runDemo(){

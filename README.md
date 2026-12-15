@@ -1,12 +1,12 @@
 # Sabichão
 
-**Jogos para miúdos curiosos.** Dez minijogos educativos em português para crianças
+**Jogos para miúdos curiosos.** Onze minijogos educativos em português para crianças
 dos **3 aos 7 anos**. Corre no browser, funciona **offline** e instala-se como app
 (PWA) no telemóvel ou no tablet.
 
 Minijogos: **Caça às Letras**, **Juntar Letras**, **Contar**, **Encontrar Números**,
-**Mais ou Menos**, **Somar**, **Memória**, **Formas**, **Bater Palmas** e **Começa Por…**,
-mais um **Duelo** a dois. Na
+**Mais ou Menos**, **Somar**, **Memória**, **Formas**, **Bater Palmas**, **Começa Por…**
+e **Rimar**, mais um **Duelo** a dois. Na
 primeira utilização a app faz **três perguntas** (quantas crianças, como se chamam e que
 idades têm) e ajusta a dificuldade — sem contas e sem servidor. Tem voz (síntese de fala
 do próprio browser), dois idiomas (PT/EN), painel dos pais (manter premido o botão) com
@@ -59,7 +59,7 @@ npm test
 
 A suite cobre: fumo (nome, lema, cartões, consola limpa), identidade visual
 (`--noite`, mocho, tipos de letra carregados), ausência do nome antigo na
-interface, os 10 jogos, **onboarding** (três passos, nomes, idades, Saltar,
+interface, os 11 jogos, **onboarding** (três passos, nomes, idades, Saltar,
 persistência, teclado e nomes escapados), **Duelo 1v1** (5+5 perguntas, turnos,
 empate, voz do vencedor verificada com um espião em `speechSynthesis`),
 **Memória** e **Formas** (`tests/novos-jogos.spec.ts`: pares iguais e diferentes,
@@ -79,12 +79,12 @@ BASE=http://127.0.0.1:4173 node scripts/shots.mjs docs/audit
 Ficam em `docs/audit/sabichao-*.png`; o script também falha se houver erros de
 consola ou pedidos falhados.
 
-Para confirmar o site publicado (questionário, os dez jogos, a Memória e o Duelo
+Para confirmar o site publicado (questionário, os onze jogos, a Memória e o Duelo
 a 390x844 e 1440x900, sem erros de consola), há um segundo script:
 
 ```bash
 node scripts/live-check.mjs https://sabichao-jogos.vercel.app docs/audit
-# → OK ... 2 viewports, 10 jogos, memória e duelo, 0 erros de consola
+# → OK ... 2 viewports, 11 jogos, memória e duelo, 0 erros de consola
 # capturas: docs/audit/live-sabichao-*.png
 ```
 
@@ -104,7 +104,7 @@ assets/
 scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
-  live-check.mjs        verifica o site publicado (10 jogos, onboarding, duelo, consola)
+  live-check.mjs        verifica o site publicado (11 jogos, onboarding, duelo, consola)
 tests/                  suite Playwright (smoke, onboarding, duelo, jogos, novos-jogos, pais, idiomas, PWA, axe)
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
@@ -212,6 +212,32 @@ e `PACKS.en.SOM` (15 sons), com pelo menos quatro palavras e imagem por som; cad
 tem uma forma escrita pronunciável para a voz (`mmm`, `sss`, `fff`, …) e os plosivos
 apoiam-se no modelo, porque a síntese de fala lê mal consoantes isoladas. A lâmpada
 mostra uma demonstração adaptada ao nível.
+
+## Rimar
+
+**Rimar** (`#rimar`) treina a consciência de rima: a palavra-alvo aparece no palco com
+imagem e palavra (ex.: `gato` 🐱) e a voz pergunta *«Qual rima com gato? Pato, bola ou
+peixe.»*, lendo as três opções pela ordem em que estão no ecrã. As três cartas mostram
+sempre **imagem + palavra**. A criança toca na que rima: a certa ganha um visto, o
+**final** fica destacado nas duas palavras e aparece a comparação (`gato + pato → -ato`),
+enquanto a voz diz *«Gato e pato rimam: os dois acabam em -ato.»*. A errada fica
+desativada com uma cruz, a voz repete as opções (*«Ouve outra vez: pato, bola ou peixe.
+Qual rima com gato?»*) e a criança tenta outra vez.
+
+Os três níveis são: **1)** rimas claras e palavras conhecidas (`gato`/`pato`, `pão`/`mão`,
+`sol`/`caracol`, `uva`/`chuva`); **2)** os distratores começam pelo **mesmo som** da
+palavra-alvo (`gato`/`galo`/`guitarra`), para obrigar a ouvir o fim e não o início;
+**3)** rimas de **duas sílabas** (`janela`/`panela`, `menino`/`sino`, `cavalo`/`galo`,
+`caneta`/`bicicleta`).
+
+O banco `RIM` vive em `PACKS.pt.RIM` (20 conjuntos) e `PACKS.en.RIM` (30 conjuntos, 20 de
+rimas claras e 10 de duas sílabas como `flower`/`shower`, `carrot`/`parrot`,
+`wizard`/`lizard`, `cupcake`/`pancake`, `teapot`/`robot`). Cada conjunto tem a palavra-alvo
+com imagem, o final escrito (`ato`, `ão`, `ela`, `at`, `ake`, `air`, …), a **única** opção
+que rima e os distratores (`no` para os níveis 1 e 3; `mesmo` para o nível 2). Em português
+europeu a rima é pelo som (nunca quase-rimas); no inglês britânico também
+(`bear`/`chair` rimam em `-air`). A lâmpada mostra uma demonstração adaptada ao nível, com
+uma resposta errada e a certa.
 
 ## Progresso: fica no aparelho
 
