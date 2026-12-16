@@ -1650,7 +1650,12 @@ function setLang(l){
 $('lingua').querySelectorAll('button[data-lang]').forEach(b=>b.addEventListener('click',()=>{
   if(b.dataset.lang!==LANG)setLang(b.dataset.lang)}));
 /* Cada jogo tem o seu endereço (#letras, #contar, #numeros, #somar…) */
-function setHash(k){try{if(location.hash.slice(1)!==k)location.hash=k}catch(e){}}
+function setHash(k){try{
+  const h=location.hash.slice(1);
+  if(h===k)return;
+  if(k)location.hash=k;
+  else history.replaceState(null,'',location.pathname+location.search);
+}catch(e){}}
 /* cada jogo tinge o céu, as colinas e o acento da sua cor */
 function tema(k){const st=document.body.style,c=k&&GAMES[k]?GAMES[k].cor:null;
   ['--noite','--colina1','--colina2','--acento'].forEach((v,i)=>{if(c)st.setProperty(v,c[i]);else st.removeProperty(v)})}
@@ -1669,6 +1674,7 @@ function chooseGame(k,silent){
 }
 function route(first){const k=location.hash.slice(1);
   if(GIDS.includes(k)){if(!(G&&G.game===k)&&PEND!==k)chooseGame(k,true)}
+  else if(k){if(!first&&$('inicio').hidden&&$('onboarding').hidden)goHome();else setHash('')}
   else if(!first&&$('inicio').hidden&&$('onboarding').hidden)goHome()}
 function openMenu(pi){
   tema(null);

@@ -90,16 +90,23 @@ demonstração da lâmpada), os seis jogos de apoio à aprendizagem
 `tests/ler.spec.ts`, `tests/pontinhos.spec.ts`, `tests/falta.spec.ts`: regras,
 níveis, resposta errada e certa, demonstração, PT/EN e teclado), **fluxo jogo → modo
 e modo companhia** (`tests/companhia.spec.ts`: ecrã inicial sem etiquetas de idade nem
-cartão de Duelo, ecrã de modo só com «Sozinho» e «Com companhia», «Sozinho» como antes, companhia 2–4 jogadores por turnos,
+cartão de Duelo, ecrã de modo só com «Sozinho» e «Com companhia» nos 14 jogos (PT/EN),
+«Sozinho» como antes e escolha de criança com 4 crianças, companhia 2–4 jogadores por turnos,
+arranque com 4 crianças em cada um dos 13 jogos (cada um ao seu nível, progresso intacto),
+jogos completos a 2, 3 e 4 jogadores com ranking e «Jogar outra vez»,
 botão **Adicionar criança** em «Quem joga?» (some às 4), nomes por omissão no feminino,
 histórico do último jogo com companhia no painel dos pais,
-5 rondas cada, os 13 jogos, Memória com tabuleiro partilhado, progresso guardado
-intacto, PT/EN), painel dos pais
-(incluindo a regressão de foco/clique), idiomas PT/EN, PWA (manifest, ícones,
-service worker) e acessibilidade com `@axe-core/playwright` em todos os
+5 rondas cada, os 13 jogos, Memória com tabuleiro partilhado ao nível mais baixo dos dois,
+progresso guardado intacto, PT/EN), **revisão geral** (`tests/revisao.spec.ts`: paridade das
+chaves PT/EN, troca PT→EN em início, modo, companhia, jogo, fim e painel dos pais, hash
+`#duelo` e hashes desconhecidos a cair no início, demonstração `#ajuda` nos seis jogos
+originais), painel dos pais
+(jogadores 1–4 com remover e voltar a adicionar, dificuldade por criança/jogo, letras,
+voz, rondas, apagar progresso e a regressão de foco/clique), idiomas PT/EN, PWA (manifest,
+ícones, service worker) e acessibilidade com `@axe-core/playwright` em todos os
 viewports.
 
-A suite tem **123 testes por viewport** — **369 no total** com mobile, tablet e
+A suite tem **160 testes por viewport** — **480 no total** com mobile, tablet e
 desktop —, todos verdes na última execução completa.
 
 Capturas novas (questionário, página inicial, menu, jogo, modo, companhia,
@@ -376,10 +383,10 @@ painel dos pais) apaga o progresso; noutro aparelho começa-se do zero.
 
 O jogo é usado por crianças e por pais, muitas vezes em tablets, por isso a
 interface segue as WCAG 2.2 AA no que o axe consegue verificar automaticamente
-(`docs/audit/axe-playwright-*.json`: **0 violações** nos 75 relatórios — página
-inicial, painel dos pais, os três passos do questionário,
-ecrã de modo, escolha de jogadores, ronda de
-companhia, resultado de companhia, memória, memória com duas cartas abertas,
+(`docs/audit/axe-playwright-*.json`: **0 violações** nos 90 relatórios — página
+inicial, painel dos pais, os três passos do questionário (duas e quatro crianças),
+ecrã de modo, escolha de jogadores (2 e 4 crianças), ronda de
+companhia (2 e 4 jogadores), resultado de companhia, memória, memória com duas cartas abertas,
 formas, Bater Palmas, Começa Por…, Rimar, Lê e Escolhe, Pontinhos e Qual Falta?
 (estes seis últimos com a ronda normal e uma resposta errada), nos três
 viewports).

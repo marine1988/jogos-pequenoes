@@ -234,16 +234,43 @@ export async function responderCompanhia(
   let idx = -1
   let outro = -1
   if (id === 'juntar') {
-    const [a, b] = [antes.key[0], antes.key[1]]
+    // A chave é a palavra inteira (sem o '=' do nível 5); as peças são letras (níveis 1–2 e 5)
+    // ou sílabas (níveis 3–4). A ordem certa é a sequência de peças cujos rótulos formam a palavra.
+    const plano = await page.evaluate(() => {
+      const G = (0, eval)('G') as { key: string }
+      // a chave é a palavra em minúsculas ('pato', '=sol'); os rótulos das peças são maiúsculas
+      const key = String(G.key).replace(/^=/, '').toUpperCase()
+      const ps = Array.from(document.querySelectorAll<HTMLButtonElement>('#opcoes .peca'))
+      const labels = ps.map((p) => (p.getAttribute('aria-label') ?? '').toUpperCase())
+      const ordem: number[] = []
+      const usados = new Set<number>()
+      let resto = key
+      while (resto.length) {
+        const i = labels.findIndex(
+          (l, idx) => !usados.has(idx) && l.length > 0 && resto.startsWith(l),
+        )
+        if (i < 0) break
+        ordem.push(i)
+        usados.add(i)
+        resto = resto.slice(labels[i].length)
+      }
+      return { key, labels, ordem }
+    })
     if (acertar) {
-      await page.locator(`#opcoes .peca[aria-label="${a}"]`).click()
-      await page.locator(`#opcoes .peca[aria-label="${b}"]`).click()
+      if (!plano.ordem.length) {
+        throw new Error(
+          `juntar: não encontrei as peças de "${plano.key}" em ${JSON.stringify(plano.labels)}`,
+        )
+      }
+      for (const i of plano.ordem) {
+        await page.locator('#opcoes .peca').nth(i).click()
+      }
     } else {
-      const mau = await page.evaluate((primeira) => {
-        const ps = Array.from(document.querySelectorAll<HTMLButtonElement>('#opcoes .peca'))
-        return ps.findIndex((p) => p.getAttribute('aria-label') !== primeira)
-      }, a)
-      if (mau < 0) throw new Error('juntar: sem peça errada nesta ronda')
+      // qualquer peça cujo rótulo não seja o da próxima peça certa provoca um erro
+      const primeira = plano.labels[plano.ordem[0] ?? 0]
+      let mau = plano.labels.findIndex((l) => l !== primeira)
+      if (mau < 0) mau = plano.labels.findIndex((_, i) => i !== (plano.ordem[0] ?? 0))
+      if (mau < 0) throw new Error(`juntar: sem peça errada nesta ronda (${plano.key})`)
       await page.locator('#opcoes .peca').nth(mau).click()
     }
   } else {
@@ -263,12 +290,24 @@ export async function responderCompanhia(
           break
         }
         case 'contar':
-        case 'numeros':
         case 'somar':
           i = ops.findIndex((b) => (b.querySelector('.letra')?.textContent ?? '') === key)
           break
+        case 'numeros':
+          // níveis 1, 2 e 4: cartão com .letra; nível 3: cartão com miniaturas (.mini > span)
+          i = ops.findIndex((b) => {
+            const letra = b.querySelector('.letra')?.textContent ?? ''
+            if (letra) return letra === key
+            return b.querySelectorAll('.mini > span').length === Number(key)
+          })
+          break
         case 'mais':
-          i = ops.findIndex((b) => b.querySelectorAll('.mini > span').length === Number(key))
+          // níveis 1 e 2: miniaturas (.mini > span); níveis 3 e 4: cartão com .letra
+          i = ops.findIndex((b) => {
+            const mini = b.querySelectorAll('.mini > span').length
+            if (mini > 0) return mini === Number(key)
+            return (b.querySelector('.letra')?.textContent ?? '') === key
+          })
           break
         case 'formas':
           i = ops.findIndex((b) => b.dataset.forma === key)
@@ -312,7 +351,7 @@ export async function responderCompanhia(
         locked: !!G.locked,
         certoOk:
           g === 'juntar'
-            ? vagas.filter((v) => v.classList.contains('cheia')).length === 2
+            ? vagas.length > 0 && vagas.every((v) => v.classList.contains('cheia'))
             : !!certo && certo.classList.contains('ok') && certo.classList.contains('vista'),
         erradoNo:
           g === 'juntar'

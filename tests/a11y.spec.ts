@@ -56,6 +56,8 @@ test.describe('Acessibilidade (axe)', () => {
   test('questionário: os três passos sem violações', async ({ page }, testInfo) => {
     const p = testInfo.project.name
     await gotoFirstRun(page)
+    // passo 1 tem as quatro opções (uma, duas, três, quatro crianças)
+    await expect(page.locator('.onbOpcoes input[type=radio]')).toHaveCount(4)
     await auditar(page, 'onb-1', p)
 
     await page.locator('#onbSeguir').click()
@@ -221,5 +223,45 @@ test.describe('Acessibilidade (axe)', () => {
     await page.locator('#opcoes .faltaOpt[data-certo="0"]').first().click()
     await expect(page.locator('#cena .faltaDica')).toHaveCount(1)
     await auditar(page, 'falta-erro', p)
+  })
+
+  test('quatro crianças: questionário, «Quem joga?» a 4 e ronda de companhia sem violações', async ({
+    page,
+  }, testInfo) => {
+    const p = testInfo.project.name
+    await stubVoz(page)
+    await gotoFirstRun(page)
+
+    // passo 1 com «Quatro crianças» escolhida (as quatro opções à vista)
+    await expect(page.locator('.onbOpcoes input[type=radio]')).toHaveCount(4)
+    await page.getByRole('radio', { name: 'Quatro crianças' }).check()
+    await auditar(page, 'onb-quatro-1', p)
+
+    await page.locator('#onbSeguir').click()
+    for (const [i, nome] of ['Xavier', 'Maria', 'Rita', 'João'].entries()) {
+      await page.locator(`#onbNome${i}`).fill(nome)
+    }
+    await auditar(page, 'onb-quatro-2', p)
+
+    await page.locator('#onbSeguir').click()
+    await expect(page.locator('.onbIdade')).toHaveCount(4)
+    await auditar(page, 'onb-quatro-3', p)
+
+    await page.locator('#onbSeguir').click()
+    await expect(page.locator('#inicio')).toBeVisible()
+
+    // «Quem joga?» com as quatro crianças selecionadas
+    await page.locator('#entrada a[href="#letras"]').click()
+    await expect(page.locator('#modo')).toBeVisible()
+    await page.locator('#modoCompanhia').click()
+    await expect(page.locator('#companhia')).toBeVisible()
+    await expect(page.locator('#quemLista .quemJogador')).toHaveCount(4)
+    await auditar(page, 'companhia-4', p)
+
+    // ronda de companhia com 4 jogadores no placar
+    await page.locator('#quemComecar').click()
+    await expect(page.locator('#jogo')).toBeVisible()
+    await expect(page.locator('#placarJogo .placarItem')).toHaveCount(4)
+    await auditar(page, 'companhia-4-ronda', p)
   })
 })

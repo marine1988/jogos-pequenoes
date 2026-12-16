@@ -22,10 +22,61 @@ async function duasCriancas(page: Page, query = ''): Promise<void> {
   await completarOnb(page, { nomes: ['Xavier', 'Maria'], sexos: ['m', 'f'] })
 }
 
+/** Três crianças com faixas diferentes: níveis 3, 2 e 1 na maioria dos jogos. */
+async function tresCriancas(page: Page): Promise<void> {
+  await stubVoz(page)
+  await gotoFirstRun(page)
+  await completarOnb(page, {
+    n: 3,
+    nomes: ['Xavier', 'Maria', 'Rita'],
+    sexos: ['m', 'f', 'f'],
+    faixa: ['7+', '5-6', '3-4'],
+  })
+}
+
+/** Quatro crianças: Xavier 7+ (3), Maria 5-6 (2), Rita 3-4 (1), João 5-6 (2). */
+async function quatroCriancas(page: Page): Promise<void> {
+  await stubVoz(page)
+  await gotoFirstRun(page)
+  await completarOnb(page, {
+    n: 4,
+    nomes: ['Xavier', 'Maria', 'Rita', 'João'],
+    sexos: ['m', 'f', 'f', 'm'],
+    faixa: ['7+', '5-6', '3-4', '5-6'],
+  })
+}
+
+type Progresso = { g: unknown; ge: unknown; duelos: unknown }
+
+/** Progresso guardado por jogador (o que o modo companhia não pode tocar). */
+async function progresso(page: Page): Promise<Progresso[]> {
+  return page.evaluate((k) => {
+    const s = JSON.parse(localStorage.getItem(k) ?? 'null') as { players: Progresso[] }
+    return s.players.map((p) => ({ g: p.g, ge: p.ge, duelos: p.duelos }))
+  }, STATE_KEY)
+}
+
+/** Níveis guardados de cada jogador num jogo (PT), já limitados ao máximo do jogo. */
+async function niveisDe(page: Page, jogo: string): Promise<number[]> {
+  return page.evaluate(
+    ({ k, jogo }) => {
+      const s = JSON.parse(localStorage.getItem(k) ?? 'null') as {
+        players: { g: Record<string, { level: number; fixed: number }> }[]
+      }
+      return s.players.map((p) => p.g[jogo].fixed || p.g[jogo].level)
+    },
+    { k: STATE_KEY, jogo },
+  )
+}
+
 /** Padrão de respostas de uma sessão de companhia: Xavier 3 certas e 2 erradas, Maria 2 e 3. */
 const acertaNaRonda = (r: number): boolean => r % 4 === 0 || r % 4 === 3
 
 const JOGOS_SEM_MEMORIA = GAMES.filter((g) => g.id !== 'memoria')
+
+/** Nomes e frases de vez das quatro crianças, por slot. */
+const NOMES4 = ['Xavier', 'Maria', 'Rita', 'João']
+const VEZES4 = ['Vez do Xavier', 'Vez da Maria', 'Vez da Rita', 'Vez do João']
 
 /** Elemento que só existe na ronda do jogo certo. */
 const RAIZ: Record<string, string> = {
@@ -747,6 +798,8 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     await expect(page.locator('#quem')).toContainText('Criança 1')
     await expect(page.locator('#vivo')).toContainText('Vez da Criança 1')
     expect((await falado(page)).join(' | ')).toContain('Vez da Criança 1')
+    // nomes por omissão no feminino: nunca «do Criança N»
+    expect(await page.locator('body').innerText()).not.toContain('do Criança')
 
     // Criança 1 acerta a primeira ronda; fecha-se a sessão para ver o vencedor
     const ok = await responderCompanhia(page, 'letras', true)
@@ -789,5 +842,452 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     await expect(page.locator('#dueloHist')).toHaveText(
       'There have been no games with company yet.',
     )
+  })
+
+  test('ecrã de modo: os 14 jogos têm exatamente dois botões, sem «Contas»/«Sums»/«Duelo» (PT e EN)', async ({
+    page,
+  }) => {
+    await duasCriancas(page)
+    const proibido = /contas|sums|duel|duelo/i
+
+    const percorrer = async (lingua: string) => {
+      for (const g of GAMES) {
+        await page.locator(`#entrada a[href="#${g.id}"]`).click()
+        await expect(page.locator('#modo')).toBeVisible()
+        // exatamente os dois modos: Sozinho e Com companhia
+        await expect(page.locator('#modos button')).toHaveCount(2)
+        await expect(page.locator('#modos button.modoBtn')).toHaveCount(2)
+        await expect(page.locator('#modoSozinho')).toBeVisible()
+        await expect(page.locator('#modoCompanhia')).toBeVisible()
+        await expect(page.locator('#modoContas')).toHaveCount(0)
+        const texto = await page.locator('body').innerText()
+        expect(texto, `${lingua}: «Contas/Sums/Duelo» à vista no modo de ${g.pt}`).not.toMatch(
+          proibido,
+        )
+        await page.locator('#modoVoltar').click()
+        await expect(page.locator('#inicio')).toBeVisible()
+      }
+    }
+
+    await percorrer('PT')
+    await page.locator('#lingua [data-lang="en"]').click()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await percorrer('EN')
+  })
+
+  test('«Quem joga?» com 3 crianças: 3 escolhidas, descer até 2 e não abaixo, começar com 3', async ({
+    page,
+  }) => {
+    await tresCriancas(page)
+    await page.locator('#entrada a[href="#letras"]').click()
+    await page.locator('#modoCompanhia').click()
+    await expect(page.locator('#companhia')).toBeVisible()
+
+    const jogadores = page.locator('#quemLista .quemJogador')
+    await expect(jogadores).toHaveCount(3)
+    for (let i = 0; i < 3; i++) {
+      await expect(jogadores.nth(i)).toHaveAttribute('aria-pressed', 'true')
+    }
+    await expect(page.locator('#quemAdd')).toBeVisible()
+    await expect(page.locator('#quemComecar')).toBeEnabled()
+
+    // tira uma: ficam 2
+    await jogadores.nth(2).click()
+    await expect(jogadores.nth(2)).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('#vivo')).toHaveText('2 jogadores escolhidos')
+
+    // não deixa descer abaixo de 2
+    await jogadores.nth(0).click()
+    await expect(jogadores.nth(0)).toHaveAttribute('aria-pressed', 'true')
+    await expect(jogadores.nth(1)).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#vivo')).toHaveText('É preciso escolher pelo menos 2 jogadores.')
+    await expect(page.locator('#quemComecar')).toBeEnabled()
+
+    // volta a escolher a terceira e começa com 3
+    await jogadores.nth(2).click()
+    await expect(page.locator('#vivo')).toHaveText('3 jogadores escolhidos')
+    await page.locator('#quemComecar').click()
+    await expect(page.locator('#jogo')).toBeVisible()
+    await expect(page.locator('#placarJogo .placarItem')).toHaveCount(3)
+    await expect(page.locator('#placarJogo .placarNome')).toHaveText(['Xavier', 'Maria', 'Rita'])
+  })
+
+  test('«Quem joga?»: voltar do painel dos pais com a lista atualizada', async ({ page }) => {
+    await duasCriancas(page)
+    await openParents(page)
+    await expect(page.locator('#pj input')).toHaveCount(2)
+    await page.locator('#addJog').click()
+    await page.locator('#nome2').fill('Rita')
+    await page.locator('#sexo2').selectOption('f')
+    await page.locator('#fecharPais').click()
+    await expect(page.locator('#pais')).toBeHidden()
+    await expect(page.locator('#inicio')).toBeVisible()
+
+    // a criança acrescentada no painel aparece já em «Quem joga?», selecionada e selecionável
+    await page.locator('#entrada a[href="#letras"]').click()
+    await page.locator('#modoCompanhia').click()
+    await expect(page.locator('#companhia')).toBeVisible()
+    const jogadores = page.locator('#quemLista .quemJogador')
+    await expect(jogadores).toHaveCount(3)
+    await expect(page.locator('#quemLista')).toContainText('Rita')
+    await expect(jogadores.nth(2)).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#quemAdd')).toBeVisible()
+    await jogadores.nth(2).click()
+    await expect(jogadores.nth(2)).toHaveAttribute('aria-pressed', 'false')
+    await jogadores.nth(2).click()
+    await expect(jogadores.nth(2)).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  for (const g of JOGOS_SEM_MEMORIA) {
+    test(`"${g.pt}" em companhia com 4 crianças: turnos pelos 4, placar com 4 e cada um ao seu nível`, async ({
+      page,
+    }) => {
+      await quatroCriancas(page)
+      const nv = await page.evaluate(
+        (id) => ((0, eval)('GAMES') as Record<string, { nv: number }>)[id].nv,
+        g.id,
+      )
+      const niveis = await niveisDe(page, g.id)
+      // Xavier 7+ (3), Maria 5-6 (2), Rita 3-4 (1), João 5-6 (2), limitados ao máximo do jogo
+      expect(niveis, `níveis de ${g.id}`).toEqual([
+        Math.min(3, nv),
+        Math.min(2, nv),
+        1,
+        Math.min(2, nv),
+      ])
+      const antes = await progresso(page)
+
+      await page.locator(`#entrada a[href="#${g.id}"]`).click()
+      await expect(page.locator('#modo')).toBeVisible()
+      await page.locator('#modoCompanhia').click()
+      await expect(page.locator('#companhia')).toBeVisible()
+      await expect(page.locator('#quemLista .quemJogador')).toHaveCount(4)
+      await expect(page.locator('#quemAdd')).toBeHidden()
+      await page.locator('#quemComecar').click()
+      await expect(page.locator('#jogo')).toBeVisible()
+      await expect(page.locator('#jogoTitulo')).toHaveText(g.pt)
+      await expect(page.locator('#placarJogo .placarItem')).toHaveCount(4)
+      await expect(page.locator('#placarJogo .placarNome')).toHaveText(NOMES4)
+
+      for (let t = 0; t < 4; t++) {
+        await expect(page.locator(RAIZ[g.id]).first(), `ronda ${t + 1} de ${g.id}`).toBeVisible()
+        await expect(page.locator('#quem')).toContainText(NOMES4[t])
+        await expect(page.locator('#placarJogo .placarItem.agora')).toContainText(NOMES4[t])
+        await expect(page.locator('#vivo')).toContainText(VEZES4[t])
+        // cada jogador joga ao seu nível (o do Xavier é diferente do da Rita)
+        const lv = await page.evaluate(() => (0, eval)('G.lv') as number)
+        expect(lv, `nível do ${NOMES4[t]} em ${g.id}`).toBe(niveis[t])
+        await expect(page.locator('#nivel i.on')).toHaveCount(niveis[t])
+
+        const res = await responderCompanhia(page, g.id, false)
+        expect(res.turno, `turno na ronda ${t + 1}`).toBe(t)
+        expect(res.ronda).toBe(t + 1)
+        expect(res.pontos).toEqual([0, 0, 0, 0])
+      }
+      // os quatro passaram uma vez; placar todo a zeros e progresso guardado intacto
+      await expect(page.locator('#placarJogo .placarItem b')).toHaveText(['0', '0', '0', '0'])
+      await expect(page.locator('#quem')).toContainText(NOMES4[0])
+      await expect(page.locator('#placarJogo .placarItem')).toHaveCount(4)
+      expect(await progresso(page), `progresso de ${g.id}`).toEqual(antes)
+    })
+  }
+
+  test('jogo completo com 3 jogadores: ranking, vencedor e «Jogar outra vez»', async ({ page }) => {
+    await tresCriancas(page)
+    const nomes = ['Xavier', 'Maria', 'Rita']
+    const vezes = ['Vez do Xavier', 'Vez da Maria', 'Vez da Rita']
+    await startCompanhia(page, 'contar')
+    await expect(page.locator('#placarJogo .placarItem')).toHaveCount(3)
+    await expect(page.locator('#placarJogo .placarNome')).toHaveText(nomes)
+
+    // Xavier 5, Rita 3, Maria 2
+    const acerta = (r: number): boolean =>
+      r % 3 === 0 || r === 4 || r === 10 || r === 2 || r === 8 || r === 14
+    for (let r = 0; r < 15; r++) {
+      const vez = r % 3
+      await expect(page.locator('#quem')).toContainText(nomes[vez])
+      await expect(page.locator('#vivo')).toContainText(vezes[vez])
+      const res = await responderCompanhia(page, 'contar', acerta(r))
+      expect(res.turno).toBe(vez)
+      expect(res.ronda).toBe(r + 1)
+    }
+
+    await expect(page.locator('#dueloFim')).toBeVisible()
+    await expect(page.locator('#dueloFimTitulo')).toHaveText('O Xavier ganhou!')
+    await expect(page.locator('#vivo')).toHaveText('O Xavier ganhou!')
+    const lados = page.locator('#dueloPlacarFim .placarLado')
+    await expect(lados).toHaveCount(3)
+    await expect(lados.nth(0)).toContainText('Xavier')
+    await expect(lados.nth(0)).toContainText('5/5')
+    await expect(lados.nth(1)).toContainText('Rita')
+    await expect(lados.nth(1)).toContainText('3/5')
+    await expect(lados.nth(2)).toContainText('Maria')
+    await expect(lados.nth(2)).toContainText('2/5')
+    await expect(page.locator('#dueloPlacarFim .placarLado.venceu')).toHaveCount(1)
+    await expect(page.locator('#dueloPlacarFim .placarLado.venceu')).toContainText('Xavier')
+    expect((await falado(page)).join(' | ')).toContain('O Xavier ganhou!')
+
+    // «Jogar outra vez»: nova sessão com os mesmos 3, placar a zeros e turno do Xavier
+    await page.locator('#dueloOutra').click()
+    await expect(page.locator('#jogo')).toBeVisible()
+    await expect(page.locator('#dueloFim')).toBeHidden()
+    expect(await page.evaluate(() => (0, eval)('G.mode'))).toBe('companhia')
+    await expect(page.locator('#placarJogo .placarItem')).toHaveCount(3)
+    await expect(page.locator('#placarJogo .placarItem b')).toHaveText(['0', '0', '0'])
+    await expect(page.locator('#quem')).toContainText('Xavier')
+    await expect(page.locator('#vivo')).toContainText('Vez do Xavier')
+    expect(await page.evaluate(() => (0, eval)('G.round'))).toBe(1)
+  })
+
+  test('jogo completo com 4 jogadores: ranking, vencedor, histórico e «Jogar outra vez»', async ({
+    page,
+  }) => {
+    await quatroCriancas(page)
+    await startCompanhia(page, 'letras')
+    await expect(page.locator('#placarJogo .placarItem')).toHaveCount(4)
+    await expect(page.locator('#placarJogo .placarNome')).toHaveText(NOMES4)
+
+    // Xavier 5, João 3, Rita 1, Maria 0
+    const acerta = (r: number): boolean =>
+      r % 4 === 0 || r === 3 || r === 7 || r === 11 || r === 2
+    for (let r = 0; r < 20; r++) {
+      const vez = r % 4
+      await expect(page.locator('#quem')).toContainText(NOMES4[vez])
+      await expect(page.locator('#vivo')).toContainText(VEZES4[vez])
+      const res = await responderCompanhia(page, 'letras', acerta(r))
+      expect(res.turno).toBe(vez)
+      expect(res.ronda).toBe(r + 1)
+    }
+
+    await expect(page.locator('#dueloFim')).toBeVisible()
+    await expect(page.locator('#dueloFimTitulo')).toHaveText('O Xavier ganhou!')
+    await expect(page.locator('#vivo')).toHaveText('O Xavier ganhou!')
+    const lados = page.locator('#dueloPlacarFim .placarLado')
+    await expect(lados).toHaveCount(4)
+    const esperado: [string, string][] = [
+      ['Xavier', '5/5'],
+      ['João', '3/5'],
+      ['Rita', '1/5'],
+      ['Maria', '0/5'],
+    ]
+    for (let i = 0; i < 4; i++) {
+      await expect(lados.nth(i)).toContainText(esperado[i][0])
+      await expect(lados.nth(i)).toContainText(esperado[i][1])
+    }
+    await expect(page.locator('#dueloPlacarFim .placarLado.venceu')).toHaveCount(1)
+    await expect(page.locator('#dueloPlacarFim .placarLado.venceu')).toContainText('Xavier')
+    expect((await falado(page)).join(' | ')).toContain('O Xavier ganhou!')
+
+    // histórico de companhia com os quatro, por jogador
+    const estado = await page.evaluate(
+      (k) => JSON.parse(localStorage.getItem(k) ?? 'null'),
+      STATE_KEY,
+    )
+    const pontos = [5, 0, 1, 3]
+    for (let i = 0; i < 4; i++) {
+      expect(estado.players[i].companhia[0]).toMatchObject({
+        jogo: 'letras',
+        pontos: pontos[i],
+        max: 5,
+        jogadores: NOMES4,
+        venceu: i === 0,
+      })
+    }
+
+    // «Jogar outra vez»: nova sessão com os mesmos 4, placar a zeros e turno do Xavier
+    await expect(page.locator('#dueloOutra')).toBeVisible()
+    await expect(page.locator('#dueloOutra')).toHaveText('Jogar outra vez')
+    await page.locator('#dueloOutra').click()
+    await expect(page.locator('#jogo')).toBeVisible()
+    await expect(page.locator('#dueloFim')).toBeHidden()
+    expect(await page.evaluate(() => (0, eval)('G.mode'))).toBe('companhia')
+    await expect(page.locator('#placarJogo .placarItem')).toHaveCount(4)
+    await expect(page.locator('#placarJogo .placarItem b')).toHaveText(['0', '0', '0', '0'])
+    await expect(page.locator('#quem')).toContainText('Xavier')
+    await expect(page.locator('#vivo')).toContainText('Vez do Xavier')
+    expect(await page.evaluate(() => (0, eval)('G.round'))).toBe(1)
+  })
+
+  test('Memória em companhia: tabuleiro ao nível mais baixo dos dois, pares, falha e vencedor', async ({
+    page,
+  }) => {
+    await stubVoz(page)
+    await gotoFirstRun(page)
+    await completarOnb(page, {
+      n: 2,
+      nomes: ['Xavier', 'Maria'],
+      sexos: ['m', 'f'],
+      faixa: ['7+', '3-4'],
+    })
+    const niveis = await niveisDe(page, 'memoria')
+    expect(niveis, 'Xavier 7+ (3), Maria 3-4 (1)').toEqual([3, 1])
+    const antes = await progresso(page)
+    await startCompanhia(page, 'memoria')
+
+    const cartas = page.locator('#opcoes .memCarta')
+    // nível 1 = 4 pares (8 cartas), não os 8 pares (16 cartas) do nível do Xavier
+    await expect(cartas).toHaveCount(8)
+    const itens = await cartas.evaluateAll((els) => els.map((e) => e.getAttribute('data-item') ?? ''))
+    for (const item of new Set(itens)) expect(itens.filter((x) => x === item)).toHaveLength(2)
+
+    // Xavier encontra um par: ganha ponto e mantém a vez
+    const a = 0
+    const b = itens.findIndex((x, i) => i !== a && x === itens[a])
+    await cartas.nth(a).click()
+    await cartas.nth(b).click()
+    await expect(cartas.nth(a)).toHaveClass(/par/)
+    await expect(cartas.nth(b)).toHaveClass(/par/)
+    await expect(page.locator('#placarJogo .placarItem').nth(0).locator('b')).toHaveText('1')
+    await expect(page.locator('#placarJogo .placarItem.agora')).toContainText('Xavier')
+
+    // Xavier falha (duas cartas diferentes): viram-se para baixo e passa a vez à Maria
+    const estado1 = await cartas.evaluateAll((els) =>
+      els.map((e, i) => ({
+        i,
+        item: e.getAttribute('data-item') ?? '',
+        par: e.classList.contains('par'),
+        vista: e.classList.contains('vista'),
+      })),
+    )
+    const livres = estado1.filter((c) => !c.par && !c.vista)
+    const x = livres[0]
+    const y = livres.find((c) => c.i !== x.i && c.item !== x.item)
+    if (!x || !y) throw new Error('sem duas cartas diferentes para falhar')
+    await cartas.nth(x.i).click()
+    await cartas.nth(y.i).click()
+    await expect(page.locator('#placarJogo .placarItem.agora')).toContainText('Maria', {
+      timeout: 5_000,
+    })
+    await expect(cartas.nth(x.i)).not.toHaveClass(/vista/)
+    await expect(cartas.nth(y.i)).not.toHaveClass(/vista/)
+    await expect(page.locator('#quem')).toContainText('Maria')
+    await expect(page.locator('#vivo')).toContainText('Vez da Maria')
+
+    // a Maria fecha os três pares que faltam (mantém a vez em cada um)
+    for (let n = 0; n < 3; n++) {
+      const est = await cartas.evaluateAll((els) =>
+        els.map((e, i) => ({
+          i,
+          item: e.getAttribute('data-item') ?? '',
+          par: e.classList.contains('par'),
+        })),
+      )
+      const alvo = est.find((c) => !c.par)
+      if (!alvo) throw new Error('sem par por encontrar')
+      const par = est.find((c) => !c.par && c.i !== alvo.i && c.item === alvo.item)
+      if (!par) throw new Error(`par de ${alvo.item} não encontrado`)
+      await cartas.nth(alvo.i).click()
+      await cartas.nth(par.i).click()
+      await expect(cartas.nth(alvo.i)).toHaveClass(/par/)
+      await expect(cartas.nth(par.i)).toHaveClass(/par/)
+    }
+
+    await expect(page.locator('#dueloFim')).toBeVisible({ timeout: 10_000 })
+    await expect(page.locator('#dueloFimTitulo')).toHaveText('A Maria ganhou!')
+    await expect(page.locator('#vivo')).toHaveText('A Maria ganhou!')
+    const lados = page.locator('#dueloPlacarFim .placarLado')
+    await expect(lados).toHaveCount(2)
+    await expect(lados.nth(0)).toContainText('Maria')
+    await expect(lados.nth(0)).toContainText('3/4')
+    await expect(lados.nth(1)).toContainText('Xavier')
+    await expect(lados.nth(1)).toContainText('1/4')
+    await expect(page.locator('#dueloPlacarFim .placarLado.venceu')).toHaveCount(1)
+    await expect(page.locator('#dueloPlacarFim .placarLado.venceu')).toContainText('Maria')
+
+    const estado = await page.evaluate(
+      (k) => JSON.parse(localStorage.getItem(k) ?? 'null'),
+      STATE_KEY,
+    )
+    expect(estado.players[0].companhia[0]).toMatchObject({
+      jogo: 'memoria',
+      pontos: 1,
+      max: 4,
+      jogadores: ['Xavier', 'Maria'],
+      venceu: false,
+    })
+    expect(estado.players[1].companhia[0]).toMatchObject({
+      jogo: 'memoria',
+      pontos: 3,
+      max: 4,
+      jogadores: ['Xavier', 'Maria'],
+      venceu: true,
+    })
+    expect(await progresso(page)).toEqual(antes)
+  })
+
+  test('Sozinho com 4 crianças: escolha de criança, nível de cada uma e progresso guardado', async ({
+    page,
+  }) => {
+    await quatroCriancas(page)
+    const niveis = await niveisDe(page, 'letras')
+    expect(niveis).toEqual([3, 2, 1, 2])
+
+    await page.locator('#entrada a[href="#letras"]').click()
+    await expect(page.locator('#modo')).toBeVisible()
+    await page.locator('#modoSozinho').click()
+    await expect(page.locator('#escolha')).toBeVisible()
+    await expect(page.locator('#escolhaJogo')).toHaveText('Caça às Letras')
+    const jogadores = page.locator('#jogadores button.jogador')
+    await expect(jogadores).toHaveCount(4)
+    for (const nome of NOMES4) await expect(page.locator('#jogadores')).toContainText(nome)
+
+    // escolhe a Rita (3-4 anos -> nível 1; os outros ficam nos níveis deles)
+    await jogadores.nth(2).click()
+    await expect(page.locator('#jogo')).toBeVisible()
+    await expect(page.locator('#jogoTitulo')).toHaveText('Caça às Letras')
+    await expect(page.locator('#quem')).toContainText('Rita')
+    await expect(page.locator('#estrelas')).toBeVisible()
+    await expect(page.locator('#nivel')).toBeEnabled()
+    await expect(page.locator('#nivel i.on')).toHaveCount(1)
+    await expect(page.locator('#nivel')).toHaveAttribute('aria-label', /Nível 1 de 4/)
+    expect(await page.evaluate(() => (0, eval)('G.mode'))).toBe('solo')
+    expect(await page.evaluate(() => (0, eval)('G.lv'))).toBe(1)
+
+    // acertar à primeira dá estrela e guarda o progresso só da Rita
+    const r0 = await page.evaluate(() => (0, eval)('G.round') as number)
+    const idx = await page.evaluate(() => {
+      const G = (0, eval)('G') as { key: string }
+      const semAcento = (s: string) =>
+        s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()
+      const ops = Array.from(document.querySelectorAll<HTMLButtonElement>('#opcoes button'))
+      return ops.findIndex(
+        (b) => semAcento(b.querySelector('.palavra b')?.textContent ?? '') === semAcento(String(G.key)),
+      )
+    })
+    expect(idx).toBeGreaterThanOrEqual(0)
+    await page.locator('#opcoes button').nth(idx).click()
+    await expect(page.locator('#opcoes button').nth(idx)).toHaveClass(/ok/)
+    await page.waitForFunction(
+      (r) => {
+        const G = (0, eval)('G') as { round: number; locked: boolean }
+        return G.round > r && !G.locked
+      },
+      r0,
+      { timeout: 20_000 },
+    )
+
+    await expect(page.locator('#estrelas span.cheia')).toHaveCount(1)
+    await expect(page.locator('#quem')).toContainText('Rita')
+    expect(await page.evaluate(() => (0, eval)('G.lv'))).toBe(1)
+    const estado = await page.evaluate(
+      (k) => JSON.parse(localStorage.getItem(k) ?? 'null'),
+      STATE_KEY,
+    )
+    const rita = estado.players[2]
+    const somaRita = Object.values(rita.g.letras.m as Record<string, number>).reduce(
+      (soma, v) => soma + v,
+      0,
+    )
+    expect(somaRita, 'progresso da Rita na Caça às Letras').toBe(1)
+    expect(estado.players[0].g.letras.m, 'o Xavier não jogou').toEqual({})
+    expect(estado.players[1].g.letras.m, 'a Maria não jogou').toEqual({})
+    expect(estado.players[3].g.letras.m, 'o João não jogou').toEqual({})
+
+    // o menu do jogador também é o da Rita e escolher outro jogo mantém o nível dela
+    await page.locator('#casa').click()
+    await expect(page.locator('#menu')).toBeVisible()
+    await expect(page.locator('#menuTitulo')).toContainText('Rita')
+    await page.locator('#menuVoltar').click()
+    await expect(page.locator('#inicio')).toBeVisible()
   })
 })

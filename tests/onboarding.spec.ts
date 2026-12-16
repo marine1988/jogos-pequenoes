@@ -212,6 +212,67 @@ test.describe('Onboarding (primeira utilização)', () => {
     expect(estado.players[2].faixa).toBe('7+')
   })
 
+  test('três crianças: «Três crianças» no passo 1 cria três nomes, três idades e três jogadores', async ({
+    page,
+  }) => {
+    await gotoFirstRun(page)
+    await page.getByRole('radio', { name: 'Três crianças' }).check()
+    await page.locator('#onbSeguir').click()
+
+    await expect(page.locator('.onbPessoa')).toHaveCount(3)
+    await expect(page.locator('#onbCorpo input[type=text]')).toHaveCount(3)
+    await expect(page.locator('#onbNome2')).toHaveAttribute('placeholder', 'Criança 3')
+    await page.locator('#onbNome0').fill('Xavier')
+    await page.locator('#onbNome1').fill('Maria')
+    await page.locator('#onbNome2').fill('Rita')
+    await page.locator('.onbPessoa').nth(2).locator('button[data-sexo="f"]').click()
+    await page.locator('#onbSeguir').click()
+
+    await expect(page.locator('#onbPasso')).toHaveText('Passo 3 de 3')
+    await expect(page.locator('.onbIdade')).toHaveCount(3)
+    await expect(page.locator('#onbCorpo input[type=radio]')).toHaveCount(9)
+    await page.locator('.onbIdade').nth(0).getByRole('radio', { name: '7 anos ou mais' }).check()
+    await page.locator('.onbIdade').nth(2).getByRole('radio', { name: '3 a 4 anos' }).check()
+    await page.locator('#onbSeguir').click()
+
+    await expect(page.locator('#inicio')).toBeVisible()
+    const estado = await page.evaluate(
+      (k) => JSON.parse(localStorage.getItem(k) ?? 'null'),
+      STATE_KEY,
+    )
+    expect(estado.players).toHaveLength(3)
+    expect(estado.players.map((p: { name: string }) => p.name)).toEqual(['Xavier', 'Maria', 'Rita'])
+    expect(estado.players.map((p: { faixa: string }) => p.faixa)).toEqual(['7+', '5-6', '3-4'])
+    expect(estado.players[2].sexo).toBe('f')
+    await openParents(page)
+    await expect(page.locator('#pj input')).toHaveCount(3)
+    await expect(page.locator('#addJog')).toBeVisible()
+  })
+
+  test('completarOnb(n): 1, 2, 3 e 4 crianças criam exatamente n jogadores', async ({ page }) => {
+    for (const n of [1, 2, 3, 4] as const) {
+      await page.goto('/', { waitUntil: 'load' })
+      await page.evaluate(() => localStorage.clear())
+      await page.reload({ waitUntil: 'load' })
+      await expect(page.locator('#onboarding')).toBeVisible()
+
+      const nomes = Array.from({ length: n }, (_, i) => `Filho${i + 1}`)
+      await completarOnb(page, { n, nomes, faixa: '3-4' })
+      await expect(page.locator('#inicio')).toBeVisible()
+
+      const estado = await page.evaluate(
+        (k) => JSON.parse(localStorage.getItem(k) ?? 'null'),
+        STATE_KEY,
+      )
+      expect(estado.players, `completarOnb(${n})`).toHaveLength(n)
+      expect(estado.players.map((p: { name: string }) => p.name)).toEqual(nomes)
+      expect(estado.players.every((p: { faixa: string }) => p.faixa === '3-4')).toBe(true)
+      expect(estado.players.every((p: { g: { letras: { level: number } } }) => p.g.letras.level === 1)).toBe(
+        true,
+      )
+    }
+  })
+
   test('Saltar usa os valores por omissão e não volta a aparecer', async ({ page }) => {
     await gotoFirstRun(page)
     await page.locator('#onbSaltar').click()
@@ -294,6 +355,11 @@ test.describe('Onboarding (primeira utilização)', () => {
     await expect(page.locator('#onbTitulo')).toHaveText('Shall we start?')
     await expect(page.locator('#onbPasso')).toHaveText('Step 1 of 3')
     await expect(page.getByRole('radio', { name: 'Two children' })).toBeChecked()
+    // as quatro opções também existem em inglês
+    await expect(page.locator('.onbOpcoes input[type=radio]')).toHaveCount(4)
+    await expect(page.getByRole('radio', { name: 'One child' })).toBeVisible()
+    await expect(page.getByRole('radio', { name: 'Three children' })).toBeVisible()
+    await expect(page.getByRole('radio', { name: 'Four children' })).toBeVisible()
 
     await page.locator('#onbSeguir').click()
     await expect(page.locator('#onbNome0')).toHaveAttribute('placeholder', 'Child 1')
@@ -305,6 +371,31 @@ test.describe('Onboarding (primeira utilização)', () => {
     await expect(page.locator('#inicio .sub')).toContainText('Games for curious kids')
     await expect(page.locator('#entrada a[href="#letras"]')).toContainText('Letter Hunt')
     await expect(page.locator('#entrada a[data-duelo]')).toHaveCount(0)
+  })
+
+  test('em inglês: escolher «Four children» cria quatro crianças com nomes e idades', async ({
+    page,
+  }) => {
+    await gotoFirstRun(page, '?lang=en')
+    await page.getByRole('radio', { name: 'Four children' }).check()
+    await page.locator('#onbSeguir').click()
+    await expect(page.locator('.onbPessoa')).toHaveCount(4)
+    await expect(page.locator('#onbNome3')).toHaveAttribute('placeholder', 'Child 4')
+    for (let i = 0; i < 4; i++) await page.locator(`#onbNome${i}`).fill(['Xavier', 'Maria', 'Rita', 'João'][i])
+    await page.locator('#onbSeguir').click()
+    await expect(page.locator('#onbCorpo input[type=radio]')).toHaveCount(12)
+    await page.locator('.onbIdade').nth(0).getByRole('radio', { name: '7 years or older' }).check()
+    await page.locator('.onbIdade').nth(3).getByRole('radio', { name: '3 to 4 years' }).check()
+    await page.locator('#onbSeguir').click()
+
+    await expect(page.locator('#inicio')).toBeVisible()
+    const estado = await page.evaluate(
+      (k) => JSON.parse(localStorage.getItem(k) ?? 'null'),
+      STATE_KEY,
+    )
+    expect(estado.players).toHaveLength(4)
+    expect(estado.players.map((p: { name: string }) => p.name)).toEqual(['Xavier', 'Maria', 'Rita', 'João'])
+    expect(estado.players.map((p: { faixa: string }) => p.faixa)).toEqual(['7+', '5-6', '5-6', '3-4'])
   })
 
   test('painel dos pais: nomes, menino/menina e idade por criança editáveis', async ({ page }) => {
