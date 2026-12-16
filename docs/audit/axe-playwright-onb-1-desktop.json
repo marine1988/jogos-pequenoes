@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-16T02:05:45.567Z",
+  "timestamp": "2026-12-16T02:48:15.819Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -2941,6 +2941,56 @@
           "target": [
             "input[value=\"2\"]"
           ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao\" data-v=\"3\"><input type=\"radio\" name=\"onbN\" value=\"3\"><span>Três crianças</span></label>",
+                  "target": [
+                    "label[data-v=\"3\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"onbN\" value=\"3\">",
+          "target": [
+            "input[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao\" data-v=\"4\"><input type=\"radio\" name=\"onbN\" value=\"4\"><span>Quatro crianças</span></label>",
+                  "target": [
+                    "label[data-v=\"4\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"onbN\" value=\"4\">",
+          "target": [
+            "input[value=\"4\"]"
+          ]
         }
       ]
     },
@@ -3112,6 +3162,76 @@
           "target": [
             "input[value=\"2\"]"
           ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Três crianças"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao\" data-v=\"3\"><input type=\"radio\" name=\"onbN\" value=\"3\"><span>Três crianças</span></label>",
+                  "target": [
+                    "label[data-v=\"3\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"onbN\" value=\"3\">",
+          "target": [
+            "input[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Quatro crianças"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao\" data-v=\"4\"><input type=\"radio\" name=\"onbN\" value=\"4\"><span>Quatro crianças</span></label>",
+                  "target": [
+                    "label[data-v=\"4\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"onbN\" value=\"4\">",
+          "target": [
+            "input[value=\"4\"]"
+          ]
         }
       ]
     },
@@ -3204,6 +3324,42 @@
           "html": "<input type=\"radio\" name=\"onbN\" value=\"2\">",
           "target": [
             "input[value=\"2\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"onbN\" value=\"3\">",
+          "target": [
+            "input[value=\"3\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input type=\"radio\" name=\"onbN\" value=\"4\">",
+          "target": [
+            "input[value=\"4\"]"
           ]
         },
         {
@@ -3454,6 +3610,70 @@
           "html": "<span>Duas crianças</span>",
           "target": [
             ".sel > span"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "15.8pt (21px)",
+                "fontWeight": "bold",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao\" data-v=\"3\"><input type=\"radio\" name=\"onbN\" value=\"3\"><span>Três crianças</span></label>",
+                  "target": [
+                    "label[data-v=\"3\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>Três crianças</span>",
+          "target": [
+            "label[data-v=\"3\"] > span"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "15.8pt (21px)",
+                "fontWeight": "bold",
+                "messageKey": "bgGradient",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"onbOpcao\" data-v=\"4\"><input type=\"radio\" name=\"onbN\" value=\"4\"><span>Quatro crianças</span></label>",
+                  "target": [
+                    "label[data-v=\"4\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a background gradient"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span>Quatro crianças</span>",
+          "target": [
+            "label[data-v=\"4\"] > span"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },

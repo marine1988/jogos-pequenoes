@@ -81,8 +81,8 @@ npm test
 
 A suite cobre: fumo (nome, lema, cartões sem idade e sem Duelo, consola limpa), identidade visual
 (`--noite`, mocho, tipos de letra carregados), ausência do nome antigo na
-interface, os 14 jogos, **onboarding** (três passos, nomes, idades, Saltar,
-persistência, teclado e nomes escapados),
+interface, os 14 jogos, **onboarding** (três passos, uma a quatro crianças, nomes, idades,
+Saltar, persistência, teclado e nomes escapados),
 **Memória** e **Formas** (`tests/novos-jogos.spec.ts`: pares iguais e diferentes,
 volta a virar aos 800 ms, teclado, níveis 1–3, formas rodadas, PT/EN e a
 demonstração da lâmpada), os seis jogos de apoio à aprendizagem
@@ -91,13 +91,15 @@ demonstração da lâmpada), os seis jogos de apoio à aprendizagem
 níveis, resposta errada e certa, demonstração, PT/EN e teclado), **fluxo jogo → modo
 e modo companhia** (`tests/companhia.spec.ts`: ecrã inicial sem etiquetas de idade nem
 cartão de Duelo, ecrã de modo só com «Sozinho» e «Com companhia», «Sozinho» como antes, companhia 2–4 jogadores por turnos,
+botão **Adicionar criança** em «Quem joga?» (some às 4), nomes por omissão no feminino,
+histórico do último jogo com companhia no painel dos pais,
 5 rondas cada, os 13 jogos, Memória com tabuleiro partilhado, progresso guardado
 intacto, PT/EN), painel dos pais
 (incluindo a regressão de foco/clique), idiomas PT/EN, PWA (manifest, ícones,
 service worker) e acessibilidade com `@axe-core/playwright` em todos os
 viewports.
 
-A suite tem **117 testes por viewport** — **351 no total** com mobile, tablet e
+A suite tem **123 testes por viewport** — **369 no total** com mobile, tablet e
 desktop —, todos verdes na última execução completa.
 
 Capturas novas (questionário, página inicial, menu, jogo, modo, companhia,
@@ -157,11 +159,12 @@ rsvg-convert -w 512 -h 512 favicon.svg -o icon-512.png
 
 A primeira vez que a app abre mostra **"Vamos começar?"**, com três passos:
 
-1. **Quantas crianças vão jogar** — uma ou duas.
+1. **Quantas crianças vão jogar** — uma, duas, três ou quatro.
 2. **Como se chamam** — até 12 letras, com acentos; os nomes são sempre escritos
    como texto (nunca interpretados como HTML). Ao lado de cada nome escolhe-se
    **menino/menina**, que só muda o artigo da voz ("O Xavier ganhou!" / "A Maria
-   ganhou!").
+   ganhou!"; nos nomes por omissão, «Criança N», o artigo é feminino: «Vez da
+   Criança 1», «A Criança 1 ganhou!").
 3. **Que idades têm** — 3 a 4, 5 a 6 ou 7+. A idade dá o ponto de partida da
    dificuldade de cada jogo (nível 1, 2 ou 3, limitado aos níveis que o jogo tem).
 
@@ -178,8 +181,11 @@ saiu dos cartões e do menu). Tocar num jogo abre o ecrã **«Quem vai jogar?»*
 - **Sozinho** — o modo de sempre, com o progresso e os níveis por jogador (com mais de
   uma criança pergunta primeiro qual delas joga).
 - **Com companhia** — **2 a 4 jogadores** escolhidos entre as crianças registadas (mínimo
-  2, máximo 4; com uma só criança o botão explica o que falta e abre o painel dos pais
-  para acrescentar um nome).
+  2, máximo 4; com uma só criança o botão explica o que falta e abre o ecrã «Quem joga?»).
+  Nesse ecrã, enquanto houver menos de 4 crianças registadas, o botão **Adicionar criança**
+  acrescenta uma com os valores por omissão (nome «Criança N», 5–6 anos), já escolhida e
+  selecionável; com 4 o botão desaparece. Ao fechar o painel dos pais a lista e a seleção
+  são atualizadas.
 - **Voltar** ao início.
 
 O ecrã de modo tem só estes dois botões: **Sozinho** e **Com companhia**.

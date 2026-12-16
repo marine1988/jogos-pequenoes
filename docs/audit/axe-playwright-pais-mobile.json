@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-16T01:48:58.301Z",
+  "timestamp": "2026-12-16T02:32:50.230Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -11905,34 +11905,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p id=\"dueloHist\">Ainda não houve nenhum duelo.</p>",
+          "html": "<p id=\"dueloHist\">Ainda não houve nenhum jogo com companhia.</p>",
           "target": [
             "#dueloHist"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#fbf7ec",
-                "contrastRatio": 15.74,
-                "fontSize": "14.3pt (19px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.74"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<h3 data-t=\"difH\">Dificuldade</h3>",
-          "target": [
-            "h3[data-t=\"difH\"]"
           ]
         },
         {

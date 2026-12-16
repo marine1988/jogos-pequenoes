@@ -58,15 +58,37 @@ export async function gotoFirstRun(page: Page, query = ''): Promise<void> {
 /**
  * Mantém premido 1,5 s (o handler exige 1,2 s de pointerdown).
  * Usa o rato real para disparar pointerdown/pointerup como um dedo.
+ * Se a página se mexer debaixo do dedo (p.ex. o aviso «Sem som?» aparece 2,5 s
+ * depois do arranque e empurra a página ~50 px), o browser dispara pointerleave
+ * e cancela o toque: larga e repete com o layout já quieto.
  */
 export async function longPress(page: Page, locator: Locator, ms = 1500): Promise<void> {
-  await locator.scrollIntoViewIfNeeded()
-  const box = await locator.boundingBox()
-  if (!box) throw new Error(`elemento sem caixa visível: ${String(locator)}`)
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
-  await page.mouse.down()
-  await page.waitForTimeout(ms)
-  await page.mouse.up()
+  for (let tentativa = 0; tentativa < 3; tentativa++) {
+    await locator.scrollIntoViewIfNeeded()
+    const box = await locator.boundingBox()
+    if (!box) throw new Error(`elemento sem caixa visível: ${String(locator)}`)
+    const x = box.x + box.width / 2
+    const y = box.y + box.height / 2
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    const inicio = Date.now()
+    let mudou = false
+    while (Date.now() - inicio < ms) {
+      await page.waitForTimeout(100)
+      const r = await locator.evaluate((el) => {
+        const b = el.getBoundingClientRect()
+        return { x: b.x, y: b.y }
+      })
+      if (Math.abs(r.x - box.x) > 2 || Math.abs(r.y - box.y) > 2) {
+        mudou = true
+        break
+      }
+    }
+    await page.mouse.up()
+    if (!mudou) return
+    await page.waitForTimeout(150)
+  }
+  throw new Error(`longPress: o elemento não parou de se mexer: ${String(locator)}`)
 }
 
 /** Abre o painel dos pais com o toque longo que a app exige. */
@@ -87,13 +109,20 @@ export async function startGame(page: Page, id: GameId): Promise<void> {
   await expect(page.locator('#jogo')).toBeVisible()
 }
 
+const ONB_QTD: Record<1 | 2 | 3 | 4, string> = {
+  1: 'Uma criança',
+  2: 'Duas crianças',
+  3: 'Três crianças',
+  4: 'Quatro crianças',
+}
+
 /** Responde ao questionário de primeira utilização (3 passos). */
 export async function completarOnb(
   page: Page,
-  o: { n?: 1 | 2; nomes?: string[]; sexos?: ('m' | 'f')[]; faixa?: Faixa | Faixa[] } = {},
+  o: { n?: 1 | 2 | 3 | 4; nomes?: string[]; sexos?: ('m' | 'f')[]; faixa?: Faixa | Faixa[] } = {},
 ): Promise<void> {
   const n = o.n ?? 2
-  await page.getByRole('radio', { name: n === 1 ? 'Uma criança' : 'Duas crianças' }).check()
+  await page.getByRole('radio', { name: ONB_QTD[n] }).check()
   await page.locator('#onbSeguir').click()
 
   for (let i = 0; i < n; i++) {

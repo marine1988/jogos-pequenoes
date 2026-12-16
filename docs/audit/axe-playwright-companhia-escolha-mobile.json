@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-16T01:49:01.602Z",
+  "timestamp": "2026-12-16T02:32:52.389Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -3078,6 +3078,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<button class=\"acao\" id=\"quemAdd\" type=\"button\" data-t=\"compAdd\">Adicionar criança</button>",
+          "target": [
+            "#quemAdd"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"grande\" id=\"quemComecar\" type=\"button\" data-t=\"compComecar\">Começar</button>",
           "target": [
             "#quemComecar"
@@ -3190,6 +3208,31 @@
       "help": "Elements must meet minimum color contrast ratio thresholds",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
       "nodes": [
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#ffffff",
+                "contrastRatio": 16.85,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 16.85"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"acao\" id=\"quemAdd\" type=\"button\" data-t=\"compAdd\">Adicionar criança</button>",
+          "target": [
+            "#quemAdd"
+          ]
+        },
         {
           "any": [
             {
@@ -3531,6 +3574,24 @@
           "html": "<button class=\"jogador quemJogador sel\" type=\"button\" data-jogador=\"1\" aria-pressed=\"true\"><span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-panda\"></use></svg></span><span>Maria</span><span class=\"quemMar\" aria-hidden=\"true\">✓</span></button>",
           "target": [
             "button[data-jogador=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"acao\" id=\"quemAdd\" type=\"button\" data-t=\"compAdd\">Adicionar criança</button>",
+          "target": [
+            "#quemAdd"
           ]
         },
         {
