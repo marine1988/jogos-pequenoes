@@ -16,7 +16,7 @@ flutter build apk --release
 # APK: build/app/outputs/flutter-apk/app-release.apk
 ```
 
-- Package `pt.sabichao.app` · versão `1.0.0+1` · Flutter 3.50.3 / Dart 3.14.3 / JDK 17 /
+- Package `pt.sabichao.app` · versão `1.0.1+2` · Flutter 3.50.3 / Dart 3.14.3 / JDK 17 /
   Android SDK platform 36 + build-tools 36.0.0 · AGP 9.3.1 / Gradle 9.5.0 / Kotlin 2.4.20.
 - `third_party/flutter_inappwebview_android/` é o plugin 1.1.3 com o `android/build.gradle`
   adaptado ao AGP 9 (ver `NOTICE.md`), ligado por `dependency_overrides` no `pubspec.yaml`.

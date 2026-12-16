@@ -5,10 +5,10 @@ PT/EN, progresso local) corre dentro de um WebView, com os ficheiros embutidos n
 **sem rede**. Só Android — iPhone fica para depois.
 
 - **Package:** `pt.sabichao.app`
-- **Versão:** `1.0.0` (versionCode `1`)
+- **Versão:** `1.0.1` (versionCode `2`)
 - **Nome no launcher:** Sabichão
 - **Código:** [`android-app/`](../android-app)
-- **APK:** `dist/sabichao-android-1.0.0.apk` (45,96 MB / 45 964 212 bytes, fora do git — ver [Instalar](#instalar) e [APK entregue](#apk-entregue))
+- **APK:** `dist/sabichao-android-1.0.1.apk` (45 965 988 bytes / ~46,0 MB, fora do git — ver [Instalar](#instalar) e [APK entregue](#apk-entregue))
 
 ## Decisões
 
@@ -26,7 +26,7 @@ PT/EN, progresso local) corre dentro de um WebView, com os ficheiros embutidos n
 | **Botão voltar** | `PopScope(canPop: false)`: com histórico (hash `#letras`) faz `goBack()`; sem histórico mas com hash dentro de um jogo faz `goHome()`; no ecrã inicial pede **dois toques em 2 s** («Toca outra vez em voltar para sair»). Nunca sai da app por engano a meio de um jogo. |
 | **Permissões mínimas** | `INTERNET` (só para o loopback; nenhum pedido sai do aparelho), `usesCleartextTraffic` (HTTP em `127.0.0.1`), `<queries>` para `TTS_SERVICE` (Android 11+) e `PROCESS_TEXT` (plugin de texto do Flutter). Sem armazenamento, câmara, localização nem contas. |
 | **Navegação fechada** | `shouldOverrideUrlLoading` só deixa passar `127.0.0.1:<porta>` da instância e `about:`/`data:`/`blob:`; tudo o resto é cancelado. |
-| **Versão e package** | `1.0.0+1`, `pt.sabichao.app` (namespace e `applicationId`), JDK 17, **AGP 9.3.1 + Gradle 9.5.0 + Kotlin 2.4.20** — o par do template do Flutter 3.50.3 (o plugin Gradle do Flutter exige Gradle ≥ 9.3.1 e falha com AGP 8.13). O `ndkVersion` não é fixado pelo projeto; o toolchain do Flutter aponta para o NDK `28.2.13676358`, usado apenas para `llvm-strip` das `.so` (motor Flutter/plugins) — ver [Nota do host](#nota-do-host-disco-apertado). |
+| **Versão e package** | `1.0.1+2`, `pt.sabichao.app` (namespace e `applicationId`), JDK 17, **AGP 9.3.1 + Gradle 9.5.0 + Kotlin 2.4.20** — o par do template do Flutter 3.50.3 (o plugin Gradle do Flutter exige Gradle ≥ 9.3.1 e falha com AGP 8.13). O `ndkVersion` não é fixado pelo projeto; o toolchain do Flutter aponta para o NDK `28.2.13676358`, usado apenas para `llvm-strip` das `.so` (motor Flutter/plugins) — ver [Nota do host](#nota-do-host-disco-apertado). |
 | **minSdk / targetSdk** | `minSdk 24` (Android 7.0+) e `targetSdk 36` (via `flutter.minSdkVersion`/`flutter.targetSdkVersion` do Flutter 3.50.3). |
 
 ## Estrutura
@@ -82,7 +82,7 @@ flutter build apk --release
 # -> build/app/outputs/flutter-apk/app-release.apk
 
 # 5. copiar para dist/ (fora do git)
-mkdir -p ../dist && cp build/app/outputs/flutter-apk/app-release.apk ../dist/sabichao-android-1.0.0.apk
+mkdir -p ../dist && cp build/app/outputs/flutter-apk/app-release.apk ../dist/sabichao-android-1.0.1.apk
 ```
 
 A variável de ambiente usada localmente para o toolchain (não é preciso install global):
@@ -120,10 +120,10 @@ O APK **não é commitado** (está em `dist/`, ignorado pelo git). Com `adb` e o
 em depuração USB:
 
 ```bash
-adb install -r dist/sabichao-android-1.0.0.apk
+adb install -r dist/sabichao-android-1.0.1.apk
 ```
 
-Sem computador: copiar `dist/sabichao-android-1.0.0.apk` para o aparelho (cabode USB, Drive,
+Sem computador: copiar `dist/sabichao-android-1.0.1.apk` para o aparelho (cabo USB, Drive,
 Telegram para si próprio…) e abrir; o Android pede para permitir «instalar aplicações
 desconhecidas» para essa app (Definições → Segurança → Instalar origens desconhecidas).
 
@@ -134,12 +134,16 @@ Saída de texto para voz). Sem voz instalada os jogos funcionam e mostram as fra
 
 ## APK entregue
 
+Versão **1.0.1** (versionCode 2, 2026-12-16): inclui o fluxo **jogo → modo** (Sozinho / Com
+companhia 2–4 jogadores), o ecrã de modo sem «Contas»/Duelo antigo, onboarding com 1–4 crianças
+e os textos revistos (JGP-25 a JGP-31).
+
 | Campo | Valor |
 | --- | --- |
-| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.0.apk` |
-| Tamanho | 45 964 212 bytes (aprox. 46,0 MB; o `flutter build` reporta 46.0MB) |
-| `sha256` | `15f3f5e50f9af4e5955d367b94179f47ffb904de7b9b8d54b4c31f5700a8defb` |
-| Package / versão | `pt.sabichao.app` / `1.0.0` (versionCode `1`) |
+| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.1.apk` |
+| Tamanho | 45 965 988 bytes (aprox. 46,0 MB; o `flutter build` reporta 46.0MB) |
+| `sha256` | `c6aef9b569c70d349e9d153682d14686e9cb23e3247c20fc7122446187fbe7bd` |
+| Package / versão | `pt.sabichao.app` / `1.0.1` (versionCode `2`) |
 | Label | Sabichão |
 | SDKs | minSdk 24 (Android 7.0), target/compileSdk 36 |
 | ABIs | `arm64-v8a`, `armeabi-v7a`, `x86_64` (APK universal) |
