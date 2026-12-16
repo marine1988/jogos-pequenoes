@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T23:14:13.364Z",
+  "timestamp": "2026-12-16T01:57:36.816Z",
   "url": "http://localhost:4173/#pontinhos",
   "toolOptions": {
     "runOnly": {
@@ -2243,38 +2243,6 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span>",
-          "target": [
-            "#modoContas > .av[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#companhia > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
@@ -2662,70 +2630,6 @@
           "html": "<span aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-som\"></use></svg></span>",
           "target": [
             "#repetir > span[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-casa\"></use></svg>",
-          "target": [
-            "#dueloCasa > .des"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<div class=\"placar\" id=\"dueloPlacar\" aria-hidden=\"true\"></div>",
-          "target": [
-            "#dueloPlacar"
           ]
         },
         {
@@ -4172,6 +4076,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<button class=\"carta pontosOpt\" type=\"button\" aria-label=\"1, um\" data-n=\"1\" data-certo=\"1\"><span class=\"letra\">1</span></button>",
+          "target": [
+            "button[aria-label=\"1, um\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element contains visible text as part of its accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"ouvir\" id=\"repetir\" type=\"button\" data-ta=\"repetirAria\" aria-label=\"Ouvir outra vez a pergunta\"><span aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-som\"></use></svg></span><span class=\"rot\" data-t=\"repetir\">Ouvir outra vez</span></button>",
           "target": [
             "#repetir"
@@ -4644,6 +4566,38 @@
           "html": "<span class=\"letra\">2</span>",
           "target": [
             "button[aria-label=\"2, dois\"] > .letra"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "49.6pt (66.1312px)",
+                "fontWeight": "bold",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<button class=\"carta pontosOpt\" type=\"button\" aria-label=\"1, um\" data-n=\"1\" data-certo=\"1\"><span class=\"letra\">1</span></button>",
+                  "target": [
+                    "button[aria-label=\"1, um\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"letra\">1</span>",
+          "target": [
+            "button[aria-label=\"1, um\"] > .letra"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },

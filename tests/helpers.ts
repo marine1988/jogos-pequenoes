@@ -157,30 +157,6 @@ export async function falado(page: Page): Promise<string[]> {
   return page.evaluate(() => (window as unknown as { __falado: string[] }).__falado ?? [])
 }
 
-/** Abre as Contas pelo ecrã de modo de um jogo (antigo Duelo). */
-export async function abrirDuelo(page: Page): Promise<void> {
-  await page.locator('#entrada a[href="#letras"]').click()
-  await expect(page.locator('#modo')).toBeVisible()
-  await page.locator('#modoContas').click()
-  if (await page.locator('#companhia').isVisible()) {
-    await page.locator('#quemComecar').click()
-  }
-  await expect(page.locator('#duelo')).toBeVisible()
-  await expect(page.locator('#dueloConta')).toBeVisible()
-}
-
-export type Conta = { texto: string; a: number; op: string; b: number; res: number }
-
-/** Lê a conta que está no ecrã do Duelo ("7 + 3 = ?"). */
-export async function lerConta(page: Page): Promise<Conta> {
-  const texto = (await page.locator('#dueloConta').textContent())?.trim() ?? ''
-  const m = texto.match(/(\d+)\s*([+\u2212-])\s*(\d+)/)
-  if (!m) throw new Error(`conta ilegível no Duelo: "${texto}"`)
-  const a = Number(m[1])
-  const b = Number(m[3])
-  return { texto, a, op: m[2], b, res: m[2] === '+' ? a + b : a - b }
-}
-
 /** Entra num jogo pelo ecrã de modo, escolhe «Com companhia» e começa com os jogadores selecionados. */
 export async function startCompanhia(page: Page, id: GameId): Promise<void> {
   await page.locator(`#entrada a[href="#${id}"]`).click()
@@ -359,34 +335,3 @@ export async function responderCompanhia(
   }
 }
 
-/**
- * Responde à pergunta do Duelo e espera pela pergunta seguinte (ou pelo ecrã final).
- * `acertar: false` escolhe de propósito um cartão errado.
- */
-export async function responderDuelo(page: Page, acertar = true): Promise<Conta> {
-  const conta = await lerConta(page)
-  const cartoes = page.locator('#dueloOpcoes button')
-  const total = await cartoes.count()
-  let alvo: Locator | null = null
-  for (let i = 0; i < total; i++) {
-    const v = Number(await cartoes.nth(i).getAttribute('data-v'))
-    if (acertar ? v === conta.res : v !== conta.res) {
-      alvo = cartoes.nth(i)
-      break
-    }
-  }
-  if (!alvo) throw new Error(`sem cartão para responder (acertar=${acertar}) em ${conta.texto}`)
-  await alvo.click()
-
-  await page.waitForFunction(
-    () => {
-      const fim = document.getElementById('dueloFim')
-      if (fim && !fim.hidden) return true
-      const ops = document.getElementById('dueloOpcoes')
-      return !!ops && ops.children.length > 0 && !ops.querySelector('.ok, .no')
-    },
-    undefined,
-    { timeout: 20_000 },
-  )
-  return conta
-}

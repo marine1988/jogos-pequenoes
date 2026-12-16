@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T23:24:02.122Z",
+  "timestamp": "2026-12-16T02:05:47.110Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -1912,38 +1912,6 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span>",
-          "target": [
-            "#modoContas > .av[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#companhia > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
@@ -2203,70 +2171,6 @@
           "html": "<span aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-som\"></use></svg></span>",
           "target": [
             "#repetir > span[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-casa\"></use></svg>",
-          "target": [
-            "#dueloCasa > .des"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<div class=\"placar\" id=\"dueloPlacar\" aria-hidden=\"true\"></div>",
-          "target": [
-            "#dueloPlacar"
           ]
         },
         {
@@ -2794,24 +2698,6 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"jogador modoBtn\" id=\"modoContas\" type=\"button\">",
-          "target": [
-            "#modoContas"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "button-has-visible-text",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Element has inner text that is visible to screen readers"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
           "html": "<button class=\"fino\" id=\"modoVoltar\" type=\"button\" data-t=\"voltar\">Voltar ao início</button>",
           "target": [
             "#modoVoltar"
@@ -3216,24 +3102,6 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"jogador modoBtn\" id=\"modoContas\" type=\"button\">",
-          "target": [
-            "#modoContas"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "no-focusable-content",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element does not have focusable descendants"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
           "html": "<button class=\"fino\" id=\"modoVoltar\" type=\"button\" data-t=\"voltar\">Voltar ao início</button>",
           "target": [
             "#modoVoltar"
@@ -3447,68 +3315,6 @@
           "html": "<span class=\"modoSub\" data-t=\"modoCompanhiaP\">2 a 4 jogadores</span>",
           "target": [
             "span[data-t=\"modoCompanhiaP\"]"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fontSize": "18.8pt (25px)",
-                "fontWeight": "bold",
-                "messageKey": "pseudoContent",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<button class=\"jogador modoBtn\" id=\"modoContas\" type=\"button\">",
-                  "target": [
-                    "#modoContas"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element's background color could not be determined due to a pseudo element"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<span class=\"modoNome\" data-t=\"modoContas\">Contas (somar e subtrair)</span>",
-          "target": [
-            "span[data-t=\"modoContas\"]"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "bold",
-                "messageKey": "pseudoContent",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<button class=\"jogador modoBtn\" id=\"modoContas\" type=\"button\">",
-                  "target": [
-                    "#modoContas"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element's background color could not be determined due to a pseudo element"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<span class=\"modoSub\" data-t=\"modoContasP\">2 a 4 jogadores</span>",
-          "target": [
-            "span[data-t=\"modoContasP\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         },

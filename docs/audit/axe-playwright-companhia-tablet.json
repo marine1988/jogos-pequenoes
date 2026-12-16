@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T23:13:51.699Z",
+  "timestamp": "2026-12-16T01:57:15.999Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"avião\"><span class=\"emoji\">✈️</span><span class=\"palavra\"><b>a</b>vião</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"vulcão\"><span class=\"emoji\">🌋</span><span class=\"palavra\"><b>v</b>ulcão</span></button>",
           "target": [
-            "button[aria-label=\"avião\"]"
+            "button[aria-label=\"vulcão\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"formiga\"><span class=\"emoji\">🐜</span><span class=\"palavra\"><b>f</b>ormiga</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"formiga\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"balão\"><span class=\"emoji\">🎈</span><span class=\"palavra\"><b>b</b>alão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"fada\"><span class=\"emoji\">🧚</span><span class=\"palavra\"><b>f</b>ada</span></button>",
           "target": [
-            "button[aria-label=\"balão\"]"
+            "button[aria-label=\"fada\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,9 +1277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"avião\"><span class=\"emoji\">✈️</span><span class=\"palavra\"><b>a</b>vião</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"vulcão\"><span class=\"emoji\">🌋</span><span class=\"palavra\"><b>v</b>ulcão</span></button>",
           "target": [
-            "button[aria-label=\"avião\"]"
+            "button[aria-label=\"vulcão\"]"
           ]
         },
         {
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"formiga\"><span class=\"emoji\">🐜</span><span class=\"palavra\"><b>f</b>ormiga</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"formiga\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"balão\"><span class=\"emoji\">🎈</span><span class=\"palavra\"><b>b</b>alão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"fada\"><span class=\"emoji\">🧚</span><span class=\"palavra\"><b>f</b>ada</span></button>",
           "target": [
-            "button[aria-label=\"balão\"]"
+            "button[aria-label=\"fada\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -2243,38 +2243,6 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span>",
-          "target": [
-            "#modoContas > .av[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#companhia > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
@@ -2723,70 +2691,6 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-casa\"></use></svg>",
-          "target": [
-            "#dueloCasa > .des"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<div class=\"placar\" id=\"dueloPlacar\" aria-hidden=\"true\"></div>",
-          "target": [
-            "#dueloPlacar"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
           "html": "<span class=\"mascote festeiro\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#dueloFim > .festeiro.mascote[aria-hidden=\"true\"]"
@@ -2973,9 +2877,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"avião\"><span class=\"emoji\">✈️</span><span class=\"palavra\"><b>a</b>vião</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"vulcão\"><span class=\"emoji\">🌋</span><span class=\"palavra\"><b>v</b>ulcão</span></button>",
           "target": [
-            "button[aria-label=\"avião\"]"
+            "button[aria-label=\"vulcão\"]"
           ]
         },
         {
@@ -2991,9 +2895,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"formiga\"><span class=\"emoji\">🐜</span><span class=\"palavra\"><b>f</b>ormiga</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"formiga\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -3009,9 +2913,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"balão\"><span class=\"emoji\">🎈</span><span class=\"palavra\"><b>b</b>alão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"fada\"><span class=\"emoji\">🧚</span><span class=\"palavra\"><b>f</b>ada</span></button>",
           "target": [
-            "button[aria-label=\"balão\"]"
+            "button[aria-label=\"fada\"]"
           ]
         },
         {
@@ -3045,7 +2949,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3081,7 +2985,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3131,7 +3035,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3277,9 +3181,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"avião\"><span class=\"emoji\">✈️</span><span class=\"palavra\"><b>a</b>vião</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"vulcão\"><span class=\"emoji\">🌋</span><span class=\"palavra\"><b>v</b>ulcão</span></button>",
           "target": [
-            "button[aria-label=\"avião\"]"
+            "button[aria-label=\"vulcão\"]"
           ]
         },
         {
@@ -3309,9 +3213,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"formiga\"><span class=\"emoji\">🐜</span><span class=\"palavra\"><b>f</b>ormiga</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"formiga\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -3341,9 +3245,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"balão\"><span class=\"emoji\">🎈</span><span class=\"palavra\"><b>b</b>alão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"fada\"><span class=\"emoji\">🧚</span><span class=\"palavra\"><b>f</b>ada</span></button>",
           "target": [
-            "button[aria-label=\"balão\"]"
+            "button[aria-label=\"fada\"]"
           ]
         },
         {
@@ -3405,7 +3309,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3495,9 +3399,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"avião\"><span class=\"emoji\">✈️</span><span class=\"palavra\"><b>a</b>vião</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"vulcão\"><span class=\"emoji\">🌋</span><span class=\"palavra\"><b>v</b>ulcão</span></button>",
           "target": [
-            "button[aria-label=\"avião\"]"
+            "button[aria-label=\"vulcão\"]"
           ]
         },
         {
@@ -3513,9 +3417,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"formiga\"><span class=\"emoji\">🐜</span><span class=\"palavra\"><b>f</b>ormiga</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"formiga\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -3531,9 +3435,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"balão\"><span class=\"emoji\">🎈</span><span class=\"palavra\"><b>b</b>alão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"fada\"><span class=\"emoji\">🧚</span><span class=\"palavra\"><b>f</b>ada</span></button>",
           "target": [
-            "button[aria-label=\"balão\"]"
+            "button[aria-label=\"fada\"]"
           ]
         },
         {
@@ -3567,7 +3471,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3718,9 +3622,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"avião\"><span class=\"emoji\">✈️</span><span class=\"palavra\"><b>a</b>vião</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"vulcão\"><span class=\"emoji\">🌋</span><span class=\"palavra\"><b>v</b>ulcão</span></button>",
           "target": [
-            "button[aria-label=\"avião\"]"
+            "button[aria-label=\"vulcão\"]"
           ]
         },
         {
@@ -3743,9 +3647,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"formiga\"><span class=\"emoji\">🐜</span><span class=\"palavra\"><b>f</b>ormiga</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"formiga\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -3768,9 +3672,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"balão\"><span class=\"emoji\">🎈</span><span class=\"palavra\"><b>b</b>alão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"fada\"><span class=\"emoji\">🧚</span><span class=\"palavra\"><b>f</b>ada</span></button>",
           "target": [
-            "button[aria-label=\"balão\"]"
+            "button[aria-label=\"fada\"]"
           ]
         },
         {
@@ -4297,9 +4201,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"avião\"><span class=\"emoji\">✈️</span><span class=\"palavra\"><b>a</b>vião</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"vulcão\"><span class=\"emoji\">🌋</span><span class=\"palavra\"><b>v</b>ulcão</span></button>",
           "target": [
-            "button[aria-label=\"avião\"]"
+            "button[aria-label=\"vulcão\"]"
           ]
         },
         {
@@ -4315,9 +4219,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"formiga\"><span class=\"emoji\">🐜</span><span class=\"palavra\"><b>f</b>ormiga</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"formiga\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -4333,9 +4237,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"balão\"><span class=\"emoji\">🎈</span><span class=\"palavra\"><b>b</b>alão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"fada\"><span class=\"emoji\">🧚</span><span class=\"palavra\"><b>f</b>ada</span></button>",
           "target": [
-            "button[aria-label=\"balão\"]"
+            "button[aria-label=\"fada\"]"
           ]
         },
         {
@@ -4576,7 +4480,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">A<small>a</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">I<small>i</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4589,7 +4493,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">A<small>a</small></span>",
+          "html": "<span class=\"letra\">I<small>i</small></span>",
           "target": [
             ".letra"
           ],
@@ -4608,7 +4512,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">A<small>a</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">I<small>i</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4621,7 +4525,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>a</small>",
+          "html": "<small>i</small>",
           "target": [
             "small"
           ],
@@ -4653,7 +4557,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Letra A. A, como em autocarro. Qual destes começa por A?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Letra I. I, como em ilha. Qual destes começa por I?</p>",
           "target": [
             "#legenda"
           ],
@@ -4690,9 +4594,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"avião\"><span class=\"emoji\">✈️</span><span class=\"palavra\"><b>a</b>vião</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"vulcão\"><span class=\"emoji\">🌋</span><span class=\"palavra\"><b>v</b>ulcão</span></button>",
           "target": [
-            "button[aria-label=\"avião\"]"
+            "button[aria-label=\"vulcão\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

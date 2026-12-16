@@ -541,9 +541,7 @@ body.em-onb #cenario .c-lua{display:none}
 .onbIdades .onbOpcao{flex:1 1 28%;min-width:92px;padding:12px 8px;font-size:clamp(14px,3vmin,18px)}
 .onbRodape{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
 
-/* Duelo */
-#duelo .topo{flex-wrap:wrap;row-gap:8px}
-#duelo .quemcol{flex:1 1 auto}
+/* Companhia / resultado final (também usado pelo ranking e painel dos pais) */
 .placar{display:flex;gap:8px;justify-content:center;align-items:center;flex:1 1 100%;width:100%}
 @media (min-width:640px){.placar{flex:0 0 auto;width:auto;justify-content:flex-end;margin-left:auto}}
 .placarItem{display:inline-flex;align-items:center;gap:6px;background:rgba(251,247,236,.12);border:2px solid transparent;
@@ -553,11 +551,6 @@ body.em-onb #cenario .c-lua{display:none}
 .placarItem .av .des{width:22px;height:22px;vertical-align:0}
 .placarItem .placarNome{max-width:7ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .placarItem b{font-family:var(--display);font-size:18px;color:var(--estrela)}
-#dueloCena{display:flex;flex-direction:column;gap:8px;align-items:center;min-width:0;max-width:100%}
-.dueloPasso{font-family:var(--letras);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--estrela);margin:0;text-align:center}
-.dueloConta{font-family:var(--display);font-weight:800;font-size:clamp(40px,11vmin,84px);line-height:1.05;color:#fff;margin:0;
-  text-align:center;font-variant-numeric:tabular-nums;text-shadow:0 4px 0 rgba(6,11,22,.5)}
 #dueloFim{align-items:center;justify-content:safe center;text-align:center;gap:16px}
 #dueloFim h1{font-size:clamp(26px,6.6vmin,50px)}
 .placarFim{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}

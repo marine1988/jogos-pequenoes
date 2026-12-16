@@ -8,7 +8,6 @@ import {
   gotoHome,
   openParents,
   responderCompanhia,
-  responderDuelo,
   startCompanhia,
   stubVoz,
 } from './helpers'
@@ -73,8 +72,9 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     await expect(page.locator('#modoSozinho')).toContainText('1 jogador')
     await expect(page.locator('#modoCompanhia')).toContainText('Com companhia')
     await expect(page.locator('#modoCompanhia')).toContainText('2 a 4 jogadores')
-    await expect(page.locator('#modoContas')).toContainText('Contas')
-    await expect(page.locator('#modos button.modoBtn')).toHaveCount(3)
+    // só dois botões no ecrã de modo: Sozinho e Com companhia
+    await expect(page.locator('#modos button.modoBtn')).toHaveCount(2)
+    await expect(page.locator('#modoContas')).toHaveCount(0)
     await expect(page.locator('#vivo')).toHaveText('Quem vai jogar?')
     expect((await falado(page)).join(' | ')).toContain('Quem vai jogar?')
 
@@ -555,58 +555,6 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     )
   })
 
-  test('Contas pelo ecrã de modo (antigo Duelo): 5+5 perguntas, x/5 e vencedor', async ({ page }) => {
-    await duasCriancas(page)
-
-    await page.locator('#entrada a[href="#letras"]').click()
-    await expect(page.locator('#modo')).toBeVisible()
-    await expect(page.locator('#modoContas')).toContainText('Contas')
-    await page.locator('#modoContas').click()
-    await expect(page.locator('#duelo')).toBeVisible()
-
-    await expect(page.locator('#dueloQuem')).toHaveText('Vez do Xavier')
-    await expect(page.locator('#dueloPasso')).toHaveText('Pergunta 1 de 5')
-    await expect(page.locator('#dueloOpcoes button')).toHaveCount(3)
-    await expect(page.locator('#dueloPlacar .placarItem')).toHaveCount(2)
-    await expect(page.locator('#dueloPlacar')).toContainText('Xavier')
-    await expect(page.locator('#dueloPlacar')).toContainText('Maria')
-    await expect(page.locator('#vivo')).toContainText('Vez do Xavier')
-    expect((await falado(page)).join(' | ')).toContain('Vez do Xavier')
-
-    // Xavier 3 certas e 2 erradas; depois Maria 2 certas e 3 erradas
-    const acertos = [true, true, true, false, false, true, true, false, false, false]
-    for (let i = 0; i < acertos.length; i++) {
-      await responderDuelo(page, acertos[i])
-      if (i < 4) await expect(page.locator('#dueloPasso')).toHaveText(`Pergunta ${i + 2} de 5`)
-      else if (i === 4) {
-        await expect(page.locator('#dueloQuem')).toHaveText('Vez da Maria')
-        await expect(page.locator('#dueloPasso')).toHaveText('Pergunta 1 de 5')
-        await expect(page.locator('#dueloPlacar .placarItem').first()).toContainText('3')
-      } else if (i < 9) {
-        await expect(page.locator('#dueloPasso')).toHaveText(`Pergunta ${i - 3} de 5`)
-      }
-    }
-    await expect(page.locator('#dueloFim')).toBeVisible()
-    await expect(page.locator('#dueloFimTitulo')).toHaveText('O Xavier ganhou!')
-    await expect(page.locator('#vivo')).toHaveText('O Xavier ganhou!')
-    await expect(page.locator('#dueloPlacarFim')).toContainText('3/5')
-    await expect(page.locator('#dueloPlacarFim')).toContainText('2/5')
-    await expect(page.locator('#dueloPlacarFim .placarLado.venceu')).toHaveCount(1)
-    const dito = (await falado(page)).join(' | ')
-    expect(dito).toContain('Xavier ganhou')
-    expect(dito).toContain('Muito bem, Xavier!')
-    expect(dito).toMatch(/A resposta certa era/)
-
-    // histórico do duelo e regresso a casa
-    const est = await page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), STATE_KEY)
-    expect(est.players[0].duelos[0]).toMatchObject({ pontos: 3, rival: 'Maria', venceu: true })
-    expect(est.players[1].duelos[0]).toMatchObject({ pontos: 2, rival: 'Xavier', venceu: false })
-    await page.locator('#dueloFimCasa').click()
-    await expect(page.locator('#inicio')).toBeVisible()
-    await openParents(page)
-    await expect(page.locator('#dueloHist')).toHaveText('Último duelo: Xavier 3 – Maria 2.')
-  })
-
   test('resposta errada marca a certa e avança; #vivo e voz dizem a mensagem', async ({ page }) => {
     await duasCriancas(page)
     await startCompanhia(page, 'contar')
@@ -668,7 +616,7 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     await expect(page.locator('#modoJogo')).toHaveText('Letter Hunt')
     await expect(page.locator('#modoSozinho')).toContainText('Alone')
     await expect(page.locator('#modoCompanhia')).toContainText('With company')
-    await expect(page.locator('#modoContas')).toContainText('Sums')
+    await expect(page.locator('#modos button.modoBtn')).toHaveCount(2)
     await expect(page.locator('#vivo')).toHaveText('Who is playing?')
     expect((await falado(page)).join(' | ')).toContain('Who is playing?')
 

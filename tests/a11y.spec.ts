@@ -3,14 +3,12 @@ import { expect, test, type Page } from '@playwright/test'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
-  abrirDuelo,
   completarOnb,
   gotoFirstRun,
   gotoHome,
   longPress,
   openParents,
   responderCompanhia,
-  responderDuelo,
   startGame,
   stubVoz,
 } from './helpers'
@@ -65,23 +63,6 @@ test.describe('Acessibilidade (axe)', () => {
 
     await page.locator('#onbSeguir').click()
     await auditar(page, 'onb-3', p)
-  })
-
-  test('duelo e ecrã de resultado sem violações', async ({ page }, testInfo) => {
-    const p = testInfo.project.name
-    await stubVoz(page)
-    await gotoFirstRun(page)
-    await completarOnb(page, { nomes: ['Xavier', 'Maria'], sexos: ['m', 'f'] })
-    await abrirDuelo(page)
-    await auditar(page, 'duelo', p)
-
-    // uma resposta errada (estado de feedback) e o resto do duelo até ao fim
-    await responderDuelo(page, false)
-    await auditar(page, 'duelo-erro', p)
-
-    for (let i = 0; i < 9; i++) await responderDuelo(page, true)
-    await expect(page.locator('#dueloFim')).toBeVisible()
-    await auditar(page, 'duelo-fim', p)
   })
 
   test('modo, escolha de jogadores, ronda de companhia e ecrã final sem violações', async ({ page }, testInfo) => {

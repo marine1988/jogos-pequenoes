@@ -1,4 +1,4 @@
-// Verificação do site em produção: sabichão no ar, catorze jogos, onboarding e duelo.
+// Verificação do site em produção: sabichão no ar, catorze jogos, onboarding, modo e companhia.
 // Uso: node scripts/live-check.mjs [URL] [pasta-de-saída]
 // Falha (exit 1) se houver erros de consola, pedidos falhados ou contagens erradas.
 import { chromium } from '@playwright/test'
@@ -80,14 +80,17 @@ for (const [w, h] of SIZES) {
     await page.locator('#inicio').waitFor({ state: 'visible' })
   }
 
-  // 4. Contas (antigo Duelo): pergunta com três opções
+  // 4. ecrã de modo: só dois botões (Sozinho e Com companhia) e a companhia abre
   await page.locator('#entrada a[href="#letras"]').click()
   await page.locator('#modo').waitFor({ state: 'visible' })
-  await page.locator('#modoContas').click()
-  await page.locator('#dueloConta').waitFor({ state: 'visible', timeout: 15_000 })
-  const opcoes = await page.locator('#dueloOpcoes button').count()
-  if (opcoes !== 3) problemas.push(`${tag} duelo com ${opcoes} opções (esperava 3)`)
-  await page.screenshot({ path: `${OUT}/live-sabichao-duelo-${tag}.png` })
+  const modos = await page.locator('#modos button.modoBtn').count()
+  if (modos !== 2) problemas.push(`${tag} ecrã de modo com ${modos} botões (esperava 2)`)
+  if (await page.locator('#modoContas').count()) problemas.push(`${tag} ainda tem #modoContas`)
+  await page.screenshot({ path: `${OUT}/live-sabichao-modo-${tag}.png` })
+  await page.locator('#modoCompanhia').click()
+  await page.locator('#companhia').waitFor({ state: 'visible', timeout: 15_000 })
+  const jogadores = await page.locator('#quemLista .quemJogador').count()
+  if (jogadores < 2) problemas.push(`${tag} companhia com ${jogadores} jogadores (esperava ≥2)`)
 
   await ctx.close()
 }
@@ -98,5 +101,5 @@ if (problemas.length) {
   process.exit(1)
 }
 console.log(
-  `OK ${BASE} — ${SIZES.length} viewports, catorze jogos (${JOGOS}), memória, 6 jogos novos e duelo, 0 erros de consola`,
+  `OK ${BASE} — ${SIZES.length} viewports, catorze jogos (${JOGOS}), memória, 6 jogos novos, modo e companhia, 0 erros de consola`,
 )

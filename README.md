@@ -7,8 +7,7 @@ dos **3 aos 7 anos**. Corre no browser, funciona **offline** e instala-se como a
 Minijogos: **Caça às Letras**, **Juntar Letras**, **Contar**, **Encontrar Números**,
 **Mais ou Menos**, **Somar**, **Memória**, **Formas**, **Bater Palmas**, **Começa Por…**,
 **Rimar**, **Lê e Escolhe**, **Pontinhos** e **Qual Falta?**. Cada jogo abre primeiro um
-ecrã de modo: **sozinho** ou **com companhia** (2 a 4 jogadores, por turnos), mais
-**Contas** (somar e subtrair) a 2–4 jogadores. Na
+ecrã de modo: **sozinho** ou **com companhia** (2 a 4 jogadores, por turnos). Na
 primeira utilização a app faz **três perguntas** (quantas crianças, como se chamam e que
 idades têm) e ajusta a dificuldade — sem contas e sem servidor. Tem voz (síntese de fala
 do próprio browser), dois idiomas (PT/EN), painel dos pais (manter premido o botão) com
@@ -83,8 +82,7 @@ npm test
 A suite cobre: fumo (nome, lema, cartões sem idade e sem Duelo, consola limpa), identidade visual
 (`--noite`, mocho, tipos de letra carregados), ausência do nome antigo na
 interface, os 14 jogos, **onboarding** (três passos, nomes, idades, Saltar,
-persistência, teclado e nomes escapados), **Contas** (o antigo Duelo: 5+5 perguntas, turnos,
-empate, voz do vencedor verificada com um espião em `speechSynthesis`),
+persistência, teclado e nomes escapados),
 **Memória** e **Formas** (`tests/novos-jogos.spec.ts`: pares iguais e diferentes,
 volta a virar aos 800 ms, teclado, níveis 1–3, formas rodadas, PT/EN e a
 demonstração da lâmpada), os seis jogos de apoio à aprendizagem
@@ -92,17 +90,17 @@ demonstração da lâmpada), os seis jogos de apoio à aprendizagem
 `tests/ler.spec.ts`, `tests/pontinhos.spec.ts`, `tests/falta.spec.ts`: regras,
 níveis, resposta errada e certa, demonstração, PT/EN e teclado), **fluxo jogo → modo
 e modo companhia** (`tests/companhia.spec.ts`: ecrã inicial sem etiquetas de idade nem
-cartão de Duelo, «Sozinho» como antes, companhia 2–4 jogadores por turnos,
+cartão de Duelo, ecrã de modo só com «Sozinho» e «Com companhia», «Sozinho» como antes, companhia 2–4 jogadores por turnos,
 5 rondas cada, os 13 jogos, Memória com tabuleiro partilhado, progresso guardado
 intacto, PT/EN), painel dos pais
 (incluindo a regressão de foco/clique), idiomas PT/EN, PWA (manifest, ícones,
 service worker) e acessibilidade com `@axe-core/playwright` em todos os
 viewports.
 
-A suite tem **126 testes por viewport** — **378 no total** com mobile, tablet e
+A suite tem **117 testes por viewport** — **351 no total** com mobile, tablet e
 desktop —, todos verdes na última execução completa.
 
-Capturas novas (questionário, página inicial, menu, jogo, memória, formas, duelo,
+Capturas novas (questionário, página inicial, menu, jogo, modo, companhia,
 resultado, painel dos pais e ecrã final nos três viewports):
 
 ```bash
@@ -114,12 +112,12 @@ Ficam em `docs/audit/sabichao-*.png`; o script também falha se houver erros de
 consola ou pedidos falhados.
 
 Para confirmar o site publicado (questionário, os catorze jogos, a Memória, os seis
-jogos novos e o Duelo a 390x844 e 1440x900, sem erros de consola), há um segundo
-script:
+jogos novos, o ecrã de modo e a companhia a 390x844 e 1440x900, sem erros de consola),
+há um segundo script:
 
 ```bash
 node scripts/live-check.mjs https://sabichao-jogos.vercel.app docs/audit
-# → OK ... 2 viewports, catorze jogos (14), memória, 6 jogos novos e duelo, 0 erros de consola
+# → OK ... 2 viewports, catorze jogos (14), memória, 6 jogos novos, modo e companhia, 0 erros de consola
 # capturas: docs/audit/live-sabichao-*.png
 ```
 
@@ -139,8 +137,8 @@ assets/
 scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
-  live-check.mjs        verifica o site publicado (14 jogos, onboarding, Contas, consola)
-tests/                  suite Playwright (smoke, onboarding, duelo, companhia, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, idiomas, PWA, axe)
+  live-check.mjs        verifica o site publicado (14 jogos, onboarding, modo, companhia, consola)
+tests/                  suite Playwright (smoke, onboarding, companhia, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, idiomas, PWA, axe)
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
 android-app/            app Android em Flutter (WebView + assets embutidos) — docs/android-app.md
@@ -165,8 +163,7 @@ A primeira vez que a app abre mostra **"Vamos começar?"**, com três passos:
    **menino/menina**, que só muda o artigo da voz ("O Xavier ganhou!" / "A Maria
    ganhou!").
 3. **Que idades têm** — 3 a 4, 5 a 6 ou 7+. A idade dá o ponto de partida da
-   dificuldade de cada jogo (nível 1, 2 ou 3, limitado aos níveis que o jogo tem)
-   e as perguntas das Contas.
+   dificuldade de cada jogo (nível 1, 2 ou 3, limitado aos níveis que o jogo tem).
 
 **Saltar** usa os valores por omissão (duas crianças sem nome, 5–6 anos). Tudo fica
 no aparelho: a marca do questionário em `sabichao-onb-v1` e os nomes/idade no
@@ -183,12 +180,12 @@ saiu dos cartões e do menu). Tocar num jogo abre o ecrã **«Quem vai jogar?»*
 - **Com companhia** — **2 a 4 jogadores** escolhidos entre as crianças registadas (mínimo
   2, máximo 4; com uma só criança o botão explica o que falta e abre o painel dos pais
   para acrescentar um nome).
-- **Contas (somar e subtrair)** — o antigo Duelo, agora um modo dentro de cada jogo.
 - **Voltar** ao início.
 
+O ecrã de modo tem só estes dois botões: **Sozinho** e **Com companhia**.
+
 O endereço direto continua a funcionar: `#letras`, `#contar`… abrem o jogo no modo
-sozinho; `#duelo` leva ao ecrã de modo do último jogo (ou ao início se ainda não houver
-nenhum).
+sozinho.
 
 ### Modo companhia (2–4 jogadores)
 
@@ -201,18 +198,6 @@ par encontrado é ponto e mantém a vez, falha passa ao seguinte; o nível do ta
 mais baixo entre os jogadores. O ecrã final tem um ranking com a pontuação de cada um
 (X/5, ou pares/4 na Memória), vencedor ou empate, e o resultado fica no progresso local
 de cada jogador (`players[i].companhia`, últimos 10).
-
-### Contas (2–4 jogadores)
-
-O antigo Duelo. Cada criança responde a **cinco perguntas de matemática**, umas atrás das
-outras (no 1v1: 5 de cada), com o nome de quem joga à vista (*«Vez do Xavier»*). Três
-opções por pergunta, **uma tentativa**, feedback imediato (visual e falado). As perguntas
-saem da faixa de idade — somas e subtrações até 10, até 20 ou até 30 —, nunca se repetem
-entre os jogadores e começam por uma soma e uma subtração. No fim há ranking (X/5) com
-todos os jogadores, vencedor ou empate, confetes (desligados com `prefers-reduced-motion`)
-e o anúncio falado: *«O Xavier ganhou!»*, *«A Maria ganhou!»* ou *«Empate!»*. O resultado
-fica no progresso local, por jogador (`players[i].duelos`, últimos 10), e o painel dos
-pais mostra o último duelo.
 
 ## Memória e Formas
 
@@ -385,9 +370,9 @@ painel dos pais) apaga o progresso; noutro aparelho começa-se do zero.
 
 O jogo é usado por crianças e por pais, muitas vezes em tablets, por isso a
 interface segue as WCAG 2.2 AA no que o axe consegue verificar automaticamente
-(`docs/audit/axe-playwright-*.json`: **0 violações** nos 84 relatórios — página
-inicial, painel dos pais, os três passos do questionário, duelo, duelo com uma
-resposta errada, ecrã de resultado, ecrã de modo, escolha de jogadores, ronda de
+(`docs/audit/axe-playwright-*.json`: **0 violações** nos 75 relatórios — página
+inicial, painel dos pais, os três passos do questionário,
+ecrã de modo, escolha de jogadores, ronda de
 companhia, resultado de companhia, memória, memória com duas cartas abertas,
 formas, Bater Palmas, Começa Por…, Rimar, Lê e Escolhe, Pontinhos e Qual Falta?
 (estes seis últimos com a ronda normal e uma resposta errada), nos três

@@ -15,33 +15,6 @@ mkdirSync(OUT, { recursive: true })
 const browser = await chromium.launch()
 const problemas = []
 
-/** Responde à pergunta do Duelo e espera que a seguinte (ou o resultado) chegue. */
-async function responder(page, acertar) {
-  const conta = (await page.locator('#dueloConta').textContent()) ?? ''
-  const m = conta.match(/(\d+)\s*([+\u2212-])\s*(\d+)/)
-  if (!m) throw new Error(`conta ilegível: ${conta}`)
-  const res = m[2] === '+' ? Number(m[1]) + Number(m[3]) : Number(m[1]) - Number(m[3])
-  const botoes = page.locator('#dueloOpcoes button')
-  const n = await botoes.count()
-  for (let i = 0; i < n; i++) {
-    const v = Number(await botoes.nth(i).getAttribute('data-v'))
-    if (acertar ? v === res : v !== res) {
-      await botoes.nth(i).click()
-      break
-    }
-  }
-  await page.waitForFunction(
-    () => {
-      const fim = document.getElementById('dueloFim')
-      if (fim && !fim.hidden) return true
-      const ops = document.getElementById('dueloOpcoes')
-      return !!ops && ops.children.length > 0 && !ops.querySelector('.ok, .no')
-    },
-    undefined,
-    { timeout: 20_000 },
-  )
-}
-
 /** Responde a uma ronda de companhia no Caça às Letras e espera pela ronda seguinte ou pelo fim. */
 async function responderLetras(page, acertar) {
   const antes = await page.evaluate(() => (0, eval)('G.round'))
@@ -153,20 +126,7 @@ for (const [w, h] of SIZES) {
   await page.locator('#fecharPais').click()
   await page.waitForTimeout(300)
 
-  // 5. Contas (antigo Duelo): uma pergunta à vista e o ecrã de resultado
-  await page.locator('#entrada a[href="#letras"]').click()
-  await page.locator('#modo').waitFor({ state: 'visible' })
-  await page.locator('#modoContas').click()
-  await page.locator('#dueloConta').waitFor()
-  await page.waitForTimeout(900)
-  await page.screenshot({ path: `${OUT}/sabichao-duelo-${tag}.png` })
-  // Xavier acerta as cinco, Maria acerta três (resultado com vencedor)
-  for (let i = 0; i < 10; i++) await responder(page, i < 5 || i === 5 || i === 6 || i === 7)
-  await page.locator('#dueloFim').waitFor({ state: 'visible' })
-  await page.waitForTimeout(700)
-  await page.screenshot({ path: `${OUT}/sabichao-duelo-fim-${tag}.png` })
-
-  // 5b. Fluxo jogo → modo → companhia (2 jogadores): modo, escolha, ronda e ecrã final
+  // 5. Fluxo jogo → modo → companhia (2 jogadores): modo, escolha, ronda e ecrã final
   await page.goto(BASE + '/', { waitUntil: 'load' })
   await page.locator('#entrada a[href="#letras"]').click()
   await page.locator('#modo').waitFor({ state: 'visible' })

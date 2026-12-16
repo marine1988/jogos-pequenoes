@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T23:14:10.212Z",
+  "timestamp": "2026-12-16T01:57:32.853Z",
   "url": "http://localhost:4173/#comeca",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bola\" data-som=\"b\" data-palavra=\"bola\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"bola\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"fogo\" data-som=\"f\" data-palavra=\"fogo\"><span class=\"emoji\" aria-hidden=\"true\">🔥</span><span class=\"palavra\"><b>f</b>ogo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"pato\" data-som=\"p\" data-palavra=\"pato\"><span class=\"emoji\" aria-hidden=\"true\">🦆</span><span class=\"palavra\"><b>p</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"fogo\"]"
+            "button[aria-label=\"pato\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"barco\" data-som=\"b\" data-palavra=\"barco\"><span class=\"emoji\" aria-hidden=\"true\">⛵</span><span class=\"palavra\"><b>b</b>arco</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tambor\" data-som=\"t\" data-palavra=\"tambor\"><span class=\"emoji\" aria-hidden=\"true\">🥁</span><span class=\"palavra\"><b>t</b>ambor</span></button>",
           "target": [
-            "button[aria-label=\"barco\"]"
+            "button[aria-label=\"tambor\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, fogo, barco. Qual começa como banana?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: bola, pato, tambor. Qual começa como pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,9 +1277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bola\" data-som=\"b\" data-palavra=\"bola\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"bola\"]"
           ]
         },
         {
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"fogo\" data-som=\"f\" data-palavra=\"fogo\"><span class=\"emoji\" aria-hidden=\"true\">🔥</span><span class=\"palavra\"><b>f</b>ogo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"pato\" data-som=\"p\" data-palavra=\"pato\"><span class=\"emoji\" aria-hidden=\"true\">🦆</span><span class=\"palavra\"><b>p</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"fogo\"]"
+            "button[aria-label=\"pato\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"barco\" data-som=\"b\" data-palavra=\"barco\"><span class=\"emoji\" aria-hidden=\"true\">⛵</span><span class=\"palavra\"><b>b</b>arco</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tambor\" data-som=\"t\" data-palavra=\"tambor\"><span class=\"emoji\" aria-hidden=\"true\">🥁</span><span class=\"palavra\"><b>t</b>ambor</span></button>",
           "target": [
-            "button[aria-label=\"barco\"]"
+            "button[aria-label=\"tambor\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, fogo, barco. Qual começa como banana?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: bola, pato, tambor. Qual começa como pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, fogo, barco. Qual começa como banana?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: bola, pato, tambor. Qual começa como pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -2243,38 +2243,6 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span>",
-          "target": [
-            "#modoContas > .av[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#companhia > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
@@ -2627,9 +2595,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🎸</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">⚽</span>",
           "target": [
-            "button[aria-label=\"guitarra\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"bola\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2659,9 +2627,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🔥</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🦆</span>",
           "target": [
-            "button[aria-label=\"fogo\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"pato\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2691,9 +2659,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">⛵</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🥁</span>",
           "target": [
-            "button[aria-label=\"barco\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"tambor\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2726,70 +2694,6 @@
           "html": "<span aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-som\"></use></svg></span>",
           "target": [
             "#repetir > span[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-casa\"></use></svg>",
-          "target": [
-            "#dueloCasa > .des"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<div class=\"placar\" id=\"dueloPlacar\" aria-hidden=\"true\"></div>",
-          "target": [
-            "#dueloPlacar"
           ]
         },
         {
@@ -3005,9 +2909,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bola\" data-som=\"b\" data-palavra=\"bola\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"bola\"]"
           ]
         },
         {
@@ -3023,9 +2927,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"fogo\" data-som=\"f\" data-palavra=\"fogo\"><span class=\"emoji\" aria-hidden=\"true\">🔥</span><span class=\"palavra\"><b>f</b>ogo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"pato\" data-som=\"p\" data-palavra=\"pato\"><span class=\"emoji\" aria-hidden=\"true\">🦆</span><span class=\"palavra\"><b>p</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"fogo\"]"
+            "button[aria-label=\"pato\"]"
           ]
         },
         {
@@ -3041,9 +2945,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"barco\" data-som=\"b\" data-palavra=\"barco\"><span class=\"emoji\" aria-hidden=\"true\">⛵</span><span class=\"palavra\"><b>b</b>arco</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tambor\" data-som=\"t\" data-palavra=\"tambor\"><span class=\"emoji\" aria-hidden=\"true\">🥁</span><span class=\"palavra\"><b>t</b>ambor</span></button>",
           "target": [
-            "button[aria-label=\"barco\"]"
+            "button[aria-label=\"tambor\"]"
           ]
         },
         {
@@ -3077,7 +2981,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, fogo, barco. Qual começa como banana?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: bola, pato, tambor. Qual começa como pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3113,7 +3017,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, fogo, barco. Qual começa como banana?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: bola, pato, tambor. Qual começa como pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3163,7 +3067,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, fogo, barco. Qual começa como banana?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: bola, pato, tambor. Qual começa como pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3309,9 +3213,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bola\" data-som=\"b\" data-palavra=\"bola\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"bola\"]"
           ]
         },
         {
@@ -3341,9 +3245,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"fogo\" data-som=\"f\" data-palavra=\"fogo\"><span class=\"emoji\" aria-hidden=\"true\">🔥</span><span class=\"palavra\"><b>f</b>ogo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"pato\" data-som=\"p\" data-palavra=\"pato\"><span class=\"emoji\" aria-hidden=\"true\">🦆</span><span class=\"palavra\"><b>p</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"fogo\"]"
+            "button[aria-label=\"pato\"]"
           ]
         },
         {
@@ -3373,9 +3277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"barco\" data-som=\"b\" data-palavra=\"barco\"><span class=\"emoji\" aria-hidden=\"true\">⛵</span><span class=\"palavra\"><b>b</b>arco</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tambor\" data-som=\"t\" data-palavra=\"tambor\"><span class=\"emoji\" aria-hidden=\"true\">🥁</span><span class=\"palavra\"><b>t</b>ambor</span></button>",
           "target": [
-            "button[aria-label=\"barco\"]"
+            "button[aria-label=\"tambor\"]"
           ]
         },
         {
@@ -3437,7 +3341,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, fogo, barco. Qual começa como banana?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: bola, pato, tambor. Qual começa como pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3527,9 +3431,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bola\" data-som=\"b\" data-palavra=\"bola\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"bola\"]"
           ]
         },
         {
@@ -3545,9 +3449,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"fogo\" data-som=\"f\" data-palavra=\"fogo\"><span class=\"emoji\" aria-hidden=\"true\">🔥</span><span class=\"palavra\"><b>f</b>ogo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"pato\" data-som=\"p\" data-palavra=\"pato\"><span class=\"emoji\" aria-hidden=\"true\">🦆</span><span class=\"palavra\"><b>p</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"fogo\"]"
+            "button[aria-label=\"pato\"]"
           ]
         },
         {
@@ -3563,9 +3467,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"barco\" data-som=\"b\" data-palavra=\"barco\"><span class=\"emoji\" aria-hidden=\"true\">⛵</span><span class=\"palavra\"><b>b</b>arco</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tambor\" data-som=\"t\" data-palavra=\"tambor\"><span class=\"emoji\" aria-hidden=\"true\">🥁</span><span class=\"palavra\"><b>t</b>ambor</span></button>",
           "target": [
-            "button[aria-label=\"barco\"]"
+            "button[aria-label=\"tambor\"]"
           ]
         },
         {
@@ -3599,7 +3503,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: guitarra, fogo, barco. Qual começa como banana?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: bola, pato, tambor. Qual começa como pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3743,9 +3647,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bola\" data-som=\"b\" data-palavra=\"bola\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"bola\"]"
           ]
         },
         {
@@ -3761,9 +3665,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"fogo\" data-som=\"f\" data-palavra=\"fogo\"><span class=\"emoji\" aria-hidden=\"true\">🔥</span><span class=\"palavra\"><b>f</b>ogo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"pato\" data-som=\"p\" data-palavra=\"pato\"><span class=\"emoji\" aria-hidden=\"true\">🦆</span><span class=\"palavra\"><b>p</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"fogo\"]"
+            "button[aria-label=\"pato\"]"
           ]
         },
         {
@@ -3779,9 +3683,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"barco\" data-som=\"b\" data-palavra=\"barco\"><span class=\"emoji\" aria-hidden=\"true\">⛵</span><span class=\"palavra\"><b>b</b>arco</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tambor\" data-som=\"t\" data-palavra=\"tambor\"><span class=\"emoji\" aria-hidden=\"true\">🥁</span><span class=\"palavra\"><b>t</b>ambor</span></button>",
           "target": [
-            "button[aria-label=\"barco\"]"
+            "button[aria-label=\"tambor\"]"
           ]
         },
         {
@@ -4308,9 +4212,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bola\" data-som=\"b\" data-palavra=\"bola\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"bola\"]"
           ]
         },
         {
@@ -4326,9 +4230,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"fogo\" data-som=\"f\" data-palavra=\"fogo\"><span class=\"emoji\" aria-hidden=\"true\">🔥</span><span class=\"palavra\"><b>f</b>ogo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"pato\" data-som=\"p\" data-palavra=\"pato\"><span class=\"emoji\" aria-hidden=\"true\">🦆</span><span class=\"palavra\"><b>p</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"fogo\"]"
+            "button[aria-label=\"pato\"]"
           ]
         },
         {
@@ -4344,9 +4248,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"barco\" data-som=\"b\" data-palavra=\"barco\"><span class=\"emoji\" aria-hidden=\"true\">⛵</span><span class=\"palavra\"><b>b</b>arco</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"tambor\" data-som=\"t\" data-palavra=\"tambor\"><span class=\"emoji\" aria-hidden=\"true\">🥁</span><span class=\"palavra\"><b>t</b>ambor</span></button>",
           "target": [
-            "button[aria-label=\"barco\"]"
+            "button[aria-label=\"tambor\"]"
           ]
         },
         {
@@ -4616,7 +4520,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: guitarra, fogo, barco. Qual começa como banana?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: bola, pato, tambor. Qual começa como pão?</p>",
           "target": [
             "#legenda"
           ],
@@ -4653,9 +4557,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"guitarra\" data-som=\"g\" data-palavra=\"guitarra\"><span class=\"emoji\" aria-hidden=\"true\">🎸</span><span class=\"palavra\"><b>g</b>uitarra</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"bola\" data-som=\"b\" data-palavra=\"bola\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"guitarra\"]"
+            "button[aria-label=\"bola\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -4672,9 +4576,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"fogo\" data-som=\"f\" data-palavra=\"fogo\"><span class=\"emoji\" aria-hidden=\"true\">🔥</span><span class=\"palavra\"><b>f</b>ogo</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"pato\" data-som=\"p\" data-palavra=\"pato\"><span class=\"emoji\" aria-hidden=\"true\">🦆</span><span class=\"palavra\"><b>p</b>ato</span></button>",
           "target": [
-            "button[aria-label=\"fogo\"]"
+            "button[aria-label=\"pato\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

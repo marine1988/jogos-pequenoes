@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-15T23:04:47.763Z",
+  "timestamp": "2026-12-16T01:49:27.926Z",
   "url": "http://localhost:4173/#falta",
   "toolOptions": {
     "runOnly": {
@@ -1005,7 +1005,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"3\" role=\"img\" aria-label=\"1, 2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -1045,7 +1045,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">4</span></button>",
+          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">3</span></button>",
           "target": [
             ".vista"
           ]
@@ -1125,9 +1125,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -1205,7 +1205,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um… três, quatro. O número que falta está entre o um e o três.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um, dois, três… cinco. O número que falta está entre o três e o cinco.</div>",
           "target": [
             "#vivo"
           ]
@@ -1295,7 +1295,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"3\" role=\"img\" aria-label=\"1, 2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -1313,7 +1313,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">4</span></button>",
+          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">3</span></button>",
           "target": [
             ".vista"
           ]
@@ -1349,9 +1349,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -1385,7 +1385,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um… três, quatro. O número que falta está entre o um e o três.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um, dois, três… cinco. O número que falta está entre o três e o cinco.</div>",
           "target": [
             "#vivo"
           ]
@@ -1421,7 +1421,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"3\" role=\"img\" aria-label=\"1, 2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -1439,7 +1439,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um… três, quatro. O número que falta está entre o um e o três.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um, dois, três… cinco. O número que falta está entre o três e o cinco.</div>",
           "target": [
             "#vivo"
           ]
@@ -2297,38 +2297,6 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"av\" aria-hidden=\"true\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-somar\"></use></svg></span>",
-          "target": [
-            "#modoContas > .av[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#companhia > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
@@ -2713,70 +2681,6 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-casa\"></use></svg>",
-          "target": [
-            "#dueloCasa > .des"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<div class=\"placar\" id=\"dueloPlacar\" aria-hidden=\"true\"></div>",
-          "target": [
-            "#dueloPlacar"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
           "html": "<span class=\"mascote festeiro\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#dueloFim > .festeiro.mascote[aria-hidden=\"true\"]"
@@ -2963,7 +2867,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"3\" role=\"img\" aria-label=\"1, 2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -2981,7 +2885,7 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">4</span></button>",
+          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">3</span></button>",
           "target": [
             ".vista"
           ]
@@ -3017,9 +2921,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -3053,7 +2957,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um… três, quatro. O número que falta está entre o um e o três.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um, dois, três… cinco. O número que falta está entre o três e o cinco.</div>",
           "target": [
             "#vivo"
           ]
@@ -3089,7 +2993,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"3\" role=\"img\" aria-label=\"1, 2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -3107,7 +3011,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um… três, quatro. O número que falta está entre o um e o três.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um, dois, três… cinco. O número que falta está entre o três e o cinco.</div>",
           "target": [
             "#vivo"
           ]
@@ -3157,7 +3061,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"3\" role=\"img\" aria-label=\"1, 2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -3189,7 +3093,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um… três, quatro. O número que falta está entre o um e o três.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um, dois, três… cinco. O número que falta está entre o três e o cinco.</div>",
           "target": [
             "#vivo"
           ]
@@ -3335,7 +3239,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"3\" role=\"img\" aria-label=\"1, 2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -3367,7 +3271,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">4</span></button>",
+          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">3</span></button>",
           "target": [
             ".vista"
           ]
@@ -3431,9 +3335,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -3495,7 +3399,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um… três, quatro. O número que falta está entre o um e o três.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um, dois, três… cinco. O número que falta está entre o três e o cinco.</div>",
           "target": [
             "#vivo"
           ]
@@ -3585,7 +3489,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"3\" role=\"img\" aria-label=\"1, 2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -3603,7 +3507,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">4</span></button>",
+          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">3</span></button>",
           "target": [
             ".vista"
           ]
@@ -3639,9 +3543,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -3675,7 +3579,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um… três, quatro. O número que falta está entre o um e o três.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Um, dois, três… cinco. O número que falta está entre o três e o cinco.</div>",
           "target": [
             "#vivo"
           ]
@@ -3826,7 +3730,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">4</span></button>",
+          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">3</span></button>",
           "target": [
             ".vista"
           ]
@@ -3876,9 +3780,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -4223,7 +4127,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">4</span></button>",
+          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">3</span></button>",
           "target": [
             ".vista"
           ]
@@ -4259,9 +4163,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         }
       ]
@@ -4388,7 +4292,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"3\" role=\"img\" aria-label=\"1, 2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -4406,7 +4310,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">4</span></button>",
+          "html": "<button class=\"carta faltaOpt vista no\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\" disabled=\"\"><span class=\"letra\">3</span></button>",
           "target": [
             ".vista"
           ]
@@ -4442,9 +4346,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"2, dois\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -4501,7 +4405,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"faltaFila\" data-miss=\"1\" role=\"img\" aria-label=\"1, ?, 3, 4\" data-nivel=\"1\" data-resposta=\"2\">",
+          "html": "<div class=\"faltaFila\" data-miss=\"3\" role=\"img\" aria-label=\"1, 2, 3, ?, 5\" data-nivel=\"1\" data-resposta=\"4\">",
           "target": [
             ".faltaFila"
           ]
@@ -4662,7 +4566,7 @@
           "impact": "serious",
           "html": "<span>★</span>",
           "target": [
-            "span:nth-child(5)"
+            "#estrelas > span:nth-child(5)"
           ],
           "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
         },
@@ -4774,6 +4678,38 @@
               },
               "relatedNodes": [
                 {
+                  "html": "<span class=\"faltaCard\" data-i=\"1\" data-n=\"2\">2</span>",
+                  "target": [
+                    "span[data-i=\"1\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"faltaCard\" data-i=\"1\" data-n=\"2\">2</span>",
+          "target": [
+            "span[data-i=\"1\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "contrastRatio": 0,
+                "fontSize": "17.6pt (23.4px)",
+                "fontWeight": "bold",
+                "messageKey": "shortTextContent",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [
+                {
                   "html": "<span class=\"faltaCard\" data-i=\"2\" data-n=\"3\">3</span>",
                   "target": [
                     "span[data-i=\"2\"]"
@@ -4806,9 +4742,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<span class=\"faltaCard\" data-i=\"3\" data-n=\"4\">4</span>",
+                  "html": "<span class=\"faltaCard\" data-i=\"4\" data-n=\"5\">5</span>",
                   "target": [
-                    "span[data-i=\"3\"]"
+                    "span[data-i=\"4\"]"
                   ]
                 }
               ],
@@ -4819,9 +4755,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"faltaCard\" data-i=\"3\" data-n=\"4\">4</span>",
+          "html": "<span class=\"faltaCard\" data-i=\"4\" data-n=\"5\">5</span>",
           "target": [
-            "span[data-i=\"3\"]"
+            "span[data-i=\"4\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },
@@ -4838,7 +4774,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"faltaDica\" data-antes=\"1\" data-depois=\"3\">O número que falta está entre 1 e 3.</div>",
+                  "html": "<div class=\"faltaDica\" data-antes=\"3\" data-depois=\"5\">O número que falta está entre 3 e 5.</div>",
                   "target": [
                     ".faltaDica"
                   ]
@@ -4857,7 +4793,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<div class=\"faltaDica\" data-antes=\"1\" data-depois=\"3\">O número que falta está entre 1 e 3.</div>",
+          "html": "<div class=\"faltaDica\" data-antes=\"3\" data-depois=\"5\">O número que falta está entre 3 e 5.</div>",
           "target": [
             ".faltaDica"
           ],
@@ -4908,9 +4844,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"1\"><span class=\"letra\">2</span></button>",
+                  "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
                   "target": [
-                    "button[aria-label=\"2, dois\"]"
+                    "button[aria-label=\"4, quatro\"]"
                   ]
                 }
               ],
@@ -4921,9 +4857,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">2</span>",
+          "html": "<span class=\"letra\">4</span>",
           "target": [
-            "button[aria-label=\"2, dois\"] > .letra"
+            "button[aria-label=\"4, quatro\"] > .letra"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },
@@ -4953,7 +4889,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Ouve outra vez: Um… três, quatro. O número que falta está entre o um e o três.</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Ouve outra vez: Um, dois, três… cinco. O número que falta está entre o três e o cinco.</p>",
           "target": [
             "#legenda"
           ],
