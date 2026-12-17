@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { falado, gotoHome, startGame, stubVoz } from './helpers'
+import { falado, gotoHome, startGame, stubVoz, swCacheVersion } from './helpers'
 
 /**
  * Biblioteca de áudio PT-PT gravada (JGP-32).
@@ -12,6 +12,7 @@ import { falado, gotoHome, startGame, stubVoz } from './helpers'
  * (speechSynthesis) fica como fallback quando a frase não existe ou o áudio falha.
  */
 const OUT = join(process.cwd(), 'docs', 'audit')
+const SW_CACHE = swCacheVersion()
 const INVENTARIO = JSON.parse(
   readFileSync(join(process.cwd(), 'tools', 'audio', 'phrases_pt.json'), 'utf8'),
 ) as Record<string, string[]>
@@ -376,7 +377,7 @@ test.describe('Biblioteca de áudio PT-PT', () => {
     expect(r.cache, 'MP3 guardado no Cache Storage pelo service worker').toBe(true)
   })
 
-  test('ronda com áudio só faz pedidos same-origin; SW sabichao-v21 guarda o MP3 on-demand', async ({
+  test(`ronda com áudio só faz pedidos same-origin; SW ${SW_CACHE} guarda o MP3 on-demand`, async ({
     page,
   }) => {
     const erros: string[] = []
@@ -387,7 +388,7 @@ test.describe('Biblioteca de áudio PT-PT', () => {
 
     const sw = readFileSync(join(process.cwd(), 'sw.js'), 'utf8')
     const versao = /const CACHE = '([^']+)'/.exec(sw)?.[1]
-    expect(versao, 'CACHE do sw.js').toBe('sabichao-v21')
+    expect(versao, 'CACHE do sw.js').toBe(SW_CACHE)
 
     await gotoHome(page)
     const base = new URL(page.url()).origin

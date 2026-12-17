@@ -1,11 +1,13 @@
 import { expect, test, type Page } from '@playwright/test'
-import { GAMES, gotoHome, mockApi, openParents, startGame, stubVoz } from './helpers'
+import { GAMES, gotoHome, mockApi, openParents, startGame, stubVoz, swCacheVersion } from './helpers'
 
 /**
  * Erros de consola/exceções da página. Ignora a linha genérica do browser
  * («Failed to load resource: … status of 4xx/5xx»), que é o browser a registar uma
  * resposta HTTP de erro simulada pela API falsa — não é um erro da app.
  */
+const SW_CACHE = swCacheVersion()
+
 function errosDe(page: Page): string[] {
   const erros: string[] = []
   page.on('console', (m) => {
@@ -280,7 +282,7 @@ test.describe('Ranking — teclado, service worker e offline', () => {
     expect(erros).toEqual([])
   })
 
-  test('service worker: CACHE é sabichao-v21 e /api/ranking nunca entra na cache', async ({
+  test(`service worker: CACHE é ${SW_CACHE} e /api/ranking nunca entra na cache`, async ({
     page,
   }) => {
     const erros = errosDe(page)
@@ -308,7 +310,7 @@ test.describe('Ranking — teclado, service worker e offline', () => {
     expect(await page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
 
     const sw = await (await page.request.get('/sw.js')).text()
-    expect(/const CACHE = '([^']+)'/.exec(sw)?.[1], 'CACHE do sw.js').toBe('sabichao-v21')
+    expect(/const CACHE = '([^']+)'/.exec(sw)?.[1], 'CACHE do sw.js').toBe(SW_CACHE)
 
     const cache = await page.evaluate(async () => {
       const keys = await caches.keys()
@@ -321,7 +323,7 @@ test.describe('Ranking — teclado, service worker e offline', () => {
       }
       return { keys, entradas }
     })
-    expect(cache.keys, 'só a cache da versão atual').toEqual(['sabichao-v21'])
+    expect(cache.keys, 'só a cache da versão atual').toEqual([SW_CACHE])
     const todas = Object.values(cache.entradas).flat()
     expect(
       todas.filter((u) => u.includes('/api/')),

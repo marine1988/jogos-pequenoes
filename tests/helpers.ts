@@ -1,4 +1,6 @@
 import { expect, type Locator, type Page, type Route } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 
 /** Os catorze jogos, pela ordem em que aparecem na página inicial. */
 export const GAMES = [
@@ -625,4 +627,12 @@ export async function mockApi(
     return json(route, 404, { erro: 'metodo' })
   })
   return { chamadas, contas, estado }
+}
+
+/** Versão do CACHE em sw.js — os testes acompanham-na em vez de fixar a string. */
+export function swCacheVersion(): string {
+  const sw = readFileSync(join(process.cwd(), 'sw.js'), 'utf8')
+  const v = /const CACHE = '([^']+)'/.exec(sw)?.[1]
+  if (!v) throw new Error('const CACHE não encontrado em sw.js')
+  return v
 }
