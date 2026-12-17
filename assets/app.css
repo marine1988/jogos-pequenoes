@@ -88,7 +88,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mascote.festeiro{width:clamp(62px,15vmin,104px)}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,10vmin,84px);line-height:.95;margin:0;text-wrap:balance;letter-spacing:.005em;color:#fff}
 h1 span{color:var(--estrela)}
-#menu h1,#fim h1,#escolha h1,#modo h1,#companhia h1{font-size:clamp(26px,6vmin,46px)}
+#menu h1,#fim h1,#escolha h1,#modo h1,#companhia h1,#ranking h1{font-size:clamp(26px,6vmin,46px)}
+/* Ranking público: seletor de jogo, lista do top 20 e estados */
+#ranking{align-items:center;gap:14px;text-align:center;overflow:auto}
+.rankTopo{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  font-family:var(--letras);font-weight:700;font-size:16px;color:var(--luz)}
+.rankTopo select{font:inherit;font-size:16px;padding:8px 10px;border:2px solid rgba(16,29,51,.4);
+  border-radius:12px;background:#fff;color:var(--tinta);min-height:44px;max-width:100%}
+#rankEstado{font-family:var(--letras);font-weight:700;font-size:16px;color:var(--luz);margin:0;min-height:1.2em;max-width:40ch}
+.rankLista{list-style:none;margin:0;padding:0;width:min(100%,520px);display:flex;flex-direction:column;gap:8px}
+.rankItem{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--papel),var(--papel2));
+  color:var(--tinta);border-radius:12px 24px 12px 24px;padding:10px 14px;min-height:48px;
+  font-family:var(--letras);font-weight:700;font-size:16px;box-shadow:0 5px 0 var(--sombra);text-align:left}
+.rankItem:nth-child(even){border-radius:24px 12px 24px 12px}
+.rankPos{font-family:var(--display);font-weight:800;font-size:20px;min-width:1.6em;text-align:center;color:var(--tecla);font-variant-numeric:tabular-nums}
+.rankAv{font-size:22px;line-height:1;flex:none;width:1.4em;text-align:center}
+.rankNome{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.rankVal{flex:none;font-weight:800;color:var(--tecla);font-variant-numeric:tabular-nums}
 .sub{font-family:var(--letras);font-weight:600;font-size:clamp(17px,3.2vmin,24px);line-height:1.35;margin:0;color:var(--luz-fraca)}
 .jogadores{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
 .jogos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,540px)}
@@ -566,7 +582,7 @@ body.em-onb #cenario .c-lua{display:none}
 #pais #dueloHist{font-size:15px;color:var(--tinta);min-height:1.2em}
 
 /* Pais */
-#pais,#nivelPainel,#conta{position:fixed;inset:0;z-index:6;background:rgba(5,9,18,.7);display:grid;justify-items:center;align-items:start;overflow:auto;
+#pais,#nivelPainel,#conta,#dlgCriar,#dlgEntrar{position:fixed;inset:0;z-index:6;background:rgba(5,9,18,.7);display:grid;justify-items:center;align-items:start;overflow:auto;
   padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .painel{background:var(--papel);color:var(--tinta);border-radius:22px;padding:22px;width:min(100%,660px);display:flex;flex-direction:column;gap:20px;font-family:var(--letras);user-select:text;-webkit-user-select:text;box-shadow:0 18px 40px rgba(3,7,15,.55)}
 .painel h2{font-family:var(--display);font-weight:800;margin:0;font-size:26px}
@@ -613,9 +629,13 @@ body.em-onb #cenario .c-lua{display:none}
 .painelConta form{display:flex;flex-direction:column;gap:10px}
 .painelConta label{font-weight:700;font-size:15px}
 #contaPergunta{font-family:var(--display);font-weight:800;font-size:20px;margin:0}
-#contaResp{font:inherit;font-size:20px;padding:10px 12px;border:2px solid rgba(16,29,51,.4);border-radius:12px;background:#fff;color:var(--tinta);
+#contaResp,#criarNome,#criarPin,#criarPin2,#entrarNome,#entrarPin{font:inherit;font-size:20px;padding:10px 12px;border:2px solid rgba(16,29,51,.4);border-radius:12px;background:#fff;color:var(--tinta);
   min-height:48px;width:100%;font-variant-numeric:tabular-nums}
-#contaErro{color:#A32A16;font-size:15px;min-height:1.2em;margin:0}
+#contaErro,#criarErro,#entrarErro{color:#A32A16;font-size:15px;min-height:1.2em;margin:0}
+#contaOnline .contaRow{margin-bottom:6px}
+.contaEstado{font-family:var(--letras);font-weight:700;font-size:15px;color:var(--tecla);flex:1 1 auto;min-width:8em;text-align:right}
+#contaOnline .contaRow .acao{flex:1 1 auto}
+#contaAviso{color:#A32A16;font-size:15px;min-height:1.2em;margin:0}
 
 /* Idioma: dois botões (PT/EN) com a bandeira e a língua ativa destacada; secção no painel dos pais.
    O topo do ecrã inicial só tem a roda dentada das definições, encostada à direita. */

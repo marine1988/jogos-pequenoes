@@ -262,6 +262,32 @@ O service worker **não** guarda `/api/` em cache (passa direto à rede).
 - `atualizado_em` de uma pontuação não muda em upserts iguais ou mais baixos.
 - O ranking não é paginado nem filtrável além de `jogo`.
 
+## Frontend (JGP-39)
+
+O jogo fala com esta API a partir de `assets/app.js`:
+
+- Base: `API = location.protocol === 'file:' ? 'https://sabichao-jogos.vercel.app' : ''` —
+  no site são caminhos relativos (`/api/…`); no APK (`file://`) fala com produção (CORS `*`).
+  Todos os pedidos usam `Authorization: Bearer <token>`, JSON e `AbortController` com 8 s;
+  falham em silêncio (nunca lançam nem bloqueiam o jogo).
+- Ranking: troféu `#rankBtn` no topo do `#inicio` abre `#ranking` (também por hash) com
+  «Geral» + os 14 jogos, top 20 (posição, avatar, nome, «Nível X de Y» ou «X pontos»),
+  estado `role="status"` (a carregar), vazio, erro + tentar outra vez e Voltar.
+- Conta: `p.online = {token, nome, avatar}` em cada criança (validado em `fixP()`/`limpa()`);
+  secção «Conta online» no `#pais` (criar/entrar/sair/apagar com confirmação) e diálogos
+  `#dlgCriar`/`#dlgEntrar`. Criar/entrar envia `POST /api/pontuacao` com o progresso local,
+  depois `GET /api/conta` e funde o máximo nos dois idiomas (`g` e `ge`, considerando também
+  os níveis fixados e o máximo do jogo).
+- Pontuações: `pontuacoesDe(p)` = máximo por jogo (clamp a `GAMES[k].nv`); `save()` agenda
+  (debounce 1,2 s) `POST /api/pontuacao`, guarda um resumo por token para não repetir
+  pedidos iguais e tenta de novo no próximo `save()`/arranque. No arranque, `GET /api/conta`
+  por criança com token (em paralelo); 401 limpa `p.online` e o painel avisa «A sessão
+  terminou. Entra outra vez.». Sair = `POST /api/sair`; apagar = `DELETE /api/conta`.
+- Service worker: `if (url.pathname.startsWith('/api/')) return;` — `/api/` vai sempre
+  direto à rede e nunca entra na cache (`CACHE = 'sabichao-v21'`).
+- Testes: `tests/ranking.spec.ts` e a secção «Conta online (JGP-39)» em
+  `tests/parents.spec.ts`, com a API falsa `mockApi` (`page.route('**/api/**')`, sem rede).
+
 ## Testes
 
 ```bash

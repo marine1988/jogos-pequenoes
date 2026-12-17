@@ -4,6 +4,8 @@
    manifest.webmanifest, que é lido antes de o JavaScript correr). */
 const APP_NAME='Sabichão';
 const APP_TAGLINE='Jogos para miúdos curiosos';
+/* Base da API de contas e ranking: relativa no site; no APK (file://) fala com produção. */
+const API=location.protocol==='file:'?'https://sabichao-jogos.vercel.app':'';
 
 /* ===== Utilitários ===== */
 const $=id=>document.getElementById(id);
@@ -422,7 +424,31 @@ const ui={
   /* Lê e Escolhe */
   lerImagem:'Imagem para ler',
   outraLingua:'English',outraLinguaAria:'English — mudar para inglês',outraBandeira:'b-en',
-  idiomaAria:'Idioma'
+  idiomaAria:'Idioma',
+  /* Ranking público */
+  rankAria:'Ver o ranking',rankH:'Ranking',rankJogoRot:'Jogo',rankGeral:'Geral',
+  rankCarregando:'A carregar…',rankVazio:'Ainda não há pontuações.',
+  rankErro:'Sem ligação. Tenta outra vez.',rankRetry:'Tentar outra vez',
+  rankNivel:(x,y)=>'Nível '+x+' de '+y,rankPontos:x=>x===1?'1 ponto':x+' pontos',
+  /* Conta online (painel dos pais) */
+  contaH:'Conta online',
+  contaP:'Cada criança pode ter uma conta online para as pontuações aparecerem no ranking. Guarda só o nome de jogador, o PIN e as pontuações — nada de emails nem dados pessoais. O jogo continua a funcionar sem conta.',
+  contaSem:'sem conta',contaTem:n=>'conta: '+n,
+  contaCriar:'Criar conta',contaLogin:'Entrar',contaSair:'Sair',
+  contaApagar:'Apagar conta',contaApagarConf:'Confirmar: apagar conta?',
+  contaCriarOk:'Criar',contaTituloCriar:'Criar conta de jogador',contaTituloEntrar:'Entrar numa conta',
+  contaNomeRot:'Nome de jogador',contaPinRot:'PIN (4 números)',contaPin2Rot:'Repetir o PIN',
+  contaQuem:n=>'Criança: '+n,
+  contaErroNome:'O nome tem de ter 3 a 12 caracteres.',
+  contaErroNomeExiste:'Esse nome já existe. Escolhe outro.',
+  contaErroNomeProibido:'Esse nome não pode ser usado.',
+  contaErroPinFormato:'O PIN tem de ter 4 números.',
+  contaErroPins:'Os PIN não são iguais.',
+  contaErroPin:'PIN errado.',
+  contaErroBloqueado:s=>'Demasiadas tentativas. Espera '+s+' s.',
+  contaErroSessao:'A sessão terminou. Entra outra vez.',
+  contaErroSemLigacao:'Sem ligação à internet. Tenta outra vez.',
+  contaErroServidor:'Não foi possível. Tenta outra vez.'
 };
 const jogos={
   letras:{nome:'Caça às Letras',niveis:['2 imagens, com palavra de ajuda','3 imagens, com palavra de ajuda','4 imagens, sem ajuda','Também da imagem para a letra']},
@@ -838,7 +864,31 @@ const ui={
   /* Read and Choose */
   lerImagem:'Picture to read',
   outraLingua:'Português',outraLinguaAria:'Português — mudar para português',outraBandeira:'b-pt',
-  idiomaAria:'Language'
+  idiomaAria:'Language',
+  /* Public leaderboard */
+  rankAria:'See the leaderboard',rankH:'Leaderboard',rankJogoRot:'Game',rankGeral:'Overall',
+  rankCarregando:'Loading…',rankVazio:'No scores yet.',
+  rankErro:'No connection. Try again.',rankRetry:'Try again',
+  rankNivel:(x,y)=>'Level '+x+' of '+y,rankPontos:x=>x===1?'1 point':x+' points',
+  /* Online account (parents panel) */
+  contaH:'Online account',
+  contaP:'Each child can have an online account so their scores show on the leaderboard. It stores only the player name, the PIN and the scores — no emails or personal data. The game still works without an account.',
+  contaSem:'no account',contaTem:n=>'account: '+n,
+  contaCriar:'Create account',contaLogin:'Sign in',contaSair:'Sign out',
+  contaApagar:'Delete account',contaApagarConf:'Confirm: delete account?',
+  contaCriarOk:'Create',contaTituloCriar:'Create player account',contaTituloEntrar:'Sign in to an account',
+  contaNomeRot:'Player name',contaPinRot:'PIN (4 numbers)',contaPin2Rot:'Repeat the PIN',
+  contaQuem:n=>'Child: '+n,
+  contaErroNome:'The name must be 3 to 12 characters.',
+  contaErroNomeExiste:'That name is already taken. Choose another.',
+  contaErroNomeProibido:'That name cannot be used.',
+  contaErroPinFormato:'The PIN must be 4 digits.',
+  contaErroPins:'The PINs do not match.',
+  contaErroPin:'Wrong PIN.',
+  contaErroBloqueado:s=>'Too many attempts. Wait '+s+' s.',
+  contaErroSessao:'The session has ended. Sign in again.',
+  contaErroSemLigacao:'No internet connection. Try again.',
+  contaErroServidor:'That did not work. Try again.'
 };
 const jogos={
   letras:{nome:'Letter Hunt',niveis:['2 pictures, with a helper word','3 pictures, with a helper word','4 pictures, no help','Also from picture to letter']},
@@ -1432,6 +1482,10 @@ function fixP(p,i){
       {t:+d.t||0,jogo:GIDS.includes(d.jogo)?d.jogo:'letras',pontos:Math.max(0,Math.min(20,d.pontos|0)),max:Math.max(1,Math.min(20,d.max|0))||5,jogadores:Array.isArray(d.jogadores)?d.jogadores.slice(0,4).map(x=>String(x).slice(0,NOME_MAX)):[],venceu:!!d.venceu}))
     :[];
   if(!p.g){p.g={letras:{level:p.level||1,up:p.up||0,down:p.down||0,fixed:0,m:p.m||{}}};delete p.level;delete p.up;delete p.down;delete p.m}
+  /* conta online: só um objeto com token e nome em texto; estado antigo ou estragado fica sem conta */
+  if(p.online&&typeof p.online==='object'&&typeof p.online.token==='string'&&p.online.token&&typeof p.online.nome==='string'){
+    p.online={token:p.online.token,nome:p.online.nome,avatar:typeof p.online.avatar==='string'?p.online.avatar:''};
+  }else p.online=null;
   ['g','ge'].forEach(c=>{if(!p[c]||typeof p[c]!=='object')p[c]={};
     GIDS.forEach(k=>{if(!p[c][k])p[c][k]=gs0();const g=p[c][k],mx=GAMES[k].nv;
       g.level=Math.min(Math.max(1,g.level|0),mx);g.fixed=Math.min(Math.max(0,g.fixed|0),mx);g.up=g.up|0;g.down=g.down|0;g.m=g.m||{}})});
@@ -1459,7 +1513,7 @@ function limpa(r){try{
 function load(){let r=null;try{r=JSON.parse(localStorage.getItem(KEY))}catch(e){}return limpa(r)||def()}
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* cada alteração fica com a hora (t) e é guardada logo no aparelho */
-function save(){S.t=Date.now();saveLocal()}
+function save(){S.t=Date.now();saveLocal();agendaEnvio()}
 let S=load();
 const GK=()=>LANG==='en'?'ge':'g';
 const LK=()=>LANG==='en'?'lettersEn':'letters';
@@ -1604,6 +1658,8 @@ document.addEventListener('keydown',e=>{
     if(TRAP.box===$('demo'))closeDemo();
     else if(TRAP.box===$('nivelPainel'))closeNivel(false);
     else if(TRAP.box===$('conta'))fecharPorta();
+    else if(TRAP.box===$('dlgCriar'))fecharDlg('criar');
+    else if(TRAP.box===$('dlgEntrar'))fecharDlg('entrar');
     else if(TRAP.box===$('pais'))fecharPais();
     return;
   }
@@ -1625,7 +1681,9 @@ function show(id){DT++;
   if(!$('demo').hidden){$('demo').hidden=true;fecharModal($('demo'),false)}
   if(!$('nivelPainel').hidden){$('nivelPainel').hidden=true;fecharModal($('nivelPainel'),false)}
   if(!$('conta').hidden){$('conta').hidden=true;fecharModal($('conta'),false)}
-  disarm();FP=[];BIG=null;['inicio','modo','companhia','escolha','menu','jogo','fim','onboarding','dueloFim'].forEach(x=>$(x).hidden=x!==id);
+  if(!$('dlgCriar').hidden){$('dlgCriar').hidden=true;fecharModal($('dlgCriar'),false)}
+  if(!$('dlgEntrar').hidden){$('dlgEntrar').hidden=true;fecharModal($('dlgEntrar'),false)}
+  disarm();FP=[];BIG=null;['inicio','modo','companhia','escolha','menu','jogo','fim','onboarding','dueloFim','ranking'].forEach(x=>$(x).hidden=x!==id);
   /* no questionário a lua decorativa esconderia o título */
   document.body.classList.toggle('em-onb',id==='onboarding');}
 function gameCard(k,tag){const d=GAMES[k],t=meta(k),b=el(tag,'jogador');
@@ -1736,6 +1794,7 @@ function aplicaTextos(){const u=P.ui;
   $('lingua').setAttribute('aria-label',u.idiomaAria);
   $('apagar').textContent=u.apagar;$('apagar').dataset.c='';
   setSync();
+  aplicaRanki();
 }
 /* Mudar de idioma: só no painel das definições. Troca palavras, letras, voz, textos e o progresso
    em uso, e redesenha o painel (que fica aberto) com o foco no botão escolhido. */
@@ -1771,6 +1830,7 @@ function chooseGame(k,silent){
   show('escolha');if(!silent)say(P.m.quem);
 }
 function route(first){const k=location.hash.slice(1);
+  if(k==='ranking'){if($('ranking').hidden)openRanking(true);return}
   if(GIDS.includes(k)){if(!(G&&G.game===k)&&PEND!==k)chooseGame(k,true)}
   else if(k){if(!first&&$('inicio').hidden&&$('onboarding').hidden)goHome();else setHash('')}
   else if(!first&&$('inicio').hidden&&$('onboarding').hidden)goHome()}
@@ -2443,6 +2503,356 @@ $('dueloOutra').addEventListener('click',()=>{
   if(REPLAY&&REPLAY.tipo==='jogo')startCompanhia(REPLAY.game,REPLAY.jog);
 });
 
+/* ===== Ranking público, contas online e pontuações na nuvem (JGP-39) =====
+   A API vive em /api/ (Vercel Functions, docs/ranking.md). Sem rede, o jogo continua igual:
+   os pedidos falham em silêncio e nunca bloqueiam a criança. */
+const ENVIO_MS=1200;
+let envioT=null,envioAlvo=null,rankSeq=0,rankData=null,CONTA_AVISO=false,DLG={tipo:null,i:0,origem:null};
+const ENVIADOS={},EM_SINCRONIA=new Set();
+
+/* JSON + token no header + timeout de 8 s; devolve sempre {ok,status,data}, nunca lança */
+async function api(rota,opt){
+  opt=opt||{};
+  const ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+  const to=setTimeout(()=>{try{ctl&&ctl.abort()}catch(e){}},8000);
+  const headers={'Accept':'application/json'};
+  if(opt.body!==undefined)headers['Content-Type']='application/json';
+  if(opt.token)headers['Authorization']='Bearer '+opt.token;
+  try{
+    const res=await fetch(API+rota,{method:opt.method||'GET',headers:headers,
+      body:opt.body!==undefined?JSON.stringify(opt.body):undefined,signal:ctl?ctl.signal:undefined});
+    clearTimeout(to);
+    let data=null;
+    if(res.status!==204){try{data=await res.json()}catch(e){}}
+    return {ok:res.ok,status:res.status,data:data};
+  }catch(e){clearTimeout(to);return {ok:false,status:0,data:null}}
+}
+
+/* --- Ranking --- */
+function renderRankSelect(){
+  const sel=$('rankJogo');if(!sel)return;
+  const cur=sel.value||'geral';
+  sel.innerHTML='';
+  const g=el('option');g.value='geral';g.textContent=P.ui.rankGeral;sel.append(g);
+  GIDS.forEach(k=>{const o=el('option');o.value=k;o.textContent=P.jogos[k].nome;sel.append(o)});
+  sel.value=(cur==='geral'||GIDS.includes(cur))?cur:'geral';
+}
+function aplicaRanki(){
+  if(!$('rankJogo'))return;
+  renderRankSelect();
+  if(rankData)renderRankLista();
+}
+function renderRankLista(){
+  const ol=$('rankLista');if(!ol)return;
+  ol.innerHTML='';
+  if(!rankData)return;
+  const top=rankData.top,jogo=rankData.jogo;
+  if(!top.length){$('rankEstado').textContent=P.ui.rankVazio;return}
+  $('rankEstado').textContent='';
+  top.slice(0,20).forEach(x=>{
+    const li=el('li','rankItem');
+    const pos=el('span','rankPos');pos.textContent=String(x&&x.posicao!=null?x.posicao:0);
+    li.append(pos);
+    /* o avatar pode faltar: o espaço fica reservado para os nomes ficarem alinhados */
+    const av=el('span','rankAv');av.setAttribute('aria-hidden','true');
+    av.textContent=(x&&typeof x.avatar==='string')?x.avatar:'';
+    li.append(av);
+    const nome=el('span','rankNome');nome.textContent=String(x&&x.nome!=null?x.nome:'');
+    const val=el('span','rankVal');
+    if(jogo==='geral')val.textContent=P.ui.rankPontos((x&&x.total)|0);
+    else val.textContent=P.ui.rankNivel((x&&x.nivel)|0,GAMES[jogo]?GAMES[jogo].nv:1);
+    li.append(nome,val);
+    ol.append(li);
+  });
+}
+function cargaRank(){
+  const sel=$('rankJogo'),jogo=sel?sel.value:'geral';
+  const seq=++rankSeq;rankData=null;
+  $('rankLista').innerHTML='';$('rankRetry').hidden=true;$('rankEstado').textContent=P.ui.rankCarregando;
+  api('/api/ranking?jogo='+encodeURIComponent(jogo)).then(r=>{
+    if(seq!==rankSeq)return;
+    if(!r.ok||!r.data||!Array.isArray(r.data.top)){
+      $('rankEstado').textContent=P.ui.rankErro;$('rankRetry').hidden=false;return;
+    }
+    rankData={jogo:jogo,top:r.data.top};
+    renderRankLista();
+  });
+}
+function openRanking(silent){
+  quiet();G=null;PEND=null;QUEM=null;TOK++;tema(null);setHash('ranking');
+  renderRankSelect();$('rankJogo').value='geral';
+  show('ranking');
+  cargaRank();
+  try{$('rankJogo').focus({preventScroll:true})}catch(e){}
+}
+
+/* --- Pontuações: máximo dos dois idiomas e níveis fixados, limitado ao máximo do jogo --- */
+function pontuacoesDe(p){
+  const out={};
+  GIDS.forEach(k=>{
+    const a=(p.g&&p.g[k])||{},b=(p.ge&&p.ge[k])||{};
+    const n=Math.max(1,a.level|0,a.fixed|0,b.level|0,b.fixed|0);
+    out[k]=Math.min(Math.max(1,n),GAMES[k].nv);
+  });
+  return out;
+}
+function fundirPont(p,srv){
+  if(!srv||typeof srv!=='object')return false;
+  let mudou=false;
+  GIDS.forEach(k=>{
+    const raw=srv[k];
+    if(typeof raw!=='number'||!isFinite(raw))return;
+    const s=Math.min(Math.max(1,raw|0),GAMES[k].nv);
+    ['g','ge'].forEach(c=>{
+      const q=p[c]&&p[c][k];if(!q)return;
+      if(s>q.level){q.level=s;q.up=0;q.down=0;mudou=true}
+    });
+  });
+  return mudou;
+}
+/* grava sem agendar envio (para sincronizações em segundo plano) */
+function guarda(){S.t=Date.now();saveLocal()}
+
+function agendaEnvio(){
+  if(!S||!S.players)return;
+  const p=S.players[CUR];
+  if(!p||!p.online||typeof p.online.token!=='string'||!p.online.token)return;
+  if(EM_SINCRONIA.has(p.online.token))return;
+  if(envioT)clearTimeout(envioT);
+  envioAlvo={i:CUR,tok:p.online.token};
+  envioT=setTimeout(()=>{
+    envioT=null;const a=envioAlvo;envioAlvo=null;
+    if(!a)return;const q=S.players[a.i];
+    if(!q||!q.online||q.online.token!==a.tok)return;
+    void enviarPontuacoes(q);
+  },ENVIO_MS);
+}
+async function enviarPontuacoes(p){
+  if(!p||!p.online)return false;
+  const tok=p.online.token,body=pontuacoesDe(p),key=JSON.stringify(body);
+  if(ENVIADOS[tok]===key)return true;
+  const r=await api('/api/pontuacao',{method:'POST',token:tok,body:{pontuacoes:body}});
+  if(!p.online||p.online.token!==tok)return false;
+  if(r.status===401){sessaoTerminou(p);return false}
+  if(!r.ok)return false;
+  ENVIADOS[tok]=key;
+  return true;
+}
+function sessaoTerminou(p){
+  if(p&&p.online){delete ENVIADOS[p.online.token];p.online=null}
+  CONTA_AVISO=true;
+  guarda();
+  if(!$('pais').hidden)renderPais();
+}
+function aplicarContaServidor(p,d){
+  if(!d||!d.conta)return;
+  if(typeof d.conta.nome==='string'&&d.conta.nome)p.online.nome=d.conta.nome;
+  if(typeof d.conta.avatar==='string'&&d.conta.avatar)p.online.avatar=d.conta.avatar;
+}
+/* criar/entrar: enviar o progresso local, ler o do servidor, fundir com o máximo e gravar */
+async function sincronizarAposConta(p){
+  if(!p||!p.online)return false;
+  const tok=p.online.token,local=pontuacoesDe(p);
+  const env=await api('/api/pontuacao',{method:'POST',token:tok,body:{pontuacoes:local}});
+  if(env.status===401){sessaoTerminou(p);return false}
+  if(env.ok)ENVIADOS[tok]=JSON.stringify(local);
+  const r=await api('/api/conta',{token:tok});
+  if(!p.online||p.online.token!==tok)return false;
+  if(r.status===401){sessaoTerminou(p);return false}
+  if(!r.ok||!r.data)return false;
+  aplicarContaServidor(p,r.data);
+  fundirPont(p,r.data.pontuacoes);
+  ENVIADOS[tok]=JSON.stringify(pontuacoesDe(p));
+  guarda();
+  return true;
+}
+async function ligarConta(i,data){
+  const p=S.players[i];
+  if(!p||!data||typeof data.token!=='string'||!data.token)return false;
+  const conta=(data.conta&&typeof data.conta==='object')?data.conta:{};
+  p.online={token:data.token,
+    nome:typeof conta.nome==='string'?conta.nome:'',
+    avatar:typeof conta.avatar==='string'&&conta.avatar?conta.avatar:p.av};
+  CONTA_AVISO=false;
+  EM_SINCRONIA.add(data.token);
+  save();
+  if(!$('pais').hidden)renderPais('.contaRow[data-jogador="'+i+'"] button');
+  try{await sincronizarAposConta(p)}
+  finally{EM_SINCRONIA.delete(data.token)}
+  if(!$('pais').hidden)renderPais('.contaRow[data-jogador="'+i+'"] button');
+  return true;
+}
+/* arranque: ler a conta e as pontuações de cada criança com sessão, em segundo plano */
+function arranqueContas(){
+  S.players.forEach(p=>{if(p&&p.online&&p.online.token)void sincronizaArranque(p)});
+}
+async function sincronizaArranque(p){
+  if(!p||!p.online)return;
+  const tok=p.online.token;
+  EM_SINCRONIA.add(tok);
+  try{
+    const r=await api('/api/conta',{token:tok});
+    if(!p.online||p.online.token!==tok)return;
+    if(r.status===401){sessaoTerminou(p);return}
+    if(!r.ok||!r.data)return;
+    aplicarContaServidor(p,r.data);
+    const local=pontuacoesDe(p),srv=(r.data.pontuacoes&&typeof r.data.pontuacoes==='object')?r.data.pontuacoes:{};
+    let maior=false;
+    GIDS.forEach(k=>{if((local[k]|0)>(srv[k]|0))maior=true});
+    fundirPont(p,srv);
+    if(maior){
+      const env=await api('/api/pontuacao',{method:'POST',token:tok,body:{pontuacoes:pontuacoesDe(p)}});
+      if(!p.online||p.online.token!==tok)return;
+      if(env.status===401){sessaoTerminou(p);return}
+      if(env.ok)ENVIADOS[tok]=JSON.stringify(pontuacoesDe(p));
+    }else ENVIADOS[tok]=JSON.stringify(pontuacoesDe(p));
+    guarda();
+    if(!$('pais').hidden)renderPais();
+  }finally{EM_SINCRONIA.delete(tok)}
+}
+async function sairConta(i){
+  const p=S.players[i];if(!p||!p.online)return;
+  const tok=p.online.token;
+  if(envioAlvo&&envioAlvo.tok===tok){if(envioT)clearTimeout(envioT);envioT=null;envioAlvo=null}
+  delete ENVIADOS[tok];
+  p.online=null;CONTA_AVISO=false;save();
+  if(!$('pais').hidden)renderPais('.contaRow[data-jogador="'+i+'"] button');
+  await api('/api/sair',{method:'POST',token:tok});
+}
+async function apagarConta(i){
+  const p=S.players[i];if(!p||!p.online)return;
+  const tok=p.online.token;
+  const r=await api('/api/conta',{method:'DELETE',token:tok});
+  if(r.status===204||r.status===200||r.status===401){
+    if(envioAlvo&&envioAlvo.tok===tok){if(envioT)clearTimeout(envioT);envioT=null;envioAlvo=null}
+    delete ENVIADOS[tok];
+    p.online=null;CONTA_AVISO=false;save();
+    if(!$('pais').hidden)renderPais('.contaRow[data-jogador="'+i+'"] button');
+  }else if(!$('pais').hidden){
+    $('contaAviso').textContent=P.ui.contaErroSemLigacao;
+  }
+}
+
+/* --- Secção «Conta online» no painel dos pais e diálogos (criar / entrar) --- */
+function renderContaOnline(){
+  const box=$('contaLista');if(!box)return;
+  const u=P.ui;box.innerHTML='';
+  S.players.forEach((p,i)=>{
+    const row=el('div','linha contaRow');row.dataset.jogador=String(i);
+    const n=el('span','quemdif');n.textContent=nomeJ(i);
+    const st=el('span','contaEstado');st.textContent=p.online?u.contaTem(p.online.nome):u.contaSem;
+    row.append(n,st);
+    if(p.online){
+      const s=el('button','acao');s.type='button';s.textContent=u.contaSair;s.dataset.conta='sair';s.dataset.i=String(i);
+      const d=el('button','acao perigo');d.type='button';d.textContent=u.contaApagar;d.dataset.conta='apagar';d.dataset.i=String(i);
+      row.append(s,d);
+    }else{
+      const c=el('button','acao');c.type='button';c.textContent=u.contaCriar;c.dataset.conta='criar';c.dataset.i=String(i);
+      const e=el('button','acao');e.type='button';e.textContent=u.contaLogin;e.dataset.conta='entrar';e.dataset.i=String(i);
+      row.append(c,e);
+    }
+    box.append(row);
+  });
+  $('contaAviso').textContent=CONTA_AVISO?u.contaErroSessao:'';
+}
+function abrirDlgConta(tipo,i,origem){
+  const p=S.players[i];if(!p)return;
+  DLG={tipo:tipo,i:i,origem:origem||document.activeElement};
+  const box=tipo==='criar'?$('dlgCriar'):$('dlgEntrar');
+  if(tipo==='criar'){
+    $('criarQuem').textContent=P.ui.contaQuem(nomeJ(i));
+    $('criarNome').value=nomeJ(i);
+    $('criarPin').value='';$('criarPin2').value='';$('criarErro').textContent='';
+  }else{
+    $('entrarQuem').textContent=P.ui.contaQuem(nomeJ(i));
+    $('entrarNome').value=p.name||'';
+    $('entrarPin').value='';$('entrarErro').textContent='';
+  }
+  box.hidden=false;
+  abrirModal(box,origem);
+  try{(tipo==='criar'?$('criarNome'):$('entrarNome')).focus()}catch(e){}
+}
+function fecharDlg(tipo,devolver){
+  const box=tipo==='criar'?$('dlgCriar'):$('dlgEntrar');
+  const o=TRAP&&TRAP.box===box?TRAP.origem:null;
+  box.hidden=true;
+  if(!$('pais').hidden){
+    TRAP={box:$('pais'),origem:$('config')};
+    if($('principal'))$('principal').inert=true;
+    if(devolver!==false&&o&&document.contains(o)){try{o.focus({preventScroll:true})}catch(e){}}
+  }else{TRAP=null;if($('principal'))$('principal').inert=false}
+}
+function erroApi(r){
+  const e=r&&r.data&&r.data.erro;
+  if(!r||r.status===0)return P.ui.contaErroSemLigacao;
+  if(e==='bloqueado')return P.ui.contaErroBloqueado(Math.max(1,(r.data.segundos|0)));
+  switch(e){
+    case 'nome_existe':return P.ui.contaErroNomeExiste;
+    case 'nome':return P.ui.contaErroNome;
+    case 'nome_proibido':return P.ui.contaErroNomeProibido;
+    case 'pin_formato':return P.ui.contaErroPinFormato;
+    case 'pin':return P.ui.contaErroPin;
+    case 'sessao':return P.ui.contaErroSessao;
+    default:return P.ui.contaErroServidor;
+  }
+}
+async function criarConta(){
+  const i=DLG.i,p=S.players[i],err=$('criarErro');
+  if(!p)return;
+  const nome=$('criarNome').value.trim(),pin=$('criarPin').value.trim(),pin2=$('criarPin2').value.trim();
+  if(nome.length<3||nome.length>NOME_MAX){err.textContent=P.ui.contaErroNome;return}
+  if(!/^\d{4}$/.test(pin)){err.textContent=P.ui.contaErroPinFormato;return}
+  if(pin!==pin2){err.textContent=P.ui.contaErroPins;return}
+  const btn=$('criarOk');if(btn.disabled)return;btn.disabled=true;
+  try{
+    const r=await api('/api/conta',{method:'POST',body:{nome:nome,pin:pin,avatar:p.av}});
+    if(!r.ok||!r.data||typeof r.data.token!=='string'){err.textContent=erroApi(r);return}
+    fecharDlg('criar');
+    await ligarConta(i,r.data);
+  }catch(e){err.textContent=P.ui.contaErroSemLigacao}
+  finally{btn.disabled=false}
+}
+async function entrarConta(){
+  const i=DLG.i,p=S.players[i],err=$('entrarErro');
+  if(!p)return;
+  const nome=$('entrarNome').value.trim(),pin=$('entrarPin').value.trim();
+  if(nome.length<3||nome.length>NOME_MAX){err.textContent=P.ui.contaErroNome;return}
+  if(!/^\d{4}$/.test(pin)){err.textContent=P.ui.contaErroPinFormato;return}
+  const btn=$('entrarOk');if(btn.disabled)return;btn.disabled=true;
+  try{
+    const r=await api('/api/entrar',{method:'POST',body:{nome:nome,pin:pin}});
+    if(!r.ok||!r.data||typeof r.data.token!=='string'){err.textContent=erroApi(r);return}
+    fecharDlg('entrar');
+    await ligarConta(i,r.data);
+  }catch(e){err.textContent=P.ui.contaErroSemLigacao}
+  finally{btn.disabled=false}
+}
+$('rankBtn').addEventListener('click',()=>openRanking());
+$('rankVoltar').addEventListener('click',goHome);
+$('rankRetry').addEventListener('click',cargaRank);
+$('rankJogo').addEventListener('change',cargaRank);
+$('contaLista').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-conta]');if(!b)return;
+  const i=+b.dataset.i,p=S.players[i];if(!p)return;
+  const a=b.dataset.conta;
+  if(a==='criar'||a==='entrar')abrirDlgConta(a,i,b);
+  else if(a==='sair')void sairConta(i);
+  else if(a==='apagar'){
+    if(!b.dataset.c){b.dataset.c='1';b.textContent=P.ui.contaApagarConf;return}
+    void apagarConta(i);
+  }
+});
+$('criarForm').addEventListener('submit',e=>{e.preventDefault();void criarConta()});
+$('entrarForm').addEventListener('submit',e=>{e.preventDefault();void entrarConta()});
+$('criarCancelar').addEventListener('click',()=>fecharDlg('criar'));
+$('entrarCancelar').addEventListener('click',()=>fecharDlg('entrar'));
+[['criarPin','criarErro'],['criarPin2','criarErro'],['entrarPin','entrarErro']].forEach(([id,er])=>{
+  $(id).addEventListener('input',()=>{const x=$(id);x.value=x.value.replace(/\D/g,'').slice(0,4);$(er).textContent=''});
+});
+[['criarNome','criarErro'],['entrarNome','entrarErro']].forEach(([id,er])=>{
+  $(id).addEventListener('input',()=>{$(er).textContent=''});
+});
+
 /* Painel dos pais.
    Os blocos são redesenhados a cada alteração: depois de redesenhar, o foco volta para o
    controlo equivalente para se poder continuar com o teclado. */
@@ -2539,6 +2949,7 @@ function renderPais(foco){
   document.querySelectorAll('[data-audio]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.audio===S.audio));
   const ap=$('apagar');ap.textContent=u.apagar;ap.dataset.c='';
   renderVoz();
+  renderContaOnline();
   $('pais').scrollTop=st;
   focaEm(foco);
 }
@@ -2628,6 +3039,7 @@ function boot(){
   /* primeira utilização: o questionário aparece antes da página inicial */
   if(!ONB)return abrirOnb();
   route(true);
+  arranqueContas();
 }
 boot();
 

@@ -106,6 +106,13 @@ originais), painel dos pais
 (roda dentada no topo, conta de adulto certa/errada, foco de volta à roda, jogadores 1–4 com
 remover e voltar a adicionar, dificuldade por criança/jogo, letras, voz, áudio da biblioteca
 vs voz do aparelho com persistência, rondas, apagar progresso e a regressão de foco/clique),
+**conta online** (`tests/parents.spec.ts`: criar conta 201 ligada à criança e persistente,
+nome já existe 409, PIN errado 401, bloqueio 429, entrar com fusão de níveis nos dois idiomas,
+sair, apagar com confirmação, sessão expirada no arranque, envio de pontuações com debounce e
+payload máximo dos dois idiomas/níveis fixados, PT/EN e estado antigo inválido), **ranking
+público** (`tests/ranking.spec.ts`: botão do topo e `#ranking` direto pelo hash, top 20 com
+avatar e valor legível, mudar de jogo, a carregar/vazio/erro/retry, PT/EN e nomes dos jogos
+conforme o idioma),
 biblioteca de áudio PT-PT (`tests/audio.spec.ts`: manifest, MP3, fallbacks TTS, `quiet()`, cache
 do service worker), idioma nas definições e por omissão pelo browser
 (`tests/i18n.spec.ts`: bandeiras fora do topo e dentro do painel, troca no painel com
@@ -114,12 +121,12 @@ português, `?lang` com prioridade), PWA (manifest,
 ícones, service worker) e acessibilidade com `@axe-core/playwright` em todos os
 viewports.
 
-A suite tem **181 testes por viewport** — **543 no total** com mobile, tablet e
+A suite tem **197 testes por viewport** — **591 no total** com mobile, tablet e
 desktop —, todos verdes na última execução completa.
 
-Capturas novas (questionário, página inicial, menu, jogo, modo, companhia,
+Capturas novas (questionário, página inicial, ranking, menu, jogo, modo, companhia,
 resultado, conta de adulto, painel dos pais, secção de idioma do painel, secção de áudio do
-painel e ecrã final nos três viewports):
+painel, secção da conta online, diálogo de criar conta e ecrã final nos três viewports):
 
 ```bash
 python3 scripts/serve.py 4173 . &
@@ -158,7 +165,7 @@ scripts/
   serve.py              servidor estático multi-thread (dev e capturas)
   shots.mjs             capturas em docs/audit + verificação da consola
   live-check.mjs        verifica o site publicado (14 jogos, onboarding, modo, companhia, consola)
-tests/                  suite Playwright (smoke, onboarding, companhia, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, idiomas, PWA, axe)
+tests/                  suite Playwright (smoke, onboarding, companhia, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, ranking, idiomas, PWA, axe)
 tools/ranking/          schema.sql, migrate.mjs e testes node:test do backend do ranking — docs/ranking.md
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
@@ -387,8 +394,9 @@ ao nível, com uma resposta errada e a certa.
 ## Painel dos pais: roda dentada e conta de adulto
 
 O painel dos pais deixou de se abrir pelo botão do fundo do ecrã inicial: agora há uma
-**roda dentada** (`#config`, canto superior direito do ecrã inicial, sozinha no topo; alvo de
-44×44 px ou mais e nome acessível PT/EN). Ao carregar nela aparece uma **conta de adulto**
+**roda dentada** (`#config`, canto superior direito do ecrã inicial; no topo vive também o
+troféu do ranking, à esquerda da roda; alvos de 44×44 px ou mais com nome acessível PT/EN).
+Ao carregar na roda aparece uma **conta de adulto**
 — uma multiplicação com fatores de 3 a 9 (ex.: «Para entrar, resolve: 6 × 7») num diálogo
 modal com `input` numérico, **Entrar** e **Cancelar**:
 
@@ -397,6 +405,15 @@ modal com `input` numérico, **Entrar** e **Cancelar**:
 - uma resposta errada mostra «Tenta outra vez.» e sorteia uma conta nova (nada fica
   guardado: a conta é pedida sempre);
 - ao fechar o painel o foco volta à roda dentada.
+
+No painel, a secção **Conta online** permite, por criança, **Criar conta** (nome de jogador
+3–12 caracteres + PIN de 4 dígitos repetido) ou **Entrar** (nome + PIN) numa conta de
+jogador; com conta ligada os botões passam a **Sair** e **Apagar conta** (com confirmação).
+Os diálogos seguem o padrão do `#conta` (modal, foco preso, Escape fecha) e explicam em
+PT/EN o que se guarda: nome de jogador, PIN e pontuações — nada de emails. O estado fica em
+`p.online = {token, nome, avatar}` (validado em `limpa()`/`fixP()`); sem conta tudo funciona
+como antes. Os detalhes da sincronização estão em
+[`docs/ranking.md`](docs/ranking.md).
 
 No painel, a secção **Áudio** escolhe entre **Áudio da biblioteca** (por omissão: as
 gravações PT-PT em `assets/audio/pt/`, com fallback para a voz do aparelho) e **Voz do
@@ -417,20 +434,29 @@ aparelho (`localStorage['sabichao-lingua']`) > idioma do browser > português. S
 idioma (`pt-PT`, `fr-FR`, `es-ES`…) arranca em português. O que se escolher nas definições
 fica guardado e ganha nos arranques seguintes; o idioma do browser não é gravado.
 
-## Progresso: fica no aparelho
+## Progresso: fica no aparelho (e, se quiseres, na conta online)
 
 As definições e o progresso de cada jogador são guardados em **localStorage**, ou
-seja, **só neste browser e neste aparelho**. Não há contas, não há servidor, não
-sai nada do dispositivo. Limpar os dados do site (ou o botão *Apagar progresso* no
+seja, **só neste browser e neste aparelho**. Sem conta não há servidor, não sai nada
+do dispositivo. Limpar os dados do site (ou o botão *Apagar progresso* no
 painel dos pais) apaga o progresso; noutro aparelho começa-se do zero.
+
+Se o adulto ligar uma **conta online** a uma criança no painel dos pais, o progresso local
+continua a ser a fonte de verdade offline e passa a ser sincronizado em segundo plano: ao
+criar/entrar envia-se o progresso local, lê-se o da conta e funde-se o **maior** nível de
+cada jogo nos dois idiomas (máximo também dos níveis fixados, limitado ao máximo do jogo);
+durante o jogo, cada `save()` agenda (debounce ~1,2 s) um envio das pontuações, sem repetir
+pedidos iguais e sem bloquear o jogo. Sem rede os envios falham em silêncio e são repetidos
+no próximo `save()`/arranque.
 
 ## Acessibilidade
 
 O jogo é usado por crianças e por pais, muitas vezes em tablets, por isso a
 interface segue as WCAG 2.2 AA no que o axe consegue verificar automaticamente
-(`docs/audit/axe-playwright-*.json`: **0 violações** nos 99 relatórios — página
+(`docs/audit/axe-playwright-*.json`: **0 violações** nos 120 relatórios — página
 inicial sem bandeiras, roda dentada e conta de adulto, painel dos pais com a secção
-Idioma, os três passos do questionário
+Idioma, secção Conta online (sem conta e com conta ligada), diálogos de criar conta e
+entrar, ranking com dados, vazio e erro, os três passos do questionário
 (duas e quatro crianças), ecrã de modo, escolha de jogadores (2 e 4 crianças), ronda de
 companhia (2 e 4 jogadores), resultado de companhia, memória, memória com duas cartas abertas,
 formas, Bater Palmas, Começa Por…, Rimar, Lê e Escolhe, Pontinhos e Qual Falta?
@@ -491,15 +517,23 @@ Serve qualquer outro alojamento de ficheiros estáticos (GitHub Pages, Netlify, 
 `nginx` na rede de casa). Basta servir a raiz do projeto em **HTTPS** (ou
 `localhost`) para o service worker e a instalação como app funcionarem.
 
-## Ranking online (backend)
+## Ranking online (backend e frontend)
 
 As contas de jogador (nome + PIN) e as pontuações vivem em Vercel Functions
 (`api/*.js`) sobre Neon Postgres (`sabichao_contas`, `sabichao_sessoes`,
 `sabichao_pontuacoes`), com um ranking público em `/api/ranking?jogo=<id|geral>`.
 Schema, endpoints, exemplos `curl`, segurança e testes estão em
 [`docs/ranking.md`](docs/ranking.md). Migrar: `node tools/ranking/migrate.mjs`;
-testar: `node --test tools/ranking/test-api.mjs`. O jogo continua a funcionar
-offline sem conta.
+testar: `node --test tools/ranking/test-api.mjs`.
+
+No jogo, o troféu no topo do ecrã inicial (`#rankBtn`) abre o ecrã **Ranking** (`#ranking`,
+também acessível pelo hash): seletor «Geral» + os 14 jogos, top 20 com posição, avatar, nome
+e valor legível («Nível X de Y» por jogo, «X pontos» no geral), linha de estado
+`role="status"` (a carregar), estado vazio, estado de erro com «Tentar outra vez» e Voltar
+para o início. O service worker **nunca guarda `/api/`**: esses pedidos vão direitos à rede.
+No site a base da API é relativa (`/api/…`); no APK (`file://`) usa
+`https://sabichao-jogos.vercel.app`. Todos os pedidos têm timeout de ~8 s e falham sem
+bolhas nem erros de consola. O jogo continua a funcionar offline sem conta.
 
 As `og:image` e `og:url` no `index.html` já apontam para URLs absolutas do domínio
 de produção (as redes sociais não resolvem caminhos relativos); se o domínio mudar,

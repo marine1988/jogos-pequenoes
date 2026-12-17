@@ -56,6 +56,31 @@ for (const [w, h] of SIZES) {
   const page = await ctx.newPage()
   const tag = `${w}x${h}`
   ligarErros(page, tag)
+  // API falsa do ranking (sem rede; o script nunca chega a criar contas)
+  await page.route('**/api/**', async (route) => {
+    const url = new URL(route.request().url())
+    if (url.pathname.endsWith('/api/ranking')) {
+      const jogo = url.searchParams.get('jogo') || 'geral'
+      const top =
+        jogo === 'geral'
+          ? [
+              { posicao: 1, nome: 'Lia', avatar: '🦉', total: 7 },
+              { posicao: 2, nome: 'Rui', avatar: '🦊', total: 4 },
+              { posicao: 3, nome: 'Maria', total: 3 },
+            ]
+          : [
+              { posicao: 1, nome: 'Lia', avatar: '🦉', nivel: 4 },
+              { posicao: 2, nome: 'Rui', avatar: '🦊', nivel: 2 },
+            ]
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        headers: { 'Cache-Control': 'no-store' },
+        body: JSON.stringify({ jogo, top }),
+      })
+    }
+    return route.fulfill({ status: 404, contentType: 'application/json', body: '{"erro":"metodo"}' })
+  })
   const ver = (sel) => page.locator(sel).first().isVisible()
 
   // 0. onboarding (primeira utilização, com os três passos)
@@ -84,6 +109,15 @@ for (const [w, h] of SIZES) {
 
   // 1. página inicial
   await page.screenshot({ path: `${OUT}/sabichao-home-${tag}.png` })
+
+  // 1b. ranking público (troféu no topo do início; API simulada)
+  await page.locator('#rankBtn').click()
+  await page.locator('#ranking').waitFor({ state: 'visible' })
+  await page.locator('#rankLista .rankItem').first().waitFor({ state: 'visible' })
+  await page.waitForTimeout(300)
+  await page.screenshot({ path: `${OUT}/sabichao-ranking-${tag}.png` })
+  await page.locator('#rankVoltar').click()
+  await page.waitForTimeout(300)
 
   // 2. ecrã de modo + ecrã de jogo
   await page.locator('#entrada a[href="#letras"]').click()
@@ -131,6 +165,20 @@ for (const [w, h] of SIZES) {
   await page.locator('#audioSeg').scrollIntoViewIfNeeded()
   await page.waitForTimeout(200)
   await page.screenshot({ path: `${OUT}/sabichao-pais-audio-${tag}.png` })
+  // secção nova da conta online + diálogo de criar conta
+  await page.locator('#contaOnline').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(200)
+  await page.screenshot({ path: `${OUT}/sabichao-pais-contas-${tag}.png` })
+  await page
+    .locator('#contaOnline .contaRow')
+    .first()
+    .locator('button[data-conta="criar"]')
+    .click()
+  await page.locator('#dlgCriar').waitFor({ state: 'visible' })
+  await page.waitForTimeout(200)
+  await page.screenshot({ path: `${OUT}/sabichao-conta-criar-${tag}.png` })
+  await page.locator('#criarCancelar').click()
+  await page.waitForTimeout(150)
   // 6 rondas por sessão: o ecrã final chega depressa (e o estado fica guardado)
   await page.locator('[data-r="6"]').click()
   await page.waitForTimeout(200)

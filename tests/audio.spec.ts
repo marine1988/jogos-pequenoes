@@ -376,7 +376,7 @@ test.describe('Biblioteca de áudio PT-PT', () => {
     expect(r.cache, 'MP3 guardado no Cache Storage pelo service worker').toBe(true)
   })
 
-  test('ronda com áudio só faz pedidos same-origin; SW sabichao-v20 guarda o MP3 on-demand', async ({
+  test('ronda com áudio só faz pedidos same-origin; SW sabichao-v21 guarda o MP3 on-demand', async ({
     page,
   }) => {
     const erros: string[] = []
@@ -387,7 +387,7 @@ test.describe('Biblioteca de áudio PT-PT', () => {
 
     const sw = readFileSync(join(process.cwd(), 'sw.js'), 'utf8')
     const versao = /const CACHE = '([^']+)'/.exec(sw)?.[1]
-    expect(versao, 'CACHE do sw.js').toBe('sabichao-v20')
+    expect(versao, 'CACHE do sw.js').toBe('sabichao-v21')
 
     await gotoHome(page)
     const base = new URL(page.url()).origin

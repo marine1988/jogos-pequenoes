@@ -1,7 +1,7 @@
 /* Service worker do Sabichão — cache-first.
    Objetivo: o jogo abre e funciona sem rede, tal como em file://.
    Ao mudar ficheiros, subir a versão em CACHE para os clientes apanharem a nova cópia. */
-const CACHE = 'sabichao-v20';
+const CACHE = 'sabichao-v21';
 const ASSETS = [
   './',
   './index.html',
@@ -40,6 +40,8 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  /* a API de contas e ranking vai sempre direto à rede (nunca entra na cache) */
+  if (url.pathname.startsWith('/api/')) return;
 
   /* cache-first também para assets/audio/pt/ (manifest e MP3): com um URL aberto, o
      handler guarda cada ficheiro pedido pelo jogo à medida que é usado; os 6,8k ficheiros

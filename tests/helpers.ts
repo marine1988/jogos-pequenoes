@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page } from '@playwright/test'
+import { expect, type Locator, type Page, type Route } from '@playwright/test'
 
 /** Os catorze jogos, pela ordem em que aparecem na página inicial. */
 export const GAMES = [
@@ -442,3 +442,162 @@ export async function responderCompanhia(
   }
 }
 
+
+/* ---------------------------------------------------------------------------------------------
+ * API falsa para os testes de contas e ranking (JGP-39): `page.route('**\/api/**')` sem rede.
+ * Reproduz os endpoints de docs/ranking.md (status, erros e regras essenciais).
+ * ------------------------------------------------------------------------------------------- */
+
+export type MockConta = {
+  nome: string
+  pin: string
+  avatar?: string
+  pontuacoes?: Record<string, number>
+  token?: string
+}
+
+export type MockTop = {
+  posicao: number
+  nome: string
+  avatar?: string
+  nivel?: number
+  total?: number
+}
+
+export type ChamadaApi = { metodo: string; rota: string; token: string; corpo: any }
+
+export type MockApi = {
+  chamadas: ChamadaApi[]
+  contas: Map<string, { nome: string; pin: string; avatar: string; pontuacoes: Record<string, number>; token: string }>
+  estado: {
+    rankingErro: boolean
+    atrasoRanking: number
+    tokensInvalidos: Set<string>
+    bloqueado: number | null
+  }
+}
+
+/**
+ * Simula a API do ranking no browser (sem rede). Devolve as chamadas recebidas e um estado
+ * mutável (erro de ranking, atraso, tokens inválidos, bloqueio de PIN) para os testes.
+ */
+export async function mockApi(
+  page: Page,
+  o: {
+    contas?: MockConta[]
+    ranking?: Record<string, MockTop[]>
+    rankingErro?: boolean
+    atrasoRanking?: number
+  } = {},
+): Promise<MockApi> {
+  const contas: MockApi['contas'] = new Map()
+  let seq = 0
+  for (const c of o.contas ?? []) {
+    const token = c.token ?? `tok-${++seq}-${c.nome.toLowerCase().replace(/\s+/g, '')}`
+    contas.set(c.nome.trim().toLowerCase(), {
+      nome: c.nome,
+      pin: c.pin,
+      avatar: c.avatar ?? '🦉',
+      pontuacoes: { ...(c.pontuacoes ?? {}) },
+      token,
+    })
+  }
+  const estado: MockApi['estado'] = {
+    rankingErro: !!o.rankingErro,
+    atrasoRanking: o.atrasoRanking ?? 0,
+    tokensInvalidos: new Set<string>(),
+    bloqueado: null,
+  }
+  const chamadas: ChamadaApi[] = []
+  const porToken = (tok: string) => {
+    for (const c of contas.values()) if (c.token === tok) return c
+    return null
+  }
+  const json = (route: Route, status: number, body?: unknown) =>
+    route.fulfill({
+      status,
+      contentType: 'application/json',
+      headers: { 'Cache-Control': 'no-store' },
+      body: body === undefined ? '' : JSON.stringify(body),
+    })
+
+  await page.route('**/api/**', async (route) => {
+    const req = route.request()
+    const url = new URL(req.url())
+    const metodo = req.method()
+    const rota = url.pathname.replace(/^\/api\//, '')
+    const auth = req.headers()['authorization'] ?? ''
+    const token = auth.replace(/^Bearer\s+/i, '')
+    let corpo: any = null
+    try {
+      corpo = req.postDataJSON()
+    } catch {
+      corpo = null
+    }
+    chamadas.push({ metodo, rota, token, corpo })
+
+    const contaDoToken = token ? porToken(token) : null
+    const authValida = !!contaDoToken && !estado.tokensInvalidos.has(token)
+
+    if (rota === 'ranking' && metodo === 'GET') {
+      if (estado.atrasoRanking) await new Promise((r) => setTimeout(r, estado.atrasoRanking))
+      if (estado.rankingErro) return json(route, 503, { erro: 'servidor' })
+      const jogo = url.searchParams.get('jogo') ?? 'geral'
+      return json(route, 200, { jogo, top: (o.ranking ?? {})[jogo] ?? [] })
+    }
+    if (rota === 'conta' && metodo === 'POST') {
+      const nome = String(corpo?.nome ?? '').trim()
+      const pin = String(corpo?.pin ?? '')
+      if (nome.length < 3 || nome.length > 12) return json(route, 400, { erro: 'nome' })
+      if (!/^\d{4}$/.test(pin)) return json(route, 400, { erro: 'pin_formato' })
+      if (contas.has(nome.toLowerCase())) return json(route, 409, { erro: 'nome_existe' })
+      const tok = `tok-${++seq}-${nome.toLowerCase().replace(/\s+/g, '')}`
+      const nova = {
+        nome,
+        pin,
+        avatar: typeof corpo?.avatar === 'string' && corpo.avatar ? corpo.avatar : '🦉',
+        pontuacoes: {} as Record<string, number>,
+        token: tok,
+      }
+      contas.set(nome.toLowerCase(), nova)
+      return json(route, 201, { token: tok, conta: { id: `id-${seq}`, nome, avatar: nova.avatar } })
+    }
+    if (rota === 'entrar' && metodo === 'POST') {
+      if (estado.bloqueado != null) return json(route, 429, { erro: 'bloqueado', segundos: estado.bloqueado })
+      const nome = String(corpo?.nome ?? '').trim().toLowerCase()
+      const pin = String(corpo?.pin ?? '')
+      const c = contas.get(nome)
+      if (!c || c.pin !== pin) return json(route, 401, { erro: 'pin' })
+      return json(route, 200, { token: c.token, conta: { id: `id-${c.nome}`, nome: c.nome, avatar: c.avatar } })
+    }
+    if (rota === 'conta' && metodo === 'GET') {
+      if (!authValida) return json(route, 401, { erro: 'sessao' })
+      return json(route, 200, {
+        conta: { id: `id-${contaDoToken!.nome}`, nome: contaDoToken!.nome, avatar: contaDoToken!.avatar },
+        pontuacoes: { ...contaDoToken!.pontuacoes },
+      })
+    }
+    if (rota === 'conta' && metodo === 'DELETE') {
+      if (!authValida) return json(route, 401, { erro: 'sessao' })
+      for (const [k, c] of contas) if (c.token === token) contas.delete(k)
+      return route.fulfill({ status: 204 })
+    }
+    if (rota === 'sair' && metodo === 'POST') {
+      if (!authValida) return json(route, 401, { erro: 'sessao' })
+      estado.tokensInvalidos.add(token)
+      return route.fulfill({ status: 204 })
+    }
+    if (rota === 'pontuacao' && metodo === 'POST') {
+      if (!authValida) return json(route, 401, { erro: 'sessao' })
+      const p = corpo?.pontuacoes
+      if (!p || typeof p !== 'object') return json(route, 400, { erro: 'pontuacoes' })
+      for (const [k, v] of Object.entries(p)) {
+        if (typeof v !== 'number' || !Number.isInteger(v) || v < 1) return json(route, 400, { erro: 'nivel' })
+        contaDoToken!.pontuacoes[k] = Math.max(contaDoToken!.pontuacoes[k] ?? 0, v)
+      }
+      return json(route, 200, { pontuacoes: { ...contaDoToken!.pontuacoes } })
+    }
+    return json(route, 404, { erro: 'metodo' })
+  })
+  return { chamadas, contas, estado }
+}

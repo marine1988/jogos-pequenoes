@@ -1,10 +1,12 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import {
+  GAMES,
   STATE_KEY,
   abrirConfig,
   falado,
   gotoHome,
   lerConta,
+  mockApi,
   openParents,
   responderConta,
   stubVoz,
@@ -563,5 +565,464 @@ test.describe('Painel dos pais', () => {
     // o painel reflete o estado limpo
     await expect(page.locator('#dif-letras-0')).toHaveValue('2')
     await expect(page.locator('#dif-contar-0 option:checked')).toHaveText(/nível 1/)
+  })
+})
+
+/* ---------------------------------------------------------------------------------------------
+ * Conta online (JGP-39): secção «Conta online» no painel, diálogos criar/entrar, sessão e
+ * envio de pontuações — sempre contra a API falsa (`mockApi`), sem rede.
+ * ------------------------------------------------------------------------------------------- */
+
+/**
+ * Erros de consola/exceções da app. Ignora a linha genérica do browser
+ * («Failed to load resource: … status of 4xx/5xx») para respostas HTTP de erro simuladas.
+ */
+function errosDe(page: Page): string[] {
+  const erros: string[] = []
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return
+    if (/^Failed to load resource: the server responded with a status of \d+/.test(m.text())) return
+    erros.push(m.text())
+  })
+  page.on('pageerror', (e) => erros.push(e.message))
+  return erros
+}
+
+const lerEstado = (page: Page) =>
+  page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), STATE_KEY)
+
+/** Cria conta numa linha da secção «Conta online» do painel dos pais. */
+async function criarContaNaLinha(
+  page: Page,
+  linha: Locator,
+  nome: string,
+  pin: string,
+): Promise<void> {
+  await linha.locator('button[data-conta="criar"]').click()
+  await expect(page.locator('#dlgCriar')).toBeVisible()
+  await page.locator('#criarNome').fill(nome)
+  await page.locator('#criarPin').fill(pin)
+  await page.locator('#criarPin2').fill(pin)
+  await page.locator('#criarOk').click()
+  await expect(page.locator('#dlgCriar')).toBeHidden()
+  await expect(linha.locator('.contaEstado')).toHaveText(`conta: ${nome}`)
+}
+
+test.describe('Conta online (JGP-39)', () => {
+  test('criar conta (201) liga à criança, envia o progresso e persiste após reload', async ({
+    page,
+  }) => {
+    const erros = errosDe(page)
+    const api = await mockApi(page)
+    await gotoHome(page)
+    await openParents(page)
+
+    const sec = page.locator('#contaOnline')
+    await expect(sec).toBeVisible()
+    await expect(sec.locator('h3')).toHaveText('Conta online')
+    await expect(sec).toContainText('nada de emails')
+    const linha0 = sec.locator('.contaRow').first()
+    await expect(sec.locator('.contaRow')).toHaveCount(2)
+    await expect(linha0.locator('.contaEstado')).toHaveText('sem conta')
+    await expect(linha0.locator('button[data-conta="criar"]')).toHaveText('Criar conta')
+    await expect(linha0.locator('button[data-conta="entrar"]')).toHaveText('Entrar')
+
+    // diálogo «Criar conta»: nome pré-preenchido, PIN e repetir PIN
+    await linha0.locator('button[data-conta="criar"]').click()
+    const dlg = page.locator('#dlgCriar')
+    await expect(dlg).toBeVisible()
+    await expect(dlg).toHaveAttribute('role', 'dialog')
+    await expect(dlg).toHaveAttribute('aria-modal', 'true')
+    await expect(page.locator('#criarTitulo')).toHaveText('Criar conta de jogador')
+    await expect(page.locator('#criarNome')).toHaveValue('Criança 1')
+    await expect(page.locator('#criarNome')).toBeFocused()
+    await page.locator('#criarNome').fill('Lia')
+    await page.locator('#criarPin').fill('4821')
+    await page.locator('#criarPin2').fill('4821')
+    await page.locator('#criarOk').click()
+
+    await expect(dlg).toBeHidden()
+    await expect(linha0.locator('.contaEstado')).toHaveText('conta: Lia')
+    await expect(linha0.locator('button[data-conta="sair"]')).toHaveText('Sair')
+    await expect(linha0.locator('button[data-conta="apagar"]')).toHaveText('Apagar conta')
+
+    // pedidos: POST /api/conta (nome, PIN, avatar) -> POST /api/pontuacao -> GET /api/conta
+    const criar = api.chamadas.find((c) => c.rota === 'conta' && c.metodo === 'POST')
+    expect(criar?.corpo).toMatchObject({ nome: 'Lia', pin: '4821' })
+    expect(typeof criar?.corpo.avatar, 'avatar enviado com a conta').toBe('string')
+    const envio = api.chamadas.find((c) => c.rota === 'pontuacao' && c.metodo === 'POST')
+    expect(envio, 'progresso local enviado ao criar a conta').toBeTruthy()
+    expect(Object.keys(envio!.corpo.pontuacoes).sort()).toEqual(
+      GAMES.map((g) => g.id).sort(),
+    )
+    expect(envio!.token).toBe(criar && api.contas.get('lia')!.token)
+    expect(api.chamadas.some((c) => c.rota === 'conta' && c.metodo === 'GET')).toBe(true)
+
+    // guardado na criança (token, nome, avatar); a outra criança fica sem conta
+    const est = await lerEstado(page)
+    expect(est.players[0].online).toMatchObject({ nome: 'Lia' })
+    expect(typeof est.players[0].online.token).toBe('string')
+    expect(est.players[0].online.token.length).toBeGreaterThan(0)
+    expect(est.players[1].online).toBeNull()
+
+    // recarregar: a conta persiste e o arranque volta a ler GET /api/conta
+    const getsAntes = api.chamadas.filter((c) => c.rota === 'conta' && c.metodo === 'GET').length
+    await page.reload({ waitUntil: 'load' })
+    await expect(page.locator('#inicio')).toBeVisible()
+    await expect
+      .poll(() => api.chamadas.filter((c) => c.rota === 'conta' && c.metodo === 'GET').length)
+      .toBeGreaterThan(getsAntes)
+    await openParents(page)
+    await expect(
+      page.locator('#contaOnline .contaRow').first().locator('.contaEstado'),
+    ).toHaveText('conta: Lia')
+    expect(erros).toEqual([])
+  })
+
+  test('criar conta: validações locais, nome já existe (409), Cancelar e Escape', async ({
+    page,
+  }) => {
+    const erros = errosDe(page)
+    await mockApi(page, { contas: [{ nome: 'Lia', pin: '4821' }] })
+    await gotoHome(page)
+    await openParents(page)
+
+    const linha0 = page.locator('#contaOnline .contaRow').first()
+    await linha0.locator('button[data-conta="criar"]').click()
+    await expect(page.locator('#dlgCriar')).toBeVisible()
+
+    // nome curto
+    await page.locator('#criarNome').fill('Li')
+    await page.locator('#criarPin').fill('1234')
+    await page.locator('#criarPin2').fill('1234')
+    await page.locator('#criarOk').click()
+    await expect(page.locator('#criarErro')).toHaveText('O nome tem de ter 3 a 12 caracteres.')
+
+    // PIN só aceita dígitos e tem de ter 4
+    await page.locator('#criarNome').fill('Nova')
+    await page.locator('#criarPin').fill('12ab')
+    await expect(page.locator('#criarPin')).toHaveValue('12')
+    await page.locator('#criarPin2').fill('1234')
+    await page.locator('#criarOk').click()
+    await expect(page.locator('#criarErro')).toHaveText('O PIN tem de ter 4 números.')
+
+    // PINs diferentes
+    await page.locator('#criarPin').fill('1234')
+    await page.locator('#criarPin2').fill('4321')
+    await page.locator('#criarOk').click()
+    await expect(page.locator('#criarErro')).toHaveText('Os PIN não são iguais.')
+
+    // 409 nome_existe (sem distinguir maiúsculas)
+    await page.locator('#criarNome').fill('lia')
+    await page.locator('#criarPin').fill('1234')
+    await page.locator('#criarPin2').fill('1234')
+    await page.locator('#criarOk').click()
+    await expect(page.locator('#criarErro')).toHaveText('Esse nome já existe. Escolhe outro.')
+    await expect(page.locator('#dlgCriar')).toBeVisible()
+    const online0 = await page.evaluate(() => {
+      const S = (0, eval)('S') as { players: { online?: unknown }[] }
+      return S.players[0].online ?? null
+    })
+    expect(online0).toBeNull()
+
+    // Cancelar fecha e devolve o foco ao botão que abriu o diálogo
+    await page.locator('#criarCancelar').click()
+    await expect(page.locator('#dlgCriar')).toBeHidden()
+    await expect(linha0.locator('button[data-conta="criar"]')).toBeFocused()
+
+    // Escape também fecha
+    await linha0.locator('button[data-conta="criar"]').click()
+    await expect(page.locator('#dlgCriar')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.locator('#dlgCriar')).toBeHidden()
+    await expect(linha0.locator('button[data-conta="criar"]')).toBeFocused()
+    expect(erros).toEqual([])
+  })
+
+  test('entrar: PIN errado (401), bloqueio (429), PIN certo funde os níveis do servidor (g e ge)', async ({
+    page,
+  }) => {
+    const erros = errosDe(page)
+    const api = await mockApi(page, {
+      contas: [{ nome: 'Lia', pin: '4821', avatar: '🦉', pontuacoes: { letras: 4, contar: 2 } }],
+    })
+    await gotoHome(page)
+    await openParents(page)
+
+    const linha0 = page.locator('#contaOnline .contaRow').first()
+    await linha0.locator('button[data-conta="entrar"]').click()
+    await expect(page.locator('#dlgEntrar')).toBeVisible()
+    await expect(page.locator('#dlgEntrar')).toHaveAttribute('role', 'dialog')
+    await expect(page.locator('#entrarTitulo')).toHaveText('Entrar numa conta')
+    await expect(page.locator('#entrarNome')).toHaveValue('')
+
+    // PIN errado -> 401 {erro:'pin'}
+    await page.locator('#entrarNome').fill('Lia')
+    await page.locator('#entrarPin').fill('0000')
+    await page.locator('#entrarOk').click()
+    await expect(page.locator('#entrarErro')).toHaveText('PIN errado.')
+    await expect(page.locator('#dlgEntrar')).toBeVisible()
+
+    // demasiadas tentativas -> 429 {erro:'bloqueado', segundos}
+    api.estado.bloqueado = 120
+    await page.locator('#entrarOk').click()
+    await expect(page.locator('#entrarErro')).toHaveText('Demasiadas tentativas. Espera 120 s.')
+    api.estado.bloqueado = null
+
+    // PIN certo: liga a conta, envia o progresso local e funde o do servidor (máximo)
+    await page.locator('#entrarPin').fill('4821')
+    await page.locator('#entrarOk').click()
+    await expect(page.locator('#dlgEntrar')).toBeHidden()
+    await expect(linha0.locator('.contaEstado')).toHaveText('conta: Lia')
+    await expect(page.locator('#contaAviso')).toHaveText('')
+
+    const niveis = await page.evaluate(() => {
+      const S = (0, eval)('S') as {
+        players: { g: Record<string, { level: number }>; ge: Record<string, { level: number }> }[]
+      }
+      return {
+        gLetras: S.players[0].g.letras.level,
+        geLetras: S.players[0].ge.letras.level,
+        gContar: S.players[0].g.contar.level,
+        geContar: S.players[0].ge.contar.level,
+      }
+    })
+    expect(niveis).toEqual({ gLetras: 4, geLetras: 4, gContar: 2, geContar: 2 })
+    // o painel reflete o nível fundido
+    await expect(page.locator('#dif-letras-0 option:checked')).toHaveText(/nível 4/)
+
+    // o primeiro POST /api/pontuacao levou o progresso local (antes de fundir)
+    const envio = api.chamadas.find((c) => c.rota === 'pontuacao' && c.metodo === 'POST')
+    expect(envio, 'POST /api/pontuacao ao entrar').toBeTruthy()
+    expect(envio!.corpo.pontuacoes.letras).toBe(1)
+    expect(envio!.token).toBe(api.contas.get('lia')!.token)
+
+    // estado gravado com a conta nos dois idiomas fundidos
+    const est = await lerEstado(page)
+    expect(est.players[0].online.nome).toBe('Lia')
+    expect(est.players[0].g.letras.level).toBe(4)
+    expect(est.players[0].ge.letras.level).toBe(4)
+
+    // sem rede (status 0) -> mensagem de «sem ligação»
+    const msg = await page.evaluate(() => {
+      const erroApi = (0, eval)('erroApi') as (r: { status: number }) => string
+      return erroApi({ status: 0 })
+    })
+    expect(msg).toBe('Sem ligação à internet. Tenta outra vez.')
+    expect(erros).toEqual([])
+  })
+
+  test('sair: POST /api/sair, apaga p.online e o progresso local mantém-se', async ({ page }) => {
+    const erros = errosDe(page)
+    const api = await mockApi(page)
+    await gotoHome(page)
+    await openParents(page)
+    const linha0 = page.locator('#contaOnline .contaRow').first()
+    await criarContaNaLinha(page, linha0, 'Lia', '4821')
+    const token = (await lerEstado(page)).players[0].online.token as string
+
+    await linha0.locator('button[data-conta="sair"]').click()
+    await expect(linha0.locator('.contaEstado')).toHaveText('sem conta')
+    await expect(linha0.locator('button[data-conta="criar"]')).toBeVisible()
+    await expect(linha0.locator('button[data-conta="entrar"]')).toBeVisible()
+    await expect
+      .poll(() => api.chamadas.some((c) => c.rota === 'sair' && c.metodo === 'POST' && c.token === token))
+      .toBe(true)
+    const est = await lerEstado(page)
+    expect(est.players[0].online).toBeNull()
+    expect(est.players[0].g.letras.level, 'o progresso fica no aparelho').toBeGreaterThanOrEqual(1)
+    expect(erros).toEqual([])
+  })
+
+  test('apagar conta: pede confirmação, DELETE /api/conta e limpa p.online', async ({ page }) => {
+    const erros = errosDe(page)
+    const api = await mockApi(page)
+    await gotoHome(page)
+    await openParents(page)
+    const linha0 = page.locator('#contaOnline .contaRow').first()
+    await criarContaNaLinha(page, linha0, 'Lia', '4821')
+    const token = (await lerEstado(page)).players[0].online.token as string
+
+    const apagar = linha0.locator('button[data-conta="apagar"]')
+    await apagar.click()
+    await expect(apagar).toHaveText('Confirmar: apagar conta?')
+    expect(
+      api.chamadas.some((c) => c.rota === 'conta' && c.metodo === 'DELETE'),
+      'o 1.º toque só pede confirmação',
+    ).toBe(false)
+
+    await apagar.click()
+    await expect(linha0.locator('.contaEstado')).toHaveText('sem conta')
+    await expect(linha0.locator('button[data-conta="criar"]')).toBeVisible()
+    await expect
+      .poll(() =>
+        api.chamadas.some(
+          (c) => c.rota === 'conta' && c.metodo === 'DELETE' && c.token === token,
+        ),
+      )
+      .toBe(true)
+    const est = await lerEstado(page)
+    expect(est.players[0].online).toBeNull()
+    expect(est.players[0].g.letras.level, 'o progresso local mantém-se').toBe(1)
+    expect(erros).toEqual([])
+  })
+
+  test('sessão expirada no arranque: 401 limpa p.online e o painel diz «A sessão terminou»', async ({
+    page,
+  }) => {
+    const erros = errosDe(page)
+    const api = await mockApi(page)
+    await gotoHome(page)
+    await openParents(page)
+    const linha0 = page.locator('#contaOnline .contaRow').first()
+    await criarContaNaLinha(page, linha0, 'Lia', '4821')
+    const token = (await lerEstado(page)).players[0].online.token as string
+
+    // o token deixa de valer: no arranque a app limpa a conta e avisa no painel
+    api.estado.tokensInvalidos.add(token)
+    await page.reload({ waitUntil: 'load' })
+    await expect(page.locator('#inicio')).toBeVisible()
+    await expect
+      .poll(() => api.chamadas.some((c) => c.rota === 'conta' && c.metodo === 'GET' && c.token === token))
+      .toBe(true)
+    await openParents(page)
+    await expect(page.locator('#contaAviso')).toHaveText('A sessão terminou. Entra outra vez.')
+    await expect(
+      page.locator('#contaOnline .contaRow').first().locator('.contaEstado'),
+    ).toHaveText('sem conta')
+    const est = await lerEstado(page)
+    expect(est.players[0].online).toBeNull()
+    expect(erros).toEqual([])
+  })
+
+  test('mudar de nível dispara POST /api/pontuacao depois do debounce, com o payload certo e sem repetir', async ({
+    page,
+  }) => {
+    const erros = errosDe(page)
+    const api = await mockApi(page)
+    await gotoHome(page)
+    await openParents(page)
+    const linha0 = page.locator('#contaOnline .contaRow').first()
+    await criarContaNaLinha(page, linha0, 'Lia', '4821')
+    const token = (await lerEstado(page)).players[0].online.token as string
+    // espera pelo envio inicial da criação da conta
+    await expect.poll(() => api.chamadas.filter((c) => c.rota === 'pontuacao').length).toBeGreaterThan(0)
+    const depoisCriar = api.chamadas.length
+
+    // progresso local: máximo dos dois idiomas e dos níveis fixados
+    await page.evaluate(() => {
+      const S = (0, eval)('S') as {
+        players: { g: Record<string, { level: number; fixed: number }>; ge: Record<string, { level: number; fixed: number }> }[]
+      }
+      const p = S.players[0]
+      p.g.letras.level = 2
+      p.ge.letras.level = 4
+      p.g.somar.fixed = 3
+      p.ge.somar.level = 1
+      ;(0, eval)('save()')
+    })
+
+    // debounce ~1,2 s: ainda não saiu nenhum pedido
+    await page.waitForTimeout(350)
+    expect(
+      api.chamadas.slice(depoisCriar).filter((c) => c.rota === 'pontuacao'),
+      'o envio é adiado (debounce)',
+    ).toHaveLength(0)
+
+    await expect
+      .poll(() => api.chamadas.slice(depoisCriar).filter((c) => c.rota === 'pontuacao').length, {
+        timeout: 5_000,
+      })
+      .toBe(1)
+    const envio = api.chamadas.slice(depoisCriar).filter((c) => c.rota === 'pontuacao')[0]
+    expect(envio.metodo).toBe('POST')
+    expect(envio.token).toBe(token)
+    expect(Object.keys(envio.corpo.pontuacoes).sort()).toEqual(GAMES.map((g) => g.id).sort())
+    expect(envio.corpo.pontuacoes.letras, 'máximo de g e ge').toBe(4)
+    expect(envio.corpo.pontuacoes.somar, 'nível fixado conta').toBe(3)
+    expect(envio.corpo.pontuacoes.contar, 'sem progresso fica no 1').toBe(1)
+
+    // guardar outra vez sem alterações não repete o mesmo pedido
+    await page.evaluate(() => {
+      ;(0, eval)('save()')
+    })
+    await page.waitForTimeout(1_600)
+    expect(
+      api.chamadas.slice(depoisCriar).filter((c) => c.rota === 'pontuacao'),
+      'pedidos iguais não se repetem',
+    ).toHaveLength(1)
+    expect(erros).toEqual([])
+  })
+
+  test('textos PT/EN da conta online e dos diálogos; Escape fecha o diálogo', async ({ page }) => {
+    const erros = errosDe(page)
+    await mockApi(page)
+    await gotoHome(page)
+    await page.goto('/?lang=en', { waitUntil: 'load' })
+    await expect(page.locator('#inicio')).toBeVisible()
+    await openParents(page)
+
+    const sec = page.locator('#contaOnline')
+    await expect(sec.locator('h3')).toHaveText('Online account')
+    await expect(sec).toContainText('no emails')
+    const linha0 = sec.locator('.contaRow').first()
+    await expect(linha0.locator('.contaEstado')).toHaveText('no account')
+    await expect(linha0.locator('button[data-conta="criar"]')).toHaveText('Create account')
+    await expect(linha0.locator('button[data-conta="entrar"]')).toHaveText('Sign in')
+    // nada em português na secção nova
+    const texto = await sec.innerText()
+    for (const pt of ['Conta online', 'sem conta', 'Criar conta', 'Apagar conta', 'Sair']) {
+      expect(texto, `«${pt}» à vista em inglês`).not.toContain(pt)
+    }
+
+    // diálogo «Sign in»
+    await linha0.locator('button[data-conta="entrar"]').click()
+    await expect(page.locator('#entrarTitulo')).toHaveText('Sign in to an account')
+    await expect(page.locator('label[for="entrarNome"]')).toHaveText('Player name')
+    await expect(page.locator('label[for="entrarPin"]')).toHaveText('PIN (4 numbers)')
+    await expect(page.locator('#entrarOk')).toHaveText('Sign in')
+    await expect(page.locator('#entrarCancelar')).toHaveText('Cancel')
+    await page.keyboard.press('Escape')
+    await expect(page.locator('#dlgEntrar')).toBeHidden()
+    await expect(linha0.locator('button[data-conta="entrar"]')).toBeFocused()
+
+    // diálogo «Create account»
+    await linha0.locator('button[data-conta="criar"]').click()
+    await expect(page.locator('#criarTitulo')).toHaveText('Create player account')
+    await expect(page.locator('label[for="criarNome"]')).toHaveText('Player name')
+    await expect(page.locator('label[for="criarPin"]')).toHaveText('PIN (4 numbers)')
+    await expect(page.locator('label[for="criarPin2"]')).toHaveText('Repeat the PIN')
+    await expect(page.locator('#criarOk')).toHaveText('Create')
+    await expect(page.locator('#criarCancelar')).toHaveText('Cancel')
+    await page.locator('#criarCancelar').click()
+    await expect(page.locator('#dlgCriar')).toBeHidden()
+    expect(erros).toEqual([])
+  })
+
+  test('estado antigo com p.online inválido não rebenta e fica «sem conta»', async ({ page }) => {
+    const erros = errosDe(page)
+    await mockApi(page)
+    await gotoHome(page)
+    await page.evaluate((k) => {
+      const S = JSON.parse(JSON.stringify((0, eval)('S'))) as {
+        players: { online?: unknown }[]
+      }
+      S.players[0].online = { token: 123, nome: 'Lia' }
+      S.players[1].online = { token: 'abc', nome: 42 }
+      localStorage.setItem(k, JSON.stringify(S))
+    }, STATE_KEY)
+
+    await page.reload({ waitUntil: 'load' })
+    await expect(page.locator('#inicio')).toBeVisible()
+    await openParents(page)
+    const linhas = page.locator('#contaOnline .contaRow')
+    await expect(linhas.nth(0).locator('.contaEstado')).toHaveText('sem conta')
+    await expect(linhas.nth(1).locator('.contaEstado')).toHaveText('sem conta')
+    const online = await page.evaluate(() => {
+      const S = (0, eval)('S') as { players: { online?: unknown }[] }
+      return S.players.map((p) => p.online ?? null)
+    })
+    expect(online).toEqual([null, null])
+    expect(erros).toEqual([])
   })
 })

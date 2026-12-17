@@ -8,6 +8,7 @@ import {
   gotoFirstRun,
   gotoHome,
   longPress,
+  mockApi,
   openParents,
   responderCompanhia,
   startGame,
@@ -270,5 +271,62 @@ test.describe('Acessibilidade (axe)', () => {
     await expect(page.locator('#jogo')).toBeVisible()
     await expect(page.locator('#placarJogo .placarItem')).toHaveCount(4)
     await auditar(page, 'companhia-4-ronda', p)
+  })
+
+  test('ranking, conta online e diálogos sem violações', async ({ page }, testInfo) => {
+    const p = testInfo.project.name
+    const api = await mockApi(page, {
+      ranking: {
+        geral: [
+          { posicao: 1, nome: 'Lia', avatar: '🦉', total: 7 },
+          { posicao: 2, nome: 'Rui', total: 4 },
+        ],
+        letras: [],
+      },
+    })
+    await gotoHome(page)
+    await page.locator('#rankBtn').click()
+    await expect(page.locator('#ranking')).toBeVisible()
+    await expect(page.locator('#rankLista .rankItem')).toHaveCount(2)
+    await auditar(page, 'ranking-dados', p)
+
+    // estado vazio
+    await page.locator('#rankJogo').selectOption('letras')
+    await expect(page.locator('#rankEstado')).toHaveText('Ainda não há pontuações.')
+    await auditar(page, 'ranking-vazio', p)
+
+    // estado de erro + botão «Tentar outra vez»
+    api.estado.rankingErro = true
+    await page.locator('#rankJogo').selectOption('geral')
+    await expect(page.locator('#rankEstado')).toHaveText('Sem ligação. Tenta outra vez.')
+    await expect(page.locator('#rankRetry')).toBeVisible()
+    await auditar(page, 'ranking-erro', p)
+    api.estado.rankingErro = false
+    await page.locator('#rankVoltar').click()
+    await expect(page.locator('#inicio')).toBeVisible()
+
+    // painel dos pais: secção «Conta online» e diálogos criar/entrar
+    await openParents(page)
+    await expect(page.locator('#contaOnline .contaRow')).toHaveCount(2)
+    await auditar(page, 'pais-conta', p)
+    const linha0 = page.locator('#contaOnline .contaRow').first()
+    await linha0.locator('button[data-conta="criar"]').click()
+    await expect(page.locator('#dlgCriar')).toBeVisible()
+    await auditar(page, 'conta-criar', p)
+    await page.locator('#criarCancelar').click()
+    await linha0.locator('button[data-conta="entrar"]').click()
+    await expect(page.locator('#dlgEntrar')).toBeVisible()
+    await auditar(page, 'conta-entrar', p)
+    await page.locator('#entrarCancelar').click()
+
+    // conta ligada: botões Sair e Apagar conta
+    await linha0.locator('button[data-conta="criar"]').click()
+    await page.locator('#criarNome').fill('Lia')
+    await page.locator('#criarPin').fill('4821')
+    await page.locator('#criarPin2').fill('4821')
+    await page.locator('#criarOk').click()
+    await expect(page.locator('#dlgCriar')).toBeHidden()
+    await expect(linha0.locator('.contaEstado')).toHaveText('conta: Lia')
+    await auditar(page, 'pais-conta-ligada', p)
   })
 })

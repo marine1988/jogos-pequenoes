@@ -105,7 +105,8 @@ mono 32 kbps**).
 
 - `CACHE` sobe a cada alteração ao site: **`sabichao-v18`** na biblioteca de áudio,
   **`sabichao-v19`** com a roda dentada, a conta de adulto e a opção de áudio,
-  **`sabichao-v20`** com o idioma nas definições e o idioma inicial pelo browser.
+  **`sabichao-v20`** com o idioma nas definições e o idioma inicial pelo browser,
+  **`sabichao-v21`** com o ranking público e as contas online (`/api/` nunca entra na cache).
 - Os 6 797 MP3 **não** entram no `ASSETS` de precache: o handler de `fetch` (cache-first)
   guarda cada ficheiro de `assets/audio/pt/` à medida que é pedido, incluindo o
   `manifest.json`. O jogo continua a abrir offline e os áudios já ouvidos ficam em cache.
