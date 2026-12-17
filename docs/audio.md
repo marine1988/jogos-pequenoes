@@ -1,10 +1,16 @@
 # Biblioteca de áudio PT-PT (voz gravada) + fallback TTS
 
 O Sabichão fala por defeito com uma **biblioteca de áudio PT-PT gravada** (gerada fora do
-jogo, custo 0, com o modelo local VoxCPM2, voz `dora`). O `speechSynthesis` do aparelho
+jogo, custo 0, com o modelo local **OmniVoice** no VoiceStudio, voz `dora`, `language="Portuguese (Portugal)"`).
+O `speechSynthesis` do aparelho
 continua a existir como **fallback**: quando a frase não está na biblioteca, o ficheiro não
 carrega/toca, ou o modo é «voz do aparelho» (`S.audio === 'tts'`), a fala volta ao TTS nativo
 exatamente como antes.
+
+> **Nota (17/Dez):** a primeira geração usou `voxcpm2-tts` do llama-swap (`gen_audio.py`), que
+> **não tem opção de idioma** e saía **pt-BR**. A biblioteca foi regenerada com
+> `gen_audio_omnivoice.py` (VoiceStudio/OmniVoice + `Portuguese (Portugal)`). Não voltar a usar
+> o `gen_audio.py` para PT-PT.
 
 Nada é pedido a APIs externas em runtime: o jogo só lê ficheiros estáticos do próprio site
 (`assets/audio/pt/<sha1>.mp3` + `manifest.json`), tal como os restantes assets.
@@ -159,10 +165,14 @@ env -u PYTHONPATH npx playwright test tests/audio.spec.ts
 
 1. Atualizar `tools/audio/phrases_pt.json` (frases únicas, depois de resolver `[show|speak]` e
    `{L}`).
-2. `python3 tools/audio/gen_audio.py` (idempotente; usar `--force` para refazer) — só os
-   ficheiros novos/alterados são gerados.
-3. Confirmar o manifest e os ficheiros: `python3 tools/audio/gen_audio.py` sem trabalho pendente
-   imprime a contagem final.
+2. **VoiceStudio (PT-PT, o caminho certo):** `vs_gpu.py --lease 300 with -- python3 tools/audio/gen_audio_omnivoice.py --workers 2`
+   (idempotente: só gera os ficheiros que faltam; usar `--force` para refazer; o manifest é
+   reescrito no fim; progresso em `~/.hermes/cache/scratch/sabichao-omni-progress.json`).
+   Requer GPU: o `vs_gpu.py with` para o llama-swap e arranca o VoiceStudio (≈2 h para 6 797).
+   O antigo `gen_audio.py` (llama-swap `voxcpm2-tts`) **só serve para pt-BR** — não usar para PT-PT.
+3. Confirmar o manifest e os ficheiros: `python3 tools/audio/gen_audio_omnivoice.py` sem trabalho
+   pendente imprime a contagem final.
 4. Subir `CACHE` em `sw.js` se a biblioteca mudou de forma visível (frases novas/regravadas).
-5. `python3 android-app/tool/sync_web_assets.py` e `--check`.
+5. `python3 android-app/tool/sync_web_assets.py` e `--check` (o APK embute a biblioteca — rebuild
+   do APK se a biblioteca mudou).
 6. QA: `env -u PYTHONPATH npx playwright test tests/audio.spec.ts` e a suite completa.
