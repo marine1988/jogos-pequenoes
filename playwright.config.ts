@@ -11,6 +11,8 @@ const BASE_URL = process.env.BASE_URL || `http://localhost:${PORT}`
  */
 export default defineConfig({
   testDir: './tests',
+  /* o E2E ao vivo (PREVIEW_URL) tem config próprio: playwright.live.config.ts */
+  testIgnore: ['**/live-*.spec.ts'],
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: 0,

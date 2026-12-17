@@ -287,6 +287,25 @@ O jogo fala com esta API a partir de `assets/app.js`:
   direto à rede e nunca entra na cache (`CACHE = 'sabichao-v21'`).
 - Testes: `tests/ranking.spec.ts` e a secção «Conta online (JGP-39)» em
   `tests/parents.spec.ts`, com a API falsa `mockApi` (`page.route('**/api/**')`, sem rede).
+  O `mockApi` conta os PIN errados seguidos (ao 5.º responde `429 {erro:'bloqueado', segundos:300}`,
+  como o backend). Cobre também teclado no ranking, service worker (só `sabichao-v21` na cache,
+  nenhum URL `/api/` em cache) e a app sem API (`route.abort()`: continua jogável, ranking e
+  contas mostram «Sem ligação…», 0 erros de consola).
+- E2E ao vivo (JGP-40): `tests/live-ranking.spec.ts` + `playwright.live.config.ts` (sem
+  webServer; o `playwright.config.ts` local ignora `tests/live-*.spec.ts`). Só corre com
+  `PREVIEW_URL` e fala com a API real do deployment:
+
+  ```bash
+  PREVIEW_URL=https://<deployment>.vercel.app \
+    env -u PYTHONPATH npx playwright test --config playwright.live.config.ts --reporter=list
+  ```
+
+  Cria `qa-e2e-<4>` pela UI, sobe um nível a jogar (3 acertos à primeira no Caça às Letras),
+  confirma o máximo guardado (enviar 1 não baixa o 2), o ranking por jogo e geral, o empate
+  resolvido pela chegada (outra conta `qa-e2e-<4>b` ao mesmo nível), entrar noutro contexto
+  (funde o nível do servidor), sair (token → 401), apagar (204, sai do ranking) e limpa a
+  conta empatada. Depois do ensaio, `delete from sabichao_contas where nome like 'qa_%'`
+  (o teste já não deixa lixo).
 
 ## Testes
 

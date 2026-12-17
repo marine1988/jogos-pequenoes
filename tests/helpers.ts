@@ -509,6 +509,8 @@ export async function mockApi(
     bloqueado: null,
   }
   const chamadas: ChamadaApi[] = []
+  /* PIN errados seguidos por conta (como no backend: ao 5.º erro bloqueia 5 min) */
+  const tentativas = new Map<string, number>()
   const porToken = (tok: string) => {
     for (const c of contas.values()) if (c.token === tok) return c
     return null
@@ -567,7 +569,18 @@ export async function mockApi(
       const nome = String(corpo?.nome ?? '').trim().toLowerCase()
       const pin = String(corpo?.pin ?? '')
       const c = contas.get(nome)
-      if (!c || c.pin !== pin) return json(route, 401, { erro: 'pin' })
+      if (!c || c.pin !== pin) {
+        const n = (tentativas.get(nome) ?? 0) + 1
+        tentativas.set(nome, n)
+        if (n >= 5) {
+          /* 5.º erro seguido: bloqueio de 5 min, mesmo com o PIN certo */
+          estado.bloqueado = 300
+          tentativas.set(nome, 0)
+          return json(route, 429, { erro: 'bloqueado', segundos: estado.bloqueado })
+        }
+        return json(route, 401, { erro: 'pin' })
+      }
+      tentativas.delete(nome)
       return json(route, 200, { token: c.token, conta: { id: `id-${c.nome}`, nome: c.nome, avatar: c.avatar } })
     }
     if (rota === 'conta' && metodo === 'GET') {

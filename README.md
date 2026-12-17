@@ -107,12 +107,16 @@ originais), painel dos pais
 remover e voltar a adicionar, dificuldade por criança/jogo, letras, voz, áudio da biblioteca
 vs voz do aparelho com persistência, rondas, apagar progresso e a regressão de foco/clique),
 **conta online** (`tests/parents.spec.ts`: criar conta 201 ligada à criança e persistente,
-nome já existe 409, PIN errado 401, bloqueio 429, entrar com fusão de níveis nos dois idiomas,
-sair, apagar com confirmação, sessão expirada no arranque, envio de pontuações com debounce e
-payload máximo dos dois idiomas/níveis fixados, PT/EN e estado antigo inválido), **ranking
+nome já existe 409, nome curto/longo (campo a 12 + validação local), PIN não numérico, PINs
+diferentes, PIN errado 401, bloqueio ao 5.º erro seguido (429 com o PIN certo também travado),
+entrar com fusão de níveis nos dois idiomas, sair, apagar com confirmação, sessão expirada no
+arranque, conta ligada à criança certa, envio de pontuações com debounce e payload máximo dos
+dois idiomas/níveis fixados, PT/EN e estado antigo sem `online` ou inválido), **ranking
 público** (`tests/ranking.spec.ts`: botão do topo e `#ranking` direto pelo hash, top 20 com
-avatar e valor legível, mudar de jogo, a carregar/vazio/erro/retry, PT/EN e nomes dos jogos
-conforme o idioma),
+avatar e valor legível, mudar de jogo, a carregar/vazio/erro/retry, teclado, PT/EN e nomes dos
+jogos conforme o idioma, service worker (só `sabichao-v21`, nenhum `/api/` em cache) e a app
+offline sem API (continua jogável, 0 erros de consola, ranking e contas com a mensagem de
+erro)),
 biblioteca de áudio PT-PT (`tests/audio.spec.ts`: manifest, MP3, fallbacks TTS, `quiet()`, cache
 do service worker), idioma nas definições e por omissão pelo browser
 (`tests/i18n.spec.ts`: bandeiras fora do topo e dentro do painel, troca no painel com
@@ -121,12 +125,26 @@ português, `?lang` com prioridade), PWA (manifest,
 ícones, service worker) e acessibilidade com `@axe-core/playwright` em todos os
 viewports.
 
-A suite tem **197 testes por viewport** — **591 no total** com mobile, tablet e
+A suite tem **203 testes por viewport** — **609 no total** com mobile, tablet e
 desktop —, todos verdes na última execução completa.
+
+O E2E ao vivo contra um deployment de preview (API real e Neon real) vive em
+`tests/live-ranking.spec.ts` e tem config próprio, `playwright.live.config.ts` (a suite
+local ignora `tests/live-*.spec.ts`):
+
+```bash
+PREVIEW_URL=https://<deployment>.vercel.app \
+  env -u PYTHONPATH npx playwright test --config playwright.live.config.ts --reporter=list
+```
+
+Cria uma conta `qa-e2e-<4>` pela UI, sobe um nível a jogar, confirma o máximo guardado, o
+ranking por jogo e geral, o empate pela ordem de chegada, entrar noutro contexto, sair e
+apagar; limpa a base no fim (`delete from sabichao_contas where nome like 'qa_%'`).
 
 Capturas novas (questionário, página inicial, ranking, menu, jogo, modo, companhia,
 resultado, conta de adulto, painel dos pais, secção de idioma do painel, secção de áudio do
-painel, secção da conta online, diálogo de criar conta e ecrã final nos três viewports):
+painel, secção da conta online, diálogos de criar conta e de entrar, e ecrã final nos três
+viewports):
 
 ```bash
 python3 scripts/serve.py 4173 . &
@@ -168,6 +186,7 @@ scripts/
 tests/                  suite Playwright (smoke, onboarding, companhia, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, ranking, idiomas, PWA, axe)
 tools/ranking/          schema.sql, migrate.mjs e testes node:test do backend do ranking — docs/ranking.md
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
+playwright.live.config.ts  E2E ao vivo contra PREVIEW_URL (sem webServer; tests/live-ranking.spec.ts)
 docs/audit/             capturas de ecrã e relatórios do axe
 android-app/            app Android em Flutter (WebView + assets embutidos) — docs/android-app.md
 dist/                   APKs gerados (ignorado pelo git)

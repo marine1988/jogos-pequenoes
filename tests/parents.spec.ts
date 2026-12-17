@@ -999,9 +999,11 @@ test.describe('Conta online (JGP-39)', () => {
     expect(erros).toEqual([])
   })
 
-  test('estado antigo com p.online inválido não rebenta e fica «sem conta»', async ({ page }) => {
+  test('estado antigo sem p.online ou com p.online inválido não rebenta e fica «sem conta»', async ({
+    page,
+  }) => {
     const erros = errosDe(page)
-    await mockApi(page)
+    const api = await mockApi(page)
     await gotoHome(page)
     await page.evaluate((k) => {
       const S = JSON.parse(JSON.stringify((0, eval)('S'))) as {
@@ -1015,14 +1017,186 @@ test.describe('Conta online (JGP-39)', () => {
     await page.reload({ waitUntil: 'load' })
     await expect(page.locator('#inicio')).toBeVisible()
     await openParents(page)
-    const linhas = page.locator('#contaOnline .contaRow')
+    let linhas = page.locator('#contaOnline .contaRow')
     await expect(linhas.nth(0).locator('.contaEstado')).toHaveText('sem conta')
     await expect(linhas.nth(1).locator('.contaEstado')).toHaveText('sem conta')
-    const online = await page.evaluate(() => {
+    let online = await page.evaluate(() => {
       const S = (0, eval)('S') as { players: { online?: unknown }[] }
       return S.players.map((p) => p.online ?? null)
     })
     expect(online).toEqual([null, null])
+
+    // estado antigo de todo: sem a chave «online» (e sem os campos que vieram depois)
+    await page.evaluate((k) => {
+      const S = JSON.parse(JSON.stringify((0, eval)('S'))) as {
+        players: Record<string, unknown>[]
+      }
+      for (const p of S.players) {
+        delete p.online
+        delete p.ge
+        delete p.companhia
+        delete p.duelos
+        delete p.faixa
+      }
+      localStorage.setItem(k, JSON.stringify(S))
+    }, STATE_KEY)
+    await page.reload({ waitUntil: 'load' })
+    await expect(page.locator('#inicio')).toBeVisible()
+    await openParents(page)
+    linhas = page.locator('#contaOnline .contaRow')
+    await expect(linhas).toHaveCount(2)
+    await expect(linhas.nth(0).locator('.contaEstado')).toHaveText('sem conta')
+    await expect(linhas.nth(1).locator('.contaEstado')).toHaveText('sem conta')
+    online = await page.evaluate(() => {
+      const S = (0, eval)('S') as { players: { online?: unknown }[] }
+      return S.players.map((p) => p.online ?? null)
+    })
+    expect(online).toEqual([null, null])
+    // sem sessão válida não sai nenhum pedido à API
+    expect(api.chamadas.filter((c) => c.rota !== 'ranking'), 'pedidos à API sem sessão').toEqual([])
+    expect(erros).toEqual([])
+  })
+
+  test('nome: o campo limita a 12 caracteres e o erro local aparece se o limite for contornado', async ({
+    page,
+  }) => {
+    const erros = errosDe(page)
+    const api = await mockApi(page)
+    await gotoHome(page)
+    await openParents(page)
+    const linha0 = page.locator('#contaOnline .contaRow').first()
+    await linha0.locator('button[data-conta="criar"]').click()
+    await expect(page.locator('#dlgCriar')).toBeVisible()
+
+    const nome = page.locator('#criarNome')
+    await expect(nome).toHaveAttribute('maxlength', '12')
+    // a escrever além do limite o campo corta nos 12 caracteres
+    await nome.fill('NomeDemasiadoLongo')
+    expect((await nome.inputValue()).length, 'o campo corta a 12 caracteres').toBe(12)
+    // se o limite for contornado (p.ex. autofill), a validação local trava
+    await nome.evaluate((el) => el.removeAttribute('maxlength'))
+    await nome.fill('NomeDemasiadoLongo')
+    await page.locator('#criarPin').fill('1234')
+    await page.locator('#criarPin2').fill('1234')
+    await page.locator('#criarOk').click()
+    await expect(page.locator('#criarErro')).toHaveText('O nome tem de ter 3 a 12 caracteres.')
+    await expect(page.locator('#dlgCriar')).toBeVisible()
+    expect(
+      api.chamadas.filter((c) => c.rota === 'conta' && c.metodo === 'POST'),
+      'nome demasiado longo não chega à API',
+    ).toHaveLength(0)
+
+    // o mesmo no diálogo «Entrar»
+    await page.locator('#criarCancelar').click()
+    await linha0.locator('button[data-conta="entrar"]').click()
+    await expect(page.locator('#dlgEntrar')).toBeVisible()
+    await expect(page.locator('#entrarNome')).toHaveAttribute('maxlength', '12')
+    await page.locator('#entrarNome').evaluate((el) => el.removeAttribute('maxlength'))
+    await page.locator('#entrarNome').fill('NomeDemasiadoLongo')
+    await page.locator('#entrarPin').fill('4821')
+    await page.locator('#entrarOk').click()
+    await expect(page.locator('#entrarErro')).toHaveText('O nome tem de ter 3 a 12 caracteres.')
+    expect(api.chamadas.filter((c) => c.rota === 'entrar'), 'não chega à API').toHaveLength(0)
+    expect(erros).toEqual([])
+  })
+
+  test('bloqueio ao 5.º PIN errado seguido (429): nem o PIN certo entra durante o bloqueio', async ({
+    page,
+  }) => {
+    const erros = errosDe(page)
+    const api = await mockApi(page, { contas: [{ nome: 'Lia', pin: '4821' }] })
+    await gotoHome(page)
+    await openParents(page)
+    const linha0 = page.locator('#contaOnline .contaRow').first()
+    await linha0.locator('button[data-conta="entrar"]').click()
+    await expect(page.locator('#dlgEntrar')).toBeVisible()
+    await page.locator('#entrarNome').fill('Lia')
+
+    // 4 PIN errados seguidos: 401 «PIN errado.»
+    for (let i = 1; i <= 4; i++) {
+      await page.locator('#entrarPin').fill(String(1000 + i))
+      await page.locator('#entrarOk').click()
+      await expect(page.locator('#entrarErro'), `erro ${i}`).toHaveText('PIN errado.')
+      await expect(page.locator('#dlgEntrar')).toBeVisible()
+    }
+    // 5.º erro: a API bloqueia 5 min (429 {erro:'bloqueado', segundos}) e o diálogo explica
+    await page.locator('#entrarPin').fill('1005')
+    await page.locator('#entrarOk').click()
+    await expect(page.locator('#entrarErro')).toHaveText('Demasiadas tentativas. Espera 300 s.')
+    expect(
+      api.chamadas.filter((c) => c.rota === 'entrar').map((c) => c.corpo.pin),
+      'tentativas enviadas',
+    ).toEqual(['1001', '1002', '1003', '1004', '1005'])
+
+    // durante o bloqueio, mesmo o PIN certo dá 429 e nada é ligado
+    await page.locator('#entrarPin').fill('4821')
+    await page.locator('#entrarOk').click()
+    await expect(page.locator('#entrarErro')).toHaveText('Demasiadas tentativas. Espera 300 s.')
+    await expect(linha0.locator('.contaEstado')).toHaveText('sem conta')
+    await expect(linha0.locator('button[data-conta="criar"]')).toBeVisible()
+    let online0 = await page.evaluate(() => {
+      const S = (0, eval)('S') as { players: { online?: unknown }[] }
+      return S.players[0].online ?? null
+    })
+    expect(online0).toBeNull()
+
+    // passado o bloqueio, o PIN certo entra e volta a ligar a conta
+    api.estado.bloqueado = null
+    await page.locator('#entrarOk').click()
+    await expect(page.locator('#dlgEntrar')).toBeHidden()
+    await expect(linha0.locator('.contaEstado')).toHaveText('conta: Lia')
+    online0 = await page.evaluate(() => {
+      const S = (0, eval)('S') as { players: { online?: { nome?: string } }[] }
+      return S.players[0].online ?? null
+    })
+    expect(online0).toMatchObject({ nome: 'Lia' })
+    expect(erros).toEqual([])
+  })
+
+  test('conta ligada à criança certa: criar na 2.ª criança não toca na 1.ª', async ({ page }) => {
+    const erros = errosDe(page)
+    const api = await mockApi(page)
+    await gotoHome(page)
+    await openParents(page)
+
+    const linhas = page.locator('#contaOnline .contaRow')
+    await expect(linhas).toHaveCount(2)
+    await criarContaNaLinha(page, linhas.nth(1), 'Rui', '1357')
+
+    await expect(linhas.nth(0).locator('.contaEstado'), 'a 1.ª criança fica sem conta').toHaveText(
+      'sem conta',
+    )
+    await expect(linhas.nth(1).locator('.contaEstado')).toHaveText('conta: Rui')
+
+    const est = await lerEstado(page)
+    expect(est.players[0].online, 'a 1.ª criança não recebe a sessão').toBeNull()
+    expect(est.players[1].online.nome).toBe('Rui')
+    const token = est.players[1].online.token as string
+    const criar = api.chamadas.find((c) => c.rota === 'conta' && c.metodo === 'POST')
+    expect(criar?.corpo.nome).toBe('Rui')
+    expect(token).toBe(api.contas.get('rui')!.token)
+    // o progresso enviado é o do jogador daquela linha (token da 2.ª criança)
+    expect(
+      api.chamadas.some((c) => c.rota === 'pontuacao' && c.metodo === 'POST' && c.token === token),
+      'POST /api/pontuacao com o token da conta criada',
+    ).toBe(true)
+
+    // recarregar: a conta continua na 2.ª criança e a 1.ª fica sem conta
+    await page.reload({ waitUntil: 'load' })
+    await expect(page.locator('#inicio')).toBeVisible()
+    await openParents(page)
+    await expect(page.locator('#contaOnline .contaRow').nth(0).locator('.contaEstado')).toHaveText(
+      'sem conta',
+    )
+    await expect(page.locator('#contaOnline .contaRow').nth(1).locator('.contaEstado')).toHaveText(
+      'conta: Rui',
+    )
+    // e é a conta da 2.ª criança que é lida no arranque (GET /api/conta com o token dela)
+    await expect
+      .poll(() =>
+        api.chamadas.some((c) => c.rota === 'conta' && c.metodo === 'GET' && c.token === token),
+      )
+      .toBe(true)
     expect(erros).toEqual([])
   })
 })

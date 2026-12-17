@@ -179,6 +179,17 @@ for (const [w, h] of SIZES) {
   await page.screenshot({ path: `${OUT}/sabichao-conta-criar-${tag}.png` })
   await page.locator('#criarCancelar').click()
   await page.waitForTimeout(150)
+  // diálogo de entrar numa conta existente
+  await page
+    .locator('#contaOnline .contaRow')
+    .first()
+    .locator('button[data-conta="entrar"]')
+    .click()
+  await page.locator('#dlgEntrar').waitFor({ state: 'visible' })
+  await page.waitForTimeout(200)
+  await page.screenshot({ path: `${OUT}/sabichao-conta-entrar-${tag}.png` })
+  await page.locator('#entrarCancelar').click()
+  await page.waitForTimeout(150)
   // 6 rondas por sessão: o ecrã final chega depressa (e o estado fica guardado)
   await page.locator('[data-r="6"]').click()
   await page.waitForTimeout(200)
