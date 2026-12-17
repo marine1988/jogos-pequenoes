@@ -19,6 +19,7 @@ void main() {
       'assets/icon-512.png',
       'assets/fonts/baloo2.woff2',
       'assets/fonts/nunito.woff2',
+      'assets/audio/pt/manifest.json',
     ];
     for (final rel in required) {
       expect(File('assets/web/$rel').existsSync(), isTrue, reason: 'falta assets/web/$rel');
@@ -91,6 +92,37 @@ void main() {
     expect(shim, contains('speechSynthesis'));
     final index = await rootBundle.loadString('assets/web/index.html');
     expect(index, contains('Sabichão'));
+  });
+
+  test('a biblioteca de áudio PT-PT está em assets/web e no bundle Flutter', () async {
+    // manifest no disco: 6 797 entradas = 6 797 MP3 existentes (>500 bytes)
+    final manifest =
+        jsonDecode(File('assets/web/assets/audio/pt/manifest.json').readAsStringSync())
+            as Map<String, dynamic>;
+    expect(manifest.length, 6797, reason: 'entradas do manifest');
+    for (final entry in manifest.entries) {
+      final rel = entry.value as String;
+      expect(rel, startsWith('assets/audio/pt/'), reason: 'caminho relativo ao site');
+      final f = File('assets/web/$rel');
+      expect(f.existsSync(), isTrue, reason: 'falta assets/web/$rel');
+      expect(f.lengthSync(), greaterThan(500), reason: '$rel vazio');
+    }
+    // no bundle Flutter (é isto que vai para o APK): manifest legível e um MP3 real
+    final bundled = await rootBundle.loadString('assets/web/assets/audio/pt/manifest.json');
+    expect(jsonDecode(bundled), isA<Map<String, dynamic>>());
+    final chave = manifest.keys.first;
+    final audio = await rootBundle.load('assets/web/${manifest[chave]}');
+    final onDisk = File('assets/web/${manifest[chave]}').readAsBytesSync();
+    expect(audio.lengthInBytes, onDisk.length, reason: 'MP3 do bundle difere do disco');
+    expect(audio.buffer.asUint8List(audio.offsetInBytes, audio.lengthInBytes), onDisk);
+  });
+
+  test('o shim de API vai no bundle e manda /api/ para produção', () async {
+    final shim = await rootBundle.loadString('assets/api_shim.js');
+    expect(shim, contains('__SABICHAO_API_SHIM__'));
+    expect(shim, contains("https://sabichao-jogos.vercel.app"));
+    expect(shim, contains('/api/'));
+    expect(shim, contains('root.fetch = function'));
   });
 
   test('o shim de TTS é injetado antes do app.js (o app.js usa speechSynthesis no boot)', () {

@@ -1,5 +1,186 @@
 # QA — App Android (Flutter) + APK
 
+## APK 1.0.2 — biblioteca de áudio, definições novas e API de produção (JGP-35, 2026-12-17)
+
+Rebuild a partir de `HEAD` `9c70800` (JGP-41: site publicado em produção com ranking, contas
+online, idioma nas definições e biblioteca de áudio PT-PT). O site não mudou: o diff tocou
+`android-app/` (bundle do áudio + `api_shim.js`), `tests/` (`apk-api.spec.ts`, `mockApi` com
+CORS) e `docs/`. Sem dispositivo nem emulador, como nas entregas anteriores: verificação
+estática + Dart/Node + inspeção/hashes do APK + emulação do WebView em Playwright.
+
+### O que mudou
+
+- `android-app/pubspec.yaml`: `assets/web/assets/audio/pt/` declarado à parte (o Flutter não
+  desce a subdiretórios) → 6 797 MP3 + `manifest.json` no bundle; `assets/api_shim.js`;
+  versão `1.0.2+3`.
+- `android-app/assets/api_shim.js` (2 554 B): shim de `fetch` injetado em `AT_DOCUMENT_START`
+  antes do `tts_shim.js`/`app.js` — reescreve só `fetch('/api/…')` da origem da página
+  (`http://127.0.0.1:<porta>`) para `https://sabichao-jogos.vercel.app/api/…`. Sem isto o APK
+  (servido pelo `HttpServer` local, não `file://`) levava `/api/…` ao servidor de assets → 404
+  e contas/ranking ficavam sempre em erro. O site publicado não leva o shim.
+- `android-app/lib/main.dart`: carrega e injeta o `api_shim.js` (UserScript, main frame, antes
+  do shim de TTS).
+- Testes: `android-app/tool/api_shim_test.mjs` (9 testes Node),
+  `android-app/test/api_shim_test.dart`, `android-app/test/assets_test.dart` (+ áudio no
+  disco/bundle, + shim no bundle), `tests/apk-api.spec.ts` (2 testes × 3 viewports) e
+  `mockApi` com CORS/`OPTIONS` como a API real.
+
+### Ambiente
+
+- Flutter 3.50.3 stable (Dart 3.14.3), OpenJDK 17.0.21.1 (Temurin)
+- Android SDK: `platform-tools` 37.0.3, `platforms;android-36`, `build-tools;36.0.0`
+- AGP 9.3.1, Gradle 9.5.0, Kotlin 2.4.20, Node v22
+- Disco: ~13 GB livres antes do build (88 % usado)
+- NDK `28.2.13676358` (só `llvm-strip`): o LLVM 21 extraído na 1.0.1 estava em `/tmp/llvmdeb`
+  (tmpfs) e desapareceu no reboot → o 1.º build falhou em `StripDebugSymbols` («A problem
+  occurred starting process … llvm-strip»). Re-extraído (`apt-get download llvm-21
+  llvm-21-tools` + `dpkg-deb -x`) para `~/tools/llvm21deb/root` (persistente) e os 74
+  symlinks do NDK re-apontados para lá.
+
+### Assets e análise
+
+```
+$ python3 android-app/tool/sync_web_assets.py --check
+assets/web OK — 6810 ficheiros, 87044543 bytes, iguais ao site
+
+$ flutter analyze
+Analyzing android-app...
+No issues found! (ran in 2.8s)
+
+$ flutter test
+00:04 +38: All tests passed!
+
+$ node tool/shim_test.mjs        # também corre dentro do flutter test
+13 testes do shim passaram
+
+$ node tool/api_shim_test.mjs    # também corre dentro do flutter test
+9 testes do shim de API passaram
+```
+
+- 38 testes `flutter test` = 35 anteriores + 3 novos: biblioteca de áudio (6 797 entradas do
+  manifest, todos os MP3 no disco >500 B, manifest e um MP3 lidos do `rootBundle` iguais ao
+  disco), `api_shim.js` no bundle, e o harness Node do shim de API.
+- 9 testes Node do shim de API: GET/POST/DELETE reescritos para produção com `init` intacto,
+  URL absoluto da própria página, ficheiros do site intactos, outras origens intactas, `URL` e
+  `Request` objects, dupla injeção idempotente, fallbacks sem `fetch`/`URL`, e contrato com o
+  `app.js` (`fetch(API+rota…)`, endpoints `/api/…`, base relativa).
+
+### Build
+
+```
+$ flutter build apk --release
+Running Gradle task 'assembleRelease'...                           10.3s
+✓ Built build/app/outputs/flutter-apk/app-release.apk (134.1MB)
+```
+
+(Depois do 1.º build falhado pelo NDK — ver Ambiente — este foi incremental. Aviso KGP do
+`flutter_tts` já conhecido das entregas anteriores.)
+
+### APK
+
+```
+$ ls -l dist/sabichao-android-1.0.2.apk
+-rw-rw-r-- 1 roger roger 134095473 Dec 17 06:59 dist/sabichao-android-1.0.2.apk
+
+$ sha256sum dist/sabichao-android-1.0.2.apk
+be50bdb434d7e1f49b7eeb0eafcaec2ee98e2a29e75116c6a4d9a6833550b338  dist/sabichao-android-1.0.2.apk
+```
+
+`aapt2 dump badging` (build-tools 36.0.0):
+
+```
+package: name='pt.sabichao.app' versionCode='3' versionName='1.0.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'24'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='pt.sabichao.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Sabichão'
+launchable-activity: name='pt.sabichao.app.MainActivity'  label='' icon=''
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+```
+
+`apksigner verify --print-certs -v`:
+
+```
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: c59d75595b671c5a9e6bb35d318eca82757a20bab4d42998536cdba792ae8f2b
+```
+
+(mesma keystore debug da 1.0.0/1.0.1)
+
+### Conteúdo do APK (assets/web igual ao site, byte a byte)
+
+- ZIP: 7 183 entradas (134 923 061 B descomprimidos / 132 187 228 B comprimidos); `.so`
+  strippados: `arm64-v8a/libflutter.so` 11 346 624 B + `libapp.so` 3 867 608 B;
+  `armeabi-v7a/libflutter.so` 8 458 756 B + `libapp.so` 4 244 040 B; `x86_64/libflutter.so`
+  12 467 696 B + `libapp.so` 3 998 680 B.
+- `assets/flutter_assets/assets/web/`: **6 810 ficheiros**, 87 044 543 B — os mesmos 6 810 do
+  site (`index.html`, `manifest.webmanifest`, `sw.js` e `assets/**`): **0 em falta, 0 extra,
+  0 diferenças**; para cada um, tamanho + CRC32 do ZIP + SHA-256 do conteúdo iguais ao site
+  (`~/.hermes/cache/scratch/jgp35_verify_apk.py` → `jgp35-apk-verify.json`, `"ok": true`).
+- **Biblioteca de áudio:** `assets/flutter_assets/assets/web/assets/audio/pt/manifest.json`
+  (734 079 B, idêntico ao do site, 6 797 chaves) + **6 797 MP3** (85 876 512 B de MP3;
+  86 610 591 B com o manifest) — os **6 797 com CRC32 no ZIP e MD5 iguais aos do site**,
+  armazenados sem compressão no zip (86 070 828 B no APK). `AssetManifest.bin` (1 068 724 B)
+  lista-os (`assets/audio/pt/…`) e o `flutter test` carrega o manifest e um MP3 do
+  `rootBundle`, byte a byte igual ao disco.
+- Shims em `assets/flutter_assets/assets/`: `api_shim.js` 2 554 B sha256
+  `cd5f3aa7d0cd04c1f9c230eba28a583c60bda407699331107cca6ad0e1ce66c7` e `tts_shim.js` 7 919 B
+  sha256 `c96158ae17255363c6f896028dbfe53ae7d93c054dd4a75a7cca3dd953246a42` — iguais aos
+  ficheiros fonte em `android-app/assets/`.
+- Conteúdo:
+  - `sw.js` embutido: `const CACHE = 'sabichao-v21'`;
+  - `app.js`: base da API relativa (`location.protocol==='file:'?prod:''`), `openRanking`,
+    `/api/ranking?jogo=`, `/api/conta`, `/api/entrar`, `/api/sair`, `/api/pontuacao`,
+    `assets/audio/pt/manifest.json` + `sha1Hex`, `S.audio` (opção biblioteca/TTS);
+  - `index.html`: `#config` (roda dentada), `#rankBtn` (troféu), `#lingua` com
+    `data-lang="pt"`/`"en"`, `#contaOnline`, `#ranking` + `#rankJogo`.
+
+### API de produção (contas e ranking no APK)
+
+- Produção (17/12): `OPTIONS /api/ranking?jogo=geral` com `Origin: http://127.0.0.1:4173` →
+  `204` com `access-control-allow-origin: *`, `access-control-allow-headers: Content-Type,
+  Authorization`, `access-control-allow-methods: GET, POST, DELETE, OPTIONS`, `no-store`;
+  `GET /api/ranking?jogo=geral` com a mesma origem → `200 {"jogo":"geral","top":[]}`.
+- `tests/apk-api.spec.ts` (novo; 2 testes × 3 viewports = **6 passed**, 10,6 s) injeta o
+  `api_shim.js` verdadeiro com `addInitScript` e serve a API falsa (`mockApi`, agora com os
+  headers CORS da produção):
+  - com rede: ranking (Geral e Letras), criar conta (POST `/api/conta`) e o envio de
+    pontuações funcionam; todos os pedidos `/api/` saem para
+    `https://sabichao-jogos.vercel.app` (0 same-origin, 0 fugas ao mock), 0 erros de consola;
+  - sem rede (`route.abort()` só em produção): o Caça às Letras continua jogável e volta ao
+    menu/início; `#ranking` mostra «Sem ligação. Tenta outra vez.» com «Tentar outra vez» (que
+    volta a falhar); criar/entrar conta mostram «Sem ligação à internet. Tenta outra vez.» e
+    nada fica ligado (`p.online` null); 0 erros de consola.
+- `tests/ranking.spec.ts` re-corrido após os ajustes ao `mockApi` (CORS/`OPTIONS`):
+  **27 passed** (20,5 s), incluindo service worker (`sabichao-v21`, nenhum `/api/` em cache) e
+  offline.
+- `tests/parents.spec.ts` + `tests/a11y.spec.ts` re-corridos (os dois usam o `mockApi`):
+  **102 passed** (2,6 min); os 120 relatórios axe regenerados com **0 violações** (restaurados
+  no git porque só mudava o `timestamp`).
+- `npx playwright test --list`: **615 testes** (205 × 3 viewports) em 19 ficheiros — os 609 do
+  JGP-40 + os 6 novos do `apk-api.spec.ts`.
+- Os ficheiros do site são os mesmos de `9c70800` (JGP-40 tinha 609/609 testes verdes e os 120
+  relatórios axe com 0 violações; nenhum ficheiro do site mudou neste diff, por isso a suite
+  completa não foi repetida — correram todos os specs que tocam o `mockApi`, o novo spec do
+  APK e o `flutter test`/Node do Android); `sw.js`, `assets/app.js`, `assets/app.css` e
+  `assets/audio/pt/manifest.json` locais têm o mesmo SHA-256 que os servidos por
+  `https://sabichao-jogos.vercel.app` (`/index.html` local = `/` publicado).
+
+### Não testado
+
+Instalação/execução em Android real ou emulador (sem dispositivo; emulador não instalado por
+disco), como nas entregas 1.0.0/1.0.1: TTS nativo e o ciclo de vida do WebView no aparelho
+continuam validados por código + testes Dart/Node + emulação Playwright. A biblioteca de áudio
+foi verificada no APK (hashes) e no bundle (`rootBundle`), não com reprodução num telemóvel.
+
 ## APK 1.0.1 — fluxo jogo → modo e revisão (JGP-27, 2026-12-16)
 
 Rebuild a partir de `HEAD` `a3dde0d` (JGP-25..31 concluídos: fluxo jogo → modo, ecrã de modo

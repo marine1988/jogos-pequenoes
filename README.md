@@ -55,12 +55,14 @@ também funciona, mas sem instalação como app.
 ## App Android
 
 Há uma app Android nativa em **Flutter** que embrulha o site num WebView, com os ficheiros
-embutidos no APK e sem rede: voz nativa (`flutter_tts`) com um shim de `speechSynthesis`,
-tema índigo, ícone do mocho e botão voltar que não sai da app por engano. O código está em
-[`android-app/`](android-app/); decisões, build, instalação, assinatura e limitações em
-[`docs/android-app.md`](docs/android-app.md). O APK de sideload fica em
-`dist/sabichao-android-1.0.0.apk` (fora do git). Os testes Playwright da web continuam a ser
-a fonte de verdade dos jogos.
+embutidos no APK (incluindo a biblioteca de áudio PT-PT) e sem rede: voz nativa (`flutter_tts`)
+com um shim de `speechSynthesis`, tema índigo, ícone do mocho e botão voltar que não sai da app
+por engano. As contas online e o ranking usam a API de produção por HTTPS (um shim de `fetch`
+no WebView reescreve `/api/…` para `https://sabichao-jogos.vercel.app`); sem rede mostram o erro
+habitual e o jogo continua. O código está em [`android-app/`](android-app/); decisões, build,
+instalação, assinatura e limitações em [`docs/android-app.md`](docs/android-app.md). O APK de
+sideload fica em `dist/sabichao-android-1.0.2.apk` (fora do git; ~134 MB com a biblioteca de
+áudio). Os testes Playwright da web continuam a ser a fonte de verdade dos jogos.
 
 Depois de alterar ficheiros do site, sincronizar a cópia embutida na app Android:
 
@@ -116,7 +118,9 @@ público** (`tests/ranking.spec.ts`: botão do topo e `#ranking` direto pelo has
 avatar e valor legível, mudar de jogo, a carregar/vazio/erro/retry, teclado, PT/EN e nomes dos
 jogos conforme o idioma, service worker (só `sabichao-v21`, nenhum `/api/` em cache) e a app
 offline sem API (continua jogável, 0 erros de consola, ranking e contas com a mensagem de
-erro)),
+erro)), **APK Android** (`tests/apk-api.spec.ts`: o shim de `fetch` do WebView injetado como
+no APK, pedidos `/api/` só para a API de produção, ranking/contas a funcionar com a API falsa
+e, sem rede, erro visível com o jogo a continuar),
 biblioteca de áudio PT-PT (`tests/audio.spec.ts`: manifest, MP3, fallbacks TTS, `quiet()`, cache
 do service worker), idioma nas definições e por omissão pelo browser
 (`tests/i18n.spec.ts`: bandeiras fora do topo e dentro do painel, troca no painel com
@@ -125,7 +129,7 @@ português, `?lang` com prioridade), PWA (manifest,
 ícones, service worker) e acessibilidade com `@axe-core/playwright` em todos os
 viewports.
 
-A suite tem **203 testes por viewport** — **609 no total** com mobile, tablet e
+A suite tem **205 testes por viewport** — **615 no total** com mobile, tablet e
 desktop —, todos verdes na última execução completa.
 
 O E2E ao vivo contra um deployment de preview (API real e Neon real) vive em
@@ -550,8 +554,10 @@ também acessível pelo hash): seletor «Geral» + os 14 jogos, top 20 com posi�
 e valor legível («Nível X de Y» por jogo, «X pontos» no geral), linha de estado
 `role="status"` (a carregar), estado vazio, estado de erro com «Tentar outra vez» e Voltar
 para o início. O service worker **nunca guarda `/api/`**: esses pedidos vão direitos à rede.
-No site a base da API é relativa (`/api/…`); no APK (`file://`) usa
-`https://sabichao-jogos.vercel.app`. Todos os pedidos têm timeout de ~8 s e falham sem
+No site a base da API é relativa (`/api/…`); no APK (WebView sobre
+`http://127.0.0.1:<porta>`) o shim `android-app/assets/api_shim.js` reescreve os
+pedidos `/api/…` para `https://sabichao-jogos.vercel.app` (o backend responde com
+CORS `*`). Todos os pedidos têm timeout de ~8 s e falham sem
 bolhas nem erros de consola. O jogo continua a funcionar offline sem conta.
 
 As `og:image` e `og:url` no `index.html` já apontam para URLs absolutas do domínio

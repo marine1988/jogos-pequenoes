@@ -515,18 +515,30 @@ export async function mockApi(
     for (const c of contas.values()) if (c.token === tok) return c
     return null
   }
+  /* Como a API verdadeira (lib/ranking.js): CORS `*` e `no-store` nas respostas,
+     para o mockApi servir também os pedidos cross-origin do APK (o shim de API
+     reescreve `/api/…` para https://sabichao-jogos.vercel.app). */
+  const cors = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+    'Cache-Control': 'no-store',
+  }
   const json = (route: Route, status: number, body?: unknown) =>
     route.fulfill({
       status,
       contentType: 'application/json',
-      headers: { 'Cache-Control': 'no-store' },
+      headers: cors,
       body: body === undefined ? '' : JSON.stringify(body),
     })
+  const vazio = (route: Route, status: number) => route.fulfill({ status, headers: cors })
 
   await page.route('**/api/**', async (route) => {
     const req = route.request()
     const url = new URL(req.url())
     const metodo = req.method()
+    /* pré-verificação CORS (pedidos com Authorization/Content-Type JSON) */
+    if (metodo === 'OPTIONS') return vazio(route, 204)
     const rota = url.pathname.replace(/^\/api\//, '')
     const auth = req.headers()['authorization'] ?? ''
     const token = auth.replace(/^Bearer\s+/i, '')
@@ -593,12 +605,12 @@ export async function mockApi(
     if (rota === 'conta' && metodo === 'DELETE') {
       if (!authValida) return json(route, 401, { erro: 'sessao' })
       for (const [k, c] of contas) if (c.token === token) contas.delete(k)
-      return route.fulfill({ status: 204 })
+      return vazio(route, 204)
     }
     if (rota === 'sair' && metodo === 'POST') {
       if (!authValida) return json(route, 401, { erro: 'sessao' })
       estado.tokensInvalidos.add(token)
-      return route.fulfill({ status: 204 })
+      return vazio(route, 204)
     }
     if (rota === 'pontuacao' && metodo === 'POST') {
       if (!authValida) return json(route, 401, { erro: 'sessao' })

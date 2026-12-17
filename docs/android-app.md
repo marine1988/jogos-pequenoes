@@ -1,14 +1,15 @@
 # App Android (Flutter) — Sabichão
 
 Embrulho Android do Sabichão: a **mesma app web** (os 14 jogos, menu, painel dos pais,
-PT/EN, progresso local) corre dentro de um WebView, com os ficheiros embutidos no APK e
-**sem rede**. Só Android — iPhone fica para depois.
+PT/EN, biblioteca de áudio PT-PT, contas online e ranking) corre dentro de um WebView, com os
+ficheiros embutidos no APK e **sem rede** para jogar. Só Android — iPhone fica para depois.
+Contas e ranking (opcionais) usam a API de produção por HTTPS.
 
 - **Package:** `pt.sabichao.app`
-- **Versão:** `1.0.1` (versionCode `2`)
+- **Versão:** `1.0.2` (versionCode `3`)
 - **Nome no launcher:** Sabichão
 - **Código:** [`android-app/`](../android-app)
-- **APK:** `dist/sabichao-android-1.0.1.apk` (45 965 988 bytes / ~46,0 MB, fora do git — ver [Instalar](#instalar) e [APK entregue](#apk-entregue))
+- **APK:** `dist/sabichao-android-1.0.2.apk` (134 095 473 bytes / ~134,1 MB, fora do git — ver [Instalar](#instalar) e [APK entregue](#apk-entregue))
 
 ## Decisões
 
@@ -16,7 +17,9 @@ PT/EN, progresso local) corre dentro de um WebView, com os ficheiros embutidos n
 | --- | --- |
 | **Flutter + WebView** (`flutter_inappwebview` 6.1.5) | Não se reescrevem os jogos: o site é a fonte de verdade. Um WebView sobre os assets do próprio APK garante o mesmo comportamento dos testes Playwright. |
 | **Servidor HTTP local** (`HttpServer` em `127.0.0.1`, porta aleatória) | O `file://` dá origem opaca (sem `localStorage` fiável, caminhos e `fetch` diferentes). Com `http://127.0.0.1:<porta>/` os caminhos relativos, o `localStorage` (`caca-letras-v1`) e o service worker funcionam como no site, e nada sai do aparelho. O servidor só escuta no loopback e serve exclusivamente os ficheiros embutidos em `assets/web/` (sem travessia de diretórios; testado). |
-| **Cópia dos assets em `android-app/assets/web/`** | O `pubspec` do Flutter só embute ficheiros dentro do pacote. `tool/sync_web_assets.py` copia `index.html`, `manifest.webmanifest`, `sw.js` e `assets/**` do site e tem modo `--check` (usado num teste) para apanhar cópias dessincronizadas. |
+| **Cópia dos assets em `android-app/assets/web/`** | O `pubspec` do Flutter só embute ficheiros dentro do pacote. `tool/sync_web_assets.py` copia `index.html`, `manifest.webmanifest`, `sw.js` e `assets/**` do site (incluindo os 6 797 MP3 e o `manifest.json` da biblioteca de áudio) e tem modo `--check` (usado num teste) para apanhar cópias dessincronizadas. |
+| **Biblioteca de áudio embutida** | `pubspec.yaml` lista também `assets/web/assets/audio/pt/` — o Flutter não desce a subdiretórios automaticamente, por isso cada pasta de assets é declarada à parte. Os 6 797 MP3 + manifest (~85,9 MB) entram no APK: o jogo fala com a voz gravada PT-PT mesmo sem rede; fora do inventário (nomes de jogadores, inglês, Começa Por) cai no TTS nativo. |
+| **API de produção no APK (`assets/api_shim.js`)** | Como o WebView serve o site de `http://127.0.0.1:<porta>/`, os pedidos relativos `/api/…` de contas/ranking bateriam no `HttpServer` local (que só serve assets). Um shim de `fetch` injetado em `AT_DOCUMENT_START` (antes do `app.js`, ao lado do shim de TTS) reescreve só os pedidos `/api/…` da própria origem para `https://sabichao-jogos.vercel.app/api/…` (o backend responde com CORS `*` e `no-store`). Tudo o resto continua local; sem rede os pedidos falham e a app mostra «Sem ligação…» sem bloquear o jogo. O site publicado não leva o shim (continua relativo). |
 | **Shim de TTS em JS** (`assets/tts_shim.js`) injetado com `AT_DOCUMENT_START` | O Android System WebView não tem `window.speechSynthesis`. O shim (antes do `app.js`) define `SpeechSynthesisUtterance` e `speechSynthesis` (`speak`, `cancel`, `getVoices`, `addEventListener('voiceschanged')`), encaminha `speak` por JSON para `callHandler('sabichaoTTS')` e recebe `window.__sabichaoTTS.onEnd(id, ok)` do Dart, que dispara `onend`/`onerror` para o `say()` de `app.js` resolver e as rondas avançarem. Sem bridge, termina com `onerror` de imediato (o jogo nunca fica à espera). |
 | **Voz nativa** (`flutter_tts` 4.2.5) | Fala com o motor TTS do Android; `pt-PT` por omissão e `en-GB` no pack inglês, com cadeia de fallback (`pt-PT → pt-BR → pt`; `en-GB → en-US → en`) verificado com `isLanguageAvailable`. A taxa 0,85 do Web Speech é convertida para a escala do plugin (`× 0,5` → 0,425, onde 0,5 é o normal). Cada `id` é confirmado exatamente uma vez (fim, erro, cancelamento ou substituição). |
 | **Plugin Android vendorizado** (`third_party/flutter_inappwebview_android`) | O `flutter_inappwebview_android` 1.1.3 publicado não compila com AGP 9 (`getDefaultProguardFile('proguard-android.txt')` foi removido, `lintOptions` também, e traz um `buildscript` com AGP 8.0.1). Copiou-se o pacote para `third_party/` e adaptou-se **só** o `android/build.gradle` (detalhe em `third_party/flutter_inappwebview_android/NOTICE.md`), ligado por `dependency_overrides` no `pubspec.yaml`. O Dart do plugin não foi tocado. |
@@ -33,21 +36,24 @@ PT/EN, progresso local) corre dentro de um WebView, com os ficheiros embutidos n
 
 ```
 android-app/
-  pubspec.yaml                    deps, assets embutidos, config do ícone
-  lib/main.dart                   app Flutter: arranque, WebView, shim, botão voltar, tema, erros
+  pubspec.yaml                    deps, assets embutidos (web + áudio + shims), config do ícone
+  lib/main.dart                   app Flutter: arranque, WebView, shims, botão voltar, tema, erros
   lib/src/asset_server.dart       servidor HTTP local + fontes de assets (bundle/disco) + MIME
   lib/src/tts_bridge.dart         ponte flutter_tts ↔ shim (idioma, taxa, confirmação única)
   assets/tts_shim.js              shim Web Speech API para o WebView
+  assets/api_shim.js              shim de fetch: /api/… → API de produção (contas e ranking)
   assets/icon-full.png            ícone quadrado para o launcher
-  assets/web/                     cópia do site (gerada por tool/sync_web_assets.py)
+  assets/web/                     cópia do site (gerada por tool/sync_web_assets.py), com áudio
   third_party/
     flutter_inappwebview_android/ cópia do plugin 1.1.3 com android/build.gradle adaptado ao AGP 9 (NOTICE.md)
   tool/sync_web_assets.py         copia/verifica os ficheiros do site
   tool/shim_test.mjs              13 testes Node do shim de TTS
+  tool/api_shim_test.mjs          9 testes Node do shim de API
   test/asset_server_test.dart     servidor local a sério (HttpClient/Socket): rotas, MIME, 404/405, travessia, paralelo
-  test/assets_test.dart           assets completos, cópia sincronizada, bundle Flutter (rootBundle)
+  test/assets_test.dart           assets completos, cópia sincronizada, bundle Flutter, áudio e shims
   test/tts_bridge_test.dart       ponte TTS com MethodChannel falso: idiomas, taxa, erros, substituição, cancelamento
   test/tts_shim_test.dart         corre tool/shim_test.mjs dentro do flutter test
+  test/api_shim_test.dart         corre tool/api_shim_test.mjs dentro do flutter test
   android/                        projeto Android (manifest, ícones, estilos, MainActivity em pt/sabichao/app)
 ```
 
@@ -82,7 +88,7 @@ flutter build apk --release
 # -> build/app/outputs/flutter-apk/app-release.apk
 
 # 5. copiar para dist/ (fora do git)
-mkdir -p ../dist && cp build/app/outputs/flutter-apk/app-release.apk ../dist/sabichao-android-1.0.1.apk
+mkdir -p ../dist && cp build/app/outputs/flutter-apk/app-release.apk ../dist/sabichao-android-1.0.2.apk
 ```
 
 A variável de ambiente usada localmente para o toolchain (não é preciso install global):
@@ -95,15 +101,18 @@ export PATH="$JAVA_HOME/bin:$HOME/tools/flutter-sdk/flutter/bin:$ANDROID_HOME/pl
 
 ### Nota do host (disco apertado)
 
-O build foi feito neste servidor com ~3 GB livres (o disco está a 97–98 %). O Flutter 3.50.3
+O build foi feito neste servidor com ~12 GB livres (o disco está a ~88 %). O Flutter 3.50.3
 exige o NDK `28.2.13676358` — só para o `llvm-strip` das `.so` do motor Flutter, que sem
 strip ficam com ~150 MB cada (APK de ~154 MB em vez de ~46 MB). Descarregar o NDK completo
 (~700 MB de zip + ~2,5 GB descompactado) não cabia, por isso:
 
 - `~/tools/android-sdk/ndk/28.2.13676358/` tem um `source.properties` mínimo (marca o NDK
-  como instalado para o `flutter build` não correr o `sdkmanager`, que ficou sem espaço a 55 %);
+  como instalado para o `flutter build` não correr o `sdkmanager`);
 - `.../toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-*` são symlinks para o LLVM 21 do
-  Ubuntu (`llvm-21-tools` extraído com `apt-get download` + `dpkg-deb -x`).
+  Ubuntu extraído em `~/tools/llvm21deb/root` (`apt-get download llvm-21 llvm-21-tools` +
+  `dpkg-deb -x`). **Nota:** na 1.0.1 o `root` estava em `/tmp/llvmdeb` (tmpfs), que é apagado
+  no reboot — num rebuild seguinte o `llvm-strip` falha em `StripDebugSymbols`; agora vive em
+  `~/tools/llvm21deb` (persistente) e os 74 symlinks do NDK apontam para lá.
 
 Nada disto está no repositório: numa máquina normal o Flutter instala o NDK sozinho e o
 build é o mesmo (`flutter build apk --release`). No host, antes do build, foram limpos
@@ -120,35 +129,47 @@ O APK **não é commitado** (está em `dist/`, ignorado pelo git). Com `adb` e o
 em depuração USB:
 
 ```bash
-adb install -r dist/sabichao-android-1.0.1.apk
+adb install -r dist/sabichao-android-1.0.2.apk
 ```
 
-Sem computador: copiar `dist/sabichao-android-1.0.1.apk` para o aparelho (cabo USB, Drive,
+Sem computador: copiar `dist/sabichao-android-1.0.2.apk` para o aparelho (cabo USB, Drive,
 Telegram para si próprio…) e abrir; o Android pede para permitir «instalar aplicações
 desconhecidas» para essa app (Definições → Segurança → Instalar origens desconhecidas).
 
 Requisitos do aparelho: **Android 7.0+** (minSdk 24). Recomendado ter o
 motor de TTS do Android com voz **pt-PT** instalada (Definições → Sistema → Idiomas →
-Saída de texto para voz). Sem voz instalada os jogos funcionam e mostram as frases escritas
-(o `say()` de `app.js` tem tempo limite próprio e o shim confirma de imediato).
+Saída de texto para voz). Com a biblioteca de áudio embutida, as frases do inventário PT-PT
+tocam sempre (mesmo sem voz do sistema); as restantes (nomes de jogadores, inglês, Começa Por)
+usam o TTS e, sem voz instalada, continuam com as frases escritas (o `say()` de `app.js` tem
+tempo limite próprio e o shim confirma de imediato). Contas online e ranking precisam de
+ligação à internet; sem rede mostram «Sem ligação…» e os jogos continuam.
 
 ## APK entregue
 
-Versão **1.0.1** (versionCode 2, 2026-12-16): inclui o fluxo **jogo → modo** (Sozinho / Com
-companhia 2–4 jogadores), o ecrã de modo sem «Contas»/Duelo antigo, onboarding com 1–4 crianças
-e os textos revistos (JGP-25 a JGP-31).
+Versão **1.0.2** (versionCode 3, 2026-12-17): rebuild com a biblioteca de **áudio PT-PT**
+gravado (6 797 MP3 + `manifest.json`), a **roda dentada** no topo com a conta de adulto, a
+opção de **áudio** (biblioteca vs voz do aparelho), o **idioma** nas definições (bandeiras PT/EN
+e idioma inicial pelo browser), as **contas online**, as **pontuações na nuvem** e o ecrã de
+**ranking** («Geral» + 14 jogos, top 20). Os `/api/…` do WebView são reescritos para a API de
+produção pelo `api_shim.js` (CORS `*`); sem rede o ranking e as contas mostram o erro e o jogo
+continua. Inclui também tudo o que já vinha na 1.0.1 (fluxo jogo → modo, onboarding 1–4
+crianças, textos revistos).
 
 | Campo | Valor |
 | --- | --- |
-| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.1.apk` |
-| Tamanho | 45 965 988 bytes (aprox. 46,0 MB; o `flutter build` reporta 46.0MB) |
-| `sha256` | `c6aef9b569c70d349e9d153682d14686e9cb23e3247c20fc7122446187fbe7bd` |
-| Package / versão | `pt.sabichao.app` / `1.0.1` (versionCode `2`) |
+| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.2.apk` |
+| Tamanho | 134 095 473 bytes (aprox. 134,1 MB; o `flutter build` reporta 134.1MB) |
+| `sha256` | `be50bdb434d7e1f49b7eeb0eafcaec2ee98e2a29e75116c6a4d9a6833550b338` |
+| Package / versão | `pt.sabichao.app` / `1.0.2` (versionCode `3`) |
 | Label | Sabichão |
 | SDKs | minSdk 24 (Android 7.0), target/compileSdk 36 |
 | ABIs | `arm64-v8a`, `armeabi-v7a`, `x86_64` (APK universal) |
 | Assinatura | debug keystore do template (`CN=Android Debug`), APK Signature Scheme v2 — `apksigner verify` OK |
 | Permissões | `INTERNET` (+ `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` gerada pelo AndroidX) |
+| Conteúdo web | 6 810 ficheiros idênticos ao site (CRC32/MD5/SHA-256); 6 797 MP3 + manifest de áudio (85 876 512 B de MP3; 86 610 591 B com o manifest) |
+
+Versões anteriores: 1.0.1 (45 965 988 B, sha256 `c6aef9b5…7fbe7bd`, fluxo jogo → modo) e
+1.0.0 (45 964 212 B, sha256 `15f3f5e5…70a8defb`).
 
 ## Assinatura
 
@@ -176,11 +197,20 @@ A chave nunca vai para o repositório.
 - **Só Android** (iPhone/iPad fica para depois; a hipótese PWA/web app para iOS vê-se mais tarde).
 - **Não foi instalado num dispositivo nem emulador** nesta entrega (não há telemóvel ligado e
   o emulador não foi instalado por falta de disco). A verificação foi estática + Dart/Node
-  (35 testes `flutter test`, 13 testes Node do shim) + inspeção do APK (`aapt2 dump badging`,
-  `apksigner verify`, lista/bytes dos assets). Os testes Playwright da web continuam a ser a
-  fonte de verdade dos jogos.
-- **Voz depende do sistema:** o timbre e a disponibilidade da voz pt-PT variam por aparelho
-  (motor Google TTS ou outro). Se só houver `pt-BR`, o bridge usa-a como fallback.
+  (38 testes `flutter test`, 22 testes Node dos shims: 13 do TTS + 9 da API) + inspeção do APK
+  (`aapt2 dump badging`, `apksigner verify`, 6 810 ficheiros web e 6 797 MP3 comparados por
+  CRC32/MD5/SHA-256 com o site) + emulação do WebView em Playwright (`tests/apk-api.spec.ts`,
+  com o shim de API real injetado). Os testes Playwright da web continuam a ser a fonte de
+  verdade dos jogos.
+- **Tamanho do APK:** ~134 MB por causa da biblioteca de áudio embutida (+~86 MB de MP3); o
+  Android instala-o por sideload sem problema, mas não serve para o Google Play (assinatura
+  debug).
+- **Contas e ranking precisam de rede:** os pedidos vão para
+  `https://sabichao-jogos.vercel.app` (HTTPS, CORS `*`); offline a app mostra «Sem ligação…»
+  no ranking e nos diálogos de conta, sem bloquear jogos nem progresso local.
+- **Voz depende do sistema** para o que não está na biblioteca: o timbre e a disponibilidade da
+  voz pt-PT variam por aparelho (motor Google TTS ou outro). Se só houver `pt-BR`, o bridge
+  usa-a como fallback.
 - **Assinatura debug** (ver acima).
 - **Service worker** registra-se também em `127.0.0.1` (origem segura); é inofensivo (cache
   local dos mesmos assets embutidos) e mantém o comportamento do site offline.
@@ -191,5 +221,5 @@ A chave nunca vai para o repositório.
 ## Como isto foi verificado
 
 Comandos e resultados desta entrega em [`docs/audit/android-app-qa.md`](audit/android-app-qa.md)
-(análise, 35 testes Dart/Flutter, 13 testes Node do shim, `aapt dump badging`, conteúdo do
-APK, tamanho/sha256).
+(análise, 38 testes Dart/Flutter, 22 testes Node dos shims, `aapt2 dump badging`, conteúdo do
+APK, tamanho/sha256, verificação de hashes dos 6 810 ficheiros web e dos 6 797 MP3).

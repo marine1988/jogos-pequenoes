@@ -112,8 +112,11 @@ npx --yes vercel@latest env pull ~/.hermes/cache/scratch/sabichao.env \
 ## Endpoints
 
 Base em produção: `https://sabichao-jogos.vercel.app`; em preview, o URL do
-deployment. No site os pedidos são relativos (`/api/…`); no APK (`file://`) o
-frontend usa a base de produção.
+deployment. No site os pedidos são relativos (`/api/…`). No APK Android (WebView sobre
+`http://127.0.0.1:<porta>/`) o `android-app/assets/api_shim.js`, injetado em
+`AT_DOCUMENT_START`, reescreve `fetch('/api/…')` para
+`https://sabichao-jogos.vercel.app/api/…` (o backend responde com CORS `*`); sem rede os
+pedidos falham e a app mostra «Sem ligação…».
 
 ### `POST /api/conta` — criar conta
 
@@ -267,7 +270,9 @@ O service worker **não** guarda `/api/` em cache (passa direto à rede).
 O jogo fala com esta API a partir de `assets/app.js`:
 
 - Base: `API = location.protocol === 'file:' ? 'https://sabichao-jogos.vercel.app' : ''` —
-  no site são caminhos relativos (`/api/…`); no APK (`file://`) fala com produção (CORS `*`).
+  no site são caminhos relativos (`/api/…`); no APK o WebView serve o site de
+  `http://127.0.0.1:<porta>/` e o shim `assets/api_shim.js` (injetado antes do `app.js`)
+  reescreve `fetch('/api/…')` para `https://sabichao-jogos.vercel.app/api/…` (CORS `*`).
   Todos os pedidos usam `Authorization: Bearer <token>`, JSON e `AbortController` com 8 s;
   falham em silêncio (nunca lançam nem bloqueiam o jogo).
 - Ranking: troféu `#rankBtn` no topo do `#inicio` abre `#ranking` (também por hash) com
@@ -288,9 +293,14 @@ O jogo fala com esta API a partir de `assets/app.js`:
 - Testes: `tests/ranking.spec.ts` e a secção «Conta online (JGP-39)» em
   `tests/parents.spec.ts`, com a API falsa `mockApi` (`page.route('**/api/**')`, sem rede).
   O `mockApi` conta os PIN errados seguidos (ao 5.º responde `429 {erro:'bloqueado', segundos:300}`,
-  como o backend). Cobre também teclado no ranking, service worker (só `sabichao-v21` na cache,
-  nenhum URL `/api/` em cache) e a app sem API (`route.abort()`: continua jogável, ranking e
-  contas mostram «Sem ligação…», 0 erros de consola).
+  como o backend) e responde com os headers CORS da API real (`Access-Control-Allow-Origin: *`,
+  `OPTIONS` 204), para servir também os pedidos cross-origin do APK. Cobre também teclado no
+  ranking, service worker (só `sabichao-v21` na cache, nenhum URL `/api/` em cache) e a app sem
+  API (`route.abort()`: continua jogável, ranking e contas mostram «Sem ligação…», 0 erros de
+  consola). `tests/apk-api.spec.ts` (JGP-35) emula o APK: injeta
+  `android-app/assets/api_shim.js` com `addInitScript`, confirma que os pedidos `/api/` vão só
+  para `https://sabichao-jogos.vercel.app` (ranking, contas e pontuação funcionam com o mock) e
+  que sem rede o ranking e as contas mostram o erro com o jogo a continuar.
 - E2E ao vivo (JGP-40): `tests/live-ranking.spec.ts` + `playwright.live.config.ts` (sem
   webServer; o `playwright.config.ts` local ignora `tests/live-*.spec.ts`). Só corre com
   `PREVIEW_URL` e fala com a API real do deployment:

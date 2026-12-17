@@ -68,6 +68,7 @@ class _WebHomePageState extends State<WebHomePage> with WidgetsBindingObserver {
   InAppWebViewController? _controller;
 
   String _shimSource = '';
+  String _apiShimSource = '';
   Uri? _url;
   String? _error;
   bool _loading = true;
@@ -100,10 +101,12 @@ class _WebHomePageState extends State<WebHomePage> with WidgetsBindingObserver {
   Future<void> _boot() async {
     try {
       final shim = await rootBundle.loadString('assets/tts_shim.js');
+      final apiShim = await rootBundle.loadString('assets/api_shim.js');
       await _server.start();
       if (!mounted) return;
       setState(() {
         _shimSource = shim;
+        _apiShimSource = apiShim;
         _url = _server.baseUri;
         _loading = true;
         _progress = 0;
@@ -284,6 +287,12 @@ class _WebHomePageState extends State<WebHomePage> with WidgetsBindingObserver {
           initialUrlRequest: URLRequest(url: WebUri(_url.toString())),
           initialSettings: settings,
           initialUserScripts: UnmodifiableListView<UserScript>([
+            // A API de contas/ranking vive em produção: o servidor local só serve assets.
+            UserScript(
+              source: _apiShimSource,
+              injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+              forMainFrameOnly: true,
+            ),
             UserScript(
               source: _shimSource,
               injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,

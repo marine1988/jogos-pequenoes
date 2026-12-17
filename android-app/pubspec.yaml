@@ -1,7 +1,7 @@
 name: sabichao
 description: "Sabichão — app Android (Flutter + WebView) com os catorze minijogos do site, voz nativa e uso offline."
 publish_to: 'none'
-version: 1.0.1+2
+version: 1.0.2+3
 
 environment:
   sdk: ^3.14.3
@@ -29,9 +29,13 @@ flutter:
   uses-material-design: true
   assets:
     - assets/tts_shim.js
+    - assets/api_shim.js
     - assets/web/
     - assets/web/assets/
     - assets/web/assets/fonts/
+    # A biblioteca de áudio PT-PT (6 797 MP3 + manifest.json): cada diretório é
+    # listado à parte porque o Flutter não desce a subdiretórios automaticamente.
+    - assets/web/assets/audio/pt/
 
 # Ícone: assets/icon-full.png (assets/icon-512.png do site achatado sobre #1B2A4A
 # para preencher o quadrado; o launcher aplica a máscara). Regenerar com:

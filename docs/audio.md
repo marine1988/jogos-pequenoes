@@ -90,7 +90,9 @@ mono 32 kbps**).
   há duas falas sobrepostas.
 - `falar(t)` (teste de voz das letras, no painel dos pais) usa a biblioteca se a frase existir,
   com o mesmo fallback.
-- Caminhos relativos (`assets/audio/pt/…`) para funcionar no APK via `file://`.
+- Caminhos relativos (`assets/audio/pt/…`) para funcionar no APK (WebView sobre
+  `http://127.0.0.1:<porta>`). No APK os 6 797 MP3 + manifest vão embutidos no bundle
+  (`pubspec.yaml`: `assets/web/assets/audio/pt/`).
 
 ## Opção de áudio no painel dos pais
 
@@ -121,7 +123,12 @@ python3 android-app/tool/sync_web_assets.py
 python3 android-app/tool/sync_web_assets.py --check   # tem de sair 0
 ```
 
-O APK cresce ~86 MB com a biblioteca embutida.
+O manifest e os 6 797 MP3 são também **embutidos no APK** (desde a 1.0.2): `android-app/pubspec.yaml`
+declara `assets/web/assets/audio/pt/` (o Flutter só inclui diretórios listados um a um; não desce
+subdiretórios). O APK cresce ~86 MB (134 095 473 bytes / ~134,1 MB; os MP3 ficam guardados sem
+compressão no zip). Verificação da 1.0.2: 6 797 MP3 + `manifest.json` no APK com CRC32/MD5 iguais
+aos do site, `manifest` idêntico ao do site (6 797 chaves), `flutter test` carrega o manifest e um
+MP3 do `rootBundle`; detalhes em [`docs/audit/android-app-qa.md`](audit/android-app-qa.md) (JGP-35).
 
 ## Testes (`tests/audio.spec.ts`)
 
