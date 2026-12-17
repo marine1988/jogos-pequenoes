@@ -1,0 +1,42 @@
+{
+  "base": "https://sabichao-jogos.vercel.app",
+  "viewports": {
+    "390x844": {
+      "config": {
+        "x": 326,
+        "y": 16,
+        "width": 48,
+        "height": 48
+      },
+      "conta": "Para entrar, resolve: 4 × 5",
+      "audio_botoes": 2,
+      "mp3_pedidos": [
+        "https://sabichao-jogos.vercel.app/assets/audio/pt/42b309048d81fe5f8e1208b412b94cc7418605d2.mp3",
+        "https://sabichao-jogos.vercel.app/assets/audio/pt/31d28154f1ec62da9ae83b68518d9a0965d54276.mp3",
+        "https://sabichao-jogos.vercel.app/assets/audio/pt/661c18f9bb468514d01e1abca9949733566b1f3a.mp3"
+      ],
+      "pedidos_total": 10,
+      "pedidos_externos": 0,
+      "erros": []
+    },
+    "1440x900": {
+      "config": {
+        "x": 1376,
+        "y": 16,
+        "width": 48,
+        "height": 48
+      },
+      "conta": "Para entrar, resolve: 8 × 6",
+      "audio_botoes": 2,
+      "mp3_pedidos": [
+        "https://sabichao-jogos.vercel.app/assets/audio/pt/42b309048d81fe5f8e1208b412b94cc7418605d2.mp3",
+        "https://sabichao-jogos.vercel.app/assets/audio/pt/31d28154f1ec62da9ae83b68518d9a0965d54276.mp3",
+        "https://sabichao-jogos.vercel.app/assets/audio/pt/e26a8e8eaaf108a2d09e400a467f00765f679395.mp3"
+      ],
+      "pedidos_total": 10,
+      "pedidos_externos": 0,
+      "erros": []
+    }
+  },
+  "problemas": []
+}
