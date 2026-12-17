@@ -35,7 +35,7 @@ d23e9bf feat: bandeiras nas definições e idioma inicial pelo browser (JGP-37)
 9b4d788 feat: biblioteca de áudio PT-PT gravada com fallback TTS (JGP-32)
 ```
 
-**Ação pendente (Rogério):** `git push origin main`. O workflow `.github/workflows/deploy-vercel.yml` já leva `--archive=tgz` (commit `34563f6`), por isso o push para `main` dispara um deploy verde nas Actions.
+**Ação pendente (Rogério):** `git push origin main`. O workflow `.github/workflows/deploy-vercel.yml` já leva `--archive=tgz` (commit `34563f6`), por isso o push para `main` dispara um deploy verde nas Actions. — **Feito às 10:03 UTC (ver secção final).**
 
 ## Verificação live — curl
 
@@ -93,3 +93,19 @@ Novas (`docs/audit/live-final-*.png`):
 O `live-check.mjs` atualizou também as capturas `live-sabichao-*` (a produção mudou desde o JGP-36).
 
 Logs completos: `/home/roger/.hermes/cache/scratch/jgp41-vercel-deploy.log`, `jgp41-live-check.log`, `jgp41-live-final.log`, `jgp41-live-final.json`.
+
+## Push e deploy via Actions (2026-12-17, 10:03 UTC)
+
+Rogério aprovou o push; `git push origin main` empurrou 13 commits (`f9399ef..e640c94`), incluindo o APK 1.0.2 do JGP-35 (`e640c94`).
+
+| Verificação | Resultado |
+| --- | --- |
+| Commit em `origin/main` | `e640c94` (working tree limpo, `main` = `origin/main`) |
+| Workflow | run [#50027149273](https://github.com/marine1988/sabichao/actions/runs/50027149273) — `completed / success`, 57 s |
+| Deployment | `sabichao-pg9f8wc94-marine1988s-projects.vercel.app` (aliased a `sabichao-jogos.vercel.app`) |
+| `GET /` | HTTP **200** (36 559 B), `last-modified: Thu, 17 Dec 2026 10:04:50 GMT` |
+| `GET /sw.js` | `sabichao-v21` |
+| `GET /api/ranking?jogo=geral` | HTTP **200** `{"jogo":"geral","top":[{"posicao":1,"nome":"Xavier","avatar":"🦊","total":14}]}` |
+| `GET /api/ranking?jogo=letras` | HTTP **200** (1 entrada, nível 1) |
+
+Nota: o ranking tem agora uma conta real («Xavier», 14 pontos) criada depois da limpeza do QA — não é resíduo de teste, não foi apagada.
