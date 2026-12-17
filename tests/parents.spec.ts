@@ -228,8 +228,9 @@ test.describe('Painel dos pais', () => {
     await gotoHome(page)
     await expect(page.locator('#config')).toHaveAccessibleName('Definições (para adultos)')
 
-    // EN
-    await page.locator('#lingua [data-lang="en"]').click()
+    // EN: arranca em inglês pelo ?lang no endereço (sem escolha guardada)
+    await page.goto('/?lang=en', { waitUntil: 'load' })
+    await expect(page.locator('#inicio')).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await expect(page.locator('#config')).toHaveAccessibleName('Settings (for grown-ups)')
     await abrirConfig(page)
@@ -243,17 +244,29 @@ test.describe('Painel dos pais', () => {
     await responderConta(page, true)
     await expect(page.locator('#pais')).toBeVisible()
     await expect(page.locator('#paisTitulo')).toHaveText('For parents')
+    await expect(page.locator('#lingua')).toHaveAccessibleName('Language')
+    await expect(page.locator('#lingua [data-lang="en"]')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#lingua [data-lang="pt"]')).toContainText('Português')
     await expect(page.locator('#audioSeg')).toHaveAccessibleName('Audio')
     await expect(page.locator('#audioSeg [data-audio="lib"]')).toHaveText('Library audio')
     await expect(page.locator('#audioSeg [data-audio="tts"]')).toHaveText('Device voice (TTS)')
     const painel = await page.locator('#pais').innerText()
-    for (const pt of ['Áudio da biblioteca', 'Voz do aparelho', 'Rondas', 'Fechar']) {
+    for (const pt of ['Idioma', 'Áudio da biblioteca', 'Voz do aparelho', 'Rondas', 'Fechar']) {
       expect(painel, `«${pt}» à vista em inglês`).not.toContain(pt)
     }
 
-    // PT
-    await page.locator('#fecharPais').click()
+    // PT: o seletor de idioma dentro do painel muda tudo na hora, com o painel aberto
     await page.locator('#lingua [data-lang="pt"]').click()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pt-PT')
+    await expect(page.locator('#pais')).toBeVisible()
+    await expect(page.locator('#paisTitulo')).toHaveText('Para os pais')
+    await expect(page.locator('#lingua')).toHaveAccessibleName('Idioma')
+    await expect(page.locator('#lingua [data-lang="pt"]')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#lingua [data-lang="en"]')).toContainText('English')
+    await expect(page.locator('#audioSeg')).toHaveAccessibleName('Áudio')
+    await expect(page.locator('#lingua [data-lang="pt"]')).toBeFocused()
+    await page.locator('#fecharPais').click()
+    await expect(page.locator('#pais')).toBeHidden()
     await expect(page.locator('#config')).toHaveAccessibleName('Definições (para adultos)')
     await abrirConfig(page)
     await expect(page.locator('#contaTitulo')).toHaveText('Só para adultos')

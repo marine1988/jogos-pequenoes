@@ -870,8 +870,13 @@ test.describe('Fluxo jogo → modo e modo companhia', () => {
     }
 
     await percorrer('PT')
+    await openParents(page)
     await page.locator('#lingua [data-lang="en"]').click()
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.locator('#pais')).toBeVisible()
+    await expect(page.locator('#lingua [data-lang="en"]')).toBeFocused()
+    await page.locator('#fecharPais').click()
+    await expect(page.locator('#pais')).toBeHidden()
     await percorrer('EN')
   })
 

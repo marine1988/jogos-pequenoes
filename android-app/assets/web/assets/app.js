@@ -370,6 +370,7 @@ const ui={
   audioH:'Áudio',
   audioP:'A biblioteca usa vozes gravadas em português de Portugal; a voz do aparelho usa a voz instalada no telemóvel ou no computador.',
   audioLib:'Áudio da biblioteca',audioTts:'Voz do aparelho (TTS)',
+  langH:'Idioma',langP:'Muda a língua dos jogos e dos textos. Fica guardado neste aparelho.',
   rondasH:'Rondas por sessão',apagar:'Apagar progresso',apagarConf:'Confirmar: apagar tudo?',
   syncAparelho:'As definições e o progresso ficam guardados neste aparelho.',
   crianca:n=>'Criança '+n,trocaAnimal:n=>'Trocar o animal do jogador '+n,nomeAria:n=>'Nome do jogador '+n,
@@ -785,6 +786,7 @@ const ui={
   audioH:'Audio',
   audioP:'The library uses recorded voices; the device voice uses the voice installed on the phone or computer.',
   audioLib:'Library audio',audioTts:'Device voice (TTS)',
+  langH:'Language',langP:'Changes the language of the games and the texts. It is saved on this device.',
   rondasH:'Rounds per session',apagar:'Erase progress',apagarConf:'Confirm: erase everything?',
   syncAparelho:'Settings and progress are saved on this device.',
   crianca:n=>'Child '+n,trocaAnimal:n=>'Change the animal for player '+n,nomeAria:n=>'Name of player '+n,
@@ -862,9 +864,11 @@ return{id:'en',html:'en',fala:'en-GB',vozes:[/^en[-_]GB/i,/^en[-_]US/i,/^en/i],v
 }
 const PACKS={pt:packPT(),en:packEN()};
 const LKEY='sabichao-lingua';
-/* idioma inicial: ?lang=en no endereço, senão a última escolha neste aparelho, senão português */
+/* idioma inicial: ?lang=en no endereço > última escolha neste aparelho > idioma do browser > português.
+   O browser só decide entre inglês (en-US, en-GB…) e português (qualquer outro idioma). */
 (function(){let l=null;try{l=new URLSearchParams(location.search).get('lang')}catch(e){}
   if(l!=='pt'&&l!=='en'){try{l=localStorage.getItem(LKEY)}catch(e){}}
+  if(l!=='pt'&&l!=='en'){const bl=(navigator.language||'').toLowerCase();l=bl.startsWith('en')?'en':'pt'}
   LANG=l==='en'?'en':'pt';P=PACKS[LANG]})();
 /* Voz das letras: cada aparelho lê as letras soltas à sua maneira, por isso os pais podem escolher, por letra,
    a forma que soa bem na voz deste aparelho. Fica guardado só aqui, por idioma (não segue para a conta). */
@@ -1733,11 +1737,13 @@ function aplicaTextos(){const u=P.ui;
   $('apagar').textContent=u.apagar;$('apagar').dataset.c='';
   setSync();
 }
-/* Mudar de idioma: só no ecrã inicial. Troca palavras, letras, voz, textos e o progresso em uso. */
+/* Mudar de idioma: só no painel das definições. Troca palavras, letras, voz, textos e o progresso
+   em uso, e redesenha o painel (que fica aberto) com o foco no botão escolhido. */
 function setLang(l){
   LANG=l==='en'?'en':'pt';P=PACKS[LANG];PRON=loadPron();VSEL=null;
   try{localStorage.setItem(LKEY,LANG)}catch(e){}
   quiet();aplicaTextos();findVoice();avisoVoz();renderHome();
+  if(!$('pais').hidden)renderPais('[data-lang="'+LANG+'"]');
 }
 $('lingua').querySelectorAll('button[data-lang]').forEach(b=>b.addEventListener('click',()=>{
   if(b.dataset.lang!==LANG)setLang(b.dataset.lang)}));

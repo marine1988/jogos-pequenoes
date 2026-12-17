@@ -617,15 +617,13 @@ body.em-onb #cenario .c-lua{display:none}
   min-height:48px;width:100%;font-variant-numeric:tabular-nums}
 #contaErro{color:#A32A16;font-size:15px;min-height:1.2em;margin:0}
 
-/* Idioma: dois botões (PT/EN) com a língua ativa destacada; no topo do ecrã inicial
-   ao lado da roda dentada das definições */
+/* Idioma: dois botões (PT/EN) com a bandeira e a língua ativa destacada; secção no painel dos pais.
+   O topo do ecrã inicial só tem a roda dentada das definições, encostada à direita. */
 .barraInicio{align-self:stretch;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .roda{width:48px;height:48px;flex:none;border-radius:50%;border:0;padding:0;background:var(--papel);color:var(--tinta);
   display:grid;place-items:center;box-shadow:0 3px 0 var(--sombra)}
 .roda .des{width:26px;height:26px;vertical-align:0}
-.lingua{display:flex;gap:4px;background:rgba(251,247,236,.14);border-radius:99px;padding:4px}
-.lingua button{display:flex;align-items:center;gap:7px;border:0;border-radius:99px;background:transparent;color:var(--luz);font-family:var(--display);font-weight:600;font-size:15px;padding:6px 12px 6px 8px;min-height:40px;cursor:pointer}
-.lingua button[aria-pressed="true"]{background:var(--papel);color:var(--tinta);box-shadow:0 3px 0 var(--sombra)}
+.lingua button{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:15px}
 .lingua button:focus-visible{outline:3px solid var(--estrela);outline-offset:2px}
 .bandeira{width:26px;height:18px;border-radius:5px;display:block;flex:none;box-shadow:0 0 0 1px rgba(16,29,51,.22)}
 /* peças com 4 ou mais letras (partes de palavras em inglês) */
@@ -645,11 +643,10 @@ body.em-onb #cenario .c-lua{display:none}
 /* Ecrãs estreitos: 320 px de largura (telemóvel antigo, ou 200% de zoom num tablet) */
 @media (max-width:359px){
   .ecra{gap:10px}
-  /* topo do ecrã inicial: idioma e roda dentada continuam numa só linha */
-  .barraInicio{gap:6px}
+  /* topo do ecrã inicial: a roda dentada cabe numa linha */
   .roda{width:44px;height:44px}
   .roda .des{width:24px;height:24px}
-  .lingua button{font-size:14px;padding:6px 9px 6px 6px;gap:5px;min-height:40px}
+  .lingua button{font-size:14px;padding:8px 10px;gap:6px}
   .bandeira{width:22px;height:16px}
   .jogos{gap:10px}
   .heroi-mascote{width:66px}

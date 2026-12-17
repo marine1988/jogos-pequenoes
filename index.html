@@ -103,10 +103,6 @@
 
 <section class="ecra" id="inicio">
   <div class="barraInicio">
-    <div class="lingua" id="lingua" role="group" aria-label="Idioma / Language">
-      <button type="button" data-lang="pt" lang="pt" aria-pressed="true"><svg class="bandeira" aria-hidden="true"><use href="#b-pt"/></svg><span>Português</span></button>
-      <button type="button" data-lang="en" lang="en" aria-pressed="false"><svg class="bandeira" aria-hidden="true"><use href="#b-en"/></svg><span>English</span></button>
-    </div>
     <button class="roda" id="config" type="button" data-ta="configAria"><svg class="des" aria-hidden="true"><use href="#i-roda"/></svg></button>
   </div>
   <div class="heroi">
@@ -244,6 +240,14 @@
 <div id="pais" role="dialog" aria-modal="true" aria-labelledby="paisTitulo" hidden>
   <div class="painel">
     <h2 id="paisTitulo" data-t="paisH"></h2>
+    <div>
+      <h3 data-t="langH"></h3>
+      <p data-t="langP"></p>
+      <div class="seg lingua" id="lingua" role="group" aria-label="Idioma" data-ta="idiomaAria">
+        <button type="button" data-lang="pt" lang="pt" aria-pressed="true"><svg class="bandeira" aria-hidden="true"><use href="#b-pt"/></svg><span>Português</span></button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false"><svg class="bandeira" aria-hidden="true"><use href="#b-en"/></svg><span>English</span></button>
+      </div>
+    </div>
     <div>
       <h3 data-t="jogadoresH"></h3>
       <p data-t="jogadoresP"></p>

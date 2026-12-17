@@ -123,6 +123,10 @@ for (const [w, h] of SIZES) {
   if (!abriu) problemas.push(`${tag} aviso: a conta certa não abriu o painel dos pais`)
   await page.waitForTimeout(400)
   await page.screenshot({ path: `${OUT}/sabichao-pais-${tag}.png` })
+  // secção nova do idioma, no topo do painel
+  await page.locator('#lingua').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(200)
+  await page.screenshot({ path: `${OUT}/sabichao-pais-idioma-${tag}.png` })
   // secção nova do áudio no painel
   await page.locator('#audioSeg').scrollIntoViewIfNeeded()
   await page.waitForTimeout(200)

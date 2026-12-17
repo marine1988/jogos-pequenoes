@@ -68,9 +68,14 @@ test.describe('Revisão geral: textos, idiomas, endereços e demonstrações', (
     await completarOnb(page, { nomes: ['Xavier', 'Maria'], sexos: ['m', 'f'] })
     await expect(page.locator('#inicio .sub')).toContainText('Jogos para miúdos curiosos')
 
-    // troca de idioma no seletor do início (sem recarregar a página)
+    // troca de idioma no painel das definições (sem recarregar a página); o painel fica aberto
+    await openParents(page)
     await page.locator('#lingua [data-lang="en"]').click()
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.locator('#paisTitulo')).toHaveText('For parents')
+    await expect(page.locator('#lingua [data-lang="en"]')).toBeFocused()
+    await page.locator('#fecharPais').click()
+    await expect(page.locator('#pais')).toBeHidden()
 
     const PT = [
       'Sozinho',
@@ -196,11 +201,13 @@ test.describe('Revisão geral: textos, idiomas, endereços e demonstrações', (
     )
     await semPortugues('painel dos pais EN')
 
-    // ---- e volta a PT pelo seletor: o início fica outra vez em português ----
-    await page.locator('#fecharPais').click()
-    await expect(page.locator('#pais')).toBeHidden()
+    // ---- e volta a PT pelo seletor dentro do painel: o início fica outra vez em português ----
     await page.locator('#lingua [data-lang="pt"]').click()
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-PT')
+    await expect(page.locator('#paisTitulo')).toHaveText('Para os pais')
+    await expect(page.locator('#lingua [data-lang="pt"]')).toBeFocused()
+    await page.locator('#fecharPais').click()
+    await expect(page.locator('#pais')).toBeHidden()
     await expect(page.locator('#inicio .sub')).toContainText('Jogos para miúdos curiosos')
     await expect(page.locator('#entrada a[href="#letras"]')).toContainText('Caça às Letras')
   })
