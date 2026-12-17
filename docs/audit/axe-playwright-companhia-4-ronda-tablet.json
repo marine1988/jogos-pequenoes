@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T03:42:58.043Z",
+  "timestamp": "2026-12-17T05:25:10.163Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"batata\"><span class=\"emoji\">🥔</span><span class=\"palavra\"><b>b</b>atata</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"régua\"><span class=\"emoji\">📏</span><span class=\"palavra\"><b>r</b>égua</span></button>",
           "target": [
-            "button[aria-label=\"batata\"]"
+            "button[aria-label=\"régua\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"ananás\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cão\"><span class=\"emoji\">🐶</span><span class=\"palavra\"><b>c</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovo\"><span class=\"emoji\">🥚</span><span class=\"palavra\"><b>o</b>vo</span></button>",
           "target": [
-            "button[aria-label=\"cão\"]"
+            "button[aria-label=\"ovo\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em urso. Qual destes começa por U?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em olho. Qual destes começa por O?</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,9 +1277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"batata\"><span class=\"emoji\">🥔</span><span class=\"palavra\"><b>b</b>atata</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"régua\"><span class=\"emoji\">📏</span><span class=\"palavra\"><b>r</b>égua</span></button>",
           "target": [
-            "button[aria-label=\"batata\"]"
+            "button[aria-label=\"régua\"]"
           ]
         },
         {
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"ananás\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cão\"><span class=\"emoji\">🐶</span><span class=\"palavra\"><b>c</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovo\"><span class=\"emoji\">🥚</span><span class=\"palavra\"><b>o</b>vo</span></button>",
           "target": [
-            "button[aria-label=\"cão\"]"
+            "button[aria-label=\"ovo\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em urso. Qual destes começa por U?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em olho. Qual destes começa por O?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em urso. Qual destes começa por U?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em olho. Qual destes começa por O?</div>",
           "target": [
             "#vivo"
           ]
@@ -1574,6 +1574,38 @@
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#onboarding > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-trofeu\"></use></svg>",
+          "target": [
+            "#rankBtn > .des"
           ]
         },
         {
@@ -2086,6 +2118,38 @@
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-falta\"></use></svg>",
           "target": [
             "a[data-jogo=\"falta\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            "#ranking > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3037,9 +3101,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"batata\"><span class=\"emoji\">🥔</span><span class=\"palavra\"><b>b</b>atata</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"régua\"><span class=\"emoji\">📏</span><span class=\"palavra\"><b>r</b>égua</span></button>",
           "target": [
-            "button[aria-label=\"batata\"]"
+            "button[aria-label=\"régua\"]"
           ]
         },
         {
@@ -3055,9 +3119,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"ananás\"]"
           ]
         },
         {
@@ -3073,9 +3137,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cão\"><span class=\"emoji\">🐶</span><span class=\"palavra\"><b>c</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovo\"><span class=\"emoji\">🥚</span><span class=\"palavra\"><b>o</b>vo</span></button>",
           "target": [
-            "button[aria-label=\"cão\"]"
+            "button[aria-label=\"ovo\"]"
           ]
         },
         {
@@ -3109,7 +3173,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em urso. Qual destes começa por U?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em olho. Qual destes começa por O?</div>",
           "target": [
             "#vivo"
           ]
@@ -3145,7 +3209,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em urso. Qual destes começa por U?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em olho. Qual destes começa por O?</div>",
           "target": [
             "#vivo"
           ]
@@ -3195,7 +3259,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em urso. Qual destes começa por U?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em olho. Qual destes começa por O?</div>",
           "target": [
             "#vivo"
           ]
@@ -3341,9 +3405,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"batata\"><span class=\"emoji\">🥔</span><span class=\"palavra\"><b>b</b>atata</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"régua\"><span class=\"emoji\">📏</span><span class=\"palavra\"><b>r</b>égua</span></button>",
           "target": [
-            "button[aria-label=\"batata\"]"
+            "button[aria-label=\"régua\"]"
           ]
         },
         {
@@ -3373,9 +3437,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"ananás\"]"
           ]
         },
         {
@@ -3405,9 +3469,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cão\"><span class=\"emoji\">🐶</span><span class=\"palavra\"><b>c</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovo\"><span class=\"emoji\">🥚</span><span class=\"palavra\"><b>o</b>vo</span></button>",
           "target": [
-            "button[aria-label=\"cão\"]"
+            "button[aria-label=\"ovo\"]"
           ]
         },
         {
@@ -3469,7 +3533,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em urso. Qual destes começa por U?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em olho. Qual destes começa por O?</div>",
           "target": [
             "#vivo"
           ]
@@ -3559,9 +3623,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"batata\"><span class=\"emoji\">🥔</span><span class=\"palavra\"><b>b</b>atata</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"régua\"><span class=\"emoji\">📏</span><span class=\"palavra\"><b>r</b>égua</span></button>",
           "target": [
-            "button[aria-label=\"batata\"]"
+            "button[aria-label=\"régua\"]"
           ]
         },
         {
@@ -3577,9 +3641,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"ananás\"]"
           ]
         },
         {
@@ -3595,9 +3659,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cão\"><span class=\"emoji\">🐶</span><span class=\"palavra\"><b>c</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovo\"><span class=\"emoji\">🥚</span><span class=\"palavra\"><b>o</b>vo</span></button>",
           "target": [
-            "button[aria-label=\"cão\"]"
+            "button[aria-label=\"ovo\"]"
           ]
         },
         {
@@ -3631,7 +3695,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra U. U, como em urso. Qual destes começa por U?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em olho. Qual destes começa por O?</div>",
           "target": [
             "#vivo"
           ]
@@ -3782,9 +3846,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"batata\"><span class=\"emoji\">🥔</span><span class=\"palavra\"><b>b</b>atata</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"régua\"><span class=\"emoji\">📏</span><span class=\"palavra\"><b>r</b>égua</span></button>",
           "target": [
-            "button[aria-label=\"batata\"]"
+            "button[aria-label=\"régua\"]"
           ]
         },
         {
@@ -3807,9 +3871,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"ananás\"]"
           ]
         },
         {
@@ -3832,9 +3896,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cão\"><span class=\"emoji\">🐶</span><span class=\"palavra\"><b>c</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovo\"><span class=\"emoji\">🥚</span><span class=\"palavra\"><b>o</b>vo</span></button>",
           "target": [
-            "button[aria-label=\"cão\"]"
+            "button[aria-label=\"ovo\"]"
           ]
         },
         {
@@ -3956,6 +4020,26 @@
             {
               "id": "color-contrast",
               "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"rankJogo\">",
+          "target": [
+            "#rankJogo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
                 "fgColor": "#101d33",
                 "bgColor": "#ff8a6b",
                 "contrastRatio": 7.3,
@@ -3994,6 +4078,106 @@
           "html": "<input id=\"contaResp\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"3\" aria-describedby=\"contaErro\">",
           "target": [
             "#contaResp"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin2\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin2"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarPin"
           ]
         }
       ]
@@ -4069,6 +4253,42 @@
           "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Vamos começar?</h1>",
           "target": [
             "#onbTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "rankH",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h1 id=\"rankH\" data-t=\"rankH\">Ranking</h1>",
+          "target": [
+            "#rankH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "rankJogo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"rankJogo\">",
+          "target": [
+            "#rankJogo"
           ]
         },
         {
@@ -4195,6 +4415,168 @@
           "html": "<p id=\"contaErro\" role=\"alert\"></p>",
           "target": [
             "#contaErro"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarTitulo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h2 id=\"criarTitulo\" data-t=\"contaTituloCriar\">Criar conta de jogador</h2>",
+          "target": [
+            "#criarTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarPin",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarPin2",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin2\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin2"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarErro",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"criarErro\" role=\"alert\"></p>",
+          "target": [
+            "#criarErro"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarTitulo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h2 id=\"entrarTitulo\" data-t=\"contaTituloEntrar\">Entrar numa conta</h2>",
+          "target": [
+            "#entrarTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarPin",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarPin"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarErro",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"entrarErro\" role=\"alert\"></p>",
+          "target": [
+            "#entrarErro"
           ]
         }
       ]
@@ -4435,9 +4817,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"batata\"><span class=\"emoji\">🥔</span><span class=\"palavra\"><b>b</b>atata</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"régua\"><span class=\"emoji\">📏</span><span class=\"palavra\"><b>r</b>égua</span></button>",
           "target": [
-            "button[aria-label=\"batata\"]"
+            "button[aria-label=\"régua\"]"
           ]
         },
         {
@@ -4453,9 +4835,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"um\"><span class=\"emoji\">1️⃣</span><span class=\"palavra\"><b>u</b>m</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
           "target": [
-            "button[aria-label=\"um\"]"
+            "button[aria-label=\"ananás\"]"
           ]
         },
         {
@@ -4471,9 +4853,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cão\"><span class=\"emoji\">🐶</span><span class=\"palavra\"><b>c</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovo\"><span class=\"emoji\">🥚</span><span class=\"palavra\"><b>o</b>vo</span></button>",
           "target": [
-            "button[aria-label=\"cão\"]"
+            "button[aria-label=\"ovo\"]"
           ]
         },
         {
@@ -4866,7 +5248,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">U<small>u</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">O<small>o</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4879,7 +5261,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">U<small>u</small></span>",
+          "html": "<span class=\"letra\">O<small>o</small></span>",
           "target": [
             ".letra"
           ],
@@ -4898,7 +5280,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">U<small>u</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">O<small>o</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4911,7 +5293,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>u</small>",
+          "html": "<small>o</small>",
           "target": [
             "small"
           ],
@@ -4943,7 +5325,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Letra U. U, como em urso. Qual destes começa por U?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Letra O. O, como em olho. Qual destes começa por O?</p>",
           "target": [
             "#legenda"
           ],
@@ -4980,9 +5362,28 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"batata\"><span class=\"emoji\">🥔</span><span class=\"palavra\"><b>b</b>atata</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"régua\"><span class=\"emoji\">📏</span><span class=\"palavra\"><b>r</b>égua</span></button>",
           "target": [
-            "button[aria-label=\"batata\"]"
+            "button[aria-label=\"régua\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Unable to determine if the visible text is part of the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
+          "target": [
+            "button[aria-label=\"ananás\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

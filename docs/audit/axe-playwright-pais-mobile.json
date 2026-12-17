@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T03:32:14.313Z",
+  "timestamp": "2026-12-17T05:13:56.648Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -4582,6 +4582,24 @@
             }
           ],
           "impact": null,
+          "html": "<p id=\"contaAviso\" role=\"status\"></p>",
+          "target": [
+            "#contaAviso"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "deprecatedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "minor",
+              "message": "ARIA role is not deprecated"
+            }
+          ],
+          "impact": null,
           "html": "<div class=\"seg\" id=\"faixa\" role=\"group\" data-ta=\"faixaH\" aria-label=\"Idade das crianças\">",
           "target": [
             "#faixa"
@@ -4843,6 +4861,38 @@
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#onboarding > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-trofeu\"></use></svg>",
+          "target": [
+            "#rankBtn > .des"
           ]
         },
         {
@@ -5355,6 +5405,38 @@
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-falta\"></use></svg>",
           "target": [
             "a[data-jogo=\"falta\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            "#ranking > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -7252,6 +7334,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<p id=\"contaAviso\" role=\"status\"></p>",
+          "target": [
+            "#contaAviso"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-required-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "All required ARIA attributes are present"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<div class=\"seg\" id=\"faixa\" role=\"group\" data-ta=\"faixaH\" aria-label=\"Idade das crianças\">",
           "target": [
             "#faixa"
@@ -7441,6 +7541,38 @@
           "html": "<div class=\"seg lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\" data-ta=\"idiomaAria\">",
           "target": [
             "#lingua"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "invalidrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is valid"
+            },
+            {
+              "id": "abstractrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Abstract roles are not used"
+            },
+            {
+              "id": "unsupportedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<p id=\"contaAviso\" role=\"status\"></p>",
+          "target": [
+            "#contaAviso"
           ]
         },
         {
@@ -10901,6 +11033,78 @@
         {
           "any": [
             {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"acao\" type=\"button\" data-conta=\"criar\" data-i=\"0\">Criar conta</button>",
+          "target": [
+            ".acao[data-conta=\"criar\"][data-i=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"acao\" type=\"button\" data-conta=\"entrar\" data-i=\"0\">Entrar</button>",
+          "target": [
+            ".acao[data-conta=\"entrar\"][data-i=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"acao\" type=\"button\" data-conta=\"criar\" data-i=\"1\">Criar conta</button>",
+          "target": [
+            ".acao[data-conta=\"criar\"][data-i=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"acao\" type=\"button\" data-conta=\"entrar\" data-i=\"1\">Entrar</button>",
+          "target": [
+            ".acao[data-conta=\"entrar\"][data-i=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
               "id": "aria-label",
               "data": null,
               "relatedNodes": [],
@@ -12220,6 +12424,12 @@
                   ]
                 },
                 {
+                  "html": "<h3 data-t=\"contaH\">Conta online</h3>",
+                  "target": [
+                    "h3[data-t=\"contaH\"]"
+                  ]
+                },
+                {
                   "html": "<h3 data-t=\"jogadoresH\">Jogadores</h3>",
                   "target": [
                     "h3[data-t=\"jogadoresH\"]"
@@ -12518,6 +12728,256 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<h3 data-t=\"contaH\">Conta online</h3>",
+          "target": [
+            "h3[data-t=\"contaH\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 15.74"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p data-t=\"contaP\">Cada criança pode ter uma conta online para as pontuações aparecerem no ranking. Guarda só o nome de jogador, o PIN e as pontuações — nada de emails nem dados pessoais. O jogo continua a funcionar sem conta.</p>",
+          "target": [
+            "p[data-t=\"contaP\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 15.74"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"quemdif\">Criança 1</span>",
+          "target": [
+            ".contaRow.linha[data-jogador=\"0\"] > .quemdif"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#0e6b60",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 5.96,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "bold",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 5.96"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"contaEstado\">sem conta</span>",
+          "target": [
+            ".contaRow.linha[data-jogador=\"0\"] > .contaEstado"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#ffffff",
+                "contrastRatio": 16.85,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 16.85"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"acao\" type=\"button\" data-conta=\"criar\" data-i=\"0\">Criar conta</button>",
+          "target": [
+            ".acao[data-conta=\"criar\"][data-i=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#ffffff",
+                "contrastRatio": 16.85,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 16.85"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"acao\" type=\"button\" data-conta=\"entrar\" data-i=\"0\">Entrar</button>",
+          "target": [
+            ".acao[data-conta=\"entrar\"][data-i=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 15.74"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"quemdif\">Criança 2</span>",
+          "target": [
+            ".contaRow.linha[data-jogador=\"1\"] > .quemdif"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#0e6b60",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 5.96,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "bold",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 5.96"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"contaEstado\">sem conta</span>",
+          "target": [
+            ".contaRow.linha[data-jogador=\"1\"] > .contaEstado"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#ffffff",
+                "contrastRatio": 16.85,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 16.85"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"acao\" type=\"button\" data-conta=\"criar\" data-i=\"1\">Criar conta</button>",
+          "target": [
+            ".acao[data-conta=\"criar\"][data-i=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#ffffff",
+                "contrastRatio": 16.85,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 16.85"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"acao\" type=\"button\" data-conta=\"entrar\" data-i=\"1\">Entrar</button>",
+          "target": [
+            ".acao[data-conta=\"entrar\"][data-i=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
+                "fontSize": "14.3pt (19px)",
+                "fontWeight": "bold",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 15.74"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<h3 data-t=\"jogadoresH\">Jogadores</h3>",
           "target": [
             "h3[data-t=\"jogadoresH\"]"
@@ -12696,256 +13156,6 @@
           "html": "<button class=\"acao perigo\" type=\"button\">Remover</button>",
           "target": [
             ".linha:nth-child(2) > .perigo.acao[type=\"button\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#ffffff",
-                "contrastRatio": 16.85,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 16.85"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"acao\" id=\"addJog\" type=\"button\" data-t=\"addJog\">Adicionar jogador</button>",
-          "target": [
-            "#addJog"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#fbf7ec",
-                "contrastRatio": 15.74,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.74"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"quemdif\" data-t=\"faixaH\">Idade das crianças</span>",
-          "target": [
-            "span[data-t=\"faixaH\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#fbf7ec",
-                "contrastRatio": 15.74,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.74"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"quemdif\">Criança 1</span>",
-          "target": [
-            ".faixaJ.linha:nth-child(1) > .quemdif"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#ffffff",
-                "contrastRatio": 16.85,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 16.85"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button type=\"button\" data-faixa=\"3-4\" data-jogador=\"0\" aria-pressed=\"false\">3 a 4 anos</button>",
-          "target": [
-            "button[data-faixa=\"3-4\"][data-jogador=\"0\"][type=\"button\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#ffffff",
-                "bgColor": "#0e6b60",
-                "contrastRatio": 6.38,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 6.38"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button type=\"button\" data-faixa=\"5-6\" data-jogador=\"0\" aria-pressed=\"true\">5 a 6 anos</button>",
-          "target": [
-            "button[data-faixa=\"5-6\"][data-jogador=\"0\"][type=\"button\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#ffffff",
-                "contrastRatio": 16.85,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 16.85"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button type=\"button\" data-faixa=\"7+\" data-jogador=\"0\" aria-pressed=\"false\">7 anos ou mais</button>",
-          "target": [
-            "button[data-faixa=\"7+\"][data-jogador=\"0\"][type=\"button\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#fbf7ec",
-                "contrastRatio": 15.74,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.74"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"quemdif\">Criança 2</span>",
-          "target": [
-            ".faixaJ.linha:nth-child(2) > .quemdif"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#ffffff",
-                "contrastRatio": 16.85,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 16.85"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button type=\"button\" data-faixa=\"3-4\" data-jogador=\"1\" aria-pressed=\"false\">3 a 4 anos</button>",
-          "target": [
-            "button[data-faixa=\"3-4\"][data-jogador=\"1\"][type=\"button\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#ffffff",
-                "bgColor": "#0e6b60",
-                "contrastRatio": 6.38,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 6.38"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button type=\"button\" data-faixa=\"5-6\" data-jogador=\"1\" aria-pressed=\"true\">5 a 6 anos</button>",
-          "target": [
-            "button[data-faixa=\"5-6\"][data-jogador=\"1\"][type=\"button\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#ffffff",
-                "contrastRatio": 16.85,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 16.85"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button type=\"button\" data-faixa=\"7+\" data-jogador=\"1\" aria-pressed=\"false\">7 anos ou mais</button>",
-          "target": [
-            "button[data-faixa=\"7+\"][data-jogador=\"1\"][type=\"button\"]"
           ]
         },
         {
@@ -13527,6 +13737,106 @@
           "target": [
             "#contaResp"
           ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin2\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin2"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarPin"
+          ]
         }
       ]
     },
@@ -13601,6 +13911,42 @@
           "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Vamos começar?</h1>",
           "target": [
             "#onbTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "rankH",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h1 id=\"rankH\" data-t=\"rankH\">Ranking</h1>",
+          "target": [
+            "#rankH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "rankJogo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"rankJogo\">",
+          "target": [
+            "#rankJogo"
           ]
         },
         {
@@ -14231,6 +14577,168 @@
           "html": "<p id=\"contaErro\" role=\"alert\"></p>",
           "target": [
             "#contaErro"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarTitulo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h2 id=\"criarTitulo\" data-t=\"contaTituloCriar\">Criar conta de jogador</h2>",
+          "target": [
+            "#criarTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarPin",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarPin2",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin2\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin2"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarErro",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"criarErro\" role=\"alert\"></p>",
+          "target": [
+            "#criarErro"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarTitulo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h2 id=\"entrarTitulo\" data-t=\"contaTituloEntrar\">Entrar numa conta</h2>",
+          "target": [
+            "#entrarTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarPin",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarPin"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarErro",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"entrarErro\" role=\"alert\"></p>",
+          "target": [
+            "#entrarErro"
           ]
         }
       ]
@@ -16507,6 +17015,78 @@
           "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
           "target": [
             "button[data-lang=\"en\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"acao\" type=\"button\" data-conta=\"criar\" data-i=\"0\">Criar conta</button>",
+          "target": [
+            ".acao[data-conta=\"criar\"][data-i=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"acao\" type=\"button\" data-conta=\"entrar\" data-i=\"0\">Entrar</button>",
+          "target": [
+            ".acao[data-conta=\"entrar\"][data-i=\"0\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"acao\" type=\"button\" data-conta=\"criar\" data-i=\"1\">Criar conta</button>",
+          "target": [
+            ".acao[data-conta=\"criar\"][data-i=\"1\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"acao\" type=\"button\" data-conta=\"entrar\" data-i=\"1\">Entrar</button>",
+          "target": [
+            ".acao[data-conta=\"entrar\"][data-i=\"1\"]"
           ]
         },
         {

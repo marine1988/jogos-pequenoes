@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T03:53:17.869Z",
+  "timestamp": "2026-12-17T05:35:42.556Z",
   "url": "http://localhost:4173/#rimar",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">g<b>ato</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"chuva\" data-palavra=\"chuva\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🌧️</span><span class=\"palavra\">ch<b>uva</b></span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"chuva\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Rato, flor ou carro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com uva? Gato, flor ou chuva.</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,9 +1277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">g<b>ato</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"chuva\" data-palavra=\"chuva\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🌧️</span><span class=\"palavra\">ch<b>uva</b></span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"chuva\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Rato, flor ou carro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com uva? Gato, flor ou chuva.</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Rato, flor ou carro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com uva? Gato, flor ou chuva.</div>",
           "target": [
             "#vivo"
           ]
@@ -1574,6 +1574,38 @@
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#onboarding > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-trofeu\"></use></svg>",
+          "target": [
+            "#rankBtn > .des"
           ]
         },
         {
@@ -2117,6 +2149,38 @@
           "impact": null,
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
+            "#ranking > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
             "#modo > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
           ]
         },
@@ -2563,7 +2627,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🦆</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🍇</span>",
           "target": [
             ".rimasAlvo > .emoji[aria-hidden=\"true\"]"
           ]
@@ -2595,9 +2659,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐭</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐱</span>",
           "target": [
-            "button[aria-label=\"rato\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"gato\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2659,9 +2723,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🚗</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🌧️</span>",
           "target": [
-            "button[aria-label=\"carro\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"chuva\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2973,9 +3037,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">g<b>ato</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -3009,9 +3073,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"chuva\" data-palavra=\"chuva\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🌧️</span><span class=\"palavra\">ch<b>uva</b></span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"chuva\"]"
           ]
         },
         {
@@ -3045,7 +3109,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Rato, flor ou carro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com uva? Gato, flor ou chuva.</div>",
           "target": [
             "#vivo"
           ]
@@ -3081,7 +3145,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Rato, flor ou carro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com uva? Gato, flor ou chuva.</div>",
           "target": [
             "#vivo"
           ]
@@ -3131,7 +3195,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Rato, flor ou carro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com uva? Gato, flor ou chuva.</div>",
           "target": [
             "#vivo"
           ]
@@ -3277,9 +3341,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">g<b>ato</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -3341,9 +3405,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"chuva\" data-palavra=\"chuva\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🌧️</span><span class=\"palavra\">ch<b>uva</b></span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"chuva\"]"
           ]
         },
         {
@@ -3405,7 +3469,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Rato, flor ou carro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com uva? Gato, flor ou chuva.</div>",
           "target": [
             "#vivo"
           ]
@@ -3495,9 +3559,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">g<b>ato</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -3531,9 +3595,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"chuva\" data-palavra=\"chuva\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🌧️</span><span class=\"palavra\">ch<b>uva</b></span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"chuva\"]"
           ]
         },
         {
@@ -3567,7 +3631,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com pato? Rato, flor ou carro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Qual rima com uva? Gato, flor ou chuva.</div>",
           "target": [
             "#vivo"
           ]
@@ -3718,9 +3782,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">g<b>ato</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -3768,9 +3832,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"chuva\" data-palavra=\"chuva\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🌧️</span><span class=\"palavra\">ch<b>uva</b></span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"chuva\"]"
           ]
         },
         {
@@ -3892,6 +3956,26 @@
             {
               "id": "color-contrast",
               "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"rankJogo\">",
+          "target": [
+            "#rankJogo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
                 "fgColor": "#101d33",
                 "bgColor": "#ff8a6b",
                 "contrastRatio": 7.3,
@@ -3930,6 +4014,106 @@
           "html": "<input id=\"contaResp\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"3\" aria-describedby=\"contaErro\">",
           "target": [
             "#contaResp"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin2\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin2"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarPin"
           ]
         }
       ]
@@ -4005,6 +4189,42 @@
           "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Vamos começar?</h1>",
           "target": [
             "#onbTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "rankH",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h1 id=\"rankH\" data-t=\"rankH\">Ranking</h1>",
+          "target": [
+            "#rankH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "rankJogo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"rankJogo\">",
+          "target": [
+            "#rankJogo"
           ]
         },
         {
@@ -4132,6 +4352,168 @@
           "target": [
             "#contaErro"
           ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarTitulo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h2 id=\"criarTitulo\" data-t=\"contaTituloCriar\">Criar conta de jogador</h2>",
+          "target": [
+            "#criarTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarPin",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarPin2",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin2\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin2"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarErro",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"criarErro\" role=\"alert\"></p>",
+          "target": [
+            "#criarErro"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarTitulo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h2 id=\"entrarTitulo\" data-t=\"contaTituloEntrar\">Entrar numa conta</h2>",
+          "target": [
+            "#entrarTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarPin",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarPin"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarErro",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"entrarErro\" role=\"alert\"></p>",
+          "target": [
+            "#entrarErro"
+          ]
         }
       ]
     },
@@ -4242,9 +4624,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">g<b>ato</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -4407,9 +4789,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">g<b>ato</b></span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -4443,9 +4825,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"carro\" data-palavra=\"carro\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\">ca<b>rro</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"chuva\" data-palavra=\"chuva\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🌧️</span><span class=\"palavra\">ch<b>uva</b></span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"chuva\"]"
           ]
         },
         {
@@ -4697,44 +5079,12 @@
                 "contrastRatio": 0,
                 "fontSize": "25.5pt (34px)",
                 "fontWeight": "bold",
-                "messageKey": "shortTextContent",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<div class=\"rimasAlvo\" data-palavra=\"pato\" data-final=\"ato\"><span class=\"emoji\" aria-hidden=\"true\">🦆</span><span class=\"palavra-p\">p<b>ato</b></span></div>",
-                  "target": [
-                    ".rimasAlvo"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element content is too short to determine if it is actual text content"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<span class=\"palavra-p\">p<b>ato</b></span>",
-          "target": [
-            ".palavra-p"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "contrastRatio": 0,
-                "fontSize": "25.5pt (34px)",
-                "fontWeight": "bold",
                 "messageKey": "bgGradient",
                 "expectedContrastRatio": "3:1"
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"rimasAlvo\" data-palavra=\"pato\" data-final=\"ato\"><span class=\"emoji\" aria-hidden=\"true\">🦆</span><span class=\"palavra-p\">p<b>ato</b></span></div>",
+                  "html": "<div class=\"rimasAlvo\" data-palavra=\"uva\" data-final=\"uva\"><span class=\"emoji\" aria-hidden=\"true\">🍇</span><span class=\"palavra-p\"><b>uva</b></span></div>",
                   "target": [
                     ".rimasAlvo"
                   ]
@@ -4747,7 +5097,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<b>ato</b>",
+          "html": "<b>uva</b>",
           "target": [
             ".palavra-p > b"
           ],
@@ -4766,9 +5116,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">g<b>ato</b></span></button>",
                   "target": [
-                    "button[aria-label=\"rato\"]"
+                    "button[aria-label=\"gato\"]"
                   ]
                 }
               ],
@@ -4779,9 +5129,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"palavra\">r<b>ato</b></span>",
+          "html": "<span class=\"palavra\">g<b>ato</b></span>",
           "target": [
-            "button[aria-label=\"rato\"] > .palavra"
+            "button[aria-label=\"gato\"] > .palavra"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },
@@ -4798,9 +5148,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"rato\" data-palavra=\"rato\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\">r<b>ato</b></span></button>",
+                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">g<b>ato</b></span></button>",
                   "target": [
-                    "button[aria-label=\"rato\"]"
+                    "button[aria-label=\"gato\"]"
                   ]
                 }
               ],
@@ -4813,7 +5163,7 @@
           "impact": "serious",
           "html": "<b>ato</b>",
           "target": [
-            "button[aria-label=\"rato\"] > .palavra > b"
+            "button[aria-label=\"gato\"] > .palavra > b"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -4907,7 +5257,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Qual rima com pato? Rato, flor ou carro.</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Qual rima com uva? Gato, flor ou chuva.</p>",
           "target": [
             "#legenda"
           ],

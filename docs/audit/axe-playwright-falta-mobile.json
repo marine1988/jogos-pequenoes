@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T03:32:38.687Z",
+  "timestamp": "2026-12-17T05:14:21.204Z",
   "url": "http://localhost:4173/#falta",
   "toolOptions": {
     "runOnly": {
@@ -1085,9 +1085,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
           "target": [
-            "button[aria-label=\"4, quatro\"]"
+            "button[aria-label=\"3, três\"]"
           ]
         },
         {
@@ -1125,9 +1125,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"5, cinco\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -1331,9 +1331,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
           "target": [
-            "button[aria-label=\"4, quatro\"]"
+            "button[aria-label=\"3, três\"]"
           ]
         },
         {
@@ -1349,9 +1349,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"5, cinco\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -1628,6 +1628,38 @@
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#onboarding > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-trofeu\"></use></svg>",
+          "target": [
+            "#rankBtn > .des"
           ]
         },
         {
@@ -2140,6 +2172,38 @@
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#j-falta\"></use></svg>",
           "target": [
             "a[data-jogo=\"falta\"] > .av > .des"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
+          "target": [
+            "#ranking > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2935,9 +2999,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
           "target": [
-            "button[aria-label=\"4, quatro\"]"
+            "button[aria-label=\"3, três\"]"
           ]
         },
         {
@@ -2953,9 +3017,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"5, cinco\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -3335,9 +3399,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
           "target": [
-            "button[aria-label=\"4, quatro\"]"
+            "button[aria-label=\"3, três\"]"
           ]
         },
         {
@@ -3367,9 +3431,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"5, cinco\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -3557,9 +3621,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
           "target": [
-            "button[aria-label=\"4, quatro\"]"
+            "button[aria-label=\"3, três\"]"
           ]
         },
         {
@@ -3575,9 +3639,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"5, cinco\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -3787,9 +3851,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
           "target": [
-            "button[aria-label=\"4, quatro\"]"
+            "button[aria-label=\"3, três\"]"
           ]
         },
         {
@@ -3812,9 +3876,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"5, cinco\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -3939,9 +4003,129 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<select id=\"rankJogo\">",
+          "target": [
+            "#rankJogo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<input id=\"contaResp\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"3\" aria-describedby=\"contaErro\">",
           "target": [
             "#contaResp"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin2\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin2"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarPin"
           ]
         }
       ]
@@ -4017,6 +4201,42 @@
           "html": "<h1 id=\"onbTitulo\" data-t=\"onbTitulo\">Vamos começar?</h1>",
           "target": [
             "#onbTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "rankH",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h1 id=\"rankH\" data-t=\"rankH\">Ranking</h1>",
+          "target": [
+            "#rankH"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "rankJogo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select id=\"rankJogo\">",
+          "target": [
+            "#rankJogo"
           ]
         },
         {
@@ -4144,6 +4364,168 @@
           "target": [
             "#contaErro"
           ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarTitulo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h2 id=\"criarTitulo\" data-t=\"contaTituloCriar\">Criar conta de jogador</h2>",
+          "target": [
+            "#criarTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarPin",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarPin2",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"criarPin2\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"criarErro\">",
+          "target": [
+            "#criarPin2"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "criarErro",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"criarErro\" role=\"alert\"></p>",
+          "target": [
+            "#criarErro"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarTitulo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h2 id=\"entrarTitulo\" data-t=\"contaTituloEntrar\">Entrar numa conta</h2>",
+          "target": [
+            "#entrarTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarNome",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarNome\" type=\"text\" autocomplete=\"off\" maxlength=\"12\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarNome"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarPin",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"entrarPin\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" aria-describedby=\"entrarErro\">",
+          "target": [
+            "#entrarPin"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "entrarErro",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"entrarErro\" role=\"alert\"></p>",
+          "target": [
+            "#entrarErro"
+          ]
         }
       ]
     },
@@ -4257,24 +4639,6 @@
           "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"2, dois\" data-n=\"2\" data-certo=\"0\"><span class=\"letra\">2</span></button>",
           "target": [
             "button[aria-label=\"2, dois\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "label-content-name-mismatch",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element contains visible text as part of its accessible name"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
-          "target": [
-            "button[aria-label=\"4, quatro\"]"
           ]
         }
       ]
@@ -4437,9 +4801,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"3, três\" data-n=\"3\" data-certo=\"0\"><span class=\"letra\">3</span></button>",
           "target": [
-            "button[aria-label=\"4, quatro\"]"
+            "button[aria-label=\"3, três\"]"
           ]
         },
         {
@@ -4455,9 +4819,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"5, cinco\" data-n=\"5\" data-certo=\"0\"><span class=\"letra\">5</span></button>",
+          "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
           "target": [
-            "button[aria-label=\"5, cinco\"]"
+            "button[aria-label=\"4, quatro\"]"
           ]
         },
         {
@@ -4867,38 +5231,6 @@
           "html": "<span class=\"letra\">2</span>",
           "target": [
             "button[aria-label=\"2, dois\"] > .letra"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "contrastRatio": 0,
-                "fontSize": "29.4pt (39.2px)",
-                "fontWeight": "bold",
-                "messageKey": "shortTextContent",
-                "expectedContrastRatio": "3:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<button class=\"carta faltaOpt\" type=\"button\" aria-label=\"4, quatro\" data-n=\"4\" data-certo=\"1\"><span class=\"letra\">4</span></button>",
-                  "target": [
-                    "button[aria-label=\"4, quatro\"]"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element content is too short to determine if it is actual text content"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<span class=\"letra\">4</span>",
-          "target": [
-            "button[aria-label=\"4, quatro\"] > .letra"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },
