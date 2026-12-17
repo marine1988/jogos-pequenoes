@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
+  abrirConfig,
   completarOnb,
   gotoFirstRun,
   gotoHome,
@@ -45,6 +46,12 @@ test.describe('Acessibilidade (axe)', () => {
   test('página inicial sem violações', async ({ page }, testInfo) => {
     await gotoHome(page)
     await auditar(page, 'home', testInfo.project.name)
+  })
+
+  test('roda dentada e conta de adulto sem violações', async ({ page }, testInfo) => {
+    await gotoHome(page)
+    await abrirConfig(page)
+    await auditar(page, 'conta', testInfo.project.name)
   })
 
   test('painel dos pais sem violações', async ({ page }, testInfo) => {

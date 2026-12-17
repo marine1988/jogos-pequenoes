@@ -91,9 +91,34 @@ export async function longPress(page: Page, locator: Locator, ms = 1500): Promis
   throw new Error(`longPress: o elemento não parou de se mexer: ${String(locator)}`)
 }
 
-/** Abre o painel dos pais com o toque longo que a app exige. */
+/**
+ * Lê a conta de adulto à vista («Para entrar, resolve: 6 × 7») e devolve os fatores.
+ * A conta é sorteada a cada abertura (fatores 3–9), por isso é o teste que a resolve.
+ */
+export async function lerConta(page: Page): Promise<{ a: number; b: number }> {
+  const txt = (await page.locator('#contaPergunta').innerText()).trim()
+  const m = /(\d+)\s*[×x*]\s*(\d+)/.exec(txt)
+  if (!m) throw new Error(`conta de adulto sem fatores à vista: ${txt}`)
+  return { a: Number(m[1]), b: Number(m[2]) }
+}
+
+/** Abre a roda dentada do topo do ecrã inicial: aparece a conta de adulto, não o painel. */
+export async function abrirConfig(page: Page): Promise<void> {
+  await page.locator('#config').click()
+  await expect(page.locator('#conta')).toBeVisible()
+}
+
+/** Responde à conta de adulto: certa abre o painel; errada mostra «Tenta outra vez». */
+export async function responderConta(page: Page, certa = true): Promise<void> {
+  const { a, b } = await lerConta(page)
+  await page.locator('#contaResp').fill(String(certa ? a * b : a * b + 1))
+  await page.locator('#contaEntrar').click()
+}
+
+/** Abre o painel dos pais: roda dentada no topo -> conta de adulto certa -> painel. */
 export async function openParents(page: Page): Promise<void> {
-  await longPress(page, page.locator('#abrirPais'))
+  await abrirConfig(page)
+  await responderConta(page, true)
   await expect(page.locator('#pais')).toBeVisible()
 }
 

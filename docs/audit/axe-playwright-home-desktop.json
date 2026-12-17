@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T00:43:24.748Z",
+  "timestamp": "2026-12-17T01:29:06.898Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -945,6 +945,46 @@
             }
           ],
           "impact": null,
+          "html": "<button class=\"roda\" id=\"config\" type=\"button\" data-ta=\"configAria\" aria-label=\"Definições (para adultos)\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-roda\"></use></svg></button>",
+          "target": [
+            "#config"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
           "html": "<nav class=\"jogos\" id=\"entrada\" data-ta=\"jogosAria\" aria-label=\"Jogos\">",
           "target": [
             "#entrada"
@@ -1060,6 +1100,24 @@
           "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
           "target": [
             "button[data-lang=\"en\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"roda\" id=\"config\" type=\"button\" data-ta=\"configAria\" aria-label=\"Definições (para adultos)\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-roda\"></use></svg></button>",
+          "target": [
+            "#config"
           ]
         },
         {
@@ -1400,6 +1458,38 @@
           "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
           "target": [
             "button[data-lang=\"en\"] > .bandeira"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-roda\"></use></svg>",
+          "target": [
+            "#config > .des"
           ]
         },
         {
@@ -2479,6 +2569,24 @@
             }
           ],
           "impact": null,
+          "html": "<button class=\"roda\" id=\"config\" type=\"button\" data-ta=\"configAria\" aria-label=\"Definições (para adultos)\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-roda\"></use></svg></button>",
+          "target": [
+            "#config"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
           "html": "<nav class=\"jogos\" id=\"entrada\" data-ta=\"jogosAria\" aria-label=\"Jogos\">",
           "target": [
             "#entrada"
@@ -2779,6 +2887,38 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<button class=\"roda\" id=\"config\" type=\"button\" data-ta=\"configAria\" aria-label=\"Definições (para adultos)\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-roda\"></use></svg></button>",
+          "target": [
+            "#config"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<nav class=\"jogos\" id=\"entrada\" data-ta=\"jogosAria\" aria-label=\"Jogos\">",
           "target": [
             "#entrada"
@@ -2886,6 +3026,24 @@
           "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
           "target": [
             "button[data-lang=\"en\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"roda\" id=\"config\" type=\"button\" data-ta=\"configAria\" aria-label=\"Definições (para adultos)\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-roda\"></use></svg></button>",
+          "target": [
+            "#config"
           ]
         },
         {
@@ -3451,19 +3609,19 @@
         {
           "any": [
             {
-              "id": "button-has-visible-text",
+              "id": "aria-label",
               "data": null,
               "relatedNodes": [],
               "impact": "critical",
-              "message": "Element has inner text that is visible to screen readers"
+              "message": "aria-label attribute exists and is not empty"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"pais\" id=\"abrirPais\" type=\"button\" data-t=\"abrirPais\">Abrir o painel dos pais: manter premido</button>",
+          "html": "<button class=\"roda\" id=\"config\" type=\"button\" data-ta=\"configAria\" aria-label=\"Definições (para adultos)\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-roda\"></use></svg></button>",
           "target": [
-            "#abrirPais"
+            "#config"
           ]
         }
       ]
@@ -3584,6 +3742,26 @@
           "html": "<span>Português</span>",
           "target": [
             "button[data-lang=\"pt\"] > span"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"contaResp\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"3\" aria-describedby=\"contaErro\">",
+          "target": [
+            "#contaResp"
           ]
         }
       ]
@@ -3731,6 +3909,60 @@
           "html": "<h2 id=\"paisTitulo\" data-t=\"paisH\">Para os pais</h2>",
           "target": [
             "#paisTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "contaTitulo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h2 id=\"contaTitulo\" data-t=\"contaTitulo\">Só para adultos</h2>",
+          "target": [
+            "#contaTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "contaResp",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"contaResp\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"3\" aria-describedby=\"contaErro\">",
+          "target": [
+            "#contaResp"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "contaErro",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"contaErro\" role=\"alert\"></p>",
+          "target": [
+            "#contaErro"
           ]
         }
       ]
@@ -4486,9 +4718,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"pais\" id=\"abrirPais\" type=\"button\" data-t=\"abrirPais\">Abrir o painel dos pais: manter premido</button>",
+          "html": "<button class=\"roda\" id=\"config\" type=\"button\" data-ta=\"configAria\" aria-label=\"Definições (para adultos)\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-roda\"></use></svg></button>",
           "target": [
-            "#abrirPais"
+            "#config"
           ]
         }
       ]
@@ -5403,37 +5635,6 @@
             "li[data-t=\"info7\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "messageKey": "pseudoContent",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<button class=\"pais\" id=\"abrirPais\" type=\"button\" data-t=\"abrirPais\">Abrir o painel dos pais: manter premido</button>",
-                  "target": [
-                    "#abrirPais"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element's background color could not be determined due to a pseudo element"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<button class=\"pais\" id=\"abrirPais\" type=\"button\" data-t=\"abrirPais\">Abrir o painel dos pais: manter premido</button>",
-          "target": [
-            "#abrirPais"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
         }
       ]
     }

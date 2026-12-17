@@ -140,9 +140,8 @@ a.jogador{text-decoration:none}
 .paisinfo h2{font-family:var(--display);font-weight:800;font-size:19px;margin:0;color:var(--tinta)}
 .paisinfo ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:5px}
 .nota{font-size:15px;margin:0;font-family:var(--letras)}
-.pais{position:relative;overflow:hidden;background:transparent;border:2px solid rgba(16,29,51,.45);color:var(--tinta);border-radius:99px;padding:8px 18px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-.pais::before,.nivelbtn::before{content:"";position:absolute;inset:0;background:rgba(46,196,182,.35);transform:scaleX(0);transform-origin:left}
-.pais.premir::before,.nivelbtn.premir::before{transform:scaleX(1);transition:transform 1.2s linear}
+.nivelbtn::before{content:"";position:absolute;inset:0;background:rgba(46,196,182,.35);transform:scaleX(0);transform-origin:left}
+.nivelbtn.premir::before{transform:scaleX(1);transition:transform 1.2s linear}
 
 /* Jogo */
 .topo{display:flex;align-items:center;gap:10px}
@@ -567,7 +566,7 @@ body.em-onb #cenario .c-lua{display:none}
 #pais #dueloHist{font-size:15px;color:var(--tinta);min-height:1.2em}
 
 /* Pais */
-#pais,#nivelPainel{position:fixed;inset:0;z-index:6;background:rgba(5,9,18,.7);display:grid;justify-items:center;align-items:start;overflow:auto;
+#pais,#nivelPainel,#conta{position:fixed;inset:0;z-index:6;background:rgba(5,9,18,.7);display:grid;justify-items:center;align-items:start;overflow:auto;
   padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .painel{background:var(--papel);color:var(--tinta);border-radius:22px;padding:22px;width:min(100%,660px);display:flex;flex-direction:column;gap:20px;font-family:var(--letras);user-select:text;-webkit-user-select:text;box-shadow:0 18px 40px rgba(3,7,15,.55)}
 .painel h2{font-family:var(--display);font-weight:800;margin:0;font-size:26px}
@@ -609,8 +608,22 @@ body.em-onb #cenario .c-lua{display:none}
 .rodape{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #aviso{color:#A32A16;min-height:1.2em;font-size:14px}
 
-/* Idioma: dois botões (PT/EN) com a língua ativa destacada, só no ecrã inicial */
-.lingua{align-self:flex-end;display:flex;gap:4px;background:rgba(251,247,236,.14);border-radius:99px;padding:4px}
+/* Conta de adulto: porta de entrada do painel dos pais */
+.painelConta{width:min(100%,420px);gap:14px}
+.painelConta form{display:flex;flex-direction:column;gap:10px}
+.painelConta label{font-weight:700;font-size:15px}
+#contaPergunta{font-family:var(--display);font-weight:800;font-size:20px;margin:0}
+#contaResp{font:inherit;font-size:20px;padding:10px 12px;border:2px solid rgba(16,29,51,.4);border-radius:12px;background:#fff;color:var(--tinta);
+  min-height:48px;width:100%;font-variant-numeric:tabular-nums}
+#contaErro{color:#A32A16;font-size:15px;min-height:1.2em;margin:0}
+
+/* Idioma: dois botões (PT/EN) com a língua ativa destacada; no topo do ecrã inicial
+   ao lado da roda dentada das definições */
+.barraInicio{align-self:stretch;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.roda{width:48px;height:48px;flex:none;border-radius:50%;border:0;padding:0;background:var(--papel);color:var(--tinta);
+  display:grid;place-items:center;box-shadow:0 3px 0 var(--sombra)}
+.roda .des{width:26px;height:26px;vertical-align:0}
+.lingua{display:flex;gap:4px;background:rgba(251,247,236,.14);border-radius:99px;padding:4px}
 .lingua button{display:flex;align-items:center;gap:7px;border:0;border-radius:99px;background:transparent;color:var(--luz);font-family:var(--display);font-weight:600;font-size:15px;padding:6px 12px 6px 8px;min-height:40px;cursor:pointer}
 .lingua button[aria-pressed="true"]{background:var(--papel);color:var(--tinta);box-shadow:0 3px 0 var(--sombra)}
 .lingua button:focus-visible{outline:3px solid var(--estrela);outline-offset:2px}
@@ -632,6 +645,12 @@ body.em-onb #cenario .c-lua{display:none}
 /* Ecrãs estreitos: 320 px de largura (telemóvel antigo, ou 200% de zoom num tablet) */
 @media (max-width:359px){
   .ecra{gap:10px}
+  /* topo do ecrã inicial: idioma e roda dentada continuam numa só linha */
+  .barraInicio{gap:6px}
+  .roda{width:44px;height:44px}
+  .roda .des{width:24px;height:24px}
+  .lingua button{font-size:14px;padding:6px 9px 6px 6px;gap:5px;min-height:40px}
+  .bandeira{width:22px;height:16px}
   .jogos{gap:10px}
   .heroi-mascote{width:66px}
   .jogador{padding:12px 8px;border-radius:8px 24px 8px 24px;font-size:clamp(16px,4.8vmin,21px);gap:4px}

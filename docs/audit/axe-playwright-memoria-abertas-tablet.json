@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T00:33:10.338Z",
+  "timestamp": "2026-12-17T01:19:09.199Z",
   "url": "http://localhost:4173/#memoria",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"sol\" aria-label=\"sol\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"flor\" aria-label=\"flor\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"flor\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"sol\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"carro\" aria-label=\"carro\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"sol\"][aria-label=\"carta virada para baixo\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"estrela\" aria-label=\"estrela\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
           "target": [
-            "button[aria-label=\"estrela\"]"
+            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(3)"
           ]
         },
         {
@@ -1187,9 +1187,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"flor\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
+            ".carta[data-item=\"flor\"][aria-label=\"carta virada para baixo\"]"
           ]
         },
         {
@@ -1227,9 +1227,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"estrela\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"estrela\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
           ]
         },
         {
@@ -1267,9 +1267,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"carro\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"carro\"][aria-label=\"carta virada para baixo\"]"
           ]
         },
         {
@@ -1307,9 +1307,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ]
         },
         {
@@ -1387,7 +1387,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">estrela</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">carro</div>",
           "target": [
             "#vivo"
           ]
@@ -1477,9 +1477,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"sol\" aria-label=\"sol\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"flor\" aria-label=\"flor\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"flor\"]"
           ]
         },
         {
@@ -1495,9 +1495,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"sol\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"carro\" aria-label=\"carro\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"sol\"][aria-label=\"carta virada para baixo\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -1513,9 +1513,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"estrela\" aria-label=\"estrela\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
           "target": [
-            "button[aria-label=\"estrela\"]"
+            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(3)"
           ]
         },
         {
@@ -1549,9 +1549,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"flor\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
+            ".carta[data-item=\"flor\"][aria-label=\"carta virada para baixo\"]"
           ]
         },
         {
@@ -1567,9 +1567,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"estrela\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"estrela\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
           ]
         },
         {
@@ -1585,9 +1585,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"carro\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"carro\"][aria-label=\"carta virada para baixo\"]"
           ]
         },
         {
@@ -1603,9 +1603,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ]
         },
         {
@@ -1639,7 +1639,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">estrela</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">carro</div>",
           "target": [
             "#vivo"
           ]
@@ -1675,7 +1675,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">estrela</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">carro</div>",
           "target": [
             "#vivo"
           ]
@@ -1928,6 +1928,38 @@
           "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
           "target": [
             "button[data-lang=\"en\"] > .bandeira"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-roda\"></use></svg>",
+          "target": [
+            "#config > .des"
           ]
         },
         {
@@ -2887,7 +2919,7 @@
           "impact": null,
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            "button[aria-label=\"sol\"] > .costa[aria-hidden=\"true\"]"
+            "button[aria-label=\"flor\"] > .costa[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2917,73 +2949,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"frente\" aria-hidden=\"true\">☀️</span>",
+          "html": "<span class=\"frente\" aria-hidden=\"true\">🌸</span>",
           "target": [
-            "button[aria-label=\"sol\"] > .frente[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
-          "target": [
-            ".carta[data-item=\"sol\"][aria-label=\"carta virada para baixo\"] > .costa[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"frente\" aria-hidden=\"true\">☀️</span>",
-          "target": [
-            ".carta[data-item=\"sol\"][aria-label=\"carta virada para baixo\"] > .frente[aria-hidden=\"true\"]"
+            "button[aria-label=\"flor\"] > .frente[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3015,7 +2983,7 @@
           "impact": null,
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            "button[aria-label=\"estrela\"] > .costa[aria-hidden=\"true\"]"
+            "button[aria-label=\"carro\"] > .costa[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3045,9 +3013,73 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"frente\" aria-hidden=\"true\">⭐</span>",
+          "html": "<span class=\"frente\" aria-hidden=\"true\">🚗</span>",
           "target": [
-            "button[aria-label=\"estrela\"] > .frente[aria-hidden=\"true\"]"
+            "button[aria-label=\"carro\"] > .frente[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
+          "target": [
+            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(3) > .costa[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"frente\" aria-hidden=\"true\">⚽</span>",
+          "target": [
+            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(3) > .frente[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3143,7 +3175,7 @@
           "impact": null,
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(5) > .costa[aria-hidden=\"true\"]"
+            ".carta[data-item=\"flor\"][aria-label=\"carta virada para baixo\"] > .costa[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3173,73 +3205,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"frente\" aria-hidden=\"true\">🌙</span>",
+          "html": "<span class=\"frente\" aria-hidden=\"true\">🌸</span>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(5) > .frente[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
-          "target": [
-            ".carta[data-item=\"estrela\"][aria-label=\"carta virada para baixo\"] > .costa[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"frente\" aria-hidden=\"true\">⭐</span>",
-          "target": [
-            ".carta[data-item=\"estrela\"][aria-label=\"carta virada para baixo\"] > .frente[aria-hidden=\"true\"]"
+            ".carta[data-item=\"flor\"][aria-label=\"carta virada para baixo\"] > .frente[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3271,7 +3239,7 @@
           "impact": null,
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(7) > .costa[aria-hidden=\"true\"]"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(6) > .costa[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3301,9 +3269,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"frente\" aria-hidden=\"true\">⚽</span>",
+          "html": "<span class=\"frente\" aria-hidden=\"true\">🍎</span>",
           "target": [
-            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(7) > .frente[aria-hidden=\"true\"]"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(6) > .frente[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3335,7 +3303,7 @@
           "impact": null,
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(8) > .costa[aria-hidden=\"true\"]"
+            ".carta[data-item=\"carro\"][aria-label=\"carta virada para baixo\"] > .costa[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3365,9 +3333,73 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"frente\" aria-hidden=\"true\">🌙</span>",
+          "html": "<span class=\"frente\" aria-hidden=\"true\">🚗</span>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(8) > .frente[aria-hidden=\"true\"]"
+            ".carta[data-item=\"carro\"][aria-label=\"carta virada para baixo\"] > .frente[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
+          "target": [
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8) > .costa[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"frente\" aria-hidden=\"true\">🍎</span>",
+          "target": [
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8) > .frente[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -3615,9 +3647,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"sol\" aria-label=\"sol\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"flor\" aria-label=\"flor\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"flor\"]"
           ]
         },
         {
@@ -3633,9 +3665,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"sol\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"carro\" aria-label=\"carro\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"sol\"][aria-label=\"carta virada para baixo\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -3651,9 +3683,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"estrela\" aria-label=\"estrela\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
           "target": [
-            "button[aria-label=\"estrela\"]"
+            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(3)"
           ]
         },
         {
@@ -3687,9 +3719,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"flor\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
+            ".carta[data-item=\"flor\"][aria-label=\"carta virada para baixo\"]"
           ]
         },
         {
@@ -3705,9 +3737,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"estrela\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"estrela\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
           ]
         },
         {
@@ -3723,9 +3755,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"carro\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"carro\"][aria-label=\"carta virada para baixo\"]"
           ]
         },
         {
@@ -3741,9 +3773,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ]
         },
         {
@@ -3777,7 +3809,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">estrela</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">carro</div>",
           "target": [
             "#vivo"
           ]
@@ -3813,7 +3845,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">estrela</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">carro</div>",
           "target": [
             "#vivo"
           ]
@@ -3863,7 +3895,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">estrela</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">carro</div>",
           "target": [
             "#vivo"
           ]
@@ -4009,9 +4041,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"sol\" aria-label=\"sol\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"flor\" aria-label=\"flor\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"flor\"]"
           ]
         },
         {
@@ -4041,9 +4073,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"sol\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"carro\" aria-label=\"carro\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"sol\"][aria-label=\"carta virada para baixo\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -4073,9 +4105,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"estrela\" aria-label=\"estrela\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
           "target": [
-            "button[aria-label=\"estrela\"]"
+            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(3)"
           ]
         },
         {
@@ -4137,9 +4169,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"flor\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
+            ".carta[data-item=\"flor\"][aria-label=\"carta virada para baixo\"]"
           ]
         },
         {
@@ -4169,9 +4201,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"estrela\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"estrela\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
           ]
         },
         {
@@ -4201,9 +4233,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"carro\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"carro\"][aria-label=\"carta virada para baixo\"]"
           ]
         },
         {
@@ -4233,9 +4265,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ]
         },
         {
@@ -4297,7 +4329,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">estrela</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">carro</div>",
           "target": [
             "#vivo"
           ]
@@ -4387,9 +4419,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"sol\" aria-label=\"sol\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"flor\" aria-label=\"flor\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"flor\"]"
           ]
         },
         {
@@ -4405,9 +4437,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"sol\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"carro\" aria-label=\"carro\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"sol\"][aria-label=\"carta virada para baixo\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -4423,9 +4455,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"estrela\" aria-label=\"estrela\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
           "target": [
-            "button[aria-label=\"estrela\"]"
+            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(3)"
           ]
         },
         {
@@ -4459,9 +4491,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"flor\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
+            ".carta[data-item=\"flor\"][aria-label=\"carta virada para baixo\"]"
           ]
         },
         {
@@ -4477,9 +4509,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"estrela\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"estrela\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
           ]
         },
         {
@@ -4495,9 +4527,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"carro\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"carro\"][aria-label=\"carta virada para baixo\"]"
           ]
         },
         {
@@ -4513,9 +4545,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ]
         },
         {
@@ -4549,7 +4581,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">estrela</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">carro</div>",
           "target": [
             "#vivo"
           ]
@@ -4693,9 +4725,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"sol\" aria-label=\"sol\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"flor\" aria-label=\"flor\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"flor\"]"
           ]
         },
         {
@@ -4711,9 +4743,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"sol\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"carro\" aria-label=\"carro\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"sol\"][aria-label=\"carta virada para baixo\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -4729,9 +4761,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"estrela\" aria-label=\"estrela\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
           "target": [
-            "button[aria-label=\"estrela\"]"
+            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(3)"
           ]
         },
         {
@@ -4765,9 +4797,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"flor\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
+            ".carta[data-item=\"flor\"][aria-label=\"carta virada para baixo\"]"
           ]
         },
         {
@@ -4783,9 +4815,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"estrela\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"estrela\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
           ]
         },
         {
@@ -4801,9 +4833,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"carro\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"carro\"][aria-label=\"carta virada para baixo\"]"
           ]
         },
         {
@@ -4819,9 +4851,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ]
         },
         {
@@ -4961,6 +4993,26 @@
           "html": "<span class=\"rot\" data-t=\"repetir\">Ouvir outra vez</span>",
           "target": [
             ".rot"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"contaResp\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"3\" aria-describedby=\"contaErro\">",
+          "target": [
+            "#contaResp"
           ]
         }
       ]
@@ -5108,6 +5160,60 @@
           "html": "<h2 id=\"paisTitulo\" data-t=\"paisH\">Para os pais</h2>",
           "target": [
             "#paisTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "contaTitulo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h2 id=\"contaTitulo\" data-t=\"contaTitulo\">Só para adultos</h2>",
+          "target": [
+            "#contaTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "contaResp",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"contaResp\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"3\" aria-describedby=\"contaErro\">",
+          "target": [
+            "#contaResp"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "contaErro",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"contaErro\" role=\"alert\"></p>",
+          "target": [
+            "#contaErro"
           ]
         }
       ]
@@ -5348,9 +5454,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"sol\" aria-label=\"sol\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"flor\" aria-label=\"flor\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"flor\"]"
           ]
         },
         {
@@ -5366,9 +5472,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"sol\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"carro\" aria-label=\"carro\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"sol\"][aria-label=\"carta virada para baixo\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -5384,9 +5490,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"estrela\" aria-label=\"estrela\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
           "target": [
-            "button[aria-label=\"estrela\"]"
+            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(3)"
           ]
         },
         {
@@ -5420,9 +5526,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"flor\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
+            ".carta[data-item=\"flor\"][aria-label=\"carta virada para baixo\"]"
           ]
         },
         {
@@ -5438,9 +5544,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"estrela\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"estrela\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
           ]
         },
         {
@@ -5456,9 +5562,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"carro\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"carro\"][aria-label=\"carta virada para baixo\"]"
           ]
         },
         {
@@ -5474,9 +5580,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ]
         },
         {
@@ -5590,7 +5696,7 @@
           "impact": "serious",
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            ".carta[data-item=\"sol\"][aria-label=\"carta virada para baixo\"] > .costa[aria-hidden=\"true\"]"
+            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(3) > .costa[aria-hidden=\"true\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
         },
@@ -5632,7 +5738,7 @@
           "impact": "serious",
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(5) > .costa[aria-hidden=\"true\"]"
+            ".carta[data-item=\"flor\"][aria-label=\"carta virada para baixo\"] > .costa[aria-hidden=\"true\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
         },
@@ -5653,7 +5759,7 @@
           "impact": "serious",
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            ".carta[data-item=\"estrela\"][aria-label=\"carta virada para baixo\"] > .costa[aria-hidden=\"true\"]"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(6) > .costa[aria-hidden=\"true\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
         },
@@ -5674,7 +5780,7 @@
           "impact": "serious",
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(7) > .costa[aria-hidden=\"true\"]"
+            ".carta[data-item=\"carro\"][aria-label=\"carta virada para baixo\"] > .costa[aria-hidden=\"true\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
         },
@@ -5695,7 +5801,7 @@
           "impact": "serious",
           "html": "<span class=\"costa\" aria-hidden=\"true\">★</span>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(8) > .costa[aria-hidden=\"true\"]"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8) > .costa[aria-hidden=\"true\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
         },
@@ -5725,7 +5831,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">estrela</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">carro</p>",
           "target": [
             "#legenda"
           ],
@@ -5762,9 +5868,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"sol\" aria-label=\"sol\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"flor\" aria-label=\"flor\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"flor\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -5781,9 +5887,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"sol\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">☀️</span></button>",
+          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"carro\" aria-label=\"carro\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"sol\"][aria-label=\"carta virada para baixo\"]"
+            "button[aria-label=\"carro\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -5800,9 +5906,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta memCarta vista\" type=\"button\" data-item=\"estrela\" aria-label=\"estrela\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
           "target": [
-            "button[aria-label=\"estrela\"]"
+            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(3)"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -5838,9 +5944,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"flor\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌸</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(5)"
+            ".carta[data-item=\"flor\"][aria-label=\"carta virada para baixo\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -5857,9 +5963,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"estrela\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⭐</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"estrela\"][aria-label=\"carta virada para baixo\"]"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(6)"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -5876,9 +5982,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"bola\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">⚽</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"carro\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🚗</span></button>",
           "target": [
-            ".carta[data-item=\"bola\"][aria-label=\"carta virada para baixo\"]:nth-child(7)"
+            ".carta[data-item=\"carro\"][aria-label=\"carta virada para baixo\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -5895,9 +6001,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"lua\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🌙</span></button>",
+          "html": "<button class=\"carta memCarta\" type=\"button\" data-item=\"maçã\" aria-label=\"carta virada para baixo\"><span class=\"costa\" aria-hidden=\"true\">★</span><span class=\"frente\" aria-hidden=\"true\">🍎</span></button>",
           "target": [
-            ".carta[data-item=\"lua\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
+            ".carta[data-item=\"maçã\"][aria-label=\"carta virada para baixo\"]:nth-child(8)"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

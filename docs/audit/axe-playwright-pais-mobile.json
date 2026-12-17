@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T00:22:22.886Z",
+  "timestamp": "2026-12-17T01:08:47.201Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -3022,6 +3022,126 @@
             }
           ],
           "impact": null,
+          "html": "<div class=\"seg\" id=\"audioSeg\" role=\"group\" data-ta=\"audioH\" aria-label=\"Áudio\">",
+          "target": [
+            "#audioSeg"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-audio=\"lib\" data-t=\"audioLib\" aria-pressed=\"true\">Áudio da biblioteca</button>",
+          "target": [
+            "button[data-audio=\"lib\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-audio=\"tts\" data-t=\"audioTts\" aria-pressed=\"false\">Voz do aparelho (TTS)</button>",
+          "target": [
+            "button[data-audio=\"tts\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
           "html": "<button type=\"button\" data-r=\"6\" aria-pressed=\"false\">6</button>",
           "target": [
             "button[data-r=\"6\"]"
@@ -4128,6 +4248,60 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<div class=\"seg\" id=\"audioSeg\" role=\"group\" data-ta=\"audioH\" aria-label=\"Áudio\">",
+          "target": [
+            "#audioSeg"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-audio=\"lib\" data-t=\"audioLib\" aria-pressed=\"true\">Áudio da biblioteca</button>",
+          "target": [
+            "button[data-audio=\"lib\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-audio=\"tts\" data-t=\"audioTts\" aria-pressed=\"false\">Voz do aparelho (TTS)</button>",
+          "target": [
+            "button[data-audio=\"tts\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<button type=\"button\" data-r=\"6\" aria-pressed=\"false\">6</button>",
           "target": [
             "button[data-r=\"6\"]"
@@ -4293,6 +4467,24 @@
           "html": "<div id=\"aviso\" role=\"status\"></div>",
           "target": [
             "#aviso"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "deprecatedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "minor",
+              "message": "ARIA role is not deprecated"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"seg\" id=\"audioSeg\" role=\"group\" data-ta=\"audioH\" aria-label=\"Áudio\">",
+          "target": [
+            "#audioSeg"
           ]
         }
       ]
@@ -4543,6 +4735,38 @@
           "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
           "target": [
             "button[data-lang=\"en\"] > .bandeira"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-roda\"></use></svg>",
+          "target": [
+            "#config > .des"
           ]
         },
         {
@@ -6622,6 +6846,60 @@
             }
           ],
           "impact": null,
+          "html": "<div class=\"seg\" id=\"audioSeg\" role=\"group\" data-ta=\"audioH\" aria-label=\"Áudio\">",
+          "target": [
+            "#audioSeg"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-audio=\"lib\" data-t=\"audioLib\" aria-pressed=\"true\">Áudio da biblioteca</button>",
+          "target": [
+            "button[data-audio=\"lib\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-audio=\"tts\" data-t=\"audioTts\" aria-pressed=\"false\">Voz do aparelho (TTS)</button>",
+          "target": [
+            "button[data-audio=\"tts\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
           "html": "<button type=\"button\" data-r=\"6\" aria-pressed=\"false\">6</button>",
           "target": [
             "button[data-r=\"6\"]"
@@ -6787,6 +7065,24 @@
           "html": "<div id=\"aviso\" role=\"status\"></div>",
           "target": [
             "#aviso"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-required-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "All required ARIA attributes are present"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<div class=\"seg\" id=\"audioSeg\" role=\"group\" data-ta=\"audioH\" aria-label=\"Áudio\">",
+          "target": [
+            "#audioSeg"
           ]
         }
       ]
@@ -6997,6 +7293,38 @@
           "html": "<div id=\"aviso\" role=\"status\"></div>",
           "target": [
             "#aviso"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "invalidrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is valid"
+            },
+            {
+              "id": "abstractrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Abstract roles are not used"
+            },
+            {
+              "id": "unsupportedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"seg\" id=\"audioSeg\" role=\"group\" data-ta=\"audioH\" aria-label=\"Áudio\">",
+          "target": [
+            "#audioSeg"
           ]
         }
       ]
@@ -8804,6 +9132,102 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<div class=\"seg\" id=\"audioSeg\" role=\"group\" data-ta=\"audioH\" aria-label=\"Áudio\">",
+          "target": [
+            "#audioSeg"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-audio=\"lib\" data-t=\"audioLib\" aria-pressed=\"true\">Áudio da biblioteca</button>",
+          "target": [
+            "button[data-audio=\"lib\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-audio=\"tts\" data-t=\"audioTts\" aria-pressed=\"false\">Voz do aparelho (TTS)</button>",
+          "target": [
+            "button[data-audio=\"tts\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<button type=\"button\" data-r=\"6\" aria-pressed=\"false\">6</button>",
           "target": [
             "button[data-r=\"6\"]"
@@ -9879,6 +10303,60 @@
           "html": "<button class=\"tecla\" type=\"button\" aria-pressed=\"false\" data-foco=\"vz-V\" aria-label=\"Vvê — Ouvir a letra V\"><span>V</span><small>vê</small></button>",
           "target": [
             "button[data-foco=\"vz-V\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<div class=\"seg\" id=\"audioSeg\" role=\"group\" data-ta=\"audioH\" aria-label=\"Áudio\">",
+          "target": [
+            "#audioSeg"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-audio=\"lib\" data-t=\"audioLib\" aria-pressed=\"true\">Áudio da biblioteca</button>",
+          "target": [
+            "button[data-audio=\"lib\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-audio=\"tts\" data-t=\"audioTts\" aria-pressed=\"false\">Voz do aparelho (TTS)</button>",
+          "target": [
+            "button[data-audio=\"tts\"]"
           ]
         },
         {
@@ -11119,6 +11597,42 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<button type=\"button\" data-audio=\"lib\" data-t=\"audioLib\" aria-pressed=\"true\">Áudio da biblioteca</button>",
+          "target": [
+            "button[data-audio=\"lib\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-audio=\"tts\" data-t=\"audioTts\" aria-pressed=\"false\">Voz do aparelho (TTS)</button>",
+          "target": [
+            "button[data-audio=\"tts\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button type=\"button\" data-r=\"6\" aria-pressed=\"false\">6</button>",
           "target": [
             "button[data-r=\"6\"]"
@@ -11343,6 +11857,12 @@
                   "html": "<h3 data-t=\"vozH\">Voz das letras</h3>",
                   "target": [
                     "h3[data-t=\"vozH\"]"
+                  ]
+                },
+                {
+                  "html": "<h3 data-t=\"audioH\">Áudio</h3>",
+                  "target": [
+                    "h3[data-t=\"audioH\"]"
                   ]
                 },
                 {
@@ -12469,6 +12989,26 @@
           "target": [
             "#dif-falta-1"
           ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"contaResp\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"3\" aria-describedby=\"contaErro\">",
+          "target": [
+            "#contaResp"
+          ]
         }
       ]
     },
@@ -13119,6 +13659,60 @@
           "html": "<select id=\"dif-falta-1\">",
           "target": [
             "#dif-falta-1"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "contaTitulo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h2 id=\"contaTitulo\" data-t=\"contaTitulo\">Só para adultos</h2>",
+          "target": [
+            "#contaTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "contaResp",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"contaResp\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"3\" aria-describedby=\"contaErro\">",
+          "target": [
+            "#contaResp"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "contaErro",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"contaErro\" role=\"alert\"></p>",
+          "target": [
+            "#contaErro"
           ]
         }
       ]
@@ -18689,6 +19283,42 @@
           "html": "<button class=\"tecla\" type=\"button\" aria-pressed=\"false\" data-foco=\"vz-V\" aria-label=\"Vvê — Ouvir a letra V\"><span>V</span><small>vê</small></button>",
           "target": [
             "button[data-foco=\"vz-V\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-audio=\"lib\" data-t=\"audioLib\" aria-pressed=\"true\">Áudio da biblioteca</button>",
+          "target": [
+            "button[data-audio=\"lib\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-audio=\"tts\" data-t=\"audioTts\" aria-pressed=\"false\">Voz do aparelho (TTS)</button>",
+          "target": [
+            "button[data-audio=\"tts\"]"
           ]
         },
         {

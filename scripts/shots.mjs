@@ -100,30 +100,33 @@ for (const [w, h] of SIZES) {
   await page.waitForTimeout(400)
   await page.screenshot({ path: `${OUT}/sabichao-menu-${tag}.png` })
 
-  // 4. painel dos pais (toque longo)
+  // 4. painel dos pais: roda dentada no topo -> conta de adulto -> painel
   await page.locator('#menuVoltar').click()
   await page.waitForTimeout(600)
-  const btn = page.locator('#abrirPais')
-  await btn.scrollIntoViewIfNeeded()
-  await page.waitForTimeout(250)
-  const box = await btn.boundingBox()
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
-  await page.mouse.down()
-  await page.waitForTimeout(1500)
-  await page.mouse.up()
+  await page.locator('#config').click()
+  await page.locator('#conta').waitFor({ state: 'visible' })
+  await page.waitForTimeout(300)
+  await page.screenshot({ path: `${OUT}/sabichao-conta-${tag}.png` })
+  const pergunta = await page.locator('#contaPergunta').innerText()
+  const fatores = /(\d+)\s*[×x*]\s*(\d+)/.exec(pergunta)
+  if (!fatores) {
+    problemas.push(`${tag} aviso: conta de adulto sem fatores à vista: ${pergunta}`)
+  } else {
+    await page.locator('#contaResp').fill(String(Number(fatores[1]) * Number(fatores[2])))
+    await page.locator('#contaEntrar').click()
+  }
   const abriu = await page
     .locator('#pais')
     .waitFor({ state: 'visible', timeout: 3000 })
     .then(() => true)
     .catch(() => false)
-  if (!abriu) {
-    // mesmo gesto, por teclado (o botão também abre com Enter)
-    await btn.focus()
-    await page.keyboard.press('Enter')
-    problemas.push(`${tag} aviso: toque longo não abriu o painel; abriu por teclado`)
-  }
+  if (!abriu) problemas.push(`${tag} aviso: a conta certa não abriu o painel dos pais`)
   await page.waitForTimeout(400)
   await page.screenshot({ path: `${OUT}/sabichao-pais-${tag}.png` })
+  // secção nova do áudio no painel
+  await page.locator('#audioSeg').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(200)
+  await page.screenshot({ path: `${OUT}/sabichao-pais-audio-${tag}.png` })
   // 6 rondas por sessão: o ecrã final chega depressa (e o estado fica guardado)
   await page.locator('[data-r="6"]').click()
   await page.waitForTimeout(200)
@@ -183,7 +186,20 @@ for (const [w, h] of SIZES) {
       problemas.push(`${tag} aviso: ronda ${ronda + 1} sem resposta certa encontrada`)
       break
     }
-    await page.waitForTimeout(700)
+    // a ronda fecha depois da voz (o áudio gravado pode levar ~1,5 s): espera pela ronda
+    // seguinte (cartões limpos) ou pelo ecrã final antes de continuar
+    await page
+      .waitForFunction(
+        () => {
+          const fim = document.getElementById('fim')
+          if (fim && !fim.hidden) return true
+          const c = [...document.querySelectorAll('#opcoes .carta')]
+          return c.length > 0 && !c.some((e) => e.classList.contains('ok') || e.classList.contains('no'))
+        },
+        undefined,
+        { timeout: 15_000 },
+      )
+      .catch(() => {})
   }
   if (await ver('#fim')) {
     await page.screenshot({ path: `${OUT}/sabichao-fim-${tag}.png` })

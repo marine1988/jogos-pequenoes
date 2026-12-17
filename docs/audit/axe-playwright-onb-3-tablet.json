@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T00:32:53.671Z",
+  "timestamp": "2026-12-17T01:18:53.931Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -1434,6 +1434,38 @@
           "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
           "target": [
             "button[data-lang=\"en\"] > .bandeira"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-roda\"></use></svg>",
+          "target": [
+            "#config > .des"
           ]
         },
         {
@@ -3130,6 +3162,26 @@
           "target": [
             "#onbSeguir"
           ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"contaResp\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"3\" aria-describedby=\"contaErro\">",
+          "target": [
+            "#contaResp"
+          ]
         }
       ]
     },
@@ -3277,6 +3329,60 @@
           "target": [
             "#paisTitulo"
           ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "contaTitulo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h2 id=\"contaTitulo\" data-t=\"contaTitulo\">Só para adultos</h2>",
+          "target": [
+            "#contaTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "contaResp",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"contaResp\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"3\" aria-describedby=\"contaErro\">",
+          "target": [
+            "#contaResp"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "contaErro",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"contaErro\" role=\"alert\"></p>",
+          "target": [
+            "#contaErro"
+          ]
         }
       ]
     },
@@ -3309,7 +3415,7 @@
                 {
                   "html": "<label class=\"onbOpcao\" data-v=\"3-4\"><input type=\"radio\" name=\"onbIdade0\" value=\"3-4\"><span>3 a 4 anos</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"3-4\"]"
+                    "div[aria-label=\"Idade de Criança 1\"] > .onbOpcao[data-v=\"3-4\"]"
                   ]
                 }
               ],
@@ -3320,7 +3426,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"3-4\">",
           "target": [
-            "input[value=\"3-4\"][name=\"onbIdade0\"]"
+            "input[value=\"3-4\"][name=\"onbIdade0\"][type=\"radio\"]"
           ]
         },
         {
@@ -3334,7 +3440,7 @@
                 {
                   "html": "<label class=\"onbOpcao sel\" data-v=\"5-6\"><input type=\"radio\" name=\"onbIdade0\" value=\"5-6\"><span>5 a 6 anos</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 1\"] > .sel[data-v=\"5-6\"]"
+                    "div[aria-label=\"Idade de Criança 1\"] > .sel.onbOpcao[data-v=\"5-6\"]"
                   ]
                 }
               ],
@@ -3345,7 +3451,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"5-6\">",
           "target": [
-            "input[value=\"5-6\"][name=\"onbIdade0\"]"
+            "input[value=\"5-6\"][name=\"onbIdade0\"][type=\"radio\"]"
           ]
         },
         {
@@ -3359,7 +3465,7 @@
                 {
                   "html": "<label class=\"onbOpcao\" data-v=\"7+\"><input type=\"radio\" name=\"onbIdade0\" value=\"7+\"><span>7 anos ou mais</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"7+\"]"
+                    "div[aria-label=\"Idade de Criança 1\"] > .onbOpcao[data-v=\"7+\"]"
                   ]
                 }
               ],
@@ -3370,7 +3476,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"7+\">",
           "target": [
-            "input[value=\"7+\"][name=\"onbIdade0\"]"
+            "input[value=\"7+\"][name=\"onbIdade0\"][type=\"radio\"]"
           ]
         },
         {
@@ -3384,7 +3490,7 @@
                 {
                   "html": "<label class=\"onbOpcao\" data-v=\"3-4\"><input type=\"radio\" name=\"onbIdade1\" value=\"3-4\"><span>3 a 4 anos</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"3-4\"]"
+                    "div[aria-label=\"Idade de Criança 2\"] > .onbOpcao[data-v=\"3-4\"]"
                   ]
                 }
               ],
@@ -3395,7 +3501,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"3-4\">",
           "target": [
-            "input[value=\"3-4\"][name=\"onbIdade1\"]"
+            "input[value=\"3-4\"][name=\"onbIdade1\"][type=\"radio\"]"
           ]
         },
         {
@@ -3409,7 +3515,7 @@
                 {
                   "html": "<label class=\"onbOpcao sel\" data-v=\"5-6\"><input type=\"radio\" name=\"onbIdade1\" value=\"5-6\"><span>5 a 6 anos</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 2\"] > .sel[data-v=\"5-6\"]"
+                    "div[aria-label=\"Idade de Criança 2\"] > .sel.onbOpcao[data-v=\"5-6\"]"
                   ]
                 }
               ],
@@ -3420,7 +3526,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"5-6\">",
           "target": [
-            "input[value=\"5-6\"][name=\"onbIdade1\"]"
+            "input[value=\"5-6\"][name=\"onbIdade1\"][type=\"radio\"]"
           ]
         },
         {
@@ -3434,7 +3540,7 @@
                 {
                   "html": "<label class=\"onbOpcao\" data-v=\"7+\"><input type=\"radio\" name=\"onbIdade1\" value=\"7+\"><span>7 anos ou mais</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"7+\"]"
+                    "div[aria-label=\"Idade de Criança 2\"] > .onbOpcao[data-v=\"7+\"]"
                   ]
                 }
               ],
@@ -3445,7 +3551,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"7+\">",
           "target": [
-            "input[value=\"7+\"][name=\"onbIdade1\"]"
+            "input[value=\"7+\"][name=\"onbIdade1\"][type=\"radio\"]"
           ]
         }
       ]
@@ -3560,7 +3666,7 @@
                 {
                   "html": "<label class=\"onbOpcao\" data-v=\"3-4\"><input type=\"radio\" name=\"onbIdade0\" value=\"3-4\"><span>3 a 4 anos</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"3-4\"]"
+                    "div[aria-label=\"Idade de Criança 1\"] > .onbOpcao[data-v=\"3-4\"]"
                   ]
                 }
               ],
@@ -3581,7 +3687,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"3-4\">",
           "target": [
-            "input[value=\"3-4\"][name=\"onbIdade0\"]"
+            "input[value=\"3-4\"][name=\"onbIdade0\"][type=\"radio\"]"
           ]
         },
         {
@@ -3595,7 +3701,7 @@
                 {
                   "html": "<label class=\"onbOpcao sel\" data-v=\"5-6\"><input type=\"radio\" name=\"onbIdade0\" value=\"5-6\"><span>5 a 6 anos</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 1\"] > .sel[data-v=\"5-6\"]"
+                    "div[aria-label=\"Idade de Criança 1\"] > .sel.onbOpcao[data-v=\"5-6\"]"
                   ]
                 }
               ],
@@ -3616,7 +3722,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"5-6\">",
           "target": [
-            "input[value=\"5-6\"][name=\"onbIdade0\"]"
+            "input[value=\"5-6\"][name=\"onbIdade0\"][type=\"radio\"]"
           ]
         },
         {
@@ -3630,7 +3736,7 @@
                 {
                   "html": "<label class=\"onbOpcao\" data-v=\"7+\"><input type=\"radio\" name=\"onbIdade0\" value=\"7+\"><span>7 anos ou mais</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"7+\"]"
+                    "div[aria-label=\"Idade de Criança 1\"] > .onbOpcao[data-v=\"7+\"]"
                   ]
                 }
               ],
@@ -3651,7 +3757,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"7+\">",
           "target": [
-            "input[value=\"7+\"][name=\"onbIdade0\"]"
+            "input[value=\"7+\"][name=\"onbIdade0\"][type=\"radio\"]"
           ]
         },
         {
@@ -3665,7 +3771,7 @@
                 {
                   "html": "<label class=\"onbOpcao\" data-v=\"3-4\"><input type=\"radio\" name=\"onbIdade1\" value=\"3-4\"><span>3 a 4 anos</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"3-4\"]"
+                    "div[aria-label=\"Idade de Criança 2\"] > .onbOpcao[data-v=\"3-4\"]"
                   ]
                 }
               ],
@@ -3686,7 +3792,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"3-4\">",
           "target": [
-            "input[value=\"3-4\"][name=\"onbIdade1\"]"
+            "input[value=\"3-4\"][name=\"onbIdade1\"][type=\"radio\"]"
           ]
         },
         {
@@ -3700,7 +3806,7 @@
                 {
                   "html": "<label class=\"onbOpcao sel\" data-v=\"5-6\"><input type=\"radio\" name=\"onbIdade1\" value=\"5-6\"><span>5 a 6 anos</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 2\"] > .sel[data-v=\"5-6\"]"
+                    "div[aria-label=\"Idade de Criança 2\"] > .sel.onbOpcao[data-v=\"5-6\"]"
                   ]
                 }
               ],
@@ -3721,7 +3827,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"5-6\">",
           "target": [
-            "input[value=\"5-6\"][name=\"onbIdade1\"]"
+            "input[value=\"5-6\"][name=\"onbIdade1\"][type=\"radio\"]"
           ]
         },
         {
@@ -3735,7 +3841,7 @@
                 {
                   "html": "<label class=\"onbOpcao\" data-v=\"7+\"><input type=\"radio\" name=\"onbIdade1\" value=\"7+\"><span>7 anos ou mais</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"7+\"]"
+                    "div[aria-label=\"Idade de Criança 2\"] > .onbOpcao[data-v=\"7+\"]"
                   ]
                 }
               ],
@@ -3756,7 +3862,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"7+\">",
           "target": [
-            "input[value=\"7+\"][name=\"onbIdade1\"]"
+            "input[value=\"7+\"][name=\"onbIdade1\"][type=\"radio\"]"
           ]
         }
       ]
@@ -3831,7 +3937,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"3-4\">",
           "target": [
-            "input[value=\"3-4\"][name=\"onbIdade0\"]"
+            "input[value=\"3-4\"][name=\"onbIdade0\"][type=\"radio\"]"
           ]
         },
         {
@@ -3849,7 +3955,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"5-6\">",
           "target": [
-            "input[value=\"5-6\"][name=\"onbIdade0\"]"
+            "input[value=\"5-6\"][name=\"onbIdade0\"][type=\"radio\"]"
           ]
         },
         {
@@ -3867,7 +3973,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade0\" value=\"7+\">",
           "target": [
-            "input[value=\"7+\"][name=\"onbIdade0\"]"
+            "input[value=\"7+\"][name=\"onbIdade0\"][type=\"radio\"]"
           ]
         },
         {
@@ -3885,7 +3991,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"3-4\">",
           "target": [
-            "input[value=\"3-4\"][name=\"onbIdade1\"]"
+            "input[value=\"3-4\"][name=\"onbIdade1\"][type=\"radio\"]"
           ]
         },
         {
@@ -3903,7 +4009,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"5-6\">",
           "target": [
-            "input[value=\"5-6\"][name=\"onbIdade1\"]"
+            "input[value=\"5-6\"][name=\"onbIdade1\"][type=\"radio\"]"
           ]
         },
         {
@@ -3921,7 +4027,7 @@
           "impact": null,
           "html": "<input type=\"radio\" name=\"onbIdade1\" value=\"7+\">",
           "target": [
-            "input[value=\"7+\"][name=\"onbIdade1\"]"
+            "input[value=\"7+\"][name=\"onbIdade1\"][type=\"radio\"]"
           ]
         },
         {
@@ -4176,7 +4282,7 @@
                 {
                   "html": "<label class=\"onbOpcao\" data-v=\"3-4\"><input type=\"radio\" name=\"onbIdade0\" value=\"3-4\"><span>3 a 4 anos</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"3-4\"]"
+                    "div[aria-label=\"Idade de Criança 1\"] > .onbOpcao[data-v=\"3-4\"]"
                   ]
                 }
               ],
@@ -4189,7 +4295,7 @@
           "impact": "serious",
           "html": "<span>3 a 4 anos</span>",
           "target": [
-            "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"3-4\"] > span"
+            "div[aria-label=\"Idade de Criança 1\"] > .onbOpcao[data-v=\"3-4\"] > span"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -4208,7 +4314,7 @@
                 {
                   "html": "<label class=\"onbOpcao sel\" data-v=\"5-6\"><input type=\"radio\" name=\"onbIdade0\" value=\"5-6\"><span>5 a 6 anos</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 1\"] > .sel[data-v=\"5-6\"]"
+                    "div[aria-label=\"Idade de Criança 1\"] > .sel.onbOpcao[data-v=\"5-6\"]"
                   ]
                 }
               ],
@@ -4221,7 +4327,7 @@
           "impact": "serious",
           "html": "<span>5 a 6 anos</span>",
           "target": [
-            "div[aria-label=\"Idade de Criança 1\"] > .sel[data-v=\"5-6\"] > span"
+            "div[aria-label=\"Idade de Criança 1\"] > .sel.onbOpcao[data-v=\"5-6\"] > span"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -4240,7 +4346,7 @@
                 {
                   "html": "<label class=\"onbOpcao\" data-v=\"7+\"><input type=\"radio\" name=\"onbIdade0\" value=\"7+\"><span>7 anos ou mais</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"7+\"]"
+                    "div[aria-label=\"Idade de Criança 1\"] > .onbOpcao[data-v=\"7+\"]"
                   ]
                 }
               ],
@@ -4253,7 +4359,7 @@
           "impact": "serious",
           "html": "<span>7 anos ou mais</span>",
           "target": [
-            "div[aria-label=\"Idade de Criança 1\"] > label[data-v=\"7+\"] > span"
+            "div[aria-label=\"Idade de Criança 1\"] > .onbOpcao[data-v=\"7+\"] > span"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -4304,7 +4410,7 @@
                 {
                   "html": "<label class=\"onbOpcao\" data-v=\"3-4\"><input type=\"radio\" name=\"onbIdade1\" value=\"3-4\"><span>3 a 4 anos</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"3-4\"]"
+                    "div[aria-label=\"Idade de Criança 2\"] > .onbOpcao[data-v=\"3-4\"]"
                   ]
                 }
               ],
@@ -4317,7 +4423,7 @@
           "impact": "serious",
           "html": "<span>3 a 4 anos</span>",
           "target": [
-            "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"3-4\"] > span"
+            "div[aria-label=\"Idade de Criança 2\"] > .onbOpcao[data-v=\"3-4\"] > span"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -4336,7 +4442,7 @@
                 {
                   "html": "<label class=\"onbOpcao sel\" data-v=\"5-6\"><input type=\"radio\" name=\"onbIdade1\" value=\"5-6\"><span>5 a 6 anos</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 2\"] > .sel[data-v=\"5-6\"]"
+                    "div[aria-label=\"Idade de Criança 2\"] > .sel.onbOpcao[data-v=\"5-6\"]"
                   ]
                 }
               ],
@@ -4349,7 +4455,7 @@
           "impact": "serious",
           "html": "<span>5 a 6 anos</span>",
           "target": [
-            "div[aria-label=\"Idade de Criança 2\"] > .sel[data-v=\"5-6\"] > span"
+            "div[aria-label=\"Idade de Criança 2\"] > .sel.onbOpcao[data-v=\"5-6\"] > span"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -4368,7 +4474,7 @@
                 {
                   "html": "<label class=\"onbOpcao\" data-v=\"7+\"><input type=\"radio\" name=\"onbIdade1\" value=\"7+\"><span>7 anos ou mais</span></label>",
                   "target": [
-                    "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"7+\"]"
+                    "div[aria-label=\"Idade de Criança 2\"] > .onbOpcao[data-v=\"7+\"]"
                   ]
                 }
               ],
@@ -4381,7 +4487,7 @@
           "impact": "serious",
           "html": "<span>7 anos ou mais</span>",
           "target": [
-            "div[aria-label=\"Idade de Criança 2\"] > label[data-v=\"7+\"] > span"
+            "div[aria-label=\"Idade de Criança 2\"] > .onbOpcao[data-v=\"7+\"] > span"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },

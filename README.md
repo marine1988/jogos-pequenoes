@@ -10,8 +10,9 @@ Minijogos: **Caça às Letras**, **Juntar Letras**, **Contar**, **Encontrar Núm
 ecrã de modo: **sozinho** ou **com companhia** (2 a 4 jogadores, por turnos). Na
 primeira utilização a app faz **três perguntas** (quantas crianças, como se chamam e que
 idades têm) e ajusta a dificuldade — sem contas e sem servidor. Tem voz (síntese de fala
-do próprio browser), dois idiomas (PT/EN), painel dos pais (manter premido o botão) com
-níveis, letras, voz e número de rondas, e vários jogadores no mesmo aparelho.
+do próprio browser), dois idiomas (PT/EN), painel dos pais (roda dentada no topo do ecrã
+inicial, com uma conta de adulto à entrada) com níveis, letras, voz, áudio (biblioteca
+gravada ou voz do aparelho) e número de rondas, e vários jogadores no mesmo aparelho.
 
 Os seis jogos de apoio à aprendizagem da Fase 1 (Bater Palmas, Começa Por…, Rimar,
 Lê e Escolhe, Pontinhos e Qual Falta?) seguem o plano e as ideias de
@@ -101,16 +102,20 @@ progresso guardado intacto, PT/EN), **revisão geral** (`tests/revisao.spec.ts`:
 chaves PT/EN, troca PT→EN em início, modo, companhia, jogo, fim e painel dos pais, hash
 `#duelo` e hashes desconhecidos a cair no início, demonstração `#ajuda` nos seis jogos
 originais), painel dos pais
-(jogadores 1–4 com remover e voltar a adicionar, dificuldade por criança/jogo, letras,
-voz, rondas, apagar progresso e a regressão de foco/clique), idiomas PT/EN, PWA (manifest,
+(roda dentada no topo, conta de adulto certa/errada, foco de volta à roda, jogadores 1–4 com
+remover e voltar a adicionar, dificuldade por criança/jogo, letras, voz, áudio da biblioteca
+vs voz do aparelho com persistência, rondas, apagar progresso e a regressão de foco/clique),
+biblioteca de áudio PT-PT (`tests/audio.spec.ts`: manifest, MP3, fallbacks TTS, `quiet()`, cache
+do service worker), idiomas PT/EN, PWA (manifest,
 ícones, service worker) e acessibilidade com `@axe-core/playwright` em todos os
 viewports.
 
-A suite tem **160 testes por viewport** — **480 no total** com mobile, tablet e
+A suite tem **173 testes por viewport** — **519 no total** com mobile, tablet e
 desktop —, todos verdes na última execução completa.
 
 Capturas novas (questionário, página inicial, menu, jogo, modo, companhia,
-resultado, painel dos pais e ecrã final nos três viewports):
+resultado, conta de adulto, painel dos pais, secção de áudio do painel e ecrã final
+nos três viewports):
 
 ```bash
 python3 scripts/serve.py 4173 . &
@@ -372,6 +377,25 @@ contagem para trás, de 10 a 1; **5)** **saltos de 2, 5 e 10** (`2, 4, ?, 8, 10`
 sai a mesma sequência em duas rondas seguidas. A lâmpada mostra uma demonstração adaptada
 ao nível, com uma resposta errada e a certa.
 
+## Painel dos pais: roda dentada e conta de adulto
+
+O painel dos pais deixou de se abrir pelo botão do fundo do ecrã inicial: agora há uma
+**roda dentada** (`#config`, canto superior direito, ao lado do seletor de idioma; alvo de
+44×44 px ou mais e nome acessível PT/EN). Ao carregar nela aparece uma **conta de adulto**
+— uma multiplicação com fatores de 3 a 9 (ex.: «Para entrar, resolve: 6 × 7») num diálogo
+modal com `input` numérico, **Entrar** e **Cancelar**:
+
+- só a resposta certa abre o painel; `Cancelar` ou `Escape` fecham o diálogo e devolvem o
+  foco à roda dentada;
+- uma resposta errada mostra «Tenta outra vez.» e sorteia uma conta nova (nada fica
+  guardado: a conta é pedida sempre);
+- ao fechar o painel o foco volta à roda dentada.
+
+No painel, a secção **Áudio** escolhe entre **Áudio da biblioteca** (por omissão: as
+gravações PT-PT em `assets/audio/pt/`, com fallback para a voz do aparelho) e **Voz do
+aparelho (TTS)** (`speechSynthesis`). O estado vive em `S.audio` (`'lib'` | `'tts'`),
+valida-se em `limpa()` e vale logo na fala seguinte — ver [`docs/audio.md`](docs/audio.md).
+
 ## Progresso: fica no aparelho
 
 As definições e o progresso de cada jogador são guardados em **localStorage**, ou
@@ -383,9 +407,9 @@ painel dos pais) apaga o progresso; noutro aparelho começa-se do zero.
 
 O jogo é usado por crianças e por pais, muitas vezes em tablets, por isso a
 interface segue as WCAG 2.2 AA no que o axe consegue verificar automaticamente
-(`docs/audit/axe-playwright-*.json`: **0 violações** nos 90 relatórios — página
-inicial, painel dos pais, os três passos do questionário (duas e quatro crianças),
-ecrã de modo, escolha de jogadores (2 e 4 crianças), ronda de
+(`docs/audit/axe-playwright-*.json`: **0 violações** nos 99 relatórios — página
+inicial, roda dentada e conta de adulto, painel dos pais, os três passos do questionário
+(duas e quatro crianças), ecrã de modo, escolha de jogadores (2 e 4 crianças), ronda de
 companhia (2 e 4 jogadores), resultado de companhia, memória, memória com duas cartas abertas,
 formas, Bater Palmas, Começa Por…, Rimar, Lê e Escolhe, Pontinhos e Qual Falta?
 (estes seis últimos com a ronda normal e uma resposta errada), nos três
@@ -398,8 +422,9 @@ viewports).
   idade usam a cor do jogo com tinta escura por cima.
 - **Anúncios**: uma única região `aria-live="polite"` (`#vivo`) recebe a pergunta
   atual, o "muito bem" e os erros; a legenda à vista mostra o mesmo texto.
-- **Modais** (demonstração, nível e painel dos pais): foco preso dentro do diálogo,
-  `Escape` fecha e o foco volta ao botão que abriu; o resto da página fica `inert`.
+- **Modais** (demonstração, nível, conta de adulto e painel dos pais): foco preso dentro
+  do diálogo, `Escape` fecha e o foco volta ao botão que abriu; o resto da página fica
+  `inert`.
 - **Teclado**: todos os controlos são botões e ligações nativos, com foco visível
   em dois tons (anel dourado com halo escuro, legível sobre papel e sobre a noite);
   os botões de "manter premido" abrem com `Enter` ou `Espaço`; no questionário o

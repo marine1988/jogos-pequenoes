@@ -1,20 +1,281 @@
-import { expect, test } from '@playwright/test'
-import { STATE_KEY, gotoHome, openParents, longPress } from './helpers'
+import { expect, test, type Page } from '@playwright/test'
+import {
+  STATE_KEY,
+  abrirConfig,
+  falado,
+  gotoHome,
+  lerConta,
+  openParents,
+  responderConta,
+  stubVoz,
+} from './helpers'
+
+/** Conta os `new Audio()` da biblioteca e termina logo a reprodução (sem som real). */
+async function stubAudio(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __audios: { src: string; paused: boolean }[] }
+    w.__audios = []
+    Object.defineProperty(window, 'Audio', {
+      value: function (
+        this: {
+          src: string
+          paused: boolean
+          pause: () => void
+          play: () => Promise<void>
+          onended?: () => void
+          onerror?: () => void
+          onloadedmetadata?: () => void
+        },
+        src?: string,
+      ) {
+        this.src = src ?? ''
+        this.paused = false
+        w.__audios.push(this)
+        this.pause = () => {
+          this.paused = true
+        }
+        this.play = () => {
+          setTimeout(() => this.onended?.(), 0)
+          return Promise.resolve()
+        }
+      },
+      configurable: true,
+      writable: true,
+    })
+  })
+}
+
+const audios = (page: Page): Promise<string[]> =>
+  page.evaluate(() =>
+    ((window as unknown as { __audios: { src: string }[] }).__audios ?? []).map((a) => a.src),
+  )
+
+async function waitManifest(page: Page): Promise<void> {
+  await page.waitForFunction(
+    () => {
+      try {
+        return Object.keys((0, eval)('AUDIO') as object).length > 0
+      } catch {
+        return false
+      }
+    },
+    undefined,
+    { timeout: 20_000 },
+  )
+}
+
+async function dizer(page: Page, frase: string): Promise<void> {
+  await page.evaluate((t) => {
+    const say = (0, eval)('say') as (s: string) => Promise<void>
+    void say(t)
+  }, frase)
+}
 
 test.describe('Painel dos pais', () => {
-  test('só abre com toque longo', async ({ page }) => {
+  test('roda dentada no topo e conta de adulto: errada não abre, certa abre e o foco volta', async ({
+    page,
+  }) => {
+    const erros: string[] = []
+    page.on('console', (m) => {
+      if (m.type() === 'error') erros.push(m.text())
+    })
+    page.on('pageerror', (e) => erros.push(e.message))
+
     await gotoHome(page)
-    // o botão diz como se abre (o texto visível é o nome acessível)
-    await expect(page.locator('#abrirPais')).toHaveText(/manter premido/i)
 
-    // um toque curto não pode abrir o painel (proteção contra crianças)
-    await page.locator('#abrirPais').click()
+    // o botão antigo do fundo desapareceu; o texto informativo ficou
+    await expect(page.locator('#abrirPais')).toHaveCount(0)
+    await expect(page.locator('.paisinfo .pais')).toHaveCount(0)
+    await expect(page.locator('.paisinfo')).toBeVisible()
+
+    // a roda dentada vive no topo do ecrã inicial, acima do herói, no canto direito, com ≥44 px
+    const roda = page.locator('#inicio #config')
+    await expect(roda).toBeVisible()
+    await expect(roda).toHaveAccessibleName('Definições (para adultos)')
+    const caixa = await roda.boundingBox()
+    const heroi = await page.locator('#inicio .heroi').boundingBox()
+    const vp = page.viewportSize()!
+    expect(caixa!.width, 'alvo ≥44 px de largura').toBeGreaterThanOrEqual(44)
+    expect(caixa!.height, 'alvo ≥44 px de altura').toBeGreaterThanOrEqual(44)
+    expect(caixa!.y, 'roda acima do herói').toBeLessThan(heroi!.y)
+    expect(caixa!.x + caixa!.width, 'roda no canto direito').toBeGreaterThan(vp.width * 0.8)
+
+    // clicar abre a conta de adulto, não o painel
+    await roda.click()
+    await expect(page.locator('#conta')).toBeVisible()
+    await expect(page.locator('#conta')).toHaveAttribute('role', 'dialog')
+    await expect(page.locator('#conta')).toHaveAttribute('aria-modal', 'true')
     await expect(page.locator('#pais')).toBeHidden()
+    await expect(page.locator('#contaTitulo')).toHaveText('Só para adultos')
+    await expect(page.locator('#contaResp')).toBeFocused()
+    await expect(page.locator('#contaResp')).toHaveAttribute('inputmode', 'numeric')
+    await expect(page.locator('#contaResp')).toHaveAccessibleName('Resposta')
+    await expect(page.locator('#contaEntrar')).toHaveText('Entrar')
+    await expect(page.locator('#contaCancelar')).toHaveText('Cancelar')
 
-    // 1,5 s premido abre
-    await longPress(page, page.locator('#abrirPais'))
+    // a conta é uma multiplicação de fatores 3–9
+    const c1 = await lerConta(page)
+    expect(c1.a, 'fator a entre 3 e 9').toBeGreaterThanOrEqual(3)
+    expect(c1.a).toBeLessThanOrEqual(9)
+    expect(c1.b, 'fator b entre 3 e 9').toBeGreaterThanOrEqual(3)
+    expect(c1.b).toBeLessThanOrEqual(9)
+
+    // resposta errada: mensagem, input limpo, foco no input, painel continua fechado
+    await page.locator('#contaResp').fill(String(c1.a * c1.b + 1))
+    await page.locator('#contaEntrar').click()
+    await expect(page.locator('#contaErro')).toHaveText('Tenta outra vez.')
+    await expect(page.locator('#pais')).toBeHidden()
+    await expect(page.locator('#conta')).toBeVisible()
+    await expect(page.locator('#contaResp')).toHaveValue('')
+    await expect(page.locator('#contaResp')).toBeFocused()
+
+    // cada erro sorteia uma conta nova (1/49 de calhar igual: até 5 tentativas)
+    let contaNova = false
+    for (let i = 0; i < 5 && !contaNova; i++) {
+      const antes = (await page.locator('#contaPergunta').innerText()).trim()
+      const c = await lerConta(page)
+      await page.locator('#contaResp').fill(String(c.a * c.b + 1))
+      await page.locator('#contaEntrar').click()
+      await expect(page.locator('#contaErro')).toHaveText('Tenta outra vez.')
+      contaNova = (await page.locator('#contaPergunta').innerText()).trim() !== antes
+    }
+    expect(contaNova, 'errar tem de sortear uma conta nova').toBe(true)
+
+    // resposta certa (Enter dentro do input): abre o painel e esconde a conta
+    const c2 = await lerConta(page)
+    await page.locator('#contaResp').fill(String(c2.a * c2.b))
+    await page.locator('#contaResp').press('Enter')
     await expect(page.locator('#pais')).toBeVisible()
+    await expect(page.locator('#conta')).toBeHidden()
     await expect(page.locator('#paisTitulo')).toHaveText('Para os pais')
+
+    // fechar o painel devolve o foco à roda dentada
+    await page.locator('#fecharPais').click()
+    await expect(page.locator('#pais')).toBeHidden()
+    await expect(page.locator('#inicio')).toBeVisible()
+    await expect(page.locator('#config')).toBeFocused()
+
+    expect(erros, 'sem erros de consola').toEqual([])
+  })
+
+  test('opção de áudio: biblioteca por omissão, TTS salta a biblioteca e persiste após recarregar', async ({
+    page,
+  }) => {
+    await stubVoz(page)
+    await stubAudio(page)
+    await gotoHome(page)
+    await waitManifest(page)
+
+    await openParents(page)
+    const lib = page.locator('#audioSeg [data-audio="lib"]')
+    const tts = page.locator('#audioSeg [data-audio="tts"]')
+    await expect(lib).toHaveText('Áudio da biblioteca')
+    await expect(tts).toHaveText('Voz do aparelho (TTS)')
+    await expect(page.locator('#audioSeg')).toHaveAccessibleName('Áudio')
+    await expect(lib, 'biblioteca é o modo por omissão').toHaveAttribute('aria-pressed', 'true')
+    await expect(tts).toHaveAttribute('aria-pressed', 'false')
+    expect(await page.evaluate(() => (0, eval)('S.audio'))).toBe('lib')
+    // o valor por omissão não precisa de estar gravado; o que se escolher fica no aparelho
+    const gravado = await page.evaluate(
+      () => JSON.parse(localStorage.getItem('caca-letras-v1') ?? 'null')?.audio ?? 'lib',
+    )
+    expect(gravado).toBe('lib')
+
+    // biblioteca: say usa o MP3 gravado e não chama o TTS
+    await page.locator('#fecharPais').click()
+    await dizer(page, 'Muito bem!')
+    await expect.poll(async () => (await audios(page)).length, { timeout: 5_000 }).toBe(1)
+    expect((await audios(page))[0]).toMatch(/assets\/audio\/pt\/[0-9a-f]{40}\.mp3$/)
+    expect(await falado(page), 'TTS do aparelho não pode ser chamado').toEqual([])
+
+    // mudar para TTS: efeito imediato na fala seguinte
+    await openParents(page)
+    await tts.click()
+    await expect(tts).toHaveAttribute('aria-pressed', 'true')
+    await expect(lib).toHaveAttribute('aria-pressed', 'false')
+    expect(await page.evaluate(() => (0, eval)('S.audio'))).toBe('tts')
+    expect(
+      await page.evaluate(() => JSON.parse(localStorage.getItem('caca-letras-v1') ?? 'null')?.audio),
+    ).toBe('tts')
+    await page.locator('#fecharPais').click()
+    await dizer(page, 'Muito bem!')
+    await expect.poll(async () => (await falado(page)).length, { timeout: 5_000 }).toBe(1)
+    expect(await falado(page)).toContain('Muito bem!')
+    expect((await audios(page)).length, 'modo TTS não toca a biblioteca').toBe(1)
+
+    // persiste após recarregar
+    await page.reload({ waitUntil: 'load' })
+    await expect(page.locator('#inicio')).toBeVisible()
+    await waitManifest(page)
+    expect(await page.evaluate(() => (0, eval)('S.audio'))).toBe('tts')
+    await openParents(page)
+    await expect(page.locator('#audioSeg [data-audio="tts"]')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#audioSeg [data-audio="lib"]')).toHaveAttribute('aria-pressed', 'false')
+
+    // voltar à biblioteca: say volta a usar o áudio gravado
+    await page.locator('#audioSeg [data-audio="lib"]').click()
+    expect(await page.evaluate(() => (0, eval)('S.audio'))).toBe('lib')
+    await page.locator('#fecharPais').click()
+    await dizer(page, 'Muito bem!')
+    // (o reload recomeça a contagem de `new Audio()`: esta é a 1.ª depois de recarregar)
+    await expect.poll(async () => (await audios(page)).length, { timeout: 5_000 }).toBe(1)
+    expect(await falado(page), 'não deve chamar o TTS no modo biblioteca').toHaveLength(0)
+  })
+
+  test('textos PT/EN da roda dentada, conta de adulto e opção de áudio; Cancelar e Escape fecham', async ({
+    page,
+  }) => {
+    await gotoHome(page)
+    await expect(page.locator('#config')).toHaveAccessibleName('Definições (para adultos)')
+
+    // EN
+    await page.locator('#lingua [data-lang="en"]').click()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.locator('#config')).toHaveAccessibleName('Settings (for grown-ups)')
+    await abrirConfig(page)
+    await expect(page.locator('#contaTitulo')).toHaveText('Grown-ups only')
+    await expect(page.locator('#contaPergunta')).toHaveText(/^To go in, solve: [3-9] × [3-9]$/)
+    await expect(page.locator('#contaResp')).toHaveAccessibleName('Answer')
+    await expect(page.locator('#contaEntrar')).toHaveText('Enter')
+    await expect(page.locator('#contaCancelar')).toHaveText('Cancel')
+    await responderConta(page, false)
+    await expect(page.locator('#contaErro')).toHaveText('Try again.')
+    await responderConta(page, true)
+    await expect(page.locator('#pais')).toBeVisible()
+    await expect(page.locator('#paisTitulo')).toHaveText('For parents')
+    await expect(page.locator('#audioSeg')).toHaveAccessibleName('Audio')
+    await expect(page.locator('#audioSeg [data-audio="lib"]')).toHaveText('Library audio')
+    await expect(page.locator('#audioSeg [data-audio="tts"]')).toHaveText('Device voice (TTS)')
+    const painel = await page.locator('#pais').innerText()
+    for (const pt of ['Áudio da biblioteca', 'Voz do aparelho', 'Rondas', 'Fechar']) {
+      expect(painel, `«${pt}» à vista em inglês`).not.toContain(pt)
+    }
+
+    // PT
+    await page.locator('#fecharPais').click()
+    await page.locator('#lingua [data-lang="pt"]').click()
+    await expect(page.locator('#config')).toHaveAccessibleName('Definições (para adultos)')
+    await abrirConfig(page)
+    await expect(page.locator('#contaTitulo')).toHaveText('Só para adultos')
+    await expect(page.locator('#contaPergunta')).toHaveText(/^Para entrar, resolve: [3-9] × [3-9]$/)
+    await expect(page.locator('#contaResp')).toHaveAccessibleName('Resposta')
+
+    // Cancelar fecha a conta e devolve o foco à roda
+    await page.locator('#contaCancelar').click()
+    await expect(page.locator('#conta')).toBeHidden()
+    await expect(page.locator('#pais')).toBeHidden()
+    await expect(page.locator('#config')).toBeFocused()
+
+    // Escape também fecha
+    await abrirConfig(page)
+    await page.keyboard.press('Escape')
+    await expect(page.locator('#conta')).toBeHidden()
+    await expect(page.locator('#config')).toBeFocused()
+
+    await openParents(page)
+    await expect(page.locator('#audioSeg')).toHaveAccessibleName('Áudio')
+    await expect(page.locator('#audioSeg [data-audio="lib"]')).toHaveText('Áudio da biblioteca')
+    await expect(page.locator('#audioSeg [data-audio="tts"]')).toHaveText('Voz do aparelho (TTS)')
   })
 
   test('adicionar jogador e fixar um nível persistem após recarregar', async ({ page }) => {

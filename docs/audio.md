@@ -92,9 +92,19 @@ mono 32 kbps**).
   com o mesmo fallback.
 - Caminhos relativos (`assets/audio/pt/…`) para funcionar no APK via `file://`.
 
+## Opção de áudio no painel dos pais
+
+- `S.audio` (`'lib'` por omissão | `'tts'`), validado em `limpa()` e gravado por `save()` no
+  estado local (`caca-letras-v1`); não depende do idioma.
+- Secção **Áudio** no `#pais`: botões `[data-audio="lib"]` («Áudio da biblioteca») e
+  `[data-audio="tts"]` («Voz do aparelho (TTS)»), com `aria-pressed` marcado em `renderPais()`.
+- `say()`/`falar()` consultam `S.audio` em cada fala: `'tts'` salta a biblioteca; `'lib'` usa
+  o MP3 com fallback TTS. O efeito é imediato na fala seguinte.
+
 ## Service Worker (`sw.js`)
 
-- `CACHE` subiu para **`sabichao-v18`**.
+- `CACHE` sobe a cada alteração ao site: **`sabichao-v18`** na biblioteca de áudio,
+  **`sabichao-v19`** com a roda dentada, a conta de adulto e a opção de áudio.
 - Os 6 797 MP3 **não** entram no `ASSETS` de precache: o handler de `fetch` (cache-first)
   guarda cada ficheiro de `assets/audio/pt/` à medida que é pedido, incluindo o
   `manifest.json`. O jogo continua a abrir offline e os áudios já ouvidos ficam em cache.

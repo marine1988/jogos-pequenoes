@@ -351,7 +351,10 @@ const ui={
   info6:'No painel dos pais mudas os nomes, a dificuldade de cada jogo, as letras em jogo e a forma como a voz diz cada letra.',
   info7:'O jogo existe em português e em inglês. Cada idioma tem as suas palavras e guarda o seu próprio progresso.',
   semvoz:'Sem som? Este aparelho pode não ter voz em português. Um adulto pode ler as frases que aparecem no ecrã.',
-  abrirPais:'Abrir o painel dos pais: manter premido',
+  configAria:'Definições (para adultos)',
+  contaTitulo:'Só para adultos',
+  contaPergunta:(a,b)=>'Para entrar, resolve: '+a+' × '+b,
+  contaRespRot:'Resposta',contaEntrar:'Entrar',contaCancelar:'Cancelar',contaErrada:'Tenta outra vez.',
   quemH:'Quem vai jogar?',voltar:'Voltar ao início',casaAria:'Voltar aos jogos',comoJogar:'Ver como se joga',
   repetirAria:'Ouvir outra vez a pergunta',repetir:'Ouvir outra vez',
   outra:'Jogar outra vez',outroJogo:'Escolher outro jogo',trocar:'Trocar de jogador',demoFechar:'Voltar ao jogo',
@@ -364,6 +367,9 @@ const ui={
   vozH:'Voz das letras',
   vozP:'A voz muda de aparelho para aparelho. Toca numa letra para ouvir como é dita aqui. Se soar mal, escolhe outra forma ou escreve a tua. A escolha fica guardada só neste aparelho.',
   vozDica:'Ainda não tocaste em nenhuma letra.',
+  audioH:'Áudio',
+  audioP:'A biblioteca usa vozes gravadas em português de Portugal; a voz do aparelho usa a voz instalada no telemóvel ou no computador.',
+  audioLib:'Áudio da biblioteca',audioTts:'Voz do aparelho (TTS)',
   rondasH:'Rondas por sessão',apagar:'Apagar progresso',apagarConf:'Confirmar: apagar tudo?',
   syncAparelho:'As definições e o progresso ficam guardados neste aparelho.',
   crianca:n=>'Criança '+n,trocaAnimal:n=>'Trocar o animal do jogador '+n,nomeAria:n=>'Nome do jogador '+n,
@@ -760,7 +766,10 @@ const ui={
   info6:'In the parents panel you can change the names, the difficulty of each game, the letters in play and how the voice says each letter.',
   info7:'The game comes in Portuguese and in English. Each language has its own words and keeps its own progress.',
   semvoz:'No sound? This device may not have an English voice. A grown-up can read the sentences shown on the screen.',
-  abrirPais:'Open the parents panel: press and hold',
+  configAria:'Settings (for grown-ups)',
+  contaTitulo:'Grown-ups only',
+  contaPergunta:(a,b)=>'To go in, solve: '+a+' × '+b,
+  contaRespRot:'Answer',contaEntrar:'Enter',contaCancelar:'Cancel',contaErrada:'Try again.',
   quemH:'Who is playing?',voltar:'Back to the start',casaAria:'Back to the games',comoJogar:'See how to play',
   repetirAria:'Hear it again, the question',repetir:'Hear it again',
   outra:'Play again',outroJogo:'Choose another game',trocar:'Change player',demoFechar:'Back to the game',
@@ -773,6 +782,9 @@ const ui={
   vozH:'Letter voice',
   vozP:'The voice is different on every device. Tap a letter to hear how it is said here. If it sounds wrong, choose another form or type your own. The choice is saved on this device only.',
   vozDica:'You have not tapped a letter yet.',
+  audioH:'Audio',
+  audioP:'The library uses recorded voices; the device voice uses the voice installed on the phone or computer.',
+  audioLib:'Library audio',audioTts:'Device voice (TTS)',
   rondasH:'Rounds per session',apagar:'Erase progress',apagarConf:'Confirm: erase everything?',
   syncAparelho:'Settings and progress are saved on this device.',
   crianca:n=>'Child '+n,trocaAnimal:n=>'Change the animal for player '+n,nomeAria:n=>'Name of player '+n,
@@ -1421,7 +1433,7 @@ function fixP(p,i){
       g.level=Math.min(Math.max(1,g.level|0),mx);g.fixed=Math.min(Math.max(0,g.fixed|0),mx);g.up=g.up|0;g.down=g.down|0;g.m=g.m||{}})});
   return p;
 }
-const def=()=>({t:0,players:[fixP({},0),fixP({},1)],letters:PACKS.pt.letras0.slice(),lettersEn:PACKS.en.letras0.slice(),rounds:8,faixa:'5-6',lastGame:''});
+const def=()=>({t:0,players:[fixP({},0),fixP({},1)],letters:PACKS.pt.letras0.slice(),lettersEn:PACKS.en.letras0.slice(),rounds:8,faixa:'5-6',audio:'lib',lastGame:''});
 /* valida e completa um estado lido do aparelho ou da conta; devolve null se não servir */
 function limpa(r){try{
   if(r&&Array.isArray(r.players)&&r.players.length&&Array.isArray(r.letters)){
@@ -1436,6 +1448,7 @@ function limpa(r){try{
       return q});
     r.rounds=[6,8,10].includes(r.rounds)?r.rounds:8;r.t=+r.t||1;
     r.faixa=FAIXAS.includes(r.faixa)?r.faixa:'5-6';
+    r.audio=r.audio==='tts'?'tts':'lib';
     r.lastGame=GIDS.includes(r.lastGame)?r.lastGame:'';
     if(r.letters.length>=3)return r}}catch(e){}
   return null}
@@ -1586,6 +1599,7 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();
     if(TRAP.box===$('demo'))closeDemo();
     else if(TRAP.box===$('nivelPainel'))closeNivel(false);
+    else if(TRAP.box===$('conta'))fecharPorta();
     else if(TRAP.box===$('pais'))fecharPais();
     return;
   }
@@ -1606,6 +1620,7 @@ function arm(){disarm();if(G&&!G.locked&&$('demo').hidden)IDLE=setTimeout(()=>$(
 function show(id){DT++;
   if(!$('demo').hidden){$('demo').hidden=true;fecharModal($('demo'),false)}
   if(!$('nivelPainel').hidden){$('nivelPainel').hidden=true;fecharModal($('nivelPainel'),false)}
+  if(!$('conta').hidden){$('conta').hidden=true;fecharModal($('conta'),false)}
   disarm();FP=[];BIG=null;['inicio','modo','companhia','escolha','menu','jogo','fim','onboarding','dueloFim'].forEach(x=>$(x).hidden=x!==id);
   /* no questionário a lua decorativa esconderia o título */
   document.body.classList.toggle('em-onb',id==='onboarding');}
@@ -2515,6 +2530,7 @@ function renderPais(foco){
       $('aviso').textContent='';save();renderPais('[data-foco="gl-'+L+'"]')});
     gl.append(b)});
   document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===S.rounds));
+  document.querySelectorAll('[data-audio]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.audio===S.audio));
   const ap=$('apagar');ap.textContent=u.apagar;ap.dataset.c='';
   renderVoz();
   $('pais').scrollTop=st;
@@ -2543,17 +2559,49 @@ function renderVoz(foco){
   box.append(inp);
   focaEm(foco);
 }
-function openPais(){quiet();renderPais();$('pais').hidden=false;abrirModal($('pais'),$('abrirPais'))}
+function openPais(){quiet();renderPais();$('pais').hidden=false;abrirModal($('pais'),$('config'))}
 function fecharPais(){$('pais').hidden=true;fecharModal($('pais'));renderHome();
   /* se o ecrã «Quem joga?» estiver aberto, a lista e a seleção seguem o estado atual */
   if(QUEM&&!$('companhia').hidden){QUEM.sel=new Set(S.players.map((_,i)=>i));renderQuem()}}
 $('addJog').addEventListener('click',()=>{if(S.players.length<4){S.players.push(fixP({},S.players.length));save();renderPais('#nome'+(S.players.length-1))}});
 document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{S.rounds=+b.dataset.r;save();renderPais()}));
+/* Áudio: biblioteca gravada (por omissão) ou voz do aparelho (TTS). Vale para a fala seguinte. */
+document.querySelectorAll('[data-audio]').forEach(b=>b.addEventListener('click',()=>{
+  S.audio=b.dataset.audio==='tts'?'tts':'lib';save();renderPais('[data-audio="'+b.dataset.audio+'"]')}));
 /* apaga o progresso dos dois idiomas; os níveis fixados pelos pais mantêm-se */
 $('apagar').addEventListener('click',e=>{const b=e.currentTarget;
   if(!b.dataset.c){b.dataset.c='1';b.textContent=P.ui.apagarConf;return}
   S.players.forEach(p=>{['g','ge'].forEach(c=>GIDS.forEach(k=>{const f=p[c][k].fixed;p[c][k]=gs0();p[c][k].fixed=f}))});save();renderPais()});
 $('fecharPais').addEventListener('click',fecharPais);
+/* Conta de adulto: a roda dentada do ecrã inicial abre esta porta em vez do painel.
+   Uma multiplicação de fatores 3–9 que só um adulto resolve; errar troca a conta. */
+let CONTA=null;
+function novaConta(){
+  const a=3+Math.floor(Math.random()*7),b=3+Math.floor(Math.random()*7);
+  CONTA={a,b,r:a*b};
+  $('contaPergunta').textContent=P.ui.contaPergunta(a,b);
+  return CONTA;
+}
+function abrirPorta(){
+  quiet();novaConta();
+  $('contaResp').value='';$('contaErro').textContent='';
+  $('conta').hidden=false;abrirModal($('conta'),$('config'));
+  try{$('contaResp').focus()}catch(e){}
+}
+function fecharPorta(){$('conta').hidden=true;fecharModal($('conta'))}
+function entrarPorta(){
+  const v=$('contaResp').value.trim();
+  if(CONTA&&/^\d+$/.test(v)&&Number(v)===CONTA.r){
+    $('conta').hidden=true;fecharModal($('conta'),false);openPais();return;
+  }
+  $('contaErro').textContent=P.ui.contaErrada;
+  novaConta();$('contaResp').value='';
+  try{$('contaResp').focus()}catch(e){}
+}
+$('config').addEventListener('click',abrirPorta);
+$('contaCancelar').addEventListener('click',fecharPorta);
+$('contaResp').addEventListener('input',()=>{$('contaErro').textContent=''});
+$('contaForm').addEventListener('submit',e=>{e.preventDefault();entrarPorta()});
 /* manter premido 1,2 s: evita que uma criança abra os painéis por acaso.
    Com teclado, Enter ou Espaço abrem logo (o foco visível já mostra onde se está). */
 function segura(b,fn){let t=null;
@@ -2563,7 +2611,6 @@ function segura(b,fn){let t=null;
   b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();fn()}});
   b.addEventListener('contextmenu',e=>e.preventDefault());
 }
-segura($('abrirPais'),openPais);
 segura($('nivel'),openNivel);
 $('nivelFechar').addEventListener('click',()=>closeNivel(false));
 

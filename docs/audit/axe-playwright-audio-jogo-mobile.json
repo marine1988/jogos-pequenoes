@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T00:23:02.815Z",
+  "timestamp": "2026-12-17T01:09:25.556Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"fantasma\"><span class=\"emoji\">👻</span><span class=\"palavra\"><b>f</b>antasma</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dinossauro\"><span class=\"emoji\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"fantasma\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -1147,7 +1147,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em onda. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -1237,9 +1237,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -1255,9 +1255,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"fantasma\"><span class=\"emoji\">👻</span><span class=\"palavra\"><b>f</b>antasma</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dinossauro\"><span class=\"emoji\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"fantasma\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -1291,7 +1291,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em onda. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -1327,7 +1327,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em onda. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -1580,6 +1580,38 @@
           "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
           "target": [
             "button[data-lang=\"en\"] > .bandeira"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#i-roda\"></use></svg>",
+          "target": [
+            "#config > .des"
           ]
         },
         {
@@ -2755,9 +2787,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -2773,9 +2805,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"fantasma\"><span class=\"emoji\">👻</span><span class=\"palavra\"><b>f</b>antasma</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dinossauro\"><span class=\"emoji\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"fantasma\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -2809,7 +2841,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em onda. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -2845,7 +2877,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em onda. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -2895,7 +2927,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em onda. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3041,9 +3073,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -3073,9 +3105,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"fantasma\"><span class=\"emoji\">👻</span><span class=\"palavra\"><b>f</b>antasma</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dinossauro\"><span class=\"emoji\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"fantasma\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -3137,7 +3169,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em onda. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3227,9 +3259,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -3245,9 +3277,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"fantasma\"><span class=\"emoji\">👻</span><span class=\"palavra\"><b>f</b>antasma</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dinossauro\"><span class=\"emoji\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"fantasma\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -3281,7 +3313,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra O. O, como em onda. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ilha. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3432,9 +3464,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -3457,9 +3489,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"fantasma\"><span class=\"emoji\">👻</span><span class=\"palavra\"><b>f</b>antasma</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dinossauro\"><span class=\"emoji\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"fantasma\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -3546,6 +3578,47 @@
           "html": "<html lang=\"pt-PT\">",
           "target": [
             "html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"contaResp\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"3\" aria-describedby=\"contaErro\">",
+          "target": [
+            "#contaResp"
           ]
         }
       ]
@@ -3693,6 +3766,60 @@
           "html": "<h2 id=\"paisTitulo\" data-t=\"paisH\">Para os pais</h2>",
           "target": [
             "#paisTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "contaTitulo",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h2 id=\"contaTitulo\" data-t=\"contaTitulo\">Só para adultos</h2>",
+          "target": [
+            "#contaTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "contaResp",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input id=\"contaResp\" type=\"text\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"3\" aria-describedby=\"contaErro\">",
+          "target": [
+            "#contaResp"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "contaErro",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"contaErro\" role=\"alert\"></p>",
+          "target": [
+            "#contaErro"
           ]
         }
       ]
@@ -3897,9 +4024,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -3915,9 +4042,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"fantasma\"><span class=\"emoji\">👻</span><span class=\"palavra\"><b>f</b>antasma</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dinossauro\"><span class=\"emoji\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"fantasma\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -4174,7 +4301,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">O<small>o</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">I<small>i</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4187,7 +4314,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">O<small>o</small></span>",
+          "html": "<span class=\"letra\">I<small>i</small></span>",
           "target": [
             ".letra"
           ],
@@ -4206,7 +4333,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">O<small>o</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">I<small>i</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4219,7 +4346,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>o</small>",
+          "html": "<small>i</small>",
           "target": [
             "small"
           ],
@@ -4251,7 +4378,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Letra O. O, como em onda. Qual destes começa por O?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Letra I. I, como em ilha. Qual destes começa por I?</p>",
           "target": [
             "#legenda"
           ],
@@ -4288,9 +4415,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ovelha\"><span class=\"emoji\">🐑</span><span class=\"palavra\"><b>o</b>velha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"ovelha\"]"
+            "button[aria-label=\"igreja\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }
