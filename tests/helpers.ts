@@ -153,11 +153,25 @@ export async function completarOnb(
  * Substitui a voz do aparelho por um espião: guarda o texto de cada frase em
  * `window.__falado` e, por omissão, termina logo a fala (não bloqueia nada).
  * `bloquear: true` simula uma voz que nunca termina — a interação tem de continuar viva.
+ *
+ * Também faz `window.Audio` falhar (play() rejeitado): com a biblioteca de áudio PT-PT
+ * (JGP-32) o `say` toca `assets/audio/pt/…` em vez do TTS; estes testes verificam o
+ * caminho TTS/legenda, por isso o áudio gravado tem de cair em `synth.speak`.
+ * Os testes da biblioteca registam o seu próprio stub de `Audio` depois deste (ganha o último).
  */
 export async function stubVoz(page: Page, o: { bloquear?: boolean } = {}): Promise<void> {
   await page.addInitScript(({ bloquear }) => {
     const w = window as unknown as { __falado: string[] }
     w.__falado = []
+    Object.defineProperty(window, 'Audio', {
+      value: function (this: { src: string; pause: () => void; play: () => Promise<void> }, src?: string) {
+        this.src = src ?? ''
+        this.pause = () => {}
+        this.play = () => Promise.reject(new Error('sem áudio gravado nos testes de TTS'))
+      },
+      configurable: true,
+      writable: true,
+    })
     const stub = {
       speak(u: { text: string; onend?: () => void }) {
         w.__falado.push(u.text)

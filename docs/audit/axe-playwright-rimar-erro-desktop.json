@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-16T03:59:38.413Z",
+  "timestamp": "2026-12-17T00:43:49.861Z",
   "url": "http://localhost:4173/#rimar",
   "toolOptions": {
     "runOnly": {
@@ -1027,7 +1027,47 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🌙</span><span class=\"palavra\">l<b>ua</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
+          "target": [
+            "button[aria-label=\"mão\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
             ".vista"
           ]
@@ -1067,49 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"caracol\" data-palavra=\"caracol\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐌</span><span class=\"palavra\">carac<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"caracol\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-allowed-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attributes are used correctly for the defined role"
-            },
-            {
-              "id": "aria-allowed-attr-elm",
-              "data": null,
-              "relatedNodes": [],
-              "message": "ARIA attributes are allowed for this element",
-              "impact": "critical"
-            },
-            {
-              "id": "aria-no-deprecated-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "No deprecated ARIA attributes are used"
-            }
-          ],
-          "none": [
-            {
-              "id": "aria-unsupported-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute is supported"
-            }
-          ],
-          "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"estrela\" data-palavra=\"estrela\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">⭐</span><span class=\"palavra\">estre<b>la</b></span></button>",
-          "target": [
-            "button[aria-label=\"estrela\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Lua, caracol ou estrela. Qual rima com sol?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Mão, sol ou gato. Qual rima com pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,7 +1277,25 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🌙</span><span class=\"palavra\">l<b>ua</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
+          "target": [
+            "button[aria-label=\"mão\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
             ".vista"
           ]
@@ -1295,27 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"caracol\" data-palavra=\"caracol\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐌</span><span class=\"palavra\">carac<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"caracol\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-conditional-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "ARIA attribute is allowed"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"estrela\" data-palavra=\"estrela\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">⭐</span><span class=\"palavra\">estre<b>la</b></span></button>",
-          "target": [
-            "button[aria-label=\"estrela\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Lua, caracol ou estrela. Qual rima com sol?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Mão, sol ou gato. Qual rima com pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Lua, caracol ou estrela. Qual rima com sol?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Mão, sol ou gato. Qual rima com pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -2595,7 +2595,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">☀️</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🍞</span>",
           "target": [
             ".rimasAlvo > .emoji[aria-hidden=\"true\"]"
           ]
@@ -2627,7 +2627,39 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🌙</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">✋</span>",
+          "target": [
+            "button[aria-label=\"mão\"] > .emoji[aria-hidden=\"true\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">☀️</span>",
           "target": [
             ".vista > .emoji[aria-hidden=\"true\"]"
           ]
@@ -2659,41 +2691,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐌</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐱</span>",
           "target": [
-            "button[aria-label=\"caracol\"] > .emoji[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">⭐</span>",
-          "target": [
-            "button[aria-label=\"estrela\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"gato\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2941,7 +2941,25 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🌙</span><span class=\"palavra\">l<b>ua</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
+          "target": [
+            "button[aria-label=\"mão\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
             ".vista"
           ]
@@ -2959,27 +2977,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"caracol\" data-palavra=\"caracol\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐌</span><span class=\"palavra\">carac<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"caracol\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "aria-prohibited-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "ARIA attribute is allowed"
-            }
-          ],
-          "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"estrela\" data-palavra=\"estrela\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">⭐</span><span class=\"palavra\">estre<b>la</b></span></button>",
-          "target": [
-            "button[aria-label=\"estrela\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -3013,7 +3013,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Lua, caracol ou estrela. Qual rima com sol?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Mão, sol ou gato. Qual rima com pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3049,7 +3049,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Lua, caracol ou estrela. Qual rima com sol?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Mão, sol ou gato. Qual rima com pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3099,7 +3099,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Lua, caracol ou estrela. Qual rima com sol?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Mão, sol ou gato. Qual rima com pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3245,7 +3245,39 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🌙</span><span class=\"palavra\">l<b>ua</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
+          "target": [
+            "button[aria-label=\"mão\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
             ".vista"
           ]
@@ -3277,41 +3309,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"caracol\" data-palavra=\"caracol\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐌</span><span class=\"palavra\">carac<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"caracol\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-valid-attr-value",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute values are valid"
-            },
-            {
-              "id": "aria-errormessage",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
-            },
-            {
-              "id": "aria-level",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-level values are valid"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"estrela\" data-palavra=\"estrela\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">⭐</span><span class=\"palavra\">estre<b>la</b></span></button>",
-          "target": [
-            "button[aria-label=\"estrela\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -3373,7 +3373,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Lua, caracol ou estrela. Qual rima com sol?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Mão, sol ou gato. Qual rima com pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3463,7 +3463,25 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🌙</span><span class=\"palavra\">l<b>ua</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
+          "target": [
+            "button[aria-label=\"mão\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
             ".vista"
           ]
@@ -3481,27 +3499,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"caracol\" data-palavra=\"caracol\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐌</span><span class=\"palavra\">carac<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"caracol\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "aria-valid-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute name is valid"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"estrela\" data-palavra=\"estrela\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">⭐</span><span class=\"palavra\">estre<b>la</b></span></button>",
-          "target": [
-            "button[aria-label=\"estrela\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -3535,7 +3535,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Lua, caracol ou estrela. Qual rima com sol?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Mão, sol ou gato. Qual rima com pão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3686,7 +3686,32 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🌙</span><span class=\"palavra\">l<b>ua</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
+          "target": [
+            "button[aria-label=\"mão\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            },
+            {
+              "id": "aria-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-label attribute exists and is not empty"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
             ".vista"
           ]
@@ -3711,34 +3736,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"caracol\" data-palavra=\"caracol\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐌</span><span class=\"palavra\">carac<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"caracol\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "button-has-visible-text",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Element has inner text that is visible to screen readers"
-            },
-            {
-              "id": "aria-label",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-label attribute exists and is not empty"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"estrela\" data-palavra=\"estrela\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">⭐</span><span class=\"palavra\">estre<b>la</b></span></button>",
-          "target": [
-            "button[aria-label=\"estrela\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -4136,7 +4136,25 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🌙</span><span class=\"palavra\">l<b>ua</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
+          "target": [
+            "button[aria-label=\"mão\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element contains visible text as part of its accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
             ".vista"
           ]
@@ -4154,27 +4172,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"caracol\" data-palavra=\"caracol\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐌</span><span class=\"palavra\">carac<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"caracol\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "label-content-name-mismatch",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element contains visible text as part of its accessible name"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"estrela\" data-palavra=\"estrela\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">⭐</span><span class=\"palavra\">estre<b>la</b></span></button>",
-          "target": [
-            "button[aria-label=\"estrela\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -4319,7 +4319,25 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">🌙</span><span class=\"palavra\">l<b>ua</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
+          "target": [
+            "button[aria-label=\"mão\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
             ".vista"
           ]
@@ -4337,27 +4355,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"caracol\" data-palavra=\"caracol\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐌</span><span class=\"palavra\">carac<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
           "target": [
-            "button[aria-label=\"caracol\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "no-focusable-content",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element does not have focusable descendants"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"estrela\" data-palavra=\"estrela\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">⭐</span><span class=\"palavra\">estre<b>la</b></span></button>",
-          "target": [
-            "button[aria-label=\"estrela\"]"
+            "button[aria-label=\"gato\"]"
           ]
         },
         {
@@ -4614,7 +4614,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"rimasAlvo\" data-palavra=\"sol\" data-final=\"ol\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra-p\">s<b>ol</b></span></div>",
+                  "html": "<div class=\"rimasAlvo\" data-palavra=\"pão\" data-final=\"ão\"><span class=\"emoji\" aria-hidden=\"true\">🍞</span><span class=\"palavra-p\">p<b>ão</b></span></div>",
                   "target": [
                     ".rimasAlvo"
                   ]
@@ -4627,7 +4627,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"palavra-p\">s<b>ol</b></span>",
+          "html": "<span class=\"palavra-p\">p<b>ão</b></span>",
           "target": [
             ".palavra-p"
           ],
@@ -4646,7 +4646,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"rimasAlvo\" data-palavra=\"sol\" data-final=\"ol\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra-p\">s<b>ol</b></span></div>",
+                  "html": "<div class=\"rimasAlvo\" data-palavra=\"pão\" data-final=\"ão\"><span class=\"emoji\" aria-hidden=\"true\">🍞</span><span class=\"palavra-p\">p<b>ão</b></span></div>",
                   "target": [
                     ".rimasAlvo"
                   ]
@@ -4659,7 +4659,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<b>ol</b>",
+          "html": "<b>ão</b>",
           "target": [
             ".palavra-p > b"
           ],
@@ -4673,29 +4673,29 @@
                 "contrastRatio": 0,
                 "fontSize": "16.5pt (22px)",
                 "fontWeight": "normal",
-                "messageKey": "bgGradient",
+                "messageKey": "shortTextContent",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"caracol\" data-palavra=\"caracol\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐌</span><span class=\"palavra\">carac<b>ol</b></span></button>",
+                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
                   "target": [
-                    "button[aria-label=\"caracol\"]"
+                    "button[aria-label=\"mão\"]"
                   ]
                 }
               ],
               "impact": "serious",
-              "message": "Element's background color could not be determined due to a background gradient"
+              "message": "Element content is too short to determine if it is actual text content"
             }
           ],
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"palavra\">carac<b>ol</b></span>",
+          "html": "<span class=\"palavra\">m<b>ão</b></span>",
           "target": [
-            "button[aria-label=\"caracol\"] > .palavra"
+            "button[aria-label=\"mão\"] > .palavra"
           ],
-          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },
         {
           "any": [
@@ -4710,9 +4710,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"caracol\" data-palavra=\"caracol\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🐌</span><span class=\"palavra\">carac<b>ol</b></span></button>",
+                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"mão\" data-palavra=\"mão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra\">m<b>ão</b></span></button>",
                   "target": [
-                    "button[aria-label=\"caracol\"]"
+                    "button[aria-label=\"mão\"]"
                   ]
                 }
               ],
@@ -4723,9 +4723,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<b>ol</b>",
+          "html": "<b>ão</b>",
           "target": [
-            "button[aria-label=\"caracol\"] > .palavra > b"
+            "button[aria-label=\"mão\"] > .palavra > b"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -4742,9 +4742,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"estrela\" data-palavra=\"estrela\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">⭐</span><span class=\"palavra\">estre<b>la</b></span></button>",
+                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
                   "target": [
-                    "button[aria-label=\"estrela\"]"
+                    "button[aria-label=\"gato\"]"
                   ]
                 }
               ],
@@ -4755,9 +4755,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"palavra\">estre<b>la</b></span>",
+          "html": "<span class=\"palavra\">ga<b>to</b></span>",
           "target": [
-            "button[aria-label=\"estrela\"] > .palavra"
+            "button[aria-label=\"gato\"] > .palavra"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -4774,9 +4774,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"estrela\" data-palavra=\"estrela\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">⭐</span><span class=\"palavra\">estre<b>la</b></span></button>",
+                  "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"gato\" data-palavra=\"gato\" data-rima=\"0\"><span class=\"emoji\" aria-hidden=\"true\">🐱</span><span class=\"palavra\">ga<b>to</b></span></button>",
                   "target": [
-                    "button[aria-label=\"estrela\"]"
+                    "button[aria-label=\"gato\"]"
                   ]
                 }
               ],
@@ -4787,9 +4787,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<b>la</b>",
+          "html": "<b>to</b>",
           "target": [
-            "button[aria-label=\"estrela\"] > .palavra > b"
+            "button[aria-label=\"gato\"] > .palavra > b"
           ],
           "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
         },
@@ -4819,7 +4819,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Ouve outra vez: Lua, caracol ou estrela. Qual rima com sol?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Ouve outra vez: Mão, sol ou gato. Qual rima com pão?</p>",
           "target": [
             "#legenda"
           ],

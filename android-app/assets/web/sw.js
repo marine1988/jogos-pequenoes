@@ -1,7 +1,7 @@
 /* Service worker do Sabichão — cache-first.
    Objetivo: o jogo abre e funciona sem rede, tal como em file://.
    Ao mudar ficheiros, subir a versão em CACHE para os clientes apanharem a nova cópia. */
-const CACHE = 'sabichao-v17';
+const CACHE = 'sabichao-v18';
 const ASSETS = [
   './',
   './index.html',
@@ -41,14 +41,24 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  /* cache-first também para assets/audio/pt/ (manifest e MP3): com um URL aberto, o
+     handler guarda cada ficheiro pedido pelo jogo à medida que é usado; os 6,8k ficheiros
+     não entram no ASSETS de precache (não se descarregam todos no install).
+     O elemento <audio> pede com Range: se não estiver em cache, vai-se buscar o ficheiro
+     inteiro (sem Range) para o poder guardar — um 206 parcial não entra no Cache Storage. */
+  const audio = url.pathname.includes('/assets/audio/');
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(hit => {
       if (hit) return hit;
-      return fetch(req).then(res => {
-        // guarda só respostas boas do próprio site (para o próximo arranque offline)
-        if (res && res.ok && res.type === 'basic') {
+      const comRange = audio && req.headers.has('range');
+      const alvo = comRange ? new Request(req.url) : req;
+      return fetch(alvo).then(res => {
+        // guarda só respostas boas (200 inteiros) do próprio site (para o próximo arranque offline)
+        if (res && res.ok && res.type === 'basic' && res.status === 200) {
           const copy = res.clone();
-          caches.open(CACHE).then(cache => cache.put(req, copy));
+          caches.open(CACHE)
+            .then(cache => cache.put(comRange ? req.url : req, copy))
+            .catch(() => {});
         }
         return res;
       }).catch(() => {

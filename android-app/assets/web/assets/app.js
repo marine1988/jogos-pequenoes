@@ -1465,7 +1465,48 @@ if(synth){try{synth.addEventListener('voiceschanged',findVoice)}catch(e){}}
 let avisoT=null;
 function avisoVoz(){clearTimeout(avisoT);$('semvoz').hidden=true;avisoT=setTimeout(()=>{$('semvoz').hidden=!!voice},2500)}
 function fala(t){const u=new SpeechSynthesisUtterance(t);u.lang=(voice&&voice.lang)||P.fala;if(voice)u.voice=voice;u.rate=.85;return u}
+/* Biblioteca de áudio PT-PT gravada (gerada fora do jogo por tools/audio/gen_audio.py):
+   assets/audio/pt/<sha1(frase)>.mp3 + manifest.json { "<sha1>": "<caminho relativo>" }.
+   Se a frase não existir no manifest, ou o áudio falhar, ou o modo for «voz do aparelho»
+   (S.audio==='tts'), a fala volta ao TTS do aparelho (speechSynthesis). A biblioteca é só PT-PT. */
+let AUDIO={},audioAtual=null;
+fetch('assets/audio/pt/manifest.json').then(r=>r.ok?r.json():null)
+  .then(m=>{if(m&&typeof m==='object')AUDIO=m}).catch(()=>{});
+/* SHA-1 síncrono de texto→hex (crypto.subtle não existe em file:// no APK) */
+function sha1Hex(str){
+  try{
+    const b=new TextEncoder().encode(str),len=b.length,total=(((len+9)+63)&~63);
+    const buf=new Uint8Array(total);buf.set(b);buf[len]=0x80;
+    const dv=new DataView(buf.buffer);dv.setUint32(total-8,len>>>29,false);dv.setUint32(total-4,(len*8)>>>0,false);
+    let h0=0x67452301,h1=0xEFCDAB89,h2=0x98BADCFE,h3=0x10325476,h4=0xC3D2E1F0;
+    const w=new Int32Array(80);
+    for(let off=0;off<total;off+=64){
+      for(let i=0;i<16;i++)w[i]=dv.getInt32(off+i*4,false);
+      for(let i=16;i<80;i++){const x=w[i-3]^w[i-8]^w[i-14]^w[i-16];w[i]=(x<<1)|(x>>>31)}
+      let a=h0,bb=h1,c=h2,d=h3,e=h4;
+      for(let i=0;i<80;i++){
+        let f,k;
+        if(i<20){f=(bb&c)|(~bb&d);k=0x5A827999}
+        else if(i<40){f=bb^c^d;k=0x6ED9EBA1}
+        else if(i<60){f=(bb&c)|(bb&d)|(c&d);k=0x8F1BBCDC}
+        else{f=bb^c^d;k=0xCA62C1D6}
+        const t=(((a<<5)|(a>>>27))|0)+f+e+k+w[i];
+        e=d;d=c;c=(bb<<30)|(bb>>>2);bb=a;a=t;
+      }
+      h0=(h0+a)|0;h1=(h1+bb)|0;h2=(h2+c)|0;h3=(h3+d)|0;h4=(h4+e)|0;
+    }
+    return [h0,h1,h2,h3,h4].map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+  }catch(e){return ''}
+}
+/* para a fala em curso (TTS e áudio gravado) — nunca duas vozes ao mesmo tempo */
 let sayId=0;
+function pararAudio(){const a=audioAtual;audioAtual=null;if(!a)return;
+  a.onended=a.onerror=a.onloadedmetadata=null;try{a.pause()}catch(e){}}
+function pararVoz(){sayId++;try{synth&&synth.cancel()}catch(e){}pararAudio()}
+function audioDaFrase(t){
+  if(S.audio==='tts')return '';
+  const h=sha1Hex(t);return (h&&AUDIO&&typeof AUDIO[h]==='string')?AUDIO[h]:'';
+}
 function say(msg,min){
   min=min||900;
   const show=msg.replace(/\[([^|\]]*)\|([^\]]*)\]/g,'$1').replace(/\{(\w)\}/g,'$1');
@@ -1475,17 +1516,53 @@ function say(msg,min){
   $('vivo').textContent=show;
   const id=++sayId,t0=Date.now();
   return new Promise(res=>{
-    let done=false;
-    const fin=()=>{if(done)return;done=true;setTimeout(res,Math.max(0,min-(Date.now()-t0)))};
-    setTimeout(fin,(min<900?700:1500)+speak.length*85);
-    if(!synth)return;
-    try{synth.cancel();const u=fala(speak);
-      u.onend=()=>{if(id===sayId)fin()};u.onerror=()=>{if(id===sayId)fin()};synth.speak(u)}catch(e){}
+    let done=false,to=null,seg=null;
+    const fin=()=>{if(done)return;done=true;clearTimeout(to);clearTimeout(seg);setTimeout(res,Math.max(0,min-(Date.now()-t0)))};
+    to=setTimeout(fin,(min<900?700:1500)+speak.length*85);
+    try{synth&&synth.cancel()}catch(e){}
+    pararAudio();
+    const tts=()=>{if(done||id!==sayId||!synth)return;
+      try{const u=fala(speak);
+        u.onend=()=>{if(id===sayId)fin()};u.onerror=()=>{if(id===sayId)fin()};synth.speak(u)}catch(e){}};
+    const url=audioDaFrase(speak);
+    if(url){
+      try{
+        const a=new Audio(url);audioAtual=a;
+        const solta=()=>{if(audioAtual===a)audioAtual=null};
+        a.onended=()=>{solta();if(id===sayId)fin()};
+        a.onerror=()=>{solta();if(id===sayId)tts()};
+        a.onloadedmetadata=()=>{/* timeout de segurança = duração + 1 s */
+          clearTimeout(to);
+          const d=(isFinite(a.duration)&&a.duration>0)?a.duration:speak.length*.09+1;
+          seg=setTimeout(()=>{if(id===sayId){solta();fin()}},d*1000+1000);
+        };
+        const p=a.play();
+        if(p&&p.then)p.then(null,()=>{solta();if(id===sayId)tts()});
+        return;
+      }catch(e){}
+    }
+    tts();
   });
 }
 /* diz um texto sem mexer na legenda do jogo (para o teste de voz dos pais) */
-function falar(t){if(!synth)return;try{sayId++;synth.cancel();synth.speak(fala(t))}catch(e){}}
-function quiet(){sayId++;try{synth&&synth.cancel()}catch(e){}}
+function falar(t){
+  sayId++;try{synth&&synth.cancel()}catch(e){}pararAudio();
+  const url=audioDaFrase(t);
+  if(url){
+    try{
+      const a=new Audio(url);audioAtual=a;
+      let caiu=false;
+      const solta=()=>{if(audioAtual===a)audioAtual=null};
+      const tts=()=>{if(caiu)return;caiu=true;solta();if(!synth)return;try{synth.speak(fala(t))}catch(e){}};
+      a.onended=()=>{if(audioAtual===a)audioAtual=null;caiu=true};
+      a.onerror=tts;
+      const p=a.play();if(p&&p.catch)p.catch(tts);
+      return;
+    }catch(e){}
+  }
+  if(!synth)return;try{synth.speak(fala(t))}catch(e){}
+}
+function quiet(){pararVoz()}
 
 /* Modais (demonstração, nível, pais): prendem o foco enquanto estão abertos, fecham com Escape
    e devolvem o foco ao botão que os abriu. O resto da página fica inerte. */

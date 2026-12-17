@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-16T03:59:46.102Z",
+  "timestamp": "2026-12-17T00:43:57.389Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"onda\"><span class=\"emoji\">🌊</span><span class=\"palavra\"><b>o</b>nda</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"peixe\"><span class=\"emoji\">🐟</span><span class=\"palavra\"><b>p</b>eixe</span></button>",
           "target": [
-            "button[aria-label=\"onda\"]"
+            "button[aria-label=\"peixe\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"semáforo\"><span class=\"emoji\">🚦</span><span class=\"palavra\"><b>s</b>emáforo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sapato\"><span class=\"emoji\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
           "target": [
-            "button[aria-label=\"semáforo\"]"
+            "button[aria-label=\"sapato\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em ovo. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em igreja. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,9 +1277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"onda\"><span class=\"emoji\">🌊</span><span class=\"palavra\"><b>o</b>nda</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"peixe\"><span class=\"emoji\">🐟</span><span class=\"palavra\"><b>p</b>eixe</span></button>",
           "target": [
-            "button[aria-label=\"onda\"]"
+            "button[aria-label=\"peixe\"]"
           ]
         },
         {
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"semáforo\"><span class=\"emoji\">🚦</span><span class=\"palavra\"><b>s</b>emáforo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sapato\"><span class=\"emoji\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
           "target": [
-            "button[aria-label=\"semáforo\"]"
+            "button[aria-label=\"sapato\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em ovo. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em igreja. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em ovo. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em igreja. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3005,9 +3005,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"onda\"><span class=\"emoji\">🌊</span><span class=\"palavra\"><b>o</b>nda</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"peixe\"><span class=\"emoji\">🐟</span><span class=\"palavra\"><b>p</b>eixe</span></button>",
           "target": [
-            "button[aria-label=\"onda\"]"
+            "button[aria-label=\"peixe\"]"
           ]
         },
         {
@@ -3023,9 +3023,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"semáforo\"><span class=\"emoji\">🚦</span><span class=\"palavra\"><b>s</b>emáforo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sapato\"><span class=\"emoji\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
           "target": [
-            "button[aria-label=\"semáforo\"]"
+            "button[aria-label=\"sapato\"]"
           ]
         },
         {
@@ -3077,7 +3077,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em ovo. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em igreja. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3113,7 +3113,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em ovo. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em igreja. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3163,7 +3163,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em ovo. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em igreja. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3309,9 +3309,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"onda\"><span class=\"emoji\">🌊</span><span class=\"palavra\"><b>o</b>nda</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"peixe\"><span class=\"emoji\">🐟</span><span class=\"palavra\"><b>p</b>eixe</span></button>",
           "target": [
-            "button[aria-label=\"onda\"]"
+            "button[aria-label=\"peixe\"]"
           ]
         },
         {
@@ -3341,9 +3341,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"semáforo\"><span class=\"emoji\">🚦</span><span class=\"palavra\"><b>s</b>emáforo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sapato\"><span class=\"emoji\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
           "target": [
-            "button[aria-label=\"semáforo\"]"
+            "button[aria-label=\"sapato\"]"
           ]
         },
         {
@@ -3437,7 +3437,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em ovo. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em igreja. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3527,9 +3527,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"onda\"><span class=\"emoji\">🌊</span><span class=\"palavra\"><b>o</b>nda</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"peixe\"><span class=\"emoji\">🐟</span><span class=\"palavra\"><b>p</b>eixe</span></button>",
           "target": [
-            "button[aria-label=\"onda\"]"
+            "button[aria-label=\"peixe\"]"
           ]
         },
         {
@@ -3545,9 +3545,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"semáforo\"><span class=\"emoji\">🚦</span><span class=\"palavra\"><b>s</b>emáforo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sapato\"><span class=\"emoji\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
           "target": [
-            "button[aria-label=\"semáforo\"]"
+            "button[aria-label=\"sapato\"]"
           ]
         },
         {
@@ -3599,7 +3599,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra O. O, como em ovo. Qual destes começa por O?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra I. I, como em igreja. Qual destes começa por I?</div>",
           "target": [
             "#vivo"
           ]
@@ -3750,9 +3750,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"onda\"><span class=\"emoji\">🌊</span><span class=\"palavra\"><b>o</b>nda</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"peixe\"><span class=\"emoji\">🐟</span><span class=\"palavra\"><b>p</b>eixe</span></button>",
           "target": [
-            "button[aria-label=\"onda\"]"
+            "button[aria-label=\"peixe\"]"
           ]
         },
         {
@@ -3775,9 +3775,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"semáforo\"><span class=\"emoji\">🚦</span><span class=\"palavra\"><b>s</b>emáforo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sapato\"><span class=\"emoji\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
           "target": [
-            "button[aria-label=\"semáforo\"]"
+            "button[aria-label=\"sapato\"]"
           ]
         },
         {
@@ -4329,9 +4329,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"onda\"><span class=\"emoji\">🌊</span><span class=\"palavra\"><b>o</b>nda</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"peixe\"><span class=\"emoji\">🐟</span><span class=\"palavra\"><b>p</b>eixe</span></button>",
           "target": [
-            "button[aria-label=\"onda\"]"
+            "button[aria-label=\"peixe\"]"
           ]
         },
         {
@@ -4347,9 +4347,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"semáforo\"><span class=\"emoji\">🚦</span><span class=\"palavra\"><b>s</b>emáforo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sapato\"><span class=\"emoji\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
           "target": [
-            "button[aria-label=\"semáforo\"]"
+            "button[aria-label=\"sapato\"]"
           ]
         },
         {
@@ -4760,7 +4760,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">O<small>o</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">I<small>i</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4773,7 +4773,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">O<small>o</small></span>",
+          "html": "<span class=\"letra\">I<small>i</small></span>",
           "target": [
             ".letra"
           ],
@@ -4792,7 +4792,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">O<small>o</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">I<small>i</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4805,7 +4805,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>o</small>",
+          "html": "<small>i</small>",
           "target": [
             "small"
           ],
@@ -4837,7 +4837,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Letra O. O, como em ovo. Qual destes começa por O?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Letra I. I, como em igreja. Qual destes começa por I?</p>",
           "target": [
             "#legenda"
           ],
@@ -4874,9 +4874,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"onda\"><span class=\"emoji\">🌊</span><span class=\"palavra\"><b>o</b>nda</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"peixe\"><span class=\"emoji\">🐟</span><span class=\"palavra\"><b>p</b>eixe</span></button>",
           "target": [
-            "button[aria-label=\"onda\"]"
+            "button[aria-label=\"peixe\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }
