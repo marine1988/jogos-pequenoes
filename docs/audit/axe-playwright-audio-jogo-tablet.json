@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T01:19:34.362Z",
+  "timestamp": "2026-12-17T02:13:48.918Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"pão\"><span class=\"emoji\">🍞</span><span class=\"palavra\"><b>p</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bola\"><span class=\"emoji\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"pão\"]"
+            "button[aria-label=\"bola\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ioiô\"><span class=\"emoji\">🪀</span><span class=\"palavra\"><b>i</b>oiô</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
           "target": [
-            "button[aria-label=\"ioiô\"]"
+            "button[aria-label=\"ananás\"]"
           ]
         },
         {
@@ -1147,7 +1147,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra P. P, como em polvo. Qual destes começa por P?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra A. A, como em autocarro. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -1237,9 +1237,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"pão\"><span class=\"emoji\">🍞</span><span class=\"palavra\"><b>p</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bola\"><span class=\"emoji\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"pão\"]"
+            "button[aria-label=\"bola\"]"
           ]
         },
         {
@@ -1255,9 +1255,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ioiô\"><span class=\"emoji\">🪀</span><span class=\"palavra\"><b>i</b>oiô</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
           "target": [
-            "button[aria-label=\"ioiô\"]"
+            "button[aria-label=\"ananás\"]"
           ]
         },
         {
@@ -1291,7 +1291,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra P. P, como em polvo. Qual destes começa por P?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra A. A, como em autocarro. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -1327,7 +1327,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra P. P, como em polvo. Qual destes começa por P?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra A. A, como em autocarro. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -2787,9 +2787,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"pão\"><span class=\"emoji\">🍞</span><span class=\"palavra\"><b>p</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bola\"><span class=\"emoji\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"pão\"]"
+            "button[aria-label=\"bola\"]"
           ]
         },
         {
@@ -2805,9 +2805,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ioiô\"><span class=\"emoji\">🪀</span><span class=\"palavra\"><b>i</b>oiô</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
           "target": [
-            "button[aria-label=\"ioiô\"]"
+            "button[aria-label=\"ananás\"]"
           ]
         },
         {
@@ -2841,7 +2841,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra P. P, como em polvo. Qual destes começa por P?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra A. A, como em autocarro. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -2877,7 +2877,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra P. P, como em polvo. Qual destes começa por P?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra A. A, como em autocarro. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -2927,7 +2927,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra P. P, como em polvo. Qual destes começa por P?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra A. A, como em autocarro. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -3073,9 +3073,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"pão\"><span class=\"emoji\">🍞</span><span class=\"palavra\"><b>p</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bola\"><span class=\"emoji\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"pão\"]"
+            "button[aria-label=\"bola\"]"
           ]
         },
         {
@@ -3105,9 +3105,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ioiô\"><span class=\"emoji\">🪀</span><span class=\"palavra\"><b>i</b>oiô</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
           "target": [
-            "button[aria-label=\"ioiô\"]"
+            "button[aria-label=\"ananás\"]"
           ]
         },
         {
@@ -3169,7 +3169,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra P. P, como em polvo. Qual destes começa por P?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra A. A, como em autocarro. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -3259,9 +3259,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"pão\"><span class=\"emoji\">🍞</span><span class=\"palavra\"><b>p</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bola\"><span class=\"emoji\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"pão\"]"
+            "button[aria-label=\"bola\"]"
           ]
         },
         {
@@ -3277,9 +3277,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ioiô\"><span class=\"emoji\">🪀</span><span class=\"palavra\"><b>i</b>oiô</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
           "target": [
-            "button[aria-label=\"ioiô\"]"
+            "button[aria-label=\"ananás\"]"
           ]
         },
         {
@@ -3313,7 +3313,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra P. P, como em polvo. Qual destes começa por P?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra A. A, como em autocarro. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -3464,9 +3464,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"pão\"><span class=\"emoji\">🍞</span><span class=\"palavra\"><b>p</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bola\"><span class=\"emoji\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"pão\"]"
+            "button[aria-label=\"bola\"]"
           ]
         },
         {
@@ -3489,9 +3489,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ioiô\"><span class=\"emoji\">🪀</span><span class=\"palavra\"><b>i</b>oiô</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
           "target": [
-            "button[aria-label=\"ioiô\"]"
+            "button[aria-label=\"ananás\"]"
           ]
         },
         {
@@ -4092,9 +4092,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"pão\"><span class=\"emoji\">🍞</span><span class=\"palavra\"><b>p</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bola\"><span class=\"emoji\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"pão\"]"
+            "button[aria-label=\"bola\"]"
           ]
         },
         {
@@ -4110,9 +4110,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ioiô\"><span class=\"emoji\">🪀</span><span class=\"palavra\"><b>i</b>oiô</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"ananás\"><span class=\"emoji\">🍍</span><span class=\"palavra\"><b>a</b>nanás</span></button>",
           "target": [
-            "button[aria-label=\"ioiô\"]"
+            "button[aria-label=\"ananás\"]"
           ]
         },
         {
@@ -4369,7 +4369,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">P<small>p</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">A<small>a</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4382,7 +4382,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">P<small>p</small></span>",
+          "html": "<span class=\"letra\">A<small>a</small></span>",
           "target": [
             ".letra"
           ],
@@ -4401,7 +4401,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">P<small>p</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">A<small>a</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4414,7 +4414,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>p</small>",
+          "html": "<small>a</small>",
           "target": [
             "small"
           ],
@@ -4446,7 +4446,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Letra P. P, como em polvo. Qual destes começa por P?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Letra A. A, como em autocarro. Qual destes começa por A?</p>",
           "target": [
             "#legenda"
           ],
@@ -4483,9 +4483,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"pão\"><span class=\"emoji\">🍞</span><span class=\"palavra\"><b>p</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bola\"><span class=\"emoji\">⚽</span><span class=\"palavra\"><b>b</b>ola</span></button>",
           "target": [
-            "button[aria-label=\"pão\"]"
+            "button[aria-label=\"bola\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

@@ -1,7 +1,8 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { falado, gotoHome, startGame, stubVoz } from './helpers'
 
@@ -42,7 +43,7 @@ async function waitManifest(page: Page): Promise<void> {
 /** Substitui window.Audio por um espião: guarda cada elemento criado, controla play/fim/erro. */
 async function stubAudio(
   page: Page,
-  o: { play?: 'ok' | 'reject'; autoEnd?: boolean } = {},
+  o: { play?: 'ok' | 'reject'; autoEnd?: boolean; event?: 'ended' | 'error' } = {},
 ): Promise<void> {
   await page.addInitScript((opts) => {
     const w = window as unknown as { __audios: FakeAudio[]; __audioPlays: number }
@@ -75,7 +76,8 @@ async function stubAudio(
         setTimeout(() => this.onloadedmetadata?.(), 0)
         setTimeout(() => {
           this.paused = true
-          this.onended?.()
+          if (opts.event === 'error') this.onerror?.()
+          else this.onended?.()
         }, 15)
       }
       return Promise.resolve()
@@ -84,7 +86,7 @@ async function stubAudio(
       this.paused = true
     }
     Object.defineProperty(window, 'Audio', { value: FakeAudio, configurable: true, writable: true })
-  }, { play: o.play ?? 'ok', autoEnd: o.autoEnd ?? true })
+  }, { play: o.play ?? 'ok', autoEnd: o.autoEnd ?? true, event: o.event ?? 'ended' })
 }
 
 type AudioSpy = {
@@ -149,6 +151,77 @@ test.describe('Biblioteca de áudio PT-PT', () => {
     console.log(
       `áudio: ${chaves.length} frases no manifest, ${chaves.length} MP3, ${bytes} bytes (${(bytes / 1e6).toFixed(1)} MB)`,
     )
+  })
+
+  test('em disco: 6 797 MP3 sem órfãos, amostra ≥20 mono 32 kbps, docs/audio.md com contagens', () => {
+    const dir = join(process.cwd(), 'assets', 'audio', 'pt')
+    const emDisco = readdirSync(dir)
+    const mp3 = emDisco.filter((f) => f.endsWith('.mp3'))
+    expect(mp3.length, 'MP3 em disco = entradas do manifest').toBe(EMPTY)
+    expect(
+      mp3.slice().sort(),
+      'nenhum órfão nem ficheiro do manifest em falta',
+    ).toEqual(
+      Object.keys(MANIFEST)
+        .map((h) => `${h}.mp3`)
+        .sort(),
+    )
+    expect(
+      emDisco.filter((f) => !f.endsWith('.mp3') && f !== 'manifest.json'),
+      'ficheiros inesperados em assets/audio/pt',
+    ).toEqual([])
+
+    // amostra ≥20 clips: mais curto, mais longo, mediano e 21 espalhados pelo tamanho da frase
+    const porTamanho = [...FRASES].sort((a, b) => a.length - b.length || a.localeCompare(b))
+    const idx = new Set<number>([0, porTamanho.length - 1, Math.floor(porTamanho.length / 2)])
+    for (let i = 1; i < 22; i++) idx.add(Math.floor((i * porTamanho.length) / 22))
+    expect(idx.size, 'amostra ≥20 clips').toBeGreaterThanOrEqual(20)
+
+    const duracoes: number[] = []
+    let bytes = 0
+    for (const i of [...idx].sort((a, b) => a - b)) {
+      const rel = MANIFEST[sha1(porTamanho[i])]
+      expect(rel, `frase da amostra em falta: ${porTamanho[i]}`).toBeTruthy()
+      const f = join(process.cwd(), rel)
+      const tam = statSync(f).size
+      expect(tam, `ficheiro vazio: ${rel}`).toBeGreaterThan(500)
+      bytes += tam
+      const probe = JSON.parse(
+        execFileSync(
+          'ffprobe',
+          [
+            '-v',
+            'error',
+            '-show_entries',
+            'stream=codec_name,channels,bit_rate:format=duration',
+            '-of',
+            'json',
+            f,
+          ],
+          { encoding: 'utf8' },
+        ),
+      ) as {
+        streams: { codec_name: string; channels: number; bit_rate: string }[]
+        format: { duration: string }
+      }
+      const [s] = probe.streams
+      expect(probe.streams.length, `uma faixa de áudio: ${rel}`).toBe(1)
+      expect(s.codec_name, `codec de ${rel}`).toBe('mp3')
+      expect(s.channels, `mono: ${rel}`).toBe(1)
+      expect(s.bit_rate, `32 kbps: ${rel}`).toBe('32000')
+      const dur = Number(probe.format.duration)
+      expect(dur, `duração > 0: ${rel}`).toBeGreaterThan(0.1)
+      duracoes.push(dur)
+    }
+    expect(Math.max(...duracoes), 'amostra inclui clips longos (>5 s)').toBeGreaterThan(5)
+    console.log(
+      `amostra: ${duracoes.length} clips, ${bytes} bytes, duração ${Math.min(...duracoes).toFixed(2)}–${Math.max(...duracoes).toFixed(2)} s`,
+    )
+
+    const doc = readFileSync(join(process.cwd(), 'docs', 'audio.md'), 'utf8')
+    for (const marca of ['6 797', '85 876 512', '32 kbps', 'manifest.json']) {
+      expect(doc, `docs/audio.md contém «${marca}»`).toContain(marca)
+    }
   })
 
   test('amostra de 24 ficheiros existe e toca (duration > 0)', async ({ page }) => {
@@ -232,6 +305,18 @@ test.describe('Biblioteca de áudio PT-PT', () => {
     expect(await falado(page), 'fallback TTS depois de play() recusado').toContain('Muito bem!')
   })
 
+  test('erro do ficheiro (onerror) cai em speechSynthesis', async ({ page }) => {
+    await stubVoz(page)
+    await stubAudio(page, { autoEnd: true, event: 'error' })
+    await gotoHome(page)
+    await waitManifest(page)
+
+    await dizer(page, 'Muito bem!')
+    const a = await audios(page)
+    expect(a.length, 'tentou tocar o ficheiro da biblioteca').toBe(1)
+    expect(await falado(page), 'fallback TTS depois de onerror').toContain('Muito bem!')
+  })
+
   test('S.audio === "tts" salta a biblioteca e usa speechSynthesis', async ({ page }) => {
     await stubVoz(page)
     await stubAudio(page)
@@ -289,6 +374,62 @@ test.describe('Biblioteca de áudio PT-PT', () => {
 
     expect(r.status, 'MP3 responde 200').toBe(200)
     expect(r.cache, 'MP3 guardado no Cache Storage pelo service worker').toBe(true)
+  })
+
+  test('ronda com áudio só faz pedidos same-origin; SW sabichao-v19 guarda o MP3 on-demand', async ({
+    page,
+  }) => {
+    const erros: string[] = []
+    page.on('console', (m) => {
+      if (m.type() === 'error') erros.push(m.text())
+    })
+    page.on('pageerror', (e) => erros.push(e.message))
+
+    const sw = readFileSync(join(process.cwd(), 'sw.js'), 'utf8')
+    const versao = /const CACHE = '([^']+)'/.exec(sw)?.[1]
+    expect(versao, 'CACHE do sw.js').toBe('sabichao-v19')
+
+    await gotoHome(page)
+    const base = new URL(page.url()).origin
+    await page.evaluate(() => navigator.serviceWorker.ready)
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller, undefined, {
+      timeout: 20_000,
+    })
+    const chavesCache = await page.evaluate(() => caches.keys())
+    expect(chavesCache, 'o SW instalou a cache da versão atual').toContain(versao)
+
+    // todos os pedidos de rede durante a ronda (e do áudio) são registados
+    const pedidos: { url: string; origem: string }[] = []
+    page.on('request', (r) => {
+      const u = new URL(r.url())
+      pedidos.push({ url: r.url(), origem: u.origin })
+    })
+
+    await startGame(page, 'letras')
+    const mp3 = () =>
+      pedidos.filter((p) => /\/assets\/audio\/pt\/[0-9a-f]{40}\.mp3$/.test(p.url)).map((p) => p.url)
+    await expect.poll(() => mp3().length, { timeout: 10_000 }).toBeGreaterThan(0)
+
+    // a ronda está viva (opções à vista) e os pedidos são todos do próprio site
+    await expect(page.locator('#opcoes .carta').first()).toBeVisible()
+    expect(
+      pedidos.filter((p) => p.origem !== base),
+      `pedidos fora do próprio site:\n${pedidos.filter((p) => p.origem !== base).map((p) => p.url).join('\n')}`,
+    ).toEqual([])
+    expect(pedidos.filter((p) => /192\.168\.|:8082|:8188/i.test(p.url)), 'sem servidores locais/externos').toEqual([])
+
+    // o MP3 pedido pelo <audio> fica no Cache Storage do SW (on-demand, para offline)
+    const urlMp3 = mp3()[0]
+    const guardado = await page.evaluate(async (url) => {
+      for (let i = 0; i < 40; i++) {
+        if (await caches.match(url, { ignoreSearch: true })) return true
+        await new Promise((ok) => setTimeout(ok, 100))
+      }
+      return false
+    }, urlMp3)
+    expect(guardado, `MP3 em cache do SW: ${urlMp3}`).toBe(true)
+
+    expect(erros, 'erros de consola').toEqual([])
   })
 
   test('axe 0 violações e 0 erros de consola (início e jogo)', async ({ page }, testInfo) => {

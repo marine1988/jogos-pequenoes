@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T01:29:57.788Z",
+  "timestamp": "2026-12-17T02:23:58.804Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"comboio\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cogumelo\"><span class=\"emoji\">🍄</span><span class=\"palavra\"><b>c</b>ogumelo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
           "target": [
-            "button[aria-label=\"cogumelo\"]"
+            "button[aria-label=\"mota\"]"
           ]
         },
         {
@@ -1147,7 +1147,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em batata. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -1237,9 +1237,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"comboio\"]"
           ]
         },
         {
@@ -1255,9 +1255,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cogumelo\"><span class=\"emoji\">🍄</span><span class=\"palavra\"><b>c</b>ogumelo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
           "target": [
-            "button[aria-label=\"cogumelo\"]"
+            "button[aria-label=\"mota\"]"
           ]
         },
         {
@@ -1291,7 +1291,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em batata. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -1327,7 +1327,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em batata. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -2787,9 +2787,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"comboio\"]"
           ]
         },
         {
@@ -2805,9 +2805,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cogumelo\"><span class=\"emoji\">🍄</span><span class=\"palavra\"><b>c</b>ogumelo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
           "target": [
-            "button[aria-label=\"cogumelo\"]"
+            "button[aria-label=\"mota\"]"
           ]
         },
         {
@@ -2841,7 +2841,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em batata. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -2877,7 +2877,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em batata. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -2927,7 +2927,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em batata. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -3073,9 +3073,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"comboio\"]"
           ]
         },
         {
@@ -3105,9 +3105,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cogumelo\"><span class=\"emoji\">🍄</span><span class=\"palavra\"><b>c</b>ogumelo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
           "target": [
-            "button[aria-label=\"cogumelo\"]"
+            "button[aria-label=\"mota\"]"
           ]
         },
         {
@@ -3169,7 +3169,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em batata. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -3259,9 +3259,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"comboio\"]"
           ]
         },
         {
@@ -3277,9 +3277,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cogumelo\"><span class=\"emoji\">🍄</span><span class=\"palavra\"><b>c</b>ogumelo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
           "target": [
-            "button[aria-label=\"cogumelo\"]"
+            "button[aria-label=\"mota\"]"
           ]
         },
         {
@@ -3313,7 +3313,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em batata. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -3464,9 +3464,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"comboio\"]"
           ]
         },
         {
@@ -3489,9 +3489,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cogumelo\"><span class=\"emoji\">🍄</span><span class=\"palavra\"><b>c</b>ogumelo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
           "target": [
-            "button[aria-label=\"cogumelo\"]"
+            "button[aria-label=\"mota\"]"
           ]
         },
         {
@@ -4092,9 +4092,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"comboio\"]"
           ]
         },
         {
@@ -4110,9 +4110,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"cogumelo\"><span class=\"emoji\">🍄</span><span class=\"palavra\"><b>c</b>ogumelo</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
           "target": [
-            "button[aria-label=\"cogumelo\"]"
+            "button[aria-label=\"mota\"]"
           ]
         },
         {
@@ -4369,7 +4369,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">B<small>b</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">M<small>m</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4382,7 +4382,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">B<small>b</small></span>",
+          "html": "<span class=\"letra\">M<small>m</small></span>",
           "target": [
             ".letra"
           ],
@@ -4401,7 +4401,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">B<small>b</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">M<small>m</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4414,7 +4414,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>b</small>",
+          "html": "<small>m</small>",
           "target": [
             "small"
           ],
@@ -4446,7 +4446,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Letra B. B, como em batata. Qual destes começa por B?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Letra M. M, como em maçã. Qual destes começa por M?</p>",
           "target": [
             "#legenda"
           ],
@@ -4483,9 +4483,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bicicleta\"><span class=\"emoji\">🚲</span><span class=\"palavra\"><b>b</b>icicleta</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
           "target": [
-            "button[aria-label=\"bicicleta\"]"
+            "button[aria-label=\"comboio\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

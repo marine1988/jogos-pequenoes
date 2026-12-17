@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T01:19:11.624Z",
+  "timestamp": "2026-12-17T02:13:21.226Z",
   "url": "http://localhost:4173/#comeca",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"banana\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"roda\" data-som=\"r\" data-palavra=\"roda\"><span class=\"emoji\" aria-hidden=\"true\">🛞</span><span class=\"palavra\"><b>r</b>oda</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"roda\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"peixe\" data-som=\"p\" data-palavra=\"peixe\"><span class=\"emoji\" aria-hidden=\"true\">🐟</span><span class=\"palavra\"><b>p</b>eixe</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapo\" data-som=\"s\" data-palavra=\"sapo\"><span class=\"emoji\" aria-hidden=\"true\">🐸</span><span class=\"palavra\"><b>s</b>apo</span></button>",
           "target": [
-            "button[aria-label=\"peixe\"]"
+            "button[aria-label=\"sapo\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sapato, rato, peixe. Qual começa como porta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, roda, sapo. Qual começa como sapato?</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,9 +1277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"banana\"]"
           ]
         },
         {
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"roda\" data-som=\"r\" data-palavra=\"roda\"><span class=\"emoji\" aria-hidden=\"true\">🛞</span><span class=\"palavra\"><b>r</b>oda</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"roda\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"peixe\" data-som=\"p\" data-palavra=\"peixe\"><span class=\"emoji\" aria-hidden=\"true\">🐟</span><span class=\"palavra\"><b>p</b>eixe</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapo\" data-som=\"s\" data-palavra=\"sapo\"><span class=\"emoji\" aria-hidden=\"true\">🐸</span><span class=\"palavra\"><b>s</b>apo</span></button>",
           "target": [
-            "button[aria-label=\"peixe\"]"
+            "button[aria-label=\"sapo\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sapato, rato, peixe. Qual começa como porta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, roda, sapo. Qual começa como sapato?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sapato, rato, peixe. Qual começa como porta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, roda, sapo. Qual começa como sapato?</div>",
           "target": [
             "#vivo"
           ]
@@ -2627,9 +2627,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">👟</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🍌</span>",
           "target": [
-            "button[aria-label=\"sapato\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"banana\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2659,9 +2659,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐭</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🛞</span>",
           "target": [
-            "button[aria-label=\"rato\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"roda\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2691,9 +2691,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐟</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🐸</span>",
           "target": [
-            "button[aria-label=\"peixe\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"sapo\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2941,9 +2941,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"banana\"]"
           ]
         },
         {
@@ -2959,9 +2959,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"roda\" data-som=\"r\" data-palavra=\"roda\"><span class=\"emoji\" aria-hidden=\"true\">🛞</span><span class=\"palavra\"><b>r</b>oda</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"roda\"]"
           ]
         },
         {
@@ -2977,9 +2977,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"peixe\" data-som=\"p\" data-palavra=\"peixe\"><span class=\"emoji\" aria-hidden=\"true\">🐟</span><span class=\"palavra\"><b>p</b>eixe</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapo\" data-som=\"s\" data-palavra=\"sapo\"><span class=\"emoji\" aria-hidden=\"true\">🐸</span><span class=\"palavra\"><b>s</b>apo</span></button>",
           "target": [
-            "button[aria-label=\"peixe\"]"
+            "button[aria-label=\"sapo\"]"
           ]
         },
         {
@@ -3013,7 +3013,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sapato, rato, peixe. Qual começa como porta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, roda, sapo. Qual começa como sapato?</div>",
           "target": [
             "#vivo"
           ]
@@ -3049,7 +3049,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sapato, rato, peixe. Qual começa como porta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, roda, sapo. Qual começa como sapato?</div>",
           "target": [
             "#vivo"
           ]
@@ -3099,7 +3099,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sapato, rato, peixe. Qual começa como porta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, roda, sapo. Qual começa como sapato?</div>",
           "target": [
             "#vivo"
           ]
@@ -3245,9 +3245,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"banana\"]"
           ]
         },
         {
@@ -3277,9 +3277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"roda\" data-som=\"r\" data-palavra=\"roda\"><span class=\"emoji\" aria-hidden=\"true\">🛞</span><span class=\"palavra\"><b>r</b>oda</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"roda\"]"
           ]
         },
         {
@@ -3309,9 +3309,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"peixe\" data-som=\"p\" data-palavra=\"peixe\"><span class=\"emoji\" aria-hidden=\"true\">🐟</span><span class=\"palavra\"><b>p</b>eixe</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapo\" data-som=\"s\" data-palavra=\"sapo\"><span class=\"emoji\" aria-hidden=\"true\">🐸</span><span class=\"palavra\"><b>s</b>apo</span></button>",
           "target": [
-            "button[aria-label=\"peixe\"]"
+            "button[aria-label=\"sapo\"]"
           ]
         },
         {
@@ -3373,7 +3373,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sapato, rato, peixe. Qual começa como porta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, roda, sapo. Qual começa como sapato?</div>",
           "target": [
             "#vivo"
           ]
@@ -3463,9 +3463,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"banana\"]"
           ]
         },
         {
@@ -3481,9 +3481,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"roda\" data-som=\"r\" data-palavra=\"roda\"><span class=\"emoji\" aria-hidden=\"true\">🛞</span><span class=\"palavra\"><b>r</b>oda</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"roda\"]"
           ]
         },
         {
@@ -3499,9 +3499,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"peixe\" data-som=\"p\" data-palavra=\"peixe\"><span class=\"emoji\" aria-hidden=\"true\">🐟</span><span class=\"palavra\"><b>p</b>eixe</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapo\" data-som=\"s\" data-palavra=\"sapo\"><span class=\"emoji\" aria-hidden=\"true\">🐸</span><span class=\"palavra\"><b>s</b>apo</span></button>",
           "target": [
-            "button[aria-label=\"peixe\"]"
+            "button[aria-label=\"sapo\"]"
           ]
         },
         {
@@ -3535,7 +3535,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: sapato, rato, peixe. Qual começa como porta?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, roda, sapo. Qual começa como sapato?</div>",
           "target": [
             "#vivo"
           ]
@@ -3679,9 +3679,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"banana\"]"
           ]
         },
         {
@@ -3697,9 +3697,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"roda\" data-som=\"r\" data-palavra=\"roda\"><span class=\"emoji\" aria-hidden=\"true\">🛞</span><span class=\"palavra\"><b>r</b>oda</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"roda\"]"
           ]
         },
         {
@@ -3715,9 +3715,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"peixe\" data-som=\"p\" data-palavra=\"peixe\"><span class=\"emoji\" aria-hidden=\"true\">🐟</span><span class=\"palavra\"><b>p</b>eixe</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapo\" data-som=\"s\" data-palavra=\"sapo\"><span class=\"emoji\" aria-hidden=\"true\">🐸</span><span class=\"palavra\"><b>s</b>apo</span></button>",
           "target": [
-            "button[aria-label=\"peixe\"]"
+            "button[aria-label=\"sapo\"]"
           ]
         },
         {
@@ -4318,9 +4318,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"banana\"]"
           ]
         },
         {
@@ -4336,9 +4336,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"roda\" data-som=\"r\" data-palavra=\"roda\"><span class=\"emoji\" aria-hidden=\"true\">🛞</span><span class=\"palavra\"><b>r</b>oda</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"roda\"]"
           ]
         },
         {
@@ -4354,9 +4354,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"peixe\" data-som=\"p\" data-palavra=\"peixe\"><span class=\"emoji\" aria-hidden=\"true\">🐟</span><span class=\"palavra\"><b>p</b>eixe</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapo\" data-som=\"s\" data-palavra=\"sapo\"><span class=\"emoji\" aria-hidden=\"true\">🐸</span><span class=\"palavra\"><b>s</b>apo</span></button>",
           "target": [
-            "button[aria-label=\"peixe\"]"
+            "button[aria-label=\"sapo\"]"
           ]
         },
         {
@@ -4626,7 +4626,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: sapato, rato, peixe. Qual começa como porta?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: banana, roda, sapo. Qual começa como sapato?</p>",
           "target": [
             "#legenda"
           ],
@@ -4663,9 +4663,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"sapato\" data-som=\"s\" data-palavra=\"sapato\"><span class=\"emoji\" aria-hidden=\"true\">👟</span><span class=\"palavra\"><b>s</b>apato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
           "target": [
-            "button[aria-label=\"sapato\"]"
+            "button[aria-label=\"banana\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         },
@@ -4682,9 +4682,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rato\" data-som=\"r\" data-palavra=\"rato\"><span class=\"emoji\" aria-hidden=\"true\">🐭</span><span class=\"palavra\"><b>r</b>ato</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"roda\" data-som=\"r\" data-palavra=\"roda\"><span class=\"emoji\" aria-hidden=\"true\">🛞</span><span class=\"palavra\"><b>r</b>oda</span></button>",
           "target": [
-            "button[aria-label=\"rato\"]"
+            "button[aria-label=\"roda\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

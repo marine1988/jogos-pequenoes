@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T01:09:06.645Z",
+  "timestamp": "2026-12-17T02:02:12.433Z",
   "url": "http://localhost:4173/#rimar",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"balão\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
-            "button[aria-label=\"balão\"]"
+            ".vista"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Sol, balão ou uva. Qual rima com leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Balão, sol ou uva. Qual rima com leão?</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,9 +1277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"balão\"]"
           ]
         },
         {
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
-            "button[aria-label=\"balão\"]"
+            ".vista"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Sol, balão ou uva. Qual rima com leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Balão, sol ou uva. Qual rima com leão?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Sol, balão ou uva. Qual rima com leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Balão, sol ou uva. Qual rima com leão?</div>",
           "target": [
             "#vivo"
           ]
@@ -2659,9 +2659,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">☀️</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🎈</span>",
           "target": [
-            ".vista > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"balão\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2691,9 +2691,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🎈</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">☀️</span>",
           "target": [
-            "button[aria-label=\"balão\"] > .emoji[aria-hidden=\"true\"]"
+            ".vista > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2973,9 +2973,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"balão\"]"
           ]
         },
         {
@@ -2991,9 +2991,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
-            "button[aria-label=\"balão\"]"
+            ".vista"
           ]
         },
         {
@@ -3045,7 +3045,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Sol, balão ou uva. Qual rima com leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Balão, sol ou uva. Qual rima com leão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3081,7 +3081,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Sol, balão ou uva. Qual rima com leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Balão, sol ou uva. Qual rima com leão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3131,7 +3131,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Sol, balão ou uva. Qual rima com leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Balão, sol ou uva. Qual rima com leão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3277,9 +3277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"balão\"]"
           ]
         },
         {
@@ -3309,9 +3309,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
-            "button[aria-label=\"balão\"]"
+            ".vista"
           ]
         },
         {
@@ -3405,7 +3405,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Sol, balão ou uva. Qual rima com leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Balão, sol ou uva. Qual rima com leão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3495,9 +3495,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"balão\"]"
           ]
         },
         {
@@ -3513,9 +3513,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
-            "button[aria-label=\"balão\"]"
+            ".vista"
           ]
         },
         {
@@ -3567,7 +3567,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Sol, balão ou uva. Qual rima com leão?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: Balão, sol ou uva. Qual rima com leão?</div>",
           "target": [
             "#vivo"
           ]
@@ -3718,9 +3718,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"balão\"]"
           ]
         },
         {
@@ -3743,9 +3743,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
-            "button[aria-label=\"balão\"]"
+            ".vista"
           ]
         },
         {
@@ -4210,9 +4210,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"balão\"]"
           ]
         },
         {
@@ -4228,9 +4228,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
-            "button[aria-label=\"balão\"]"
+            ".vista"
           ]
         },
         {
@@ -4375,9 +4375,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
+          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
           "target": [
-            ".vista"
+            "button[aria-label=\"balão\"]"
           ]
         },
         {
@@ -4393,9 +4393,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta rimaOpt\" type=\"button\" aria-label=\"balão\" data-palavra=\"balão\" data-rima=\"1\"><span class=\"emoji\" aria-hidden=\"true\">🎈</span><span class=\"palavra\">bal<b>ão</b></span></button>",
+          "html": "<button class=\"carta rimaOpt vista no\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-rima=\"0\" disabled=\"\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span><span class=\"palavra\">s<b>ol</b></span></button>",
           "target": [
-            "button[aria-label=\"balão\"]"
+            ".vista"
           ]
         },
         {
@@ -4875,7 +4875,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Ouve outra vez: Sol, balão ou uva. Qual rima com leão?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Ouve outra vez: Balão, sol ou uva. Qual rima com leão?</p>",
           "target": [
             "#legenda"
           ],
