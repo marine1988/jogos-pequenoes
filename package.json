@@ -16,6 +16,8 @@
     "test": "playwright test",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
+    "test:api": "node --test tools/ranking/test-api.mjs",
+    "ranking:migrate": "node tools/ranking/migrate.mjs",
     "shots": "node scripts/shots.mjs docs/audit"
   },
   "keywords": [

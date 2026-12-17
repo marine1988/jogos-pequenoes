@@ -145,6 +145,8 @@ node scripts/live-check.mjs https://sabichao-jogos.vercel.app docs/audit
 index.html              markup, meta tags, símbolos SVG (mocho, jogos, animais)
 manifest.webmanifest    identidade da app (nome, cores, ícones, standalone)
 sw.js                   service worker: cache-first para uso offline
+api/                    Vercel Functions do ranking online (conta, entrar, sair, pontuacao, ranking) — docs/ranking.md
+lib/                    código partilhado das funções (validação, PIN, tokens, SQL)
 assets/
   app.css               todos os estilos (paleta, cenário, ecrãs, animações)
   app.js                toda a lógica do jogo (estado, jogos, voz, textos PT/EN)
@@ -157,6 +159,7 @@ scripts/
   shots.mjs             capturas em docs/audit + verificação da consola
   live-check.mjs        verifica o site publicado (14 jogos, onboarding, modo, companhia, consola)
 tests/                  suite Playwright (smoke, onboarding, companhia, jogos, novos-jogos, palmas, comeca, rimar, ler, pontinhos, falta, pais, idiomas, PWA, axe)
+tools/ranking/          schema.sql, migrate.mjs e testes node:test do backend do ranking — docs/ranking.md
 playwright.config.ts    viewports, webServer em 4173, reporter list + html
 docs/audit/             capturas de ecrã e relatórios do axe
 android-app/            app Android em Flutter (WebView + assets embutidos) — docs/android-app.md
@@ -487,6 +490,16 @@ curl -s https://sabichao-jogos.vercel.app/ | grep -c 'Sabichão'
 Serve qualquer outro alojamento de ficheiros estáticos (GitHub Pages, Netlify, um
 `nginx` na rede de casa). Basta servir a raiz do projeto em **HTTPS** (ou
 `localhost`) para o service worker e a instalação como app funcionarem.
+
+## Ranking online (backend)
+
+As contas de jogador (nome + PIN) e as pontuações vivem em Vercel Functions
+(`api/*.js`) sobre Neon Postgres (`sabichao_contas`, `sabichao_sessoes`,
+`sabichao_pontuacoes`), com um ranking público em `/api/ranking?jogo=<id|geral>`.
+Schema, endpoints, exemplos `curl`, segurança e testes estão em
+[`docs/ranking.md`](docs/ranking.md). Migrar: `node tools/ranking/migrate.mjs`;
+testar: `node --test tools/ranking/test-api.mjs`. O jogo continua a funcionar
+offline sem conta.
 
 As `og:image` e `og:url` no `index.html` já apontam para URLs absolutas do domínio
 de produção (as redes sociais não resolvem caminhos relativos); se o domínio mudar,
