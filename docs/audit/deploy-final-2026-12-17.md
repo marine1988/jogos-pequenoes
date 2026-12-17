@@ -109,3 +109,26 @@ Rogério aprovou o push; `git push origin main` empurrou 13 commits (`f9399ef..e
 | `GET /api/ranking?jogo=letras` | HTTP **200** (1 entrada, nível 1) |
 
 Nota: o ranking tem agora uma conta real («Xavier», 14 pontos) criada depois da limpeza do QA — não é resíduo de teste, não foi apagada.
+
+## Biblioteca de áudio regenerada em PT-PT (OmniVoice) + deploy (2026-12-17, 23:40 UTC)
+
+A biblioteca anterior tinha sido gerada com o `voxcpm2-tts` do llama-swap (`gen_audio.py`), que
+**não tem opção de idioma** e saía **pt-BR**. Regenerada com VoiceStudio/OmniVoice
+(`language="Portuguese (Portugal)"`, voz `dora`) via `tools/audio/gen_audio_omnivoice.py`
+(6 797 frases, 0 falhas, 76,2 MB, 308 min; durações 0,79–7,15 s, mediana 2,67 s). Mesmos nomes
+sha1 e mesmo manifest → o jogo não mudou, só o áudio. `sw.js` CACHE `v21` → `v22`.
+
+| Verificação | Resultado |
+| --- | --- |
+| Manifest | 6 797 entradas = 6 797 MP3; 0 em falta, 0 vazios |
+| Testes | `npx playwright test tests/audio.spec.ts tests/ranking.spec.ts` → 66 passed |
+| Commits | `9e738e2` (áudio + gerador + docs + sw v22), `310bacf` (testes leem a versão do sw.js) |
+| Push | `a2fe08ee..310bacf6  main -> main` |
+| Workflow | run [#50185149452](https://github.com/marine1988/sabichao/actions/runs/50185149452) — `completed / success` |
+| `GET /sw.js` | `sabichao-v22` |
+| `GET /assets/audio/pt/manifest.json` | 6 797 entradas |
+| `GET /assets/audio/pt/001e8681b4….mp3` | HTTP 200, 12 288 B = ficheiro local (byte a byte) |
+| `GET /` e `/api/ranking?jogo=geral` | HTTP 200 |
+
+Nota operacional: durante a geração a GPU é do VoiceStudio (`vs_gpu.py --lease …`);
+o Unraid Docker Watchdog passou a ignorar o `llama-swap` quando há lease ativa (14:58).
