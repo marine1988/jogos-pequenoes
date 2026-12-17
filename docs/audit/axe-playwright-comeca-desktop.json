@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T02:23:35.219Z",
+  "timestamp": "2026-12-17T03:53:16.785Z",
   "url": "http://localhost:4173/#comeca",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"flor\" data-som=\"f\" data-palavra=\"flor\"><span class=\"emoji\" aria-hidden=\"true\">🌸</span><span class=\"palavra\"><b>f</b>lor</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"flor\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"luva\" data-som=\"l\" data-palavra=\"luva\"><span class=\"emoji\" aria-hidden=\"true\">🧤</span><span class=\"palavra\"><b>l</b>uva</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"maçã\" data-som=\"m\" data-palavra=\"maçã\"><span class=\"emoji\" aria-hidden=\"true\">🍎</span><span class=\"palavra\"><b>m</b>açã</span></button>",
           "target": [
-            "button[aria-label=\"luva\"]"
+            "button[aria-label=\"maçã\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rádio\" data-som=\"r\" data-palavra=\"rádio\"><span class=\"emoji\" aria-hidden=\"true\">📻</span><span class=\"palavra\"><b>r</b>ádio</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"carro\" data-som=\"c\" data-palavra=\"carro\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
           "target": [
-            "button[aria-label=\"rádio\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, luva, rádio. Qual começa como roda?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: flor, maçã, carro. Qual começa como mala?</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,9 +1277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"flor\" data-som=\"f\" data-palavra=\"flor\"><span class=\"emoji\" aria-hidden=\"true\">🌸</span><span class=\"palavra\"><b>f</b>lor</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"flor\"]"
           ]
         },
         {
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"luva\" data-som=\"l\" data-palavra=\"luva\"><span class=\"emoji\" aria-hidden=\"true\">🧤</span><span class=\"palavra\"><b>l</b>uva</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"maçã\" data-som=\"m\" data-palavra=\"maçã\"><span class=\"emoji\" aria-hidden=\"true\">🍎</span><span class=\"palavra\"><b>m</b>açã</span></button>",
           "target": [
-            "button[aria-label=\"luva\"]"
+            "button[aria-label=\"maçã\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rádio\" data-som=\"r\" data-palavra=\"rádio\"><span class=\"emoji\" aria-hidden=\"true\">📻</span><span class=\"palavra\"><b>r</b>ádio</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"carro\" data-som=\"c\" data-palavra=\"carro\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
           "target": [
-            "button[aria-label=\"rádio\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, luva, rádio. Qual começa como roda?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: flor, maçã, carro. Qual começa como mala?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, luva, rádio. Qual começa como roda?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: flor, maçã, carro. Qual começa como mala?</div>",
           "target": [
             "#vivo"
           ]
@@ -1574,70 +1574,6 @@
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#onboarding > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg>",
-          "target": [
-            "button[data-lang=\"pt\"] > .bandeira"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
-          "target": [
-            "button[data-lang=\"en\"] > .bandeira"
           ]
         },
         {
@@ -2627,9 +2563,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🍌</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🌸</span>",
           "target": [
-            "button[aria-label=\"banana\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"flor\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2659,9 +2595,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🧤</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🍎</span>",
           "target": [
-            "button[aria-label=\"luva\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"maçã\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2691,9 +2627,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">📻</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">🚗</span>",
           "target": [
-            "button[aria-label=\"rádio\"] > .emoji[aria-hidden=\"true\"]"
+            "button[aria-label=\"carro\"] > .emoji[aria-hidden=\"true\"]"
           ]
         },
         {
@@ -2855,6 +2791,70 @@
           "target": [
             "#festa"
           ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg>",
+          "target": [
+            "button[data-lang=\"pt\"] > .bandeira"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
+          "target": [
+            "button[data-lang=\"en\"] > .bandeira"
+          ]
         }
       ]
     },
@@ -2941,9 +2941,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"flor\" data-som=\"f\" data-palavra=\"flor\"><span class=\"emoji\" aria-hidden=\"true\">🌸</span><span class=\"palavra\"><b>f</b>lor</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"flor\"]"
           ]
         },
         {
@@ -2959,9 +2959,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"luva\" data-som=\"l\" data-palavra=\"luva\"><span class=\"emoji\" aria-hidden=\"true\">🧤</span><span class=\"palavra\"><b>l</b>uva</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"maçã\" data-som=\"m\" data-palavra=\"maçã\"><span class=\"emoji\" aria-hidden=\"true\">🍎</span><span class=\"palavra\"><b>m</b>açã</span></button>",
           "target": [
-            "button[aria-label=\"luva\"]"
+            "button[aria-label=\"maçã\"]"
           ]
         },
         {
@@ -2977,9 +2977,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rádio\" data-som=\"r\" data-palavra=\"rádio\"><span class=\"emoji\" aria-hidden=\"true\">📻</span><span class=\"palavra\"><b>r</b>ádio</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"carro\" data-som=\"c\" data-palavra=\"carro\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
           "target": [
-            "button[aria-label=\"rádio\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -3013,7 +3013,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, luva, rádio. Qual começa como roda?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: flor, maçã, carro. Qual começa como mala?</div>",
           "target": [
             "#vivo"
           ]
@@ -3049,7 +3049,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, luva, rádio. Qual começa como roda?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: flor, maçã, carro. Qual começa como mala?</div>",
           "target": [
             "#vivo"
           ]
@@ -3099,7 +3099,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, luva, rádio. Qual começa como roda?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: flor, maçã, carro. Qual começa como mala?</div>",
           "target": [
             "#vivo"
           ]
@@ -3245,9 +3245,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"flor\" data-som=\"f\" data-palavra=\"flor\"><span class=\"emoji\" aria-hidden=\"true\">🌸</span><span class=\"palavra\"><b>f</b>lor</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"flor\"]"
           ]
         },
         {
@@ -3277,9 +3277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"luva\" data-som=\"l\" data-palavra=\"luva\"><span class=\"emoji\" aria-hidden=\"true\">🧤</span><span class=\"palavra\"><b>l</b>uva</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"maçã\" data-som=\"m\" data-palavra=\"maçã\"><span class=\"emoji\" aria-hidden=\"true\">🍎</span><span class=\"palavra\"><b>m</b>açã</span></button>",
           "target": [
-            "button[aria-label=\"luva\"]"
+            "button[aria-label=\"maçã\"]"
           ]
         },
         {
@@ -3309,9 +3309,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rádio\" data-som=\"r\" data-palavra=\"rádio\"><span class=\"emoji\" aria-hidden=\"true\">📻</span><span class=\"palavra\"><b>r</b>ádio</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"carro\" data-som=\"c\" data-palavra=\"carro\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
           "target": [
-            "button[aria-label=\"rádio\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -3373,7 +3373,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, luva, rádio. Qual começa como roda?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: flor, maçã, carro. Qual começa como mala?</div>",
           "target": [
             "#vivo"
           ]
@@ -3463,9 +3463,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"flor\" data-som=\"f\" data-palavra=\"flor\"><span class=\"emoji\" aria-hidden=\"true\">🌸</span><span class=\"palavra\"><b>f</b>lor</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"flor\"]"
           ]
         },
         {
@@ -3481,9 +3481,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"luva\" data-som=\"l\" data-palavra=\"luva\"><span class=\"emoji\" aria-hidden=\"true\">🧤</span><span class=\"palavra\"><b>l</b>uva</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"maçã\" data-som=\"m\" data-palavra=\"maçã\"><span class=\"emoji\" aria-hidden=\"true\">🍎</span><span class=\"palavra\"><b>m</b>açã</span></button>",
           "target": [
-            "button[aria-label=\"luva\"]"
+            "button[aria-label=\"maçã\"]"
           ]
         },
         {
@@ -3499,9 +3499,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rádio\" data-som=\"r\" data-palavra=\"rádio\"><span class=\"emoji\" aria-hidden=\"true\">📻</span><span class=\"palavra\"><b>r</b>ádio</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"carro\" data-som=\"c\" data-palavra=\"carro\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
           "target": [
-            "button[aria-label=\"rádio\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -3535,7 +3535,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: banana, luva, rádio. Qual começa como roda?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve bem: flor, maçã, carro. Qual começa como mala?</div>",
           "target": [
             "#vivo"
           ]
@@ -3679,9 +3679,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"flor\" data-som=\"f\" data-palavra=\"flor\"><span class=\"emoji\" aria-hidden=\"true\">🌸</span><span class=\"palavra\"><b>f</b>lor</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"flor\"]"
           ]
         },
         {
@@ -3697,9 +3697,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"luva\" data-som=\"l\" data-palavra=\"luva\"><span class=\"emoji\" aria-hidden=\"true\">🧤</span><span class=\"palavra\"><b>l</b>uva</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"maçã\" data-som=\"m\" data-palavra=\"maçã\"><span class=\"emoji\" aria-hidden=\"true\">🍎</span><span class=\"palavra\"><b>m</b>açã</span></button>",
           "target": [
-            "button[aria-label=\"luva\"]"
+            "button[aria-label=\"maçã\"]"
           ]
         },
         {
@@ -3715,9 +3715,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rádio\" data-som=\"r\" data-palavra=\"rádio\"><span class=\"emoji\" aria-hidden=\"true\">📻</span><span class=\"palavra\"><b>r</b>ádio</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"carro\" data-som=\"c\" data-palavra=\"carro\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
           "target": [
-            "button[aria-label=\"rádio\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -4318,9 +4318,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"flor\" data-som=\"f\" data-palavra=\"flor\"><span class=\"emoji\" aria-hidden=\"true\">🌸</span><span class=\"palavra\"><b>f</b>lor</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"flor\"]"
           ]
         },
         {
@@ -4336,9 +4336,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"luva\" data-som=\"l\" data-palavra=\"luva\"><span class=\"emoji\" aria-hidden=\"true\">🧤</span><span class=\"palavra\"><b>l</b>uva</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"maçã\" data-som=\"m\" data-palavra=\"maçã\"><span class=\"emoji\" aria-hidden=\"true\">🍎</span><span class=\"palavra\"><b>m</b>açã</span></button>",
           "target": [
-            "button[aria-label=\"luva\"]"
+            "button[aria-label=\"maçã\"]"
           ]
         },
         {
@@ -4354,9 +4354,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"rádio\" data-som=\"r\" data-palavra=\"rádio\"><span class=\"emoji\" aria-hidden=\"true\">📻</span><span class=\"palavra\"><b>r</b>ádio</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"carro\" data-som=\"c\" data-palavra=\"carro\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
           "target": [
-            "button[aria-label=\"rádio\"]"
+            "button[aria-label=\"carro\"]"
           ]
         },
         {
@@ -4626,7 +4626,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: banana, luva, rádio. Qual começa como roda?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Ouve bem: flor, maçã, carro. Qual começa como mala?</p>",
           "target": [
             "#legenda"
           ],
@@ -4663,9 +4663,28 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"banana\" data-som=\"b\" data-palavra=\"banana\"><span class=\"emoji\" aria-hidden=\"true\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"flor\" data-som=\"f\" data-palavra=\"flor\"><span class=\"emoji\" aria-hidden=\"true\">🌸</span><span class=\"palavra\"><b>f</b>lor</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"flor\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Unable to determine if the visible text is part of the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button class=\"carta somCarta\" type=\"button\" aria-label=\"maçã\" data-som=\"m\" data-palavra=\"maçã\"><span class=\"emoji\" aria-hidden=\"true\">🍎</span><span class=\"palavra\"><b>m</b>açã</span></button>",
+          "target": [
+            "button[aria-label=\"maçã\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

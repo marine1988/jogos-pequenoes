@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T02:13:18.611Z",
+  "timestamp": "2026-12-17T03:42:46.155Z",
   "url": "http://localhost:4173/#formas",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"triângulo\" data-forma=\"triangulo\">",
           "target": [
-            "button[aria-label=\"círculo\"]"
+            "button[aria-label=\"triângulo\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"triângulo\" data-forma=\"triangulo\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
           "target": [
-            "button[aria-label=\"triângulo\"]"
+            "button[aria-label=\"círculo\"]"
           ]
         },
         {
@@ -1277,9 +1277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"triângulo\" data-forma=\"triangulo\">",
           "target": [
-            "button[aria-label=\"círculo\"]"
+            "button[aria-label=\"triângulo\"]"
           ]
         },
         {
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"triângulo\" data-forma=\"triangulo\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
           "target": [
-            "button[aria-label=\"triângulo\"]"
+            "button[aria-label=\"círculo\"]"
           ]
         },
         {
@@ -1574,70 +1574,6 @@
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#onboarding > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg>",
-          "target": [
-            "button[data-lang=\"pt\"] > .bandeira"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
-          "target": [
-            "button[data-lang=\"en\"] > .bandeira"
           ]
         },
         {
@@ -3075,9 +3011,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg class=\"forma\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"translate(50 50) rotate(0) scale(1) translate(-50 -50)\"><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#FFD479\" stroke=\"#101D33\" stroke-width=\"3\" stroke-linejoin=\"round\"></circle></g></svg>",
+          "html": "<svg class=\"forma\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"translate(50 50) rotate(0) scale(1) translate(-50 -50)\"><path d=\"M50 10 93 86 7 86Z\" fill=\"#FF8A6B\" stroke=\"#101D33\" stroke-width=\"3\" stroke-linejoin=\"round\"></path></g></svg>",
           "target": [
-            "button[aria-label=\"círculo\"] > .forma[viewBox=\"0 0 100 100\"][focusable=\"false\"]"
+            "button[aria-label=\"triângulo\"] > .forma[viewBox=\"0 0 100 100\"][focusable=\"false\"]"
           ]
         },
         {
@@ -3107,9 +3043,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg class=\"forma\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"translate(50 50) rotate(0) scale(1) translate(-50 -50)\"><path d=\"M50 10 93 86 7 86Z\" fill=\"#FF8A6B\" stroke=\"#101D33\" stroke-width=\"3\" stroke-linejoin=\"round\"></path></g></svg>",
+          "html": "<svg class=\"forma\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"translate(50 50) rotate(0) scale(1) translate(-50 -50)\"><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"#FFD479\" stroke=\"#101D33\" stroke-width=\"3\" stroke-linejoin=\"round\"></circle></g></svg>",
           "target": [
-            "button[aria-label=\"triângulo\"] > .forma[viewBox=\"0 0 100 100\"][focusable=\"false\"]"
+            "button[aria-label=\"círculo\"] > .forma[viewBox=\"0 0 100 100\"][focusable=\"false\"]"
           ]
         },
         {
@@ -3303,6 +3239,70 @@
           "target": [
             "#festa"
           ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg>",
+          "target": [
+            "button[data-lang=\"pt\"] > .bandeira"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
+          "target": [
+            "button[data-lang=\"en\"] > .bandeira"
+          ]
         }
       ]
     },
@@ -3389,9 +3389,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"triângulo\" data-forma=\"triangulo\">",
           "target": [
-            "button[aria-label=\"círculo\"]"
+            "button[aria-label=\"triângulo\"]"
           ]
         },
         {
@@ -3407,9 +3407,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"triângulo\" data-forma=\"triangulo\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
           "target": [
-            "button[aria-label=\"triângulo\"]"
+            "button[aria-label=\"círculo\"]"
           ]
         },
         {
@@ -3693,9 +3693,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"triângulo\" data-forma=\"triangulo\">",
           "target": [
-            "button[aria-label=\"círculo\"]"
+            "button[aria-label=\"triângulo\"]"
           ]
         },
         {
@@ -3725,9 +3725,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"triângulo\" data-forma=\"triangulo\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
           "target": [
-            "button[aria-label=\"triângulo\"]"
+            "button[aria-label=\"círculo\"]"
           ]
         },
         {
@@ -3911,9 +3911,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"triângulo\" data-forma=\"triangulo\">",
           "target": [
-            "button[aria-label=\"círculo\"]"
+            "button[aria-label=\"triângulo\"]"
           ]
         },
         {
@@ -3929,9 +3929,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"triângulo\" data-forma=\"triangulo\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
           "target": [
-            "button[aria-label=\"triângulo\"]"
+            "button[aria-label=\"círculo\"]"
           ]
         },
         {
@@ -4127,9 +4127,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"triângulo\" data-forma=\"triangulo\">",
           "target": [
-            "button[aria-label=\"círculo\"]"
+            "button[aria-label=\"triângulo\"]"
           ]
         },
         {
@@ -4145,9 +4145,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"triângulo\" data-forma=\"triangulo\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
           "target": [
-            "button[aria-label=\"triângulo\"]"
+            "button[aria-label=\"círculo\"]"
           ]
         },
         {
@@ -4766,9 +4766,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"triângulo\" data-forma=\"triangulo\">",
           "target": [
-            "button[aria-label=\"círculo\"]"
+            "button[aria-label=\"triângulo\"]"
           ]
         },
         {
@@ -4784,9 +4784,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"triângulo\" data-forma=\"triangulo\">",
+          "html": "<button class=\"carta formaCarta\" type=\"button\" aria-label=\"círculo\" data-forma=\"circulo\">",
           "target": [
-            "button[aria-label=\"triângulo\"]"
+            "button[aria-label=\"círculo\"]"
           ]
         },
         {

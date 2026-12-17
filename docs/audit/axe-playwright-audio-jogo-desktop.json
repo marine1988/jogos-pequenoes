@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T02:23:58.804Z",
+  "timestamp": "2026-12-17T03:53:42.560Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"melancia\"><span class=\"emoji\">🍉</span><span class=\"palavra\"><b>m</b>elancia</span></button>",
           "target": [
-            "button[aria-label=\"comboio\"]"
+            "button[aria-label=\"melancia\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dinossauro\"><span class=\"emoji\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"mota\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -1147,7 +1147,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em martelo. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -1237,9 +1237,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"melancia\"><span class=\"emoji\">🍉</span><span class=\"palavra\"><b>m</b>elancia</span></button>",
           "target": [
-            "button[aria-label=\"comboio\"]"
+            "button[aria-label=\"melancia\"]"
           ]
         },
         {
@@ -1255,9 +1255,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dinossauro\"><span class=\"emoji\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"mota\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -1291,7 +1291,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em martelo. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -1327,7 +1327,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em martelo. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -1516,70 +1516,6 @@
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#onboarding > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg>",
-          "target": [
-            "button[data-lang=\"pt\"] > .bandeira"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
-          "target": [
-            "button[data-lang=\"en\"] > .bandeira"
           ]
         },
         {
@@ -2701,6 +2637,70 @@
           "target": [
             "#festa"
           ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg>",
+          "target": [
+            "button[data-lang=\"pt\"] > .bandeira"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
+          "target": [
+            "button[data-lang=\"en\"] > .bandeira"
+          ]
         }
       ]
     },
@@ -2787,9 +2787,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"melancia\"><span class=\"emoji\">🍉</span><span class=\"palavra\"><b>m</b>elancia</span></button>",
           "target": [
-            "button[aria-label=\"comboio\"]"
+            "button[aria-label=\"melancia\"]"
           ]
         },
         {
@@ -2805,9 +2805,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dinossauro\"><span class=\"emoji\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"mota\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -2841,7 +2841,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em martelo. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -2877,7 +2877,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em martelo. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -2927,7 +2927,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em martelo. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -3073,9 +3073,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"melancia\"><span class=\"emoji\">🍉</span><span class=\"palavra\"><b>m</b>elancia</span></button>",
           "target": [
-            "button[aria-label=\"comboio\"]"
+            "button[aria-label=\"melancia\"]"
           ]
         },
         {
@@ -3105,9 +3105,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dinossauro\"><span class=\"emoji\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"mota\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -3169,7 +3169,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em martelo. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -3259,9 +3259,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"melancia\"><span class=\"emoji\">🍉</span><span class=\"palavra\"><b>m</b>elancia</span></button>",
           "target": [
-            "button[aria-label=\"comboio\"]"
+            "button[aria-label=\"melancia\"]"
           ]
         },
         {
@@ -3277,9 +3277,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dinossauro\"><span class=\"emoji\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"mota\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -3313,7 +3313,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em maçã. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra M. M, como em martelo. Qual destes começa por M?</div>",
           "target": [
             "#vivo"
           ]
@@ -3464,9 +3464,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"melancia\"><span class=\"emoji\">🍉</span><span class=\"palavra\"><b>m</b>elancia</span></button>",
           "target": [
-            "button[aria-label=\"comboio\"]"
+            "button[aria-label=\"melancia\"]"
           ]
         },
         {
@@ -3489,9 +3489,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dinossauro\"><span class=\"emoji\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"mota\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -4092,9 +4092,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"melancia\"><span class=\"emoji\">🍉</span><span class=\"palavra\"><b>m</b>elancia</span></button>",
           "target": [
-            "button[aria-label=\"comboio\"]"
+            "button[aria-label=\"melancia\"]"
           ]
         },
         {
@@ -4110,9 +4110,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mota\"><span class=\"emoji\">🏍️</span><span class=\"palavra\"><b>m</b>ota</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dinossauro\"><span class=\"emoji\">🦕</span><span class=\"palavra\"><b>d</b>inossauro</span></button>",
           "target": [
-            "button[aria-label=\"mota\"]"
+            "button[aria-label=\"dinossauro\"]"
           ]
         },
         {
@@ -4446,7 +4446,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Letra M. M, como em maçã. Qual destes começa por M?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Letra M. M, como em martelo. Qual destes começa por M?</p>",
           "target": [
             "#legenda"
           ],
@@ -4483,9 +4483,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"comboio\"><span class=\"emoji\">🚂</span><span class=\"palavra\"><b>c</b>omboio</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"melancia\"><span class=\"emoji\">🍉</span><span class=\"palavra\"><b>m</b>elancia</span></button>",
           "target": [
-            "button[aria-label=\"comboio\"]"
+            "button[aria-label=\"melancia\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

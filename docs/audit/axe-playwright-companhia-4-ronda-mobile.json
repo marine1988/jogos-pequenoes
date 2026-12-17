@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T02:02:22.619Z",
+  "timestamp": "2026-12-17T03:32:41.001Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -1006,9 +1006,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"carro\"><span class=\"emoji\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lâmpada\"><span class=\"emoji\">💡</span><span class=\"palavra\"><b>l</b>âmpada</span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"lâmpada\"]"
           ]
         },
         {
@@ -1046,9 +1046,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mão\"><span class=\"emoji\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"autocarro\"><span class=\"emoji\">🚌</span><span class=\"palavra\"><b>a</b>utocarro</span></button>",
           "target": [
-            "button[aria-label=\"mão\"]"
+            "button[aria-label=\"autocarro\"]"
           ]
         },
         {
@@ -1086,9 +1086,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sol\"><span class=\"emoji\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"violino\"><span class=\"emoji\">🎻</span><span class=\"palavra\"><b>v</b>iolino</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"violino\"]"
           ]
         },
         {
@@ -1166,7 +1166,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra M. M, como em mota. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em árvore. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -1256,9 +1256,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"carro\"><span class=\"emoji\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lâmpada\"><span class=\"emoji\">💡</span><span class=\"palavra\"><b>l</b>âmpada</span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"lâmpada\"]"
           ]
         },
         {
@@ -1274,9 +1274,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mão\"><span class=\"emoji\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"autocarro\"><span class=\"emoji\">🚌</span><span class=\"palavra\"><b>a</b>utocarro</span></button>",
           "target": [
-            "button[aria-label=\"mão\"]"
+            "button[aria-label=\"autocarro\"]"
           ]
         },
         {
@@ -1292,9 +1292,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sol\"><span class=\"emoji\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"violino\"><span class=\"emoji\">🎻</span><span class=\"palavra\"><b>v</b>iolino</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"violino\"]"
           ]
         },
         {
@@ -1328,7 +1328,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra M. M, como em mota. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em árvore. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -1364,7 +1364,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra M. M, como em mota. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em árvore. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -1553,70 +1553,6 @@
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#onboarding > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg>",
-          "target": [
-            "button[data-lang=\"pt\"] > .bandeira"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
-          "target": [
-            "button[data-lang=\"en\"] > .bandeira"
           ]
         },
         {
@@ -2930,6 +2866,70 @@
           "target": [
             "#festa"
           ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg>",
+          "target": [
+            "button[data-lang=\"pt\"] > .bandeira"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
+          "target": [
+            "button[data-lang=\"en\"] > .bandeira"
+          ]
         }
       ]
     },
@@ -3016,9 +3016,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"carro\"><span class=\"emoji\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lâmpada\"><span class=\"emoji\">💡</span><span class=\"palavra\"><b>l</b>âmpada</span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"lâmpada\"]"
           ]
         },
         {
@@ -3034,9 +3034,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mão\"><span class=\"emoji\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"autocarro\"><span class=\"emoji\">🚌</span><span class=\"palavra\"><b>a</b>utocarro</span></button>",
           "target": [
-            "button[aria-label=\"mão\"]"
+            "button[aria-label=\"autocarro\"]"
           ]
         },
         {
@@ -3052,9 +3052,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sol\"><span class=\"emoji\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"violino\"><span class=\"emoji\">🎻</span><span class=\"palavra\"><b>v</b>iolino</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"violino\"]"
           ]
         },
         {
@@ -3088,7 +3088,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra M. M, como em mota. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em árvore. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -3124,7 +3124,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra M. M, como em mota. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em árvore. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -3174,7 +3174,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra M. M, como em mota. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em árvore. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -3320,9 +3320,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"carro\"><span class=\"emoji\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lâmpada\"><span class=\"emoji\">💡</span><span class=\"palavra\"><b>l</b>âmpada</span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"lâmpada\"]"
           ]
         },
         {
@@ -3352,9 +3352,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mão\"><span class=\"emoji\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"autocarro\"><span class=\"emoji\">🚌</span><span class=\"palavra\"><b>a</b>utocarro</span></button>",
           "target": [
-            "button[aria-label=\"mão\"]"
+            "button[aria-label=\"autocarro\"]"
           ]
         },
         {
@@ -3384,9 +3384,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sol\"><span class=\"emoji\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"violino\"><span class=\"emoji\">🎻</span><span class=\"palavra\"><b>v</b>iolino</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"violino\"]"
           ]
         },
         {
@@ -3448,7 +3448,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra M. M, como em mota. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em árvore. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -3538,9 +3538,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"carro\"><span class=\"emoji\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lâmpada\"><span class=\"emoji\">💡</span><span class=\"palavra\"><b>l</b>âmpada</span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"lâmpada\"]"
           ]
         },
         {
@@ -3556,9 +3556,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mão\"><span class=\"emoji\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"autocarro\"><span class=\"emoji\">🚌</span><span class=\"palavra\"><b>a</b>utocarro</span></button>",
           "target": [
-            "button[aria-label=\"mão\"]"
+            "button[aria-label=\"autocarro\"]"
           ]
         },
         {
@@ -3574,9 +3574,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sol\"><span class=\"emoji\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"violino\"><span class=\"emoji\">🎻</span><span class=\"palavra\"><b>v</b>iolino</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"violino\"]"
           ]
         },
         {
@@ -3610,7 +3610,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra M. M, como em mota. Qual destes começa por M?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra A. A, como em árvore. Qual destes começa por A?</div>",
           "target": [
             "#vivo"
           ]
@@ -3761,9 +3761,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"carro\"><span class=\"emoji\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lâmpada\"><span class=\"emoji\">💡</span><span class=\"palavra\"><b>l</b>âmpada</span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"lâmpada\"]"
           ]
         },
         {
@@ -3786,9 +3786,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mão\"><span class=\"emoji\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"autocarro\"><span class=\"emoji\">🚌</span><span class=\"palavra\"><b>a</b>utocarro</span></button>",
           "target": [
-            "button[aria-label=\"mão\"]"
+            "button[aria-label=\"autocarro\"]"
           ]
         },
         {
@@ -3811,9 +3811,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sol\"><span class=\"emoji\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"violino\"><span class=\"emoji\">🎻</span><span class=\"palavra\"><b>v</b>iolino</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"violino\"]"
           ]
         },
         {
@@ -4346,9 +4346,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"carro\"><span class=\"emoji\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lâmpada\"><span class=\"emoji\">💡</span><span class=\"palavra\"><b>l</b>âmpada</span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"lâmpada\"]"
           ]
         },
         {
@@ -4364,9 +4364,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"mão\"><span class=\"emoji\">✋</span><span class=\"palavra\"><b>m</b>ão</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"autocarro\"><span class=\"emoji\">🚌</span><span class=\"palavra\"><b>a</b>utocarro</span></button>",
           "target": [
-            "button[aria-label=\"mão\"]"
+            "button[aria-label=\"autocarro\"]"
           ]
         },
         {
@@ -4382,9 +4382,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"sol\"><span class=\"emoji\">☀️</span><span class=\"palavra\"><b>s</b>ol</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"violino\"><span class=\"emoji\">🎻</span><span class=\"palavra\"><b>v</b>iolino</span></button>",
           "target": [
-            "button[aria-label=\"sol\"]"
+            "button[aria-label=\"violino\"]"
           ]
         },
         {
@@ -4817,7 +4817,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">M<small>m</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">A<small>a</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4830,7 +4830,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">M<small>m</small></span>",
+          "html": "<span class=\"letra\">A<small>a</small></span>",
           "target": [
             ".letra"
           ],
@@ -4849,7 +4849,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">M<small>m</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">A<small>a</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4862,7 +4862,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>m</small>",
+          "html": "<small>a</small>",
           "target": [
             "small"
           ],
@@ -4887,7 +4887,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Letra M. M, como em mota. Qual destes começa por M?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Letra A. A, como em árvore. Qual destes começa por A?</p>",
           "target": [
             "#legenda"
           ],
@@ -4924,9 +4924,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"carro\"><span class=\"emoji\">🚗</span><span class=\"palavra\"><b>c</b>arro</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"lâmpada\"><span class=\"emoji\">💡</span><span class=\"palavra\"><b>l</b>âmpada</span></button>",
           "target": [
-            "button[aria-label=\"carro\"]"
+            "button[aria-label=\"lâmpada\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

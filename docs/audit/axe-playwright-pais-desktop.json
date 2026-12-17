@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T02:23:16.533Z",
+  "timestamp": "2026-12-17T03:52:56.814Z",
   "url": "http://localhost:4173/",
   "toolOptions": {
     "runOnly": {
@@ -709,26 +709,6 @@
       "nodes": []
     },
     {
-      "id": "valid-lang",
-      "impact": null,
-      "tags": [
-        "cat.language",
-        "wcag2aa",
-        "wcag312",
-        "TTv5",
-        "TT11.b",
-        "EN-301-549",
-        "EN-9.3.1.2",
-        "ACT",
-        "RGAAv4",
-        "RGAA-8.8.1"
-      ],
-      "description": "Ensure lang attributes have valid values",
-      "help": "lang attribute must have a valid value",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/valid-lang?application=playwright",
-      "nodes": []
-    },
-    {
       "id": "video-caption",
       "impact": null,
       "tags": [
@@ -865,6 +845,126 @@
           "html": "<div id=\"pais\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"paisTitulo\">",
           "target": [
             "#pais"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"seg lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\" data-ta=\"idiomaAria\">",
+          "target": [
+            "#lingua"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
+          "target": [
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
           ]
         },
         {
@@ -3294,6 +3394,60 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<div class=\"seg lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\" data-ta=\"idiomaAria\">",
+          "target": [
+            "#lingua"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
+          "target": [
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"avbtn\" type=\"button\" aria-label=\"Trocar o animal do jogador 1\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></button>",
           "target": [
             "button[aria-label=\"Trocar o animal do jogador 1\"]"
@@ -4410,6 +4564,24 @@
             }
           ],
           "impact": null,
+          "html": "<div class=\"seg lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\" data-ta=\"idiomaAria\">",
+          "target": [
+            "#lingua"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "deprecatedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "minor",
+              "message": "ARIA role is not deprecated"
+            }
+          ],
+          "impact": null,
           "html": "<div class=\"seg\" id=\"faixa\" role=\"group\" data-ta=\"faixaH\" aria-label=\"Idade das crianças\">",
           "target": [
             "#faixa"
@@ -4671,70 +4843,6 @@
           "html": "<span class=\"mascote miudo\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\"><use href=\"#mocho\"></use></svg></span>",
           "target": [
             "#onboarding > .cabecaMenu > .miudo.mascote[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg>",
-          "target": [
-            "button[data-lang=\"pt\"] > .bandeira"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
-          "target": [
-            "button[data-lang=\"en\"] > .bandeira"
           ]
         },
         {
@@ -5788,6 +5896,70 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg>",
+          "target": [
+            "button[data-lang=\"pt\"] > .bandeira"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg>",
+          "target": [
+            "button[data-lang=\"en\"] > .bandeira"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg>",
           "target": [
             "button[aria-label=\"Trocar o animal do jogador 1\"] > .des"
@@ -5877,6 +6049,60 @@
           "html": "<div id=\"pais\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"paisTitulo\">",
           "target": [
             "#pais"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"seg lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\" data-ta=\"idiomaAria\">",
+          "target": [
+            "#lingua"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
+          "target": [
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
           ]
         },
         {
@@ -7008,6 +7234,24 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<div class=\"seg lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\" data-ta=\"idiomaAria\">",
+          "target": [
+            "#lingua"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-required-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "All required ARIA attributes are present"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<div class=\"seg\" id=\"faixa\" role=\"group\" data-ta=\"faixaH\" aria-label=\"Idade das crianças\">",
           "target": [
             "#faixa"
@@ -7165,6 +7409,38 @@
           "html": "<div id=\"pais\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"paisTitulo\">",
           "target": [
             "#pais"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "invalidrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is valid"
+            },
+            {
+              "id": "abstractrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Abstract roles are not used"
+            },
+            {
+              "id": "unsupportedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<div class=\"seg lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\" data-ta=\"idiomaAria\">",
+          "target": [
+            "#lingua"
           ]
         },
         {
@@ -7407,6 +7683,102 @@
           "html": "<div id=\"pais\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"paisTitulo\">",
           "target": [
             "#pais"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<div class=\"seg lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\" data-ta=\"idiomaAria\">",
+          "target": [
+            "#lingua"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
+          "target": [
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
           ]
         },
         {
@@ -9364,6 +9736,60 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<div class=\"seg lingua\" id=\"lingua\" role=\"group\" aria-label=\"Idioma\" data-ta=\"idiomaAria\">",
+          "target": [
+            "#lingua"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
+          "target": [
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<button class=\"avbtn\" type=\"button\" aria-label=\"Trocar o animal do jogador 1\"><svg class=\"des\" aria-hidden=\"true\"><use href=\"#a-raposa\"></use></svg></button>",
           "target": [
             "button[aria-label=\"Trocar o animal do jogador 1\"]"
@@ -10436,6 +10862,42 @@
       "help": "Buttons must have discernible text",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
       "nodes": [
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
+          "target": [
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
+          ]
+        },
         {
           "any": [
             {
@@ -11752,6 +12214,12 @@
                   ]
                 },
                 {
+                  "html": "<h3 data-t=\"langH\">Idioma</h3>",
+                  "target": [
+                    "h3[data-t=\"langH\"]"
+                  ]
+                },
+                {
                   "html": "<h3 data-t=\"jogadoresH\">Jogadores</h3>",
                   "target": [
                     "h3[data-t=\"jogadoresH\"]"
@@ -11928,6 +12396,106 @@
           "html": "<h2 id=\"paisTitulo\" data-t=\"paisH\">Para os pais</h2>",
           "target": [
             "#paisTitulo"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
+                "fontSize": "14.3pt (19px)",
+                "fontWeight": "bold",
+                "expectedContrastRatio": "3:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 15.74"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h3 data-t=\"langH\">Idioma</h3>",
+          "target": [
+            "h3[data-t=\"langH\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#fbf7ec",
+                "contrastRatio": 15.74,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 15.74"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p data-t=\"langP\">Muda a língua dos jogos e dos textos. Fica guardado neste aparelho.</p>",
+          "target": [
+            "p[data-t=\"langP\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#ffffff",
+                "bgColor": "#0e6b60",
+                "contrastRatio": 6.38,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 6.38"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span>Português</span>",
+          "target": [
+            "button[data-lang=\"pt\"] > span"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#101d33",
+                "bgColor": "#ffffff",
+                "contrastRatio": 16.85,
+                "fontSize": "11.3pt (15px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 16.85"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span>English</span>",
+          "target": [
+            "button[data-lang=\"en\"] > span"
           ]
         },
         {
@@ -12611,31 +13179,6 @@
               "id": "color-contrast",
               "data": {
                 "fgColor": "#101d33",
-                "bgColor": "#fbf7ec",
-                "contrastRatio": 15.74,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.74"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"quemdif\">Criança 1</span>",
-          "target": [
-            "label[for=\"dif-letras-0\"] > .quemdif"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
                 "bgColor": "#ffffff",
                 "contrastRatio": 16.85,
                 "fontSize": "12.0pt (16px)",
@@ -12660,41 +13203,11 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#fbf7ec",
-                "contrastRatio": 15.74,
-                "fontSize": "11.3pt (15px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
+                "messageKey": "hidden"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.74"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"quemdif\">Criança 2</span>",
-          "target": [
-            "label[for=\"dif-letras-1\"] > .quemdif"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#ffffff",
-                "contrastRatio": 16.85,
-                "fontSize": "12.0pt (16px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 16.85"
+              "message": "Element is hidden"
             }
           ],
           "all": [],
@@ -12703,31 +13216,6 @@
           "html": "<select id=\"dif-letras-1\"><option value=\"0\">Automático (agora no nível 1)</option><option value=\"1\">Sempre no nível 1</option><option value=\"2\">Sempre no nível 2</option><option value=\"3\">Sempre no nível 3</option><option value=\"4\">Sempre no nível 4</option></select>",
           "target": [
             "#dif-letras-1"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#101d33",
-                "bgColor": "#fbf7ec",
-                "contrastRatio": 15.74,
-                "fontSize": "12.0pt (16px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 15.74"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<h4>Juntar Letras</h4>",
-          "target": [
-            ".bloco:nth-child(2) > h4"
           ]
         },
         {
@@ -16215,6 +16703,42 @@
       "help": "Interactive controls must not be nested",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/nested-interactive?application=playwright",
       "nodes": [
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
+          "target": [
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
+          ]
+        },
         {
           "any": [
             {
@@ -19875,9 +20399,7 @@
             },
             {
               "id": "explicit-label",
-              "data": {
-                "explicitLabel": "Criança 2"
-              },
+              "data": null,
               "relatedNodes": [
                 {
                   "html": "<label class=\"linha\" for=\"dif-letras-1\">",
@@ -21178,6 +21700,63 @@
           "html": "<select id=\"dif-falta-1\">",
           "target": [
             "#dif-falta-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valid-lang",
+      "impact": null,
+      "tags": [
+        "cat.language",
+        "wcag2aa",
+        "wcag312",
+        "TTv5",
+        "TT11.b",
+        "EN-301-549",
+        "EN-9.3.1.2",
+        "ACT",
+        "RGAAv4",
+        "RGAA-8.8.1"
+      ],
+      "description": "Ensure lang attributes have valid values",
+      "help": "lang attribute must have a valid value",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/valid-lang?application=playwright",
+      "nodes": [
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "valid-lang",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Value of lang attribute is included in the list of valid languages"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"pt\" lang=\"pt\" aria-pressed=\"true\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-pt\"></use></svg><span>Português</span></button>",
+          "target": [
+            "button[data-lang=\"pt\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "valid-lang",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Value of lang attribute is included in the list of valid languages"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\"><svg class=\"bandeira\" aria-hidden=\"true\"><use href=\"#b-en\"></use></svg><span>English</span></button>",
+          "target": [
+            "button[data-lang=\"en\"]"
           ]
         }
       ]
