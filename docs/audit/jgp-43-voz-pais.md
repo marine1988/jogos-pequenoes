@@ -1,6 +1,7 @@
 # Voz dos pais — 44 frases `letraFrase` PT-PT em falta (JGP-43)
 
 **Data:** 2026-12-18
+**Commit local:** `572e74a5e9885ec3c39350485be51672ff338ebc` (`572e74a5` — *feat(audio): 44 frases letraFrase da voz dos pais em PT-PT (JGP-43)*, em `main`, sem push)
 **Veredito:** FEITO — 44 frases novas na biblioteca (6 797 → 6 841 MP3), manifest 6 841
 entradas, `sw.js` `sabichao-v23`, 15 testes de áudio verdes e suite Playwright completa verde.
 
