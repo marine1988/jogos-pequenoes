@@ -1,7 +1,8 @@
 # Manifest de áudio por jogo + espera antes de escolher TTS (JGP-44)
 
 **Data:** 2026-12-18
-**Veredito:** FEITO — manifest dividido em 15 parciais (unión == manifest completo), app carrega
+**Commit local:** `c4220db5` (*feat(audio): manifest por jogo e espera antes de escolher TTS (JGP-44)*, em `main`, sem push)
+**Veredito:** FEITO — manifest dividido em 15 parciais (união == manifest completo), app carrega
 `manifest.comum.json` no arranque e `manifest.<jogo>.json` ao abrir o jogo com `manifestReady`
 (timeout 800 ms), primeira frase já não cai em TTS, `sw.js` `sabichao-v24`, testes de áudio
 21 × 3 verdes e suite Playwright completa verde.
