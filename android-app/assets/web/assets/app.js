@@ -1537,12 +1537,36 @@ let avisoT=null;
 function avisoVoz(){clearTimeout(avisoT);$('semvoz').hidden=true;avisoT=setTimeout(()=>{$('semvoz').hidden=!!voice},2500)}
 function fala(t){const u=new SpeechSynthesisUtterance(t);u.lang=(voice&&voice.lang)||P.fala;if(voice)u.voice=voice;u.rate=.85;return u}
 /* Biblioteca de áudio PT-PT gravada (gerada fora do jogo por tools/audio/gen_audio.py):
-   assets/audio/pt/<sha1(frase)>.mp3 + manifest.json { "<sha1>": "<caminho relativo>" }.
-   Se a frase não existir no manifest, ou o áudio falhar, ou o modo for «voz do aparelho»
-   (S.audio==='tts'), a fala volta ao TTS do aparelho (speechSynthesis). A biblioteca é só PT-PT. */
+   assets/audio/pt/<sha1(frase)>.mp3 + manifest dividido por jogo (JGP-44):
+   manifest.comum.json (frases fixas, voz dos pais e partilhadas — carrega no arranque) e
+   manifest.<jogo>.json (só é pedido quando o jogo abre; ver tools/audio/split_manifest.py).
+   AUDIO junta as entradas dos manifests carregados. Se a frase não existir no manifest, ou o
+   áudio falhar, ou o modo for «voz do aparelho» (S.audio==='tts'), a fala volta ao TTS do
+   aparelho (speechSynthesis). A biblioteca é só PT-PT. */
 let AUDIO={},audioAtual=null;
-fetch('assets/audio/pt/manifest.json').then(r=>r.ok?r.json():null)
-  .then(m=>{if(m&&typeof m==='object')AUDIO=m}).catch(()=>{});
+const MANIFESTS={},MANIFEST_OK={},MANIFEST_TIMEOUT=800;
+function loadManifest(nome){
+  if(MANIFESTS[nome])return MANIFESTS[nome];
+  const url='assets/audio/pt/manifest.'+nome+'.json';
+  const p=(typeof fetch==='function'?fetch(url):Promise.reject())
+    .then(r=>r&&r.ok?r.json():null)
+    .then(m=>{if(m&&typeof m==='object'){for(const h in m)if(typeof m[h]==='string')AUDIO[h]=m[h];MANIFEST_OK[nome]=true;return true}return false})
+    .catch(()=>false);
+  MANIFESTS[nome]=p;
+  return p;
+}
+const manifestPronto=jogo=>!!MANIFEST_OK.comum&&(!jogo||!GIDS.includes(jogo)||!!MANIFEST_OK[jogo]);
+/* espera pelo manifest do jogo (e pelo comum) com timeout curto: resolve sempre, nunca rejeita.
+   Sem isto a 1.ª frase de um jogo apanhava AUDIO ainda vazio e caía no TTS do aparelho. */
+function manifestReady(jogo){
+  const ps=[loadManifest('comum')];
+  if(jogo&&GIDS.includes(jogo))ps.push(loadManifest(jogo));
+  return Promise.race([
+    Promise.all(ps).then(()=>true,()=>false),
+    new Promise(res=>setTimeout(()=>res(false),MANIFEST_TIMEOUT))
+  ]);
+}
+loadManifest('comum');
 /* SHA-1 síncrono de texto→hex (crypto.subtle não existe em file:// no APK) */
 function sha1Hex(str){
   try{
@@ -1586,6 +1610,7 @@ function say(msg,min){
   /* uma única região aria-live anuncia a pergunta e os resultados (também nos ecrãs sem legenda à vista) */
   $('vivo').textContent=show;
   const id=++sayId,t0=Date.now();
+  const jogo=G&&G.game?G.game:null;
   return new Promise(res=>{
     let done=false,to=null,seg=null;
     const fin=()=>{if(done)return;done=true;clearTimeout(to);clearTimeout(seg);setTimeout(res,Math.max(0,min-(Date.now()-t0)))};
@@ -1595,24 +1620,30 @@ function say(msg,min){
     const tts=()=>{if(done||id!==sayId||!synth)return;
       try{const u=fala(speak);
         u.onend=()=>{if(id===sayId)fin()};u.onerror=()=>{if(id===sayId)fin()};synth.speak(u)}catch(e){}};
-    const url=audioDaFrase(speak);
-    if(url){
-      try{
-        const a=new Audio(url);audioAtual=a;
-        const solta=()=>{if(audioAtual===a)audioAtual=null};
-        a.onended=()=>{solta();if(id===sayId)fin()};
-        a.onerror=()=>{solta();if(id===sayId)tts()};
-        a.onloadedmetadata=()=>{/* timeout de segurança = duração + 1 s */
-          clearTimeout(to);
-          const d=(isFinite(a.duration)&&a.duration>0)?a.duration:speak.length*.09+1;
-          seg=setTimeout(()=>{if(id===sayId){solta();fin()}},d*1000+1000);
-        };
-        const p=a.play();
-        if(p&&p.then)p.then(null,()=>{solta();if(id===sayId)tts()});
-        return;
-      }catch(e){}
-    }
-    tts();
+    /* espera pelo manifest do jogo (timeout curto) antes de escolher biblioteca vs TTS;
+       com os manifests já em memória, arranca no mesmo tick (comportamento anterior) */
+    const arranca=()=>{
+      if(done||id!==sayId)return;
+      const url=audioDaFrase(speak);
+      if(url){
+        try{
+          const a=new Audio(url);audioAtual=a;
+          const solta=()=>{if(audioAtual===a)audioAtual=null};
+          a.onended=()=>{solta();if(id===sayId)fin()};
+          a.onerror=()=>{solta();if(id===sayId)tts()};
+          a.onloadedmetadata=()=>{/* timeout de segurança = duração + 1 s */
+            clearTimeout(to);
+            const d=(isFinite(a.duration)&&a.duration>0)?a.duration:speak.length*.09+1;
+            seg=setTimeout(()=>{if(id===sayId){solta();fin()}},d*1000+1000);
+          };
+          const p=a.play();
+          if(p&&p.then)p.then(null,()=>{solta();if(id===sayId)tts()});
+          return;
+        }catch(e){}
+      }
+      tts();
+    };
+    if(manifestPronto(jogo))arranca();else manifestReady(jogo).then(arranca);
   });
 }
 /* diz um texto sem mexer na legenda do jogo (para o teste de voz dos pais) */
@@ -1821,6 +1852,7 @@ function goHome(){quiet();G=null;PEND=null;QUEM=null;TOK++;tema(null);setHash(''
   $('placarJogo').hidden=true;$('placarJogo').innerHTML='';$('estrelas').hidden=false;$('nivel').disabled=false;show('inicio')}
 function chooseGame(k,silent){
   quiet();G=null;TOK++;PEND=k;S.lastGame=k;save();tema(k);setHash(k);
+  if(GIDS.includes(k))loadManifest(k);
   if(S.players.length===1){CUR=0;return startGame(k)}
   const t=meta(k);$('escolhaJogo').textContent=t.nome;
   const box=$('jogadores');box.innerHTML='';
@@ -1893,6 +1925,7 @@ function quadro(t){
 const COMP_RONDAS=5;
 const gsAtual=()=>gsDe(S.players[CUR],G.game);
 function startGame(game){PEND=game;tema(game);setHash(game);
+  loadManifest(game);
   G={game,mode:'solo',round:0,stars:[],last:null,tok:0,count:0,okCard:null};
   $('jogoTitulo').textContent=meta(game).nome;
   $('estrelas').hidden=false;$('nivel').disabled=false;
@@ -1931,6 +1964,7 @@ function startCompanhia(game,jog){
   if(!jog||jog.length<2)return false;
   jog=jog.slice(0,4);quiet();TOK++;PEND=null;QUEM=null;
   S.lastGame=game;save();
+  loadManifest(game);
   CUR=jog[0];tema(game);setHash(game);
   G={game,mode:'companhia',jog,turn:0,cnt:jog.map(()=>0),pts:jog.map(()=>0),round:0,stars:[],last:null,tok:0,count:0,okCard:null};
   $('jogoTitulo').textContent=meta(game).nome;

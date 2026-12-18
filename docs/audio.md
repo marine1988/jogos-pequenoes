@@ -13,7 +13,9 @@ exatamente como antes.
 > o `gen_audio.py` para PT-PT.
 
 Nada é pedido a APIs externas em runtime: o jogo só lê ficheiros estáticos do próprio site
-(`assets/audio/pt/<sha1>.mp3` + `manifest.json`), tal como os restantes assets.
+(`assets/audio/pt/<sha1>.mp3` + manifests), tal como os restantes assets. Desde o JGP-44 a app
+**não descarrega o manifest completo no arranque**: carrega `manifest.comum.json` (pequeno) e
+só pede `manifest.<jogo>.json` quando um jogo abre — ver [Manifest por jogo](#manifest-por-jogo-jgp-44).
 
 ## Inventário (`tools/audio/phrases_pt.json`)
 
@@ -78,34 +80,96 @@ mono 32 kbps**).
 ### Estado atual da biblioteca
 
 - `assets/audio/pt/manifest.json`: **6 841 entradas** (exatamente as 6 841 frases únicas do
-  inventário; chaves = `sha1(frase)`, sem colisões);
+  inventário; chaves = `sha1(frase)`, sem colisões); **738 831 bytes** — é o manifest completo,
+  usado por QA/compatibilidade, e **nunca é pedido pela app** (ver abaixo);
 - **6 841 ficheiros MP3** em `assets/audio/pt/`, **76 502 880 bytes** (~76,5 MB);
-- duração estimada a 32 kbps: ~5,31 h; manifest com 738 831 bytes.
+- duração estimada a 32 kbps: ~5,31 h.
 - JGP-43: +44 frases `A_voz_pais` (letraFrase) geradas com VoiceStudio/OmniVoice (~81 s).
+- JGP-44: manifest dividido em **15 parciais** — `manifest.comum.json` (62 entradas, 6 699 bytes)
+  + um `manifest.<jogo>.json` por jogo (ver tabela abaixo; união == manifest completo).
+
+## Manifest por jogo (JGP-44)
+
+O manifest completo tinha **738 831 bytes** (195 KB gzip) e era descarregado **inteiro no
+arranque**, antes de qualquer jogo. Agora é uma **partição** pelas categorias do inventário,
+que correspondem 1-a-1 aos jogos (`tools/audio/split_manifest.py`, idempotente):
+
+| Parcial | Categorias do inventário | Entradas | Bytes |
+| --- | --- | ---: | ---: |
+| `manifest.comum.json` | `A_fixas`, `A_voz_pais` + partilhadas (`Cada número diz quantas coisas há.`) | 62 | 6 699 |
+| `manifest.letras.json` | `B_letras` | 965 | 104 223 |
+| `manifest.juntar.json` | `C_juntar` | 325 | 35 103 |
+| `manifest.contar.json` | `D_contar` | 482 | 52 059 |
+| `manifest.numeros.json` | `E_numeros` + `Z_numeros` | 1 127 | 121 719 |
+| `manifest.mais.json` | `G_mais` | 1 716 | 185 331 |
+| `manifest.somar.json` | `F_somar` | 600 | 64 803 |
+| `manifest.memoria.json` | `H_memoria` | 16 | 1 731 |
+| `manifest.formas.json` | `I_formas` | 35 | 3 783 |
+| `manifest.palmas.json` | `J_palmas` | 515 | 55 623 |
+| `manifest.comeca.json` | `K_comeca` | 116 | 12 531 |
+| `manifest.rimar.json` | `L_rimar` | 392 | 42 339 |
+| `manifest.ler.json` | `M_ler` | 76 | 8 211 |
+| `manifest.pontinhos.json` | `N_pontinhos` | 21 | 2 271 |
+| `manifest.falta.json` | `O_falta` | 393 | 42 447 |
+
+- **Partição, não cópia**: cada chave `sha1` fica exatamente num parcial; a união dos 15 ==
+  `manifest.json` (6 841 chaves). Uma frase que apareça em mais de uma categoria vai para o
+  `comum` (não se repete nos jogos) para estar sempre disponível quando qualquer jogo abre.
+- **Decisão:** `manifest.json` completo **mantém-se** em `assets/audio/pt/` como artefacto de
+  QA/compatibilidade (testes, scripts antigos, `gen_audio*.py` continuam a escrevê-lo). A app
+  deixou de o pedir: no arranque só pede `manifest.comum.json`; cada jogo pede o seu quando abre.
+- Script: `python3 tools/audio/split_manifest.py` (escreve os 15 parciais; só reescreve quando
+  muda) e `--check` (sai 1 se algum parcial faltar ou estiver desatualizado — corre nos testes).
+  Teste Python: `python3 -m unittest discover -s tools/audio -p 'test_*.py'` (5 testes).
+- Medição real (Playwright, Chromium, `locale=pt-PT`, home + abrir letras):
+
+  | Momento | Antes (JGP-43) | Depois (JGP-44) |
+  | --- | ---: | ---: |
+  | Arranque (pedidos do site) | 6 pedidos, **1 083 482 B** | 6 pedidos, **352 708 B** |
+  | Manifest no arranque | `manifest.json` **738 831 B** | `manifest.comum.json` **6 699 B** |
+  | Abrir «Caça às Letras» | 0 B (já tudo descarregado) | `manifest.letras.json` **104 223 B** |
+  | 1.ª frase do jogo (rede lenta) | caía em TTS se o manifest não chegasse | espera até 800 ms pelo manifest e toca MP3 |
+
+  Ou seja, **−730 774 B (−67,4 %)** no arranque (−732 132 B só de manifest). O manifest de cada
+  jogo fica em cache do service worker (on-demand) depois de aberto.
 
 ## Integração na app (`assets/app.js`)
 
-- No arranque, `fetch('assets/audio/pt/manifest.json')` carrega o manifest em async; se falhar
-  (404, rede, `file://` sem ficheiro), `AUDIO` fica `{}` e tudo cai silenciosamente em TTS.
+- **Carregamento por jogo (JGP-44)**: `loadManifest(nome)` pede
+  `assets/audio/pt/manifest.<nome>.json` uma única vez (promessa em cache em `MANIFESTS`) e junta
+  as entradas em `AUDIO` (mapa `sha1 → caminho`). No arranque carrega `comum`; `chooseGame()`,
+  `startGame()` e `startCompanhia()` chamam `loadManifest(jogo)` ao abrir um jogo.
+- `manifestReady(jogo)` devolve a promessa de `comum` + `jogo` com **timeout curto de 800 ms**
+  (`MANIFEST_TIMEOUT`): resolve sempre (true/false), nunca rejeita. `manifestPronto(jogo)` é o
+  atalho síncrono quando os dois já estão em memória (mantém o comportamento síncrono antigo).
 - `say(msg, min)` calcula o `speak` (texto depois de `[show|speak]` → speak e `{L}` → nome da
   letra) e o `sha1(speak)` (implementação síncrona em JS, porque `crypto.subtle` não existe em
-  `file://` no APK). Se `AUDIO[sha1]` existir e `S.audio !== 'tts'`, toca `new Audio(url)` em
-  vez de `speechSynthesis`.
-- **Fallback obrigatório**: sem entrada no manifest, `error` no `Audio`, `play()` rejeitado, ou
-  `S.audio === 'tts'` → caminho TTS atual (`synth.speak(fala(speak))`) sem alterar `sayId`,
-  timeout nem `min`.
+  `file://` no APK). **Espera por `manifestReady(G.game)` antes de escolher a fonte**: se
+  `AUDIO[sha1]` existir e `S.audio !== 'tts'`, toca `new Audio(url)`; senão (frase fora do
+  manifest carregado, manifest do jogo ainda não chegou em 800 ms, ou falhou) cai em
+  `synth.speak(fala(speak))` sem falhar. É isto que evita a corrida que fazia a 1.ª frase de um
+  jogo cair no TTS em rede lenta.
+- Se um jogo não foi aberto, o seu manifest não está em `AUDIO` e uma frase só desse jogo cai
+  em TTS (verificado nos testes). Se o manifest chegar depois do timeout, fica carregado para
+  as falas seguintes.
+- **Fallback obrigatório**: sem entrada no manifest carregado, `error` no `Audio`, `play()`
+  rejeitado, ou `S.audio === 'tts'` → caminho TTS atual (`synth.speak(fala(speak))`) sem
+  alterar `sayId`, timeout nem `min`.
 - A promessa de `say` resolve no `ended` do áudio, mantendo o `min` como hoje; há um timeout de
   segurança = **duração + 1 s** (via `loadedmetadata`; se a duração não for finita, estimativa
   por comprimento da frase).
 - **Cancelamento**: `quiet()` faz `sayId++`, `synth.cancel()` e `pararAudio()` (pausa o
   `Audio` em curso e desliga os handlers); um novo `say` também para o áudio anterior — nunca
   há duas falas sobrepostas.
-- `falar(t)` (teste de voz das letras, no painel dos pais) usa a biblioteca se a frase existir,
-  com o mesmo fallback.
+- `falar(t)` (teste de voz das letras, no painel dos pais) usa o `AUDIO` já carregado (as
+  frases `letraFrase` estão no `comum`, carregado no arranque) com o mesmo fallback TTS; não
+  espera (é síncrono).
 - Caminhos relativos (`assets/audio/pt/…`) para funcionar no APK (WebView sobre
-  `http://127.0.0.1:<porta>`). No APK os MP3 + manifest vão embutidos no bundle
-  (`pubspec.yaml`: `assets/web/assets/audio/pt/`); desde JGP-43 `android-app/assets/web/` tem
-  os 6 841 MP3 (a 1.0.3 ainda embute 6 797 até ao rebuild do APK, card próprio).
+  `http://127.0.0.1:<porta>`). Em `file://` sem `fetch`, `loadManifest` falha em silêncio
+  (`.catch(()=>false)`) e tudo cai em TTS. No APK os MP3 + todos os manifests vão embutidos no
+  bundle (`pubspec.yaml`: `assets/web/assets/audio/pt/`, que inclui os `manifest.*.json`);
+  desde JGP-43 `android-app/assets/web/` tem os 6 841 MP3 (a 1.0.3 ainda embute 6 797 até ao
+  rebuild do APK, card próprio).
 
 ## Opção de áudio no painel dos pais
 
@@ -123,10 +187,13 @@ mono 32 kbps**).
   **`sabichao-v20`** com o idioma nas definições e o idioma inicial pelo browser,
   **`sabichao-v21`** com o ranking público e as contas online (`/api/` nunca entra na cache),
   **`sabichao-v22`** com a biblioteca PT-PT regenerada (OmniVoice),
-  **`sabichao-v23`** com as 44 frases `A_voz_pais` (JGP-43).
+  **`sabichao-v23`** com as 44 frases `A_voz_pais` (JGP-43),
+  **`sabichao-v24`** com os manifests por jogo (`manifest.comum.json` entra no `ASSETS` de
+  precache, 6 699 B; os `manifest.<jogo>.json` e os MP3 ficam em cache on-demand).
 - Os 6 841 MP3 **não** entram no `ASSETS` de precache: o handler de `fetch` (cache-first)
-  guarda cada ficheiro de `assets/audio/pt/` à medida que é pedido, incluindo o
-  `manifest.json`. O jogo continua a abrir offline e os áudios já ouvidos ficam em cache.
+  guarda cada ficheiro de `assets/audio/pt/` à medida que é pedido, incluindo os
+  `manifest.<jogo>.json`. O jogo continua a abrir offline (com o comum em precache) e os áudios
+  já ouvidos ficam em cache.
 
 ## Android
 
@@ -149,24 +216,41 @@ a 1.0.2 está no JGP-35).
 
 ## Testes (`tests/audio.spec.ts`)
 
-15 testes × 3 viewports (mobile/tablet/desktop):
+21 testes × 3 viewports (mobile/tablet/desktop) — JGP-44 acrescentou 6:
 
-- o manifest cobre exatamente as 6 841 frases do inventário (chaves `sha1`, sem colisões) e
+- o manifest comum cobre exatamente as 6 841 frases do inventário (chaves `sha1`, sem colisões) e
   todos os ficheiros existem, com tamanho > 500 bytes;
-- em disco: 6 841 MP3 sem órfãos, amostra ≥20 mono 32 kbps, `docs/audio.md` com as contagens;
+- **manifests por jogo (JGP-44)**: 15 parciais = 14 jogos + comum; cada parcial tem as frases
+  exatas das suas categorias (menos comuns); nenhuma chave repetida; união == `manifest.json`
+  completo; `split_manifest.py --check` sai 0;
+- **arranque**: só é pedido `manifest.comum.json` (6 699 B, < 10 KB), nunca o `manifest.json`
+  completo nem manifests de jogos; `AUDIO` tem exatamente as 62 entradas comuns;
+- **`manifestReady('letras')`** carrega só o manifest desse jogo (comum + letras, sem somar);
+- **abrir letras com manifest atrasado 300 ms** espera por ele e a 1.ª frase toca o MP3 do
+  jogo, sem cair em TTS;
+- **manifest do jogo acima de 800 ms**: a 1.ª frase cai em TTS sem falhar, o jogo continua e o
+  manifest que chega tarde fica carregado;
+- **frase de jogo não carregado** (exclusiva do somar, só o comum em memória) cai em TTS;
+- `sem manifest comum` (pedido abortado) cai em `speechSynthesis`;
+- em disco: 6 841 MP3 sem órfãos (e só `manifest.json`/`manifest.<nome>.json` como JSON),
+  amostra ≥20 mono 32 kbps, `docs/audio.md` com as contagens;
 - as 44 frases `letraFrase` (`<v>. Letra <v>.`) para as formas faladas de `NAMES` e `ALT`
   existem no manifest e em disco (JGP-43);
 - o botão «ouvir letra» do painel dos pais toca o MP3 da biblioteca e não cai no TTS;
 - amostra de 24 ficheiros carrega e toca (`duration > 0.1`);
 - com áudio disponível, `say` cria `Audio` com o URL certo e **não** chama `speechSynthesis`;
 - frase fora do manifest (nome de jogador) cai em `speechSynthesis`;
-- manifest abortado / `play()` rejeitado / erro do ficheiro (`onerror`) / `S.audio === 'tts'`
-  caem em `speechSynthesis`;
+- `play()` rejeitado / erro do ficheiro (`onerror`) / `S.audio === 'tts'` caem em
+  `speechSynthesis`;
 - `quiet()` para o áudio em curso e não sobrepõe falas;
 - o service worker guarda um MP3 em cache on-demand (`caches.match` depois de o pedir);
-- ronda com áudio só faz pedidos same-origin e o SW `sabichao-v23` guarda o MP3 on-demand;
+- ronda com áudio só faz pedidos same-origin, o SW `sabichao-v24` guarda o MP3 on-demand, e o
+  `manifest.json` completo nunca é pedido;
 - axe 0 violações e 0 erros de consola no início e num jogo (relatórios em
   `docs/audit/axe-playwright-audio-{home,jogo}-<viewport>.json`).
+
+Os testes que atrasam/abortam manifests usam `test.use({ serviceWorkers: 'block' })`: com o SW
+a controlar a página, `page.route` não vê os pedidos que ele faz (cache-first).
 
 `tests/helpers.ts` `stubVoz()` também faz `window.Audio` falhar (`play()` rejeitado): os testes
 antigos verificam o caminho TTS/legenda e têm de cair no `synth.speak`. Os testes da biblioteca
@@ -189,7 +273,9 @@ env -u PYTHONPATH npx playwright test tests/audio.spec.ts
    O antigo `gen_audio.py` (llama-swap `voxcpm2-tts`) **só serve para pt-BR** — não usar para PT-PT.
 3. Confirmar o manifest e os ficheiros: `python3 tools/audio/gen_audio_omnivoice.py` sem trabalho
    pendente imprime a contagem final.
-4. Subir `CACHE` em `sw.js` se a biblioteca mudou de forma visível (frases novas/regravadas).
-5. `python3 android-app/tool/sync_web_assets.py` e `--check` (o APK embute a biblioteca — rebuild
+4. **Dividir o manifest por jogo (JGP-44):** `python3 tools/audio/split_manifest.py` (idempotente;
+   `--check` valida) e `python3 -m unittest discover -s tools/audio -p 'test_*.py'`.
+5. Subir `CACHE` em `sw.js` se a biblioteca mudou de forma visível (frases novas/regravadas).
+6. `python3 android-app/tool/sync_web_assets.py` e `--check` (o APK embute a biblioteca — rebuild
    do APK se a biblioteca mudou).
-6. QA: `env -u PYTHONPATH npx playwright test tests/audio.spec.ts` e a suite completa.
+7. QA: `env -u PYTHONPATH npx playwright test tests/audio.spec.ts` e a suite completa.

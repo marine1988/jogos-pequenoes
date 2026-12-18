@@ -1,7 +1,7 @@
 /* Service worker do Sabichão — cache-first.
    Objetivo: o jogo abre e funciona sem rede, tal como em file://.
    Ao mudar ficheiros, subir a versão em CACHE para os clientes apanharem a nova cópia. */
-const CACHE = 'sabichao-v23';
+const CACHE = 'sabichao-v24';
 const ASSETS = [
   './',
   './index.html',
@@ -12,7 +12,8 @@ const ASSETS = [
   './manifest.webmanifest',
   './assets/favicon.svg',
   './assets/icon-192.png',
-  './assets/icon-512.png'
+  './assets/icon-512.png',
+  './assets/audio/pt/manifest.comum.json'
 ];
 
 self.addEventListener('install', event => {

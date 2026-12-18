@@ -20,6 +20,7 @@ void main() {
       'assets/fonts/baloo2.woff2',
       'assets/fonts/nunito.woff2',
       'assets/audio/pt/manifest.json',
+      'assets/audio/pt/manifest.comum.json',
     ];
     for (final rel in required) {
       expect(File('assets/web/$rel').existsSync(), isTrue, reason: 'falta assets/web/$rel');
@@ -95,11 +96,11 @@ void main() {
   });
 
   test('a biblioteca de áudio PT-PT está em assets/web e no bundle Flutter', () async {
-    // manifest no disco: 6 797 entradas = 6 797 MP3 existentes (>500 bytes)
+    // manifest no disco: 6 841 entradas = 6 841 MP3 existentes (>500 bytes)
     final manifest =
         jsonDecode(File('assets/web/assets/audio/pt/manifest.json').readAsStringSync())
             as Map<String, dynamic>;
-    expect(manifest.length, 6797, reason: 'entradas do manifest');
+    expect(manifest.length, 6841, reason: 'entradas do manifest');
     for (final entry in manifest.entries) {
       final rel = entry.value as String;
       expect(rel, startsWith('assets/audio/pt/'), reason: 'caminho relativo ao site');
@@ -110,6 +111,20 @@ void main() {
     // no bundle Flutter (é isto que vai para o APK): manifest legível e um MP3 real
     final bundled = await rootBundle.loadString('assets/web/assets/audio/pt/manifest.json');
     expect(jsonDecode(bundled), isA<Map<String, dynamic>>());
+    // manifests por jogo (JGP-44) também no bundle: comum + letras
+    final comum = jsonDecode(
+      await rootBundle.loadString('assets/web/assets/audio/pt/manifest.comum.json'),
+    ) as Map<String, dynamic>;
+    expect(comum.length, 62, reason: 'manifest comum no bundle');
+    final letras = jsonDecode(
+      await rootBundle.loadString('assets/web/assets/audio/pt/manifest.letras.json'),
+    ) as Map<String, dynamic>;
+    expect(letras.length, 965, reason: 'manifest de letras no bundle');
+    for (final parcial in [comum, letras]) {
+      for (final rel in parcial.values) {
+        expect(File('assets/web/$rel').existsSync(), isTrue, reason: 'falta assets/web/$rel');
+      }
+    }
     final chave = manifest.keys.first;
     final audio = await rootBundle.load('assets/web/${manifest[chave]}');
     final onDisk = File('assets/web/${manifest[chave]}').readAsBytesSync();

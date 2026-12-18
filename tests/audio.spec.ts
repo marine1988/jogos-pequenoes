@@ -4,29 +4,66 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { falado, gotoHome, openParents, startGame, stubVoz, swCacheVersion } from './helpers'
+import { falado, GAMES, gotoHome, openParents, startGame, stubVoz, swCacheVersion } from './helpers'
 
 /**
- * Biblioteca de áudio PT-PT gravada (JGP-32).
- * O jogo usa `assets/audio/pt/<sha1(frase)>.mp3` + `manifest.json`; o TTS do aparelho
- * (speechSynthesis) fica como fallback quando a frase não existe ou o áudio falha.
+ * Biblioteca de áudio PT-PT gravada (JGP-32) e manifests por jogo (JGP-44).
+ * O jogo usa `assets/audio/pt/<sha1(frase)>.mp3` + `manifest.comum.json` (no arranque) e
+ * `manifest.<jogo>.json` (ao abrir o jogo); o TTS do aparelho (speechSynthesis) fica como
+ * fallback quando a frase não existe, o manifest falha/expira (800 ms) ou o áudio falha.
  */
 const OUT = join(process.cwd(), 'docs', 'audit')
 const SW_CACHE = swCacheVersion()
+const AUDIO_DIR = join(process.cwd(), 'assets', 'audio', 'pt')
 const INVENTARIO = JSON.parse(
   readFileSync(join(process.cwd(), 'tools', 'audio', 'phrases_pt.json'), 'utf8'),
 ) as Record<string, string[]>
 const FRASES = [...new Set(Object.values(INVENTARIO).flat())]
 const MANIFEST = JSON.parse(
-  readFileSync(join(process.cwd(), 'assets', 'audio', 'pt', 'manifest.json'), 'utf8'),
+  readFileSync(join(AUDIO_DIR, 'manifest.json'), 'utf8'),
 ) as Record<string, string>
+
+/** Mesma partição de tools/audio/split_manifest.py (categorias do inventário → jogo). */
+const GAME_CATS: Record<string, string[]> = {
+  letras: ['B_letras'],
+  juntar: ['C_juntar'],
+  contar: ['D_contar'],
+  numeros: ['E_numeros', 'Z_numeros'],
+  mais: ['G_mais'],
+  somar: ['F_somar'],
+  memoria: ['H_memoria'],
+  formas: ['I_formas'],
+  palmas: ['J_palmas'],
+  comeca: ['K_comeca'],
+  rimar: ['L_rimar'],
+  ler: ['M_ler'],
+  pontinhos: ['N_pontinhos'],
+  falta: ['O_falta'],
+}
+const PARCIAIS: Record<string, Record<string, string>> = {}
+for (const f of readdirSync(AUDIO_DIR).filter((x: string) => /^manifest\.[a-z]+\.json$/.test(x))) {
+  PARCIAIS[f.slice('manifest.'.length, -'.json'.length)] = JSON.parse(
+    readFileSync(join(AUDIO_DIR, f), 'utf8'),
+  ) as Record<string, string>
+}
+/** Frases comuns esperadas: A_fixas + A_voz_pais + as que aparecem em mais de uma categoria. */
+const FRASES_COMUM = (() => {
+  const contagem = new Map<string, number>()
+  for (const lista of Object.values(INVENTARIO)) {
+    for (const f of new Set(lista)) contagem.set(f, (contagem.get(f) ?? 0) + 1)
+  }
+  const partilhadas = [...contagem].filter(([, n]) => n > 1).map(([f]) => f)
+  return new Set([...INVENTARIO.A_fixas, ...INVENTARIO.A_voz_pais, ...partilhadas])
+})()
+const urlsDoParcial = (nome: string) =>
+  new Set(Object.keys(PARCIAIS[nome]).map((h) => `assets/audio/pt/${h}.mp3`))
 
 const sha1 = (t: string) => createHash('sha1').update(t, 'utf8').digest('hex')
 const EMPTY = 6841 // frases únicas PT-PT do inventário
 
 const KEY_MUITO_BEM = sha1('Muito bem!')
 
-/** Espera pelo manifest carregado async pela app (AUDIO é binding lexical do script clássico). */
+/** Espera pelo manifest comum carregado async pela app (AUDIO é binding lexical do script clássico). */
 async function waitManifest(page: Page): Promise<void> {
   await page.waitForFunction(
     (chave) => {
@@ -154,6 +191,192 @@ test.describe('Biblioteca de áudio PT-PT', () => {
     )
   })
 
+  test.describe('manifests por jogo (JGP-44)', () => {
+    /* os testes abaixo intercetam/atrasam os manifests: sem service worker a meio (o SW
+       responde cache-first e o page.route não vê os pedidos que ele faz) */
+    test.use({ serviceWorkers: 'block' })
+
+  test('manifests por jogo (JGP-44): partição do inventário, união == manifest completo, sem repetidos', () => {
+    // um parcial por jogo + comum; o manifest.json completo fica só para QA/compatibilidade
+    const nomes = Object.keys(PARCIAIS).sort()
+    expect(nomes).toEqual([...GAMES.map((g) => g.id), 'comum'].sort())
+
+    const visto = new Map<string, string>()
+    for (const [nome, entradas] of Object.entries(PARCIAIS)) {
+      for (const [h, rel] of Object.entries(entradas)) {
+        expect(rel, `caminho de ${nome}/${h}`).toBe(`assets/audio/pt/${h}.mp3`)
+        expect(existsSync(join(process.cwd(), rel)), `MP3 em falta: ${rel}`).toBe(true)
+        expect(visto.has(h), `chave ${h} repetida em ${visto.get(h)} e ${nome}`).toBe(false)
+        visto.set(h, nome)
+      }
+    }
+    expect(
+      new Set(visto.keys()),
+      'união dos parciais == manifest completo (nenhuma frase perdida)',
+    ).toEqual(new Set(Object.keys(MANIFEST)))
+
+    // cada parcial = exatamente as frases das suas categorias (menos as comuns)
+    expect(new Set(Object.keys(PARCIAIS.comum))).toEqual(new Set([...FRASES_COMUM].map(sha1)))
+    for (const [jogo, cats] of Object.entries(GAME_CATS)) {
+      const esperadas = new Set(
+        cats.flatMap((c) => INVENTARIO[c]).filter((f) => !FRASES_COMUM.has(f)).map(sha1),
+      )
+      expect(new Set(Object.keys(PARCIAIS[jogo])), `manifest.${jogo}.json`).toEqual(esperadas)
+    }
+
+    // o script é idempotente e os ficheiros em disco estão atualizados
+    const saida = execFileSync('python3', ['tools/audio/split_manifest.py', '--check'], {
+      cwd: process.cwd(),
+      encoding: 'utf8',
+    })
+    expect(saida).toContain('OK: 15 manifest parciais')
+  })
+
+  test('arranque só descarrega o manifest comum (não o manifest.json completo nem jogos)', async ({
+    page,
+  }) => {
+    const manifestResps: { caminho: string; bytes: number; status: number }[] = []
+    page.on('response', async (r) => {
+      const u = new URL(r.url())
+      if (!/\/assets\/audio\/pt\/manifest/.test(u.pathname)) return
+      let bytes = 0
+      try {
+        bytes = (await r.body()).length
+      } catch {
+        /* corpo indisponível */
+      }
+      manifestResps.push({ caminho: u.pathname, bytes, status: r.status() })
+    })
+    await stubVoz(page)
+    await stubAudio(page)
+    await gotoHome(page)
+    await waitManifest(page)
+    await page.waitForTimeout(300)
+
+    expect(
+      manifestResps.map((r) => r.caminho),
+      'no arranque só o manifest comum',
+    ).toEqual(['/assets/audio/pt/manifest.comum.json'])
+    expect(manifestResps[0].status).toBe(200)
+    expect(manifestResps[0].bytes, 'manifest comum pequeno').toBeLessThan(10_000)
+    expect(manifestResps[0].bytes).toBe(statSync(join(AUDIO_DIR, 'manifest.comum.json')).size)
+    console.log(`arranque: manifests ${JSON.stringify(manifestResps)}`)
+
+    const estado = await page.evaluate(() => {
+      const A = (0, eval)('AUDIO') as Record<string, string>
+      return { total: Object.keys(A).length }
+    })
+    expect(estado.total, 'AUDIO no arranque = entradas do manifest comum').toBe(
+      Object.keys(PARCIAIS.comum).length,
+    )
+  })
+
+  test('manifestReady(jogo) carrega só o manifest desse jogo', async ({ page }) => {
+    await stubVoz(page)
+    await stubAudio(page)
+    await gotoHome(page)
+    await waitManifest(page)
+
+    const pronto = await page.evaluate(async () => {
+      const mr = (0, eval)('manifestReady') as (j: string) => Promise<boolean>
+      return mr('letras')
+    })
+    expect(pronto, 'manifestReady("letras") resolve true').toBe(true)
+
+    const chaves = await page.evaluate(() => Object.keys((0, eval)('AUDIO') as object))
+    const letras = Object.keys(PARCIAIS.letras)
+    const somar = Object.keys(PARCIAIS.somar)
+    expect(chaves.length, 'comum + letras').toBe(
+      Object.keys(PARCIAIS.comum).length + letras.length,
+    )
+    for (const h of letras) expect(chaves, `letras no AUDIO: ${h}`).toContain(h)
+    expect(chaves.some((h) => somar.includes(h)), 'somar ainda não foi carregado').toBe(false)
+  })
+
+  test('abrir letras espera pelo manifest (atraso 300 ms) e a 1.ª frase toca MP3, não TTS', async ({
+    page,
+  }) => {
+    await page.route('**/assets/audio/pt/manifest.letras.json', async (route) => {
+      await new Promise((r) => setTimeout(r, 300))
+      await route.continue()
+    })
+    await stubVoz(page)
+    await stubAudio(page, { autoEnd: true })
+    await gotoHome(page)
+    await waitManifest(page)
+
+    await startGame(page, 'letras')
+    const letrasUrls = urlsDoParcial('letras')
+    await expect
+      .poll(async () => (await audios(page)).some((a) => letrasUrls.has(a.src)), {
+        timeout: 5_000,
+      })
+      .toBe(true)
+    expect(await falado(page), 'a 1.ª frase do jogo não pode cair em TTS').toEqual([])
+  })
+
+  test('manifest do jogo acima de 800 ms: 1.ª frase cai em TTS sem falhar e o jogo continua', async ({
+    page,
+  }) => {
+    await page.route('**/assets/audio/pt/manifest.letras.json', async (route) => {
+      await new Promise((r) => setTimeout(r, 1_600))
+      await route.continue()
+    })
+    await stubVoz(page)
+    await stubAudio(page, { autoEnd: true })
+    await gotoHome(page)
+    await waitManifest(page)
+
+    const inicio = Date.now()
+    await startGame(page, 'letras')
+    await expect.poll(async () => (await falado(page)).length, { timeout: 3_000 }).toBeGreaterThan(0)
+    expect(Date.now() - inicio, 'timeout curto (~800 ms) + min da fala').toBeLessThan(1_600)
+
+    const letrasUrls = urlsDoParcial('letras')
+    expect(
+      (await audios(page)).some((a) => letrasUrls.has(a.src)),
+      'sem manifest a tempo, a 1.ª frase não usa o MP3 do jogo',
+    ).toBe(false)
+    expect((await falado(page)).some((t) => t.startsWith('Letra ')), 'TTS disse a pergunta').toBe(true)
+    // o jogo não morreu: a ronda está à vista
+    await expect(page.locator('#opcoes .carta').first()).toBeVisible()
+    // e o manifest que chega tarde fica carregado para as falas seguintes
+    await expect
+      .poll(
+        async () =>
+          page.evaluate(() => Object.keys((0, eval)('AUDIO') as object).length),
+        { timeout: 5_000 },
+      )
+      .toBeGreaterThan(Object.keys(PARCIAIS.comum).length)
+  })
+
+  test('frase de um jogo não carregado cai em TTS (só o comum está em memória)', async ({ page }) => {
+    await stubVoz(page)
+    await stubAudio(page)
+    await gotoHome(page)
+    await waitManifest(page)
+
+    const frase = INVENTARIO.F_somar.find((f) => !FRASES_COMUM.has(f))!
+    expect(frase, 'frase exclusiva do somar').toBeTruthy()
+    const h = sha1(frase)
+    expect(PARCIAIS.somar[h], `${frase} está no manifest.somar.json`).toBeTruthy()
+    expect(Object.keys(PARCIAIS.comum), 'não está no comum').not.toContain(h)
+
+    await dizer(page, frase)
+    expect((await audios(page)).length, 'sem manifest do somar não cria Audio').toBe(0)
+    expect(await falado(page), 'fallback para TTS').toContain(frase)
+  })
+
+  test('sem manifest comum cai em speechSynthesis (fallback silencioso)', async ({ page }) => {
+    await page.route('**/assets/audio/pt/manifest.comum.json', (route) => route.abort())
+    await stubVoz(page)
+    await gotoHome(page)
+
+    await dizer(page, 'Muito bem!')
+    expect(await falado(page)).toContain('Muito bem!')
+  })
+  })
+
   test('voz dos pais: as 44 frases letraFrase (NAMES ∪ ALT) estão no manifest e em disco', () => {
     const app = readFileSync(join(process.cwd(), 'assets', 'app.js'), 'utf8')
     const bloco = (nome: string): string => {
@@ -214,7 +437,7 @@ test.describe('Biblioteca de áudio PT-PT', () => {
         .sort(),
     )
     expect(
-      emDisco.filter((f) => !f.endsWith('.mp3') && f !== 'manifest.json'),
+      emDisco.filter((f: string) => !f.endsWith('.mp3') && !/^manifest(\.[a-z]+)?\.json$/.test(f)),
       'ficheiros inesperados em assets/audio/pt',
     ).toEqual([])
 
@@ -329,15 +552,6 @@ test.describe('Biblioteca de áudio PT-PT', () => {
 
     expect((await audios(page)).length, 'não deve criar Audio').toBe(0)
     expect(await falado(page)).toContain(frase)
-  })
-
-  test('sem manifest cai em speechSynthesis (fallback silencioso)', async ({ page }) => {
-    await page.route('**/assets/audio/pt/manifest.json', (route) => route.abort())
-    await stubVoz(page)
-    await gotoHome(page)
-
-    await dizer(page, 'Muito bem!')
-    expect(await falado(page)).toContain('Muito bem!')
   })
 
   test('play() rejeitado cai em speechSynthesis', async ({ page }) => {
@@ -485,18 +699,29 @@ test.describe('Biblioteca de áudio PT-PT', () => {
       if (m.type() === 'error') erros.push(m.text())
     })
     page.on('pageerror', (e) => erros.push(e.message))
+    const manifestsPedidos: string[] = []
+    page.on('request', (r) => {
+      const u = new URL(r.url())
+      if (/\/assets\/audio\/pt\/manifest/.test(u.pathname)) manifestsPedidos.push(u.pathname)
+    })
 
-    const manifest = page.waitForResponse((r) => r.url().includes('/assets/audio/pt/manifest.json'))
+    const manifest = page.waitForResponse((r) =>
+      r.url().includes('/assets/audio/pt/manifest.comum.json'),
+    )
     await stubVoz(page)
     await stubAudio(page)
     await gotoHome(page)
     const res = await manifest
-    expect(res.status(), 'manifest.json deve responder 200').toBe(200)
+    expect(res.status(), 'manifest.comum.json deve responder 200').toBe(200)
     await waitManifest(page)
+    expect(manifestsPedidos, 'o manifest.json completo nunca é pedido').not.toContain(
+      '/assets/audio/pt/manifest.json',
+    )
     await auditar(page, 'audio-home', testInfo.project.name)
 
     await startGame(page, 'letras')
     expect((await audios(page)).length, 'o jogo deve usar a biblioteca').toBeGreaterThan(0)
+    expect(manifestsPedidos).toContain('/assets/audio/pt/manifest.letras.json')
     await auditar(page, 'audio-jogo', testInfo.project.name)
 
     expect(erros, 'erros de consola').toEqual([])
