@@ -6,10 +6,10 @@ ficheiros embutidos no APK e **sem rede** para jogar. Só Android — iPhone fic
 Contas e ranking (opcionais) usam a API de produção por HTTPS.
 
 - **Package:** `pt.sabichao.app`
-- **Versão:** `1.0.2` (versionCode `3`)
+- **Versão:** `1.0.3` (versionCode `4`)
 - **Nome no launcher:** Sabichão
 - **Código:** [`android-app/`](../android-app)
-- **APK:** `dist/sabichao-android-1.0.2.apk` (134 095 473 bytes / ~134,1 MB, fora do git — ver [Instalar](#instalar) e [APK entregue](#apk-entregue))
+- **APK:** `dist/sabichao-android-1.0.3.apk` (124 426 065 bytes / ~124,4 MB, fora do git — ver [Instalar](#instalar) e [APK entregue](#apk-entregue))
 
 ## Decisões
 
@@ -88,7 +88,7 @@ flutter build apk --release
 # -> build/app/outputs/flutter-apk/app-release.apk
 
 # 5. copiar para dist/ (fora do git)
-mkdir -p ../dist && cp build/app/outputs/flutter-apk/app-release.apk ../dist/sabichao-android-1.0.2.apk
+mkdir -p ../dist && cp build/app/outputs/flutter-apk/app-release.apk ../dist/sabichao-android-1.0.3.apk
 ```
 
 A variável de ambiente usada localmente para o toolchain (não é preciso install global):
@@ -129,10 +129,10 @@ O APK **não é commitado** (está em `dist/`, ignorado pelo git). Com `adb` e o
 em depuração USB:
 
 ```bash
-adb install -r dist/sabichao-android-1.0.2.apk
+adb install -r dist/sabichao-android-1.0.3.apk
 ```
 
-Sem computador: copiar `dist/sabichao-android-1.0.2.apk` para o aparelho (cabo USB, Drive,
+Sem computador: copiar `dist/sabichao-android-1.0.3.apk` para o aparelho (cabo USB, Drive,
 Telegram para si próprio…) e abrir; o Android pede para permitir «instalar aplicações
 desconhecidas» para essa app (Definições → Segurança → Instalar origens desconhecidas).
 
@@ -146,30 +146,33 @@ ligação à internet; sem rede mostram «Sem ligação…» e os jogos continua
 
 ## APK entregue
 
-Versão **1.0.2** (versionCode 3, 2026-12-17): rebuild com a biblioteca de **áudio PT-PT**
-gravado (6 797 MP3 + `manifest.json`), a **roda dentada** no topo com a conta de adulto, a
-opção de **áudio** (biblioteca vs voz do aparelho), o **idioma** nas definições (bandeiras PT/EN
-e idioma inicial pelo browser), as **contas online**, as **pontuações na nuvem** e o ecrã de
-**ranking** («Geral» + 14 jogos, top 20). Os `/api/…` do WebView são reescritos para a API de
-produção pelo `api_shim.js` (CORS `*`); sem rede o ranking e as contas mostram o erro e o jogo
-continua. Inclui também tudo o que já vinha na 1.0.1 (fluxo jogo → modo, onboarding 1–4
-crianças, textos revistos).
+Versão **1.0.3** (versionCode 4, 2026-12-17): rebuild com a **biblioteca de áudio PT-PT
+regenerada com OmniVoice** (VoiceStudio, `language="Portuguese (Portugal)"`, voz `dora`; a
+geração anterior com `voxcpm2-tts` saía pt-BR) — 6 797 MP3 + `manifest.json`, mesmos nomes sha1
+e abreviaturas/formatos (32 kbps mono 48 kHz), e `sw.js` com `CACHE` `sabichao-v22`. Os MP3
+novos são mais curtos (76,2 MB em vez de 85,9 MB), daí o APK descer de ~134 MB para ~124 MB.
+Resto igual à 1.0.2: roda dentada no topo com conta de adulto, opção de **áudio** (biblioteca
+vs voz do aparelho), **idioma** nas definições (bandeiras PT/EN), **contas online**,
+**pontuações na nuvem**, ecrã de **ranking** («Geral» + 14 jogos, top 20) e `/api/…` reescritos
+para produção pelo `api_shim.js`. Inclui tudo o que já vinha na 1.0.1 (fluxo jogo → modo,
+onboarding 1–4 crianças, textos revistos).
 
 | Campo | Valor |
 | --- | --- |
-| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.2.apk` |
-| Tamanho | 134 095 473 bytes (aprox. 134,1 MB; o `flutter build` reporta 134.1MB) |
-| `sha256` | `be50bdb434d7e1f49b7eeb0eafcaec2ee98e2a29e75116c6a4d9a6833550b338` |
-| Package / versão | `pt.sabichao.app` / `1.0.2` (versionCode `3`) |
+| Caminho | `/home/roger/projetos/jogos-pequenoes/dist/sabichao-android-1.0.3.apk` |
+| Tamanho | 124 426 065 bytes (aprox. 124,4 MB; o `flutter build` reporta 124.4MB) |
+| `sha256` | `3663ba6bfd1e62bf0f5e1f6c17a69c126cee8f339d04d46c8cc0cac7966df332` |
+| Package / versão | `pt.sabichao.app` / `1.0.3` (versionCode `4`) |
 | Label | Sabichão |
 | SDKs | minSdk 24 (Android 7.0), target/compileSdk 36 |
 | ABIs | `arm64-v8a`, `armeabi-v7a`, `x86_64` (APK universal) |
 | Assinatura | debug keystore do template (`CN=Android Debug`), APK Signature Scheme v2 — `apksigner verify` OK |
 | Permissões | `INTERNET` (+ `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` gerada pelo AndroidX) |
-| Conteúdo web | 6 810 ficheiros idênticos ao site (CRC32/MD5/SHA-256); 6 797 MP3 + manifest de áudio (85 876 512 B de MP3; 86 610 591 B com o manifest) |
+| Conteúdo web | 6 810 ficheiros idênticos ao site (CRC32/MD5/SHA-256); 6 797 MP3 + manifest de áudio (76 207 104 B de MP3; 76 941 183 B com o manifest) |
 
-Versões anteriores: 1.0.1 (45 965 988 B, sha256 `c6aef9b5…7fbe7bd`, fluxo jogo → modo) e
-1.0.0 (45 964 212 B, sha256 `15f3f5e5…70a8defb`).
+Versões anteriores: 1.0.2 (134 095 473 B, sha256 `be50bdb4…550b338`, biblioteca de áudio
+pt-BR/voxcpm2-tts, contas/ranking e API de produção), 1.0.1 (45 965 988 B, sha256
+`c6aef9b5…7fbe7bd`, fluxo jogo → modo) e 1.0.0 (45 964 212 B, sha256 `15f3f5e5…70a8defb`).
 
 ## Assinatura
 
@@ -202,7 +205,7 @@ A chave nunca vai para o repositório.
   CRC32/MD5/SHA-256 com o site) + emulação do WebView em Playwright (`tests/apk-api.spec.ts`,
   com o shim de API real injetado). Os testes Playwright da web continuam a ser a fonte de
   verdade dos jogos.
-- **Tamanho do APK:** ~134 MB por causa da biblioteca de áudio embutida (+~86 MB de MP3); o
+- **Tamanho do APK:** ~124 MB por causa da biblioteca de áudio embutida (+~76 MB de MP3); o
   Android instala-o por sideload sem problema, mas não serve para o Google Play (assinatura
   debug).
 - **Contas e ranking precisam de rede:** os pedidos vão para

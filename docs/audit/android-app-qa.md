@@ -1,5 +1,191 @@
 # QA — App Android (Flutter) + APK
 
+## APK 1.0.3 — biblioteca de áudio PT-PT regenerada com OmniVoice (JGP-42, 2026-12-17)
+
+Rebuild a partir de `HEAD` `62d189de` (`main`: biblioteca de áudio PT-PT regenerada com
+VoiceStudio/OmniVoice, `sw.js` `CACHE` `sabichao-v22`, deploy verde da run 50185149452). O site
+não mudou neste card: o diff tocou `android-app/` (cópia embutida `assets/web/` sincronizada —
+6 797 MP3 novos + `sw.js` v22 — e `version` no `pubspec.yaml`) e `docs/`. Sem dispositivo nem
+emulador, como nas entregas anteriores: verificação estática + Dart/Node + inspeção/hashes do
+APK + QA Playwright.
+
+### O que mudou
+
+- `android-app/assets/web/assets/audio/pt/` (6 797 MP3 + `manifest.json`) e
+  `android-app/assets/web/sw.js` ressincronizados a partir do site
+  (`python3 android-app/tool/sync_web_assets.py`): a cópia embutida ainda era a biblioteca
+  pt-BR/voxcpm2-tts da 1.0.2.
+- `android-app/pubspec.yaml`: `version: 1.0.3+4` (versionCode 4).
+- `docs/android-app.md`, `docs/audio.md`, `README.md`, `android-app/README.md`: versão/APK 1.0.3,
+  tamanho, hashes e contagens atualizadas.
+
+### Ambiente
+
+- Flutter 3.50.3 stable (Dart 3.14.3), OpenJDK 17.0.21.1 (Temurin)
+- Android SDK: `platform-tools` 37.0.3, `platforms;android-36`, `build-tools;36.0.0`
+- AGP 9.3.1, Gradle 9.5.0, Kotlin 2.4.20, Node v22
+- Disco: ~4,3 GB livres antes do build (96 % usado; `android-app/build/` já existia da 1.0.2,
+  build incremental)
+- NDK `28.2.13676358` com os 74 symlinks `llvm-*` para `~/tools/llvm21deb/root` (como na 1.0.2)
+
+### Assets e análise
+
+```
+$ python3 android-app/tool/sync_web_assets.py
+assets/web sincronizado — 6810 ficheiros, 77375135 bytes (copiados 0, atualizados 0, removidos 0)
+
+$ python3 android-app/tool/sync_web_assets.py --check
+assets/web OK — 6810 ficheiros, 77375135 bytes, iguais ao site
+
+$ flutter analyze
+Analyzing android-app...
+No issues found! (ran in 3.9s)
+
+$ flutter test
+00:04 +38: All tests passed!
+
+$ node tool/shim_test.mjs        # também corre dentro do flutter test
+13 testes do shim passaram
+
+$ node tool/api_shim_test.mjs    # também corre dentro do flutter test
+9 testes do shim de API passaram
+```
+
+- Fonte: `assets/audio/pt/` tem 6 797 MP3 e `manifest.json` com 6 797 chaves; `sw.js` com
+  `const CACHE = 'sabichao-v22'`. `git diff 9e738e2b~1 9e738e2b -- assets/audio/pt` = **6 797 M**
+  (todos os ficheiros mudaram face à biblioteca pt-BR; nenhum reaproveitado).
+- `git status` antes do commit: 6 797 MP3 de `android-app/assets/web/assets/audio/pt/` +
+  `sw.js` + `pubspec.yaml` + 4 docs (`README.md`, `android-app/README.md`,
+  `docs/android-app.md`, `docs/audio.md`). Nada mais.
+- 38 testes `flutter test` (inclui `assets_test.dart`: manifest 6 797 + MP3 no disco/bundle +
+  `sync_web_assets.py --check`) e 22 testes Node dos shims.
+
+### Build
+
+```
+$ flutter build apk --release
+Running Gradle task 'assembleRelease'...
+✓ Built build/app/outputs/flutter-apk/app-release.apk (124.4MB)
+```
+
+(Aviso KGP do `flutter_tts` já conhecido das entregas anteriores; Gradle `assembleRelease`
+incremental em 11,4 s porque o `build/` da 1.0.2 estava populado e só os assets mudaram.)
+
+### APK
+
+```
+$ ls -l dist/sabichao-android-1.0.3.apk
+-rw-rw-r-- 1 roger roger 124426065 Dec 17 23:51 dist/sabichao-android-1.0.3.apk
+
+$ sha256sum dist/sabichao-android-1.0.3.apk
+3663ba6bfd1e62bf0f5e1f6c17a69c126cee8f339d04d46c8cc0cac7966df332  dist/sabichao-android-1.0.3.apk
+```
+
+`aapt2 dump badging` (build-tools 36.0.0):
+
+```
+package: name='pt.sabichao.app' versionCode='4' versionName='1.0.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'24'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='pt.sabichao.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Sabichão'
+launchable-activity: name='pt.sabichao.app.MainActivity'  label='' icon=''
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+```
+
+`apksigner verify --print-certs -v`:
+
+```
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: c59d75595b671c5a9e6bb35d318eca82757a20bab4d42998536cdba792ae8f2b
+```
+
+(mesma keystore debug da 1.0.0/1.0.1/1.0.2)
+
+### Conteúdo do APK (assets/web igual ao site, byte a byte)
+
+Verificação com `~/.hermes/cache/scratch/jgp42_verify_apk.py` → `jgp42-apk-verify.json`
+(`"ok": true`) e log em `jgp42-apk-verify.log`.
+
+- ZIP: 7 183 entradas (125 253 653 B descomprimidos / 122 517 820 B comprimidos); `.so`
+  strippados: `arm64-v8a/libflutter.so` 11 346 624 B + `libapp.so` 3 867 608 B;
+  `armeabi-v7a/libflutter.so` 8 458 756 B + `libapp.so` 4 244 040 B; `x86_64/libflutter.so`
+  12 467 696 B + `libapp.so` 3 998 680 B.
+- `assets/flutter_assets/assets/web/`: **6 810 ficheiros**, 77 375 135 B — os mesmos 6 810 do
+  site (`index.html`, `manifest.webmanifest`, `sw.js` e `assets/**`): **0 em falta, 0 extra,
+  0 diferenças**; para cada um, tamanho + CRC32 do ZIP + SHA-256 do conteúdo iguais ao site.
+- **Biblioteca de áudio:** `assets/flutter_assets/assets/web/assets/audio/pt/manifest.json`
+  (734 079 B, idêntico ao do site, 6 797 chaves) + **6 797 MP3** (76 207 104 B de MP3;
+  76 941 183 B com o manifest) — os **6 797 com CRC32 no ZIP e MD5 iguais aos do site**,
+  armazenados sem compressão no zip (`ZIP_STORED`, 76 207 104 B no APK). `AssetManifest.bin`
+  lista-os e o `flutter test` carrega o manifest e um MP3 do `rootBundle`, byte a byte igual ao
+  disco. Os MP3 novos são mais curtos que os pt-BR (76,2 MB vs 85,9 MB) — daí o APK ser
+  124,4 MB em vez de 134,1 MB.
+- Shims em `assets/flutter_assets/assets/`: `api_shim.js` 2 554 B sha256
+  `cd5f3aa7d0cd04c1f9c230eba28a583c60bda407699331107cca6ad0e1ce66c7` e `tts_shim.js` 7 919 B
+  sha256 `c96158ae17255363c6f896028dbfe53ae7d93c054dd4a75a7cca3dd953246a42` — iguais aos
+  ficheiros fonte em `android-app/assets/`.
+- Conteúdo:
+  - `sw.js` embutido: `const CACHE = 'sabichao-v22'`;
+  - `app.js`: base da API relativa, `openRanking`, `/api/ranking?jogo=`, `/api/conta`,
+    `/api/entrar`, `/api/sair`, `/api/pontuacao`, `assets/audio/pt/manifest.json` + `sha1Hex`,
+    `S.audio` (opção biblioteca/TTS);
+  - `index.html`: `#config`, `#rankBtn`, `#lingua` (`data-lang="pt"`/`"en"`), `#contaOnline`,
+    `#ranking` + `#rankJogo`.
+
+### Áudio PT-PT (OmniVoice) — amostras
+
+Todos os 6 797 MP3 são novos (`git diff 9e738e2b~1 9e738e2b`: 6 797 M) e o formato confere com o
+gerador (`tools/audio/gen_audio_omnivoice.py`: VoiceStudio/OmniVoice, `language="Portuguese
+(Portugal)"`, voz `dora`, MP3 32 kbps mono 48 kHz). `ffprobe` em 4 amostras:
+
+| Ficheiro (site) | Frase | Formato | Duração |
+| --- | --- | --- | --- |
+| `assets/audio/pt/0a66934e39a451f1999a06a94cd47df3aa081a50.mp3` | «Muito bem!» | mp3 48 kHz mono, 33 kbps | 1,51 s |
+| `assets/audio/pt/a709fc17ff4d99c1209cd4b6a9a01649fd03d0ff.mp3` | «Muito bem! São dezasseis maçãs.» | mp3 48 kHz mono, 33 kbps | 2,11 s (escolhida pela grafia PT-PT «dezasseis») |
+| `assets/audio/pt/ee8961625023dc77d0efaa02cd67f9dae478c9bf.mp3` | «Muito bem! São catorze maçãs.» | mp3 48 kHz mono, 33 kbps | 2,07 s (PT-PT «catorze») |
+| `assets/audio/pt/5d75aac8c1da8ae8163f003d5db8525d4d2bf9cd.mp3` | «Junta as letras para fazer pá, como em pato.» | mp3 48 kHz mono, 32 kbps | 2,87 s |
+
+**Não ouvido pelo agente** (sem saída de áudio nem reconhecimento de fala no worker): as 4
+amostras foram copiadas para `amostras-pt-pt/` na workspace e seguem como artefactos/anexos do
+cartão para o Rogério confirmar de ouvido o sotaque PT-PT (é a única parte que só se valida a
+ouvir).
+
+### QA Playwright
+
+```
+$ npx playwright test tests/audio.spec.ts --reporter=list
+  39 passed (44.4s)
+
+$ npx playwright test --reporter=list
+  615 passed (32.6m)
+```
+
+- `tests/audio.spec.ts`: **39 passed** (13 testes × 3 viewports) — manifest 6 797 chaves,
+  ficheiros em disco (amostra ≥20 mono 32 kbps), amostra de 24 toca, `say()` usa `Audio`,
+  fallbacks (`onerror`, manifest abortado, `play()` rejeitado, `S.audio='tts'`), `quiet()`,
+  SW `sabichao-v22` guarda MP3 on-demand, ronda só same-origin, axe 0, 0 erros de consola.
+- Suite completa: **615 passed (32,6 min)**, 0 falhas/saltados/flaky (205 testes × 3
+  viewports, 19 ficheiros — inclui `apk-api.spec.ts` e `live-*.spec.ts` excluído pelo config).
+- 120 relatórios axe regenerados com **0 violações**; os JSON de `docs/audit/` (só muda
+  `timestamp`) foram restaurados no git.
+
+### Não testado
+
+Instalação/execução em Android real ou emulador (sem dispositivo; emulador não instalado por
+disco), como nas entregas 1.0.0–1.0.2: TTS nativo e ciclo de vida do WebView validados por
+código + testes Dart/Node + emulação Playwright. A biblioteca de áudio foi verificada no APK
+(hashes) e no bundle (`rootBundle`), e o sotaque PT-PT das 4 amostras anexadas fica para
+confirmação de ouvido do Rogério.
+
 ## APK 1.0.2 — biblioteca de áudio, definições novas e API de produção (JGP-35, 2026-12-17)
 
 Rebuild a partir de `HEAD` `9c70800` (JGP-41: site publicado em produção com ranking, contas

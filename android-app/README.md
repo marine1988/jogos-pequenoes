@@ -17,10 +17,10 @@ cd android-app   # (esta pasta)
 flutter analyze
 flutter test
 flutter build apk --release
-# APK: build/app/outputs/flutter-apk/app-release.apk (~134 MB com a biblioteca de áudio)
+# APK: build/app/outputs/flutter-apk/app-release.apk (~124 MB com a biblioteca de áudio)
 ```
 
-- Package `pt.sabichao.app` · versão `1.0.2+3` · Flutter 3.50.3 / Dart 3.14.3 / JDK 17 /
+- Package `pt.sabichao.app` · versão `1.0.3+4` · Flutter 3.50.3 / Dart 3.14.3 / JDK 17 /
   Android SDK platform 36 + build-tools 36.0.0 · AGP 9.3.1 / Gradle 9.5.0 / Kotlin 2.4.20.
 - `assets/web/assets/audio/pt/` está listado à parte no `pubspec.yaml`: o Flutter não desce a
   subdiretórios automaticamente.

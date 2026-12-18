@@ -131,23 +131,28 @@ python3 android-app/tool/sync_web_assets.py --check   # tem de sair 0
 
 O manifest e os 6 797 MP3 são também **embutidos no APK** (desde a 1.0.2): `android-app/pubspec.yaml`
 declara `assets/web/assets/audio/pt/` (o Flutter só inclui diretórios listados um a um; não desce
-subdiretórios). O APK cresce ~86 MB (134 095 473 bytes / ~134,1 MB; os MP3 ficam guardados sem
-compressão no zip). Verificação da 1.0.2: 6 797 MP3 + `manifest.json` no APK com CRC32/MD5 iguais
-aos do site, `manifest` idêntico ao do site (6 797 chaves), `flutter test` carrega o manifest e um
-MP3 do `rootBundle`; detalhes em [`docs/audit/android-app-qa.md`](audit/android-app-qa.md) (JGP-35).
+subdirectórios). Na 1.0.3 os MP3 novos são mais curtos e o APK fica em 124 426 065 bytes
+(~124,4 MB; os MP3 ficam guardados sem compressão no zip). Verificação da 1.0.3: 6 797 MP3 +
+`manifest.json` no APK com CRC32/MD5 iguais aos do site, `manifest` idêntico ao do site
+(6 797 chaves), `sw.js` com `CACHE` `sabichao-v22`, `flutter test` carrega o manifest e um
+MP3 do `rootBundle`; detalhes em [`docs/audit/android-app-qa.md`](audit/android-app-qa.md) (JGP-42;
+a 1.0.2 está no JGP-35).
 
 ## Testes (`tests/audio.spec.ts`)
 
-10 testes × 3 viewports (mobile/tablet/desktop):
+13 testes × 3 viewports (mobile/tablet/desktop):
 
 - o manifest cobre exatamente as 6 797 frases do inventário (chaves `sha1`, sem colisões) e
   todos os ficheiros existem, com tamanho > 500 bytes;
+- em disco: 6 797 MP3 sem órfãos, amostra ≥20 mono 32 kbps, `docs/audio.md` com as contagens;
 - amostra de 24 ficheiros carrega e toca (`duration > 0.1`);
 - com áudio disponível, `say` cria `Audio` com o URL certo e **não** chama `speechSynthesis`;
 - frase fora do manifest (nome de jogador) cai em `speechSynthesis`;
-- manifest abortado / `play()` rejeitado / `S.audio === 'tts'` caem em `speechSynthesis`;
+- manifest abortado / `play()` rejeitado / erro do ficheiro (`onerror`) / `S.audio === 'tts'`
+  caem em `speechSynthesis`;
 - `quiet()` para o áudio em curso e não sobrepõe falas;
 - o service worker guarda um MP3 em cache on-demand (`caches.match` depois de o pedir);
+- ronda com áudio só faz pedidos same-origin e o SW `sabichao-v22` guarda o MP3 on-demand;
 - axe 0 violações e 0 erros de consola no início e num jogo (relatórios em
   `docs/audit/axe-playwright-audio-{home,jogo}-<viewport>.json`).
 
