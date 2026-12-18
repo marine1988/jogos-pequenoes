@@ -459,6 +459,33 @@ Para correr só estes testes:
 env -u PYTHONPATH npx playwright test tests/audio.spec.ts
 ```
 
+## QA de conteúdo por ASR (JGP-48)
+
+Verificação automática do **conteúdo** dos MP3 PT-PT com `faster-whisper large-v3` (int8, CPU)
+empacotado em janelas de ~29 s com alinhamento DP dos segmentos. Relatório completo:
+[`docs/audit/audio-asr-qa-2026-12-17.md`](audit/audio-asr-qa-2026-12-17.md) (transcrições por
+MP3 em `docs/audit/audio-asr-2026-12-17.jsonl`, 6 841 linhas — reaproveitáveis).
+
+- **Resultado (18/Dez):** 5 966 OK (87,2 %, similaridade ≥ 0,90), 779 SUSPEITO (11,4 %), 96 VAZIO
+  (1,4 %); média normalizada 0,966. Nada foi apagado nem regravado.
+- O que domina os SUSPEITO é ruído de ASR, não erro de áudio: paráfrases/números por extenso
+  («dezoito» ⇄ `18`, `treze` → `três`/`3` em 16 de 66 clips com um só «treze») e nomes de letras.
+- **VAZIO é sistemático em sílabas isoladas** (`C_juntar`: 46 dos 96) e em números soltos
+  (`Z_numeros`: 9) — o ASR não valida clips de ~1 s, incluindo o «vé»/«vê» (ficaram VAZIO, não
+  «Obrigado»). Para esses a verificação tem de ser escuta humana. `A_voz_pais` (voz clonada) só
+  tem 50 % de OK — limitação da normalização em nomes de letras, não necessariamente do áudio.
+- **Risco conhecido do limiar:** erros de palavra mínima passam como OK (similaridade ≥ 0,90).
+  78 clips coincidem com a frase de outro clip; a maioria é benigna, mas `Junta as letras para
+  escrever uva.` → «…ovo.» (0,94) e `Aí diz ba.` → «vá» (0,93) ficam para escuta amostral.
+- **Ferramenta:** `tools/audio/asr_qa.py` — `run` transcreve (precisa de venv com `faster-whisper`;
+  retomável), `relabel` recalcula `text/cat/ratio/cls` a partir do inventário sem voltar a correr
+  o ASR, `report` gera o Markdown (`--ve`/`--notes` para as secções editadas à mão).
+  ⚠️ Corrigido em 18/Dez: o mapeamento `sha1 → texto/categoria` usava o texto do último clip da
+  janela para todos os clips (`by_h` apanhava `s`/`cat` do loop exterior) — o `relabel` repara
+  jsonl antigos. O relatório lista top 100 suspeitos + top 60 «quase OK» + os VAZIO.
+- **Proposta em aberto:** escuta amostral dos piores suspeitos de frase completa e dos casos de
+  palavra mínima antes de decidir se algum MP3 precisa de regravação.
+
 ## Como regenerar (ex.: mudar textos ou voz)
 
 1. **Inventário**: `node tools/audio/build_inventory.mjs` regenera
