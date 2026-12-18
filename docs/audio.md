@@ -1,23 +1,28 @@
-# Biblioteca de áudio PT-PT (voz gravada) + fallback TTS
+# Biblioteca de áudio (PT-PT e EN) + fallback TTS
 
-O Sabichão fala por defeito com uma **biblioteca de áudio PT-PT gravada** (gerada fora do
-jogo, custo 0, com o modelo local **OmniVoice** no VoiceStudio, voz `dora`, `language="Portuguese (Portugal)"`).
-O `speechSynthesis` do aparelho
+O Sabichão fala por defeito com uma **biblioteca de áudio gravada** (gerada fora do jogo,
+custo 0): em PT-PT voz **OmniVoice** no VoiceStudio (`dora`, `language="Portuguese (Portugal)"`)
+em `assets/audio/pt/`; em inglês (`?lang=en`) voz **Edge TTS `en-GB-SoniaNeural`** em
+`assets/audio/en/`. O `speechSynthesis` do aparelho
 continua a existir como **fallback**: quando a frase não está na biblioteca, o ficheiro não
 carrega/toca, ou o modo é «voz do aparelho» (`S.audio === 'tts'`), a fala volta ao TTS nativo
 exatamente como antes.
 
-> **Nota (17/Dez):** a primeira geração usou `voxcpm2-tts` do llama-swap (`gen_audio.py`), que
-> **não tem opção de idioma** e saía **pt-BR**. A biblioteca foi regenerada com
+> **Nota (17/Dez):** a primeira geração PT-PT usou `voxcpm2-tts` do llama-swap (`gen_audio.py`), que
+> **não tem opção de idioma** e saía **pt-BR**. A biblioteca PT-PT foi regenerada com
 > `gen_audio_omnivoice.py` (VoiceStudio/OmniVoice + `Portuguese (Portugal)`). Não voltar a usar
 > o `gen_audio.py` para PT-PT.
+>
+> **Nota (18/Dez, JGP-47):** a biblioteca EN foi gerada com `gen_audio_edge.py`
+> (Edge TTS `en-GB-SoniaNeural`), escolhida entre OmniVoice clonado com referência EN (Sonia) e
+> Edge TTS — ver [Biblioteca EN](#biblioteca-en-inglês-jgp-47).
 
 Nada é pedido a APIs externas em runtime: o jogo só lê ficheiros estáticos do próprio site
-(`assets/audio/pt/<sha1>.mp3` + manifests), tal como os restantes assets. Desde o JGP-44 a app
+(`assets/audio/<idioma>/<sha1>.mp3` + manifests), tal como os restantes assets. Desde o JGP-44 a app
 **não descarrega o manifest completo no arranque**: carrega `manifest.comum.json` (pequeno) e
 só pede `manifest.<jogo>.json` quando um jogo abre — ver [Manifest por jogo](#manifest-por-jogo-jgp-44).
 
-## Inventário (`tools/audio/phrases_pt.json`)
+## Inventário PT (`tools/audio/phrases_pt.json`)
 
 Fonte de verdade das frases a gerar: 17 categorias, **6 842 entradas**, **6 841 frases únicas**
 (1 frase repetida entre categorias), já depois de resolver `[texto|fala]` → fala e `{L}` → nome
@@ -44,8 +49,7 @@ letra» do painel dos pais diz ao escolher a letra e ao testar uma forma (`falar
 - prompts do **Começa Por…** com listas de 3–4 palavras (~91 milhões de combinações: 912 720
   nos níveis 1–2 + 89 295 360 no nível 3; inviável pré-gerar);
 - frases com **nomes de jogadores** (`vez`, `menu`, `fimS`, `fimT`, `dueloVenceu`, prompts em
-  modo companhia) — os nomes são livres (até 4 jogadores, `NOME_MAX=12`);
-- todas as frases em **inglês** (`?lang=en`): a biblioteca é só PT-PT.
+  modo companhia) — os nomes são livres (até 4 jogadores, `NOME_MAX=12`).
 
 ## Gerador (`tools/audio/gen_audio.py`)
 
@@ -88,11 +92,118 @@ mono 32 kbps**).
 - JGP-44: manifest dividido em **15 parciais** — `manifest.comum.json` (62 entradas, 6 699 bytes)
   + um `manifest.<jogo>.json` por jogo (ver tabela abaixo; união == manifest completo).
 
+## Biblioteca EN (inglês) (JGP-47)
+
+Em inglês (`?lang=en`) a biblioteca é um espelho da PT-PT em `assets/audio/en/`: 17 categorias,
+**7 479 entradas**, **7 432 frases únicas** (47 frases repetidas entre categorias, já depois de
+deduplicar dentro de cada categoria), voz sintetizada fora do jogo — nada muda em
+runtime (o jogo continua a ler só ficheiros estáticos do próprio site, e o fallback TTS é o
+mesmo).
+
+| Categoria | EN | PT | Porquê |
+| --- | ---: | ---: | --- |
+| `A_fixas` | 18 | 18 | iguais |
+| `A_voz_pais` | 54 | 44 | EN tem 26 letras em `NAMES` e 28 formas em `ALT` |
+| `B_letras` | 1 293 | 965 | 171 palavras EN (vs 127 PT): 171×7 + 24×4 |
+| `C_juntar` | 387 | 325 | mais itens: P2 19 (vs 17), P3 18 (vs 9), LW 25 (vs 22) |
+| `D_contar` | 482 | 482 | iguais (1–20 × 11 objetos) |
+| `E_numeros` | 1 108 | 1 108 | iguais |
+| `F_somar` | 587 | 600 | sem género: `sNo` 10 (vs 20), demos `ds2` 3 (vs 5) e `ds3` 1 (vs 2) |
+| `G_mais` | 1 716 | 1 716 | iguais |
+| `H_memoria` | 16 | 16 | iguais |
+| `I_formas` | 35 | 35 | iguais |
+| `J_palmas` | 515 | 515 | iguais |
+| `K_comeca` | 142 | 116 | 71 palavras EN (vs 58 PT) × 2 |
+| `L_rimar` | 630 | 392 | 30 conjuntos EN (vs 20), 6 permutações × `no`+`mesmo` |
+| `M_ler` | 62 | 76 | mais repetições de `ok`/leitura lenta entre níveis EN |
+| `N_pontinhos` | 21 | 21 | iguais |
+| `O_falta` | 393 | 393 | iguais |
+| `Z_numeros` | 20 | 20 | iguais |
+
+**Inventário (`tools/audio/phrases_en.json`)**: gerado por
+`node tools/audio/build_inventory.mjs` — o script extrai `packPT()`/`packEN()` de
+`assets/app.js` num sandbox Node (`vm`) e enumera as mesmas chamadas a `m.*`/`ui.*` que os jogos
+e as demonstrações fazem (resolve `[mostra|fala]` → fala e `{L}` → nome da letra, e deduplica
+por categoria). Antes de escrever o EN, **confirma que reproduz exatamente o `phrases_pt.json`**
+(mesmas 17 categorias, 6 842 entradas, 6 841 frases únicas) — se não, sai 1. `--check` valida sem
+escrever. Os textos EN usam o `ladybird`/`en-GB` do pack `id:'en'` (o mesmo que `P.fala='en-GB'`).
+
+### Escolha da voz EN (2–3 opções, Whisper + amostras)
+
+Amostra fixa de 12 frases EN (curtas, números, letras, rimas, `Let's`, `shh`), sintetizadas e
+transcritas com `faster-whisper large-v3` (int8 CPU) e comparadas com a frase original
+(difflib ratio e WER por palavras); amostras e JSONs em
+`~/.hermes/profiles/coder/cache/scratch/jgp47_en_test/` (`edge/<voz>/*.mp3`, `omni/*.mp3`,
+`edge-results.json`, `omni-results.json`, `ref_en.{wav,mp3,txt}`):
+
+| Opção | Ratio médio | WER médio | Quase-iguais (≥0,9) | Custo |
+| --- | ---: | ---: | ---: | --- |
+| Edge TTS `en-GB-SoniaNeural` | 0,977 | 0,093 | 11/12 | 0 GPU; ~1,3 s/frase sequencial, **9,2–9,7 frases/s com 16 em paralelo** |
+| Edge TTS `en-GB-RyanNeural` | 0,976 | 0,086 | 11/12 | idem |
+| Edge TTS `en-GB-HollieNeural` | 0,970 | 0,106 | 11/12 | idem |
+| Edge TTS `en-GB-OliverNeural` | 0,976 | 0,086 | 11/12 | idem |
+| Edge TTS `en-US-AnaNeural` | 0,962 | 0,139 | 10/12 | idem (voz infantil en-US, fora do British English) |
+| OmniVoice + ref EN (Sonia, 12,5 s) | 0,979 | 0,072 | 11/12 | **~1,0 s/frase** GPU exclusive (VoiceStudio/llama-swap parado); ~2 h |
+
+**Escolha: Edge TTS `en-GB-SoniaNeural`.** É uma voz neural nativa en-GB (feminina, clara,
+adequada a miúdos e coerente com a voz PT-PT), com qualidade de transcrição equivalente à
+melhor alternativa (0,977 vs 0,979 de ratio; a diferença é ruído de ASR) e geração em ~13 min
+sem ocupar a GPU/parar o llama-swap. O OmniVoice clonado exigia 2 h de GPU exclusiva e clonava
+uma referência já sintética (duplo TTS→clonagem), sem ganho de qualidade. O `edge-tts
+--list-voices` desta máquina lista só `Hollie`/`Oliver` como en-GB, mas `Sonia`/`Ryan` continuam
+a sintetizar ficheiros distintos (verificado por sha1 e Whisper); os MP3 ficam no repo, por isso
+uma futura regeneração só depende da voz continuar disponível (se não estiver, `Hollie` é o
+substituto direto). O Edge TTS é usado **só no build** — em runtime nada sai do site.
+
+**Gerador (`tools/audio/gen_audio_edge.py`)**: lê o inventário (`--inventory`), salta ficheiros
+existentes (`--force` para refazer), corre `--workers 16` pedidos `edge-tts` em paralelo,
+converte cada um com `ffmpeg` para **MP3 mono 48 kHz 32 kbps** com `loudnorm -16 LUFS` (igual ao
+PT) e reescreve `manifest.json` com `{ "sha1(frase)": "assets/audio/en/<sha1>.mp3" }`. É
+idempotente e retomável (progresso em `~/.hermes/cache/scratch/sabichao-edge-en-progress.json`).
+
+```bash
+uv run --with edge-tts python tools/audio/gen_audio_edge.py \
+  --inventory tools/audio/phrases_en.json --out assets/audio/en --workers 16
+```
+
+### Estado atual da biblioteca EN
+
+- `assets/audio/en/manifest.json`: **7 432 entradas**, **802 659 bytes** (chaves = sha1 das
+  frases únicas EN, sem colisões);
+- **7 432 MP3** em `assets/audio/en/`, **134 008 800 bytes** (~134,0 MB), mono 48 kHz 32 kbps,
+  durações da amostra 1,87–9,10 s (~9,3 h de áudio);
+- geração real: **7 432 gerados, 0 falhados, 777,1 s (~13,0 min)** a 9,7 frases/s (16 workers);
+- 15 parciais em `assets/audio/en/` (mesma partição do PT, `split_manifest.py` com
+  `--inventory tools/audio/phrases_en.json --manifest assets/audio/en/manifest.json --out assets/audio/en`):
+
+  | Parcial | Entradas | Bytes |
+  | --- | ---: | ---: |
+  | `manifest.comum.json` | 94 | 10 155 |
+  | `manifest.letras.json` | 1 247 | 134 679 |
+  | `manifest.juntar.json` | 365 | 39 423 |
+  | `manifest.contar.json` | 482 | 52 059 |
+  | `manifest.numeros.json` | 1 127 | 121 719 |
+  | `manifest.mais.json` | 1 716 | 185 331 |
+  | `manifest.somar.json` | 587 | 63 399 |
+  | `manifest.memoria.json` | 16 | 1 731 |
+  | `manifest.formas.json` | 35 | 3 783 |
+  | `manifest.palmas.json` | 515 | 55 623 |
+  | `manifest.comeca.json` | 142 | 15 339 |
+  | `manifest.rimar.json` | 630 | 68 043 |
+  | `manifest.ler.json` | 62 | 6 699 |
+  | `manifest.pontinhos.json` | 21 | 2 271 |
+  | `manifest.falta.json` | 393 | 42 447 |
+
+  O comum EN tem 94 entradas (`A_fixas` + `A_voz_pais` + 22 frases partilhadas; ex.:
+  `A. Letter A.`).
+
 ## Manifest por jogo (JGP-44)
 
-O manifest completo tinha **738 831 bytes** (195 KB gzip) e era descarregado **inteiro no
+O manifest completo PT tinha **738 831 bytes** (195 KB gzip) e era descarregado **inteiro no
 arranque**, antes de qualquer jogo. Agora é uma **partição** pelas categorias do inventário,
-que correspondem 1-a-1 aos jogos (`tools/audio/split_manifest.py`, idempotente):
+que correspondem 1-a-1 aos jogos (`tools/audio/split_manifest.py`, idempotente). A mesma
+partição (e o mesmo script, com `--inventory`/`--manifest`/`--out`) é aplicada ao EN — os 15
+parciais EN estão na tabela da [Biblioteca EN](#biblioteca-en-inglês-jgp-47).
 
 | Parcial | Categorias do inventário | Entradas | Bytes |
 | --- | --- | ---: | ---: |
@@ -135,10 +246,14 @@ que correspondem 1-a-1 aos jogos (`tools/audio/split_manifest.py`, idempotente):
 
 ## Integração na app (`assets/app.js`)
 
-- **Carregamento por jogo (JGP-44)**: `loadManifest(nome)` pede
-  `assets/audio/pt/manifest.<nome>.json` uma única vez (promessa em cache em `MANIFESTS`) e junta
-  as entradas em `AUDIO` (mapa `sha1 → caminho`). No arranque carrega `comum`; `chooseGame()`,
-  `startGame()` e `startCompanhia()` chamam `loadManifest(jogo)` ao abrir um jogo.
+- **Carregamento por jogo (JGP-44)** e **por idioma (JGP-47)**: `loadManifest(nome)` pede
+  `assets/audio/<LANG>/manifest.<nome>.json` uma única vez (chave `idioma|nome`, promessa em cache
+  em `MANIFESTS`) e junta as entradas em `AUDIO` (mapa `sha1 → caminho`) **só do idioma ativo**.
+  No arranque carrega `comum`; `chooseGame()`, `startGame()` e `startCompanhia()` chamam
+  `loadManifest(jogo)`. `setLang()` chama `trocaIdiomaAudio()`: para o áudio/prefetch em curso,
+  limpa `AUDIO` e repõe-no a partir de `MANIFEST_RAW` do novo idioma (ou pede o `comum` desse
+  idioma); os parciais já carregados não se repetem ao voltar atrás, e respostas fora de tempo de
+  outro idioma não poluem `AUDIO`. O prefetch usa `MANIFEST_RAW[idioma|jogo]`.
 - `manifestReady(jogo)` devolve a promessa de `comum` + `jogo` com **timeout curto de 800 ms**
   (`MANIFEST_TIMEOUT`): resolve sempre (true/false), nunca rejeita. `manifestPronto(jogo)` é o
   atalho síncrono quando os dois já estão em memória (mantém o comportamento síncrono antigo).
@@ -216,12 +331,13 @@ que correspondem 1-a-1 aos jogos (`tools/audio/split_manifest.py`, idempotente):
   **`sabichao-v23`** com as 44 frases `A_voz_pais` (JGP-43), **`sabichao-v24`** com os manifests
   por jogo (`manifest.comum.json` entra no `ASSETS` de precache, 6 699 B; os
   `manifest.<jogo>.json` e os MP3 ficam em cache on-demand), **`sabichao-v25`** com a cache de
-  áudio persistente e o prefetch do jogo (JGP-45) e **`sabichao-v26`** com a velocidade da fala
-  e o botão de silenciar (JGP-46).
+  áudio persistente e o prefetch do jogo (JGP-45), **`sabichao-v26`** com a velocidade da fala
+  e o botão de silenciar (JGP-46) e **`sabichao-v27`** com a biblioteca EN (`manifest.comum.json`
+  EN também entra no `ASSETS` de precache; JGP-47).
 - No `activate`, as versões antigas de `CACHE` são apagadas, mas **`sabichao-audio` nunca é**;
   o áudio que estava nas caches versionadas antigas (v24 e anteriores guardavam os MP3 na cache
   de casca) é copiado para `sabichao-audio` antes de a cache velha ser apagada.
-- Os 6 841 MP3 **não** entram no `ASSETS` de precache: o handler de `fetch` (cache-first)
+- Os 6 841 MP3 PT e os 7 432 MP3 EN **não** entram no `ASSETS` de precache: o handler de `fetch` (cache-first)
   procura primeiro em `sabichao-audio` e depois na `CACHE` de casca (compatibilidade), e guarda
   as respostas 200 inteiras do site em `sabichao-audio` (áudio) ou em `CACHE` (casca). O
   elemento `<audio>` pede com `Range`: se não estiver em cache, o SW vai à rede **sem `Range`**
@@ -246,10 +362,13 @@ python3 android-app/tool/sync_web_assets.py
 python3 android-app/tool/sync_web_assets.py --check   # tem de sair 0
 ```
 
-O manifest e os 6 797 MP3 são também **embutidos no APK** (desde a 1.0.2): `android-app/pubspec.yaml`
-declara `assets/web/assets/audio/pt/` (o Flutter só inclui diretórios listados um a um; não desce
-subdirectórios). Na 1.0.3 os MP3 novos são mais curtos e o APK fica em 124 426 065 bytes
-(~124,4 MB; os MP3 ficam guardados sem compressão no zip). Verificação da 1.0.3: 6 797 MP3 +
+O manifest e os MP3 PT são também **embutidos no APK** (desde a 1.0.2): `android-app/pubspec.yaml`
+declara `assets/web/assets/audio/pt/` **e, desde o JGP-47, `assets/web/assets/audio/en/`** (o Flutter só
+inclui diretórios listados um a um; não desce subdirectórios). O sync do JGP-47 copia o site inteiro:
+**14 317 ficheiros, 214 038 733 bytes** (PT + EN, manifests incluídos), `--check` OK. Na 1.0.3 os
+MP3 PT são os OmniVoice (124 426 065 bytes de APK; os MP3 ficam guardados sem compressão no zip).
+**O APK ainda não tem o áudio EN** — rebuild fica para card próprio (ver
+[`docs/audit/jgp-47-audio-en.md`](audit/jgp-47-audio-en.md)). Verificação da 1.0.3: 6 797 MP3 +
 `manifest.json` no APK com CRC32/MD5 iguais aos do site, `manifest` idêntico ao do site
 (6 797 chaves), `sw.js` com `CACHE` `sabichao-v22`, `flutter test` carrega o manifest e um
 MP3 do `rootBundle`; detalhes em [`docs/audit/android-app-qa.md`](audit/android-app-qa.md) (JGP-42;
@@ -257,8 +376,8 @@ a 1.0.2 está no JGP-35).
 
 ## Testes (`tests/audio.spec.ts`)
 
-29 testes × 3 viewports (mobile/tablet/desktop) — JGP-44 acrescentou 6, JGP-45 acrescentou 4 e
-JGP-46 acrescentou 4:
+**37 testes** × 3 viewports (mobile/tablet/desktop) — JGP-44 acrescentou 6, JGP-45 acrescentou 4,
+JGP-46 acrescentou 4 e JGP-47 acrescentou 8 (2 estáticos EN + 6 de app EN):
 
 - o manifest comum cobre exatamente as 6 841 frases do inventário (chaves `sha1`, sem colisões) e
   todos os ficheiros existem, com tamanho > 500 bytes;
@@ -295,17 +414,28 @@ JGP-46 acrescentou 4:
   no TTS em `say()` e `falar()`; «normal» repõe `1×` e `0.85`; com `S.mudo` `say()` não cria
   `Audio` nem chama `speechSynthesis`, mantém legenda e `aria-live` e resolve no `min`; `falar()`
   também não toca nada;
-- ronda com áudio só faz pedidos same-origin, o SW `sabichao-v26` guarda o MP3 na cache de
+- ronda com áudio só faz pedidos same-origin, o SW `sabichao-v27` guarda o MP3 na cache de
   áudio, e o `manifest.json` completo nunca é pedido;
+- **EN (JGP-47)**: inventário 7 479 entradas / 7 432 únicas, manifest EN == sha1 das frases,
+  15 parciais EN que particionam o manifest (`split_manifest.py --check` com `--inventory` EN
+  sai 0), `letraFrase` EN (`A. Letter A.`, `ay. Letter ay.`, `zed. Letter zed.`) presentes; em
+  disco 7 432 MP3 EN sem órfãos, amostra ≥20 mono 48 kHz 32 kbps (1,87–9,10 s); `?lang=en` só
+  pede `assets/audio/en/manifest.comum.json` no arranque e `say('Well done!')` toca o MP3 EN
+  (sem TTS); abrir letras em EN com manifest atrasado 300 ms espera e toca MP3 EN (nenhum pedido
+  PT); mudar PT↔EN nas definições limpa `AUDIO` e troca a biblioteca sem recarregar; frase EN
+  fora do manifest cai em TTS; prefetch em EN pede os MP3 EN sem `Range`/same-origin; axe 0
+  violações em EN (início e jogo);
 - axe 0 violações e 0 erros de consola no início e num jogo (relatórios em
-  `docs/audit/axe-playwright-audio-{home,jogo}-<viewport>.json`).
+  `docs/audit/axe-playwright-audio-{home,jogo}-<viewport>.json`, mais os novos
+  `axe-playwright-audio-en-{home,jogo}-<viewport>.json`).
 
 `tests/pwa.spec.ts` cobre o próprio `sw.js` (JGP-45, harness Node `tests/sw-harness.ts` que corre
 o ficheiro real com Cache Storage/`fetch` simulados, 3 testes novos): bump de `CACHE` entre duas
-versões (v26→v27→v28) preserva `sabichao-audio`, migra o áudio que estava nas caches de casca
+versões (v27→v28→v29) preserva `sabichao-audio`, migra o áudio que estava nas caches de casca
 antigas e apaga-as; `Range` pede o ficheiro inteiro sem `Range`, guarda o 200 em
 `sabichao-audio`, serve cache-first; um 206 parcial não é guardado; uma entrada antiga na
-`CACHE` de casca continua a ser servida; `/api/` não é intercetado.
+`CACHE` de casca continua a ser servida; `/api/` não é intercetado. O precache da casca inclui
+os dois manifest comum (PT e EN).
 
 Os testes que atrasam/abortam manifests usam `test.use({ serviceWorkers: 'block' })`: com o SW
 a controlar a página, `page.route` não vê os pedidos que ele faz (cache-first).
@@ -322,20 +452,29 @@ env -u PYTHONPATH npx playwright test tests/audio.spec.ts
 
 ## Como regenerar (ex.: mudar textos ou voz)
 
-1. Atualizar `tools/audio/phrases_pt.json` (frases únicas, depois de resolver `[show|speak]` e
-   `{L}`).
+1. **Inventário**: `node tools/audio/build_inventory.mjs` regenera
+   `tools/audio/phrases_en.json` a partir do pack `id:'en'` e valida que o PT sai igual a
+   `phrases_pt.json` (para PT, editar `phrases_pt.json` à mão ou atualizar o gerador se o pack
+   PT mudar; `--check` falha se o EN estiver desatualizado).
 2. **VoiceStudio (PT-PT, o caminho certo):** `vs_gpu.py --lease 300 with -- python3 tools/audio/gen_audio_omnivoice.py --workers 2`
    (idempotente: só gera os ficheiros que faltam; usar `--force` para refazer; o manifest é
    reescrito no fim; progresso em `~/.hermes/cache/scratch/sabichao-omni-progress.json`).
    Requer GPU: o `vs_gpu.py with` para o llama-swap e arranca o VoiceStudio (≈2 h para 6 841).
    O antigo `gen_audio.py` (llama-swap `voxcpm2-tts`) **só serve para pt-BR** — não usar para PT-PT.
-3. Confirmar o manifest e os ficheiros: `python3 tools/audio/gen_audio_omnivoice.py` sem trabalho
+3. **EN (JGP-47):** `uv run --with edge-tts python tools/audio/gen_audio_edge.py --inventory
+   tools/audio/phrases_en.json --out assets/audio/en --workers 16` (idempotente, retomável,
+   ~13 min a 16 workers; `--force` refaz; `--voice en-GB-HollieNeural` se a Sonia desaparecer).
+   Confirmar contagens: `python3 tools/audio/gen_audio_edge.py` sem trabalho pendente imprime o
+   total de MP3/bytes/manifest.
+4. Confirmar o manifest e os ficheiros PT: `python3 tools/audio/gen_audio_omnivoice.py` sem trabalho
    pendente imprime a contagem final.
-4. **Dividir o manifest por jogo (JGP-44):** `python3 tools/audio/split_manifest.py` (idempotente;
-   `--check` valida) e `python3 -m unittest discover -s tools/audio -p 'test_*.py'`.
-5. Subir `CACHE` em `sw.js` se a biblioteca mudou de forma visível (frases novas/regravadas) e
+5. **Dividir o manifest por jogo (JGP-44/JGP-47):** `python3 tools/audio/split_manifest.py` (PT;
+   idempotente, `--check` valida), `python3 tools/audio/split_manifest.py --inventory
+   tools/audio/phrases_en.json --manifest assets/audio/en/manifest.json --out assets/audio/en`
+   (EN, e `--check`) e `python3 -m unittest discover -s tools/audio -p 'test_*.py'`.
+6. Subir `CACHE` em `sw.js` se a biblioteca mudou de forma visível (frases novas/regravadas) e
    sempre que `app.js`/`sw.js` mudam de comportamento; `sabichao-audio` não é versionada nem
-   apagada nos bumps.
-6. `python3 android-app/tool/sync_web_assets.py` e `--check` (o APK embute a biblioteca — rebuild
-   do APK se a biblioteca mudou).
-7. QA: `env -u PYTHONPATH npx playwright test tests/audio.spec.ts` e a suite completa.
+   apagada nos bumps (`sabichao-v27` no JGP-47).
+7. `python3 android-app/tool/sync_web_assets.py` e `--check` (o APK embute a biblioteca — rebuild
+   do APK se a biblioteca mudou; o áudio EN ainda não está no APK 1.0.3).
+8. QA: `env -u PYTHONPATH npx playwright test tests/audio.spec.ts` e a suite completa.

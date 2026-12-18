@@ -122,16 +122,17 @@ offline sem API (continua jogável, 0 erros de consola, ranking e contas com a m
 erro)), **APK Android** (`tests/apk-api.spec.ts`: o shim de `fetch` do WebView injetado como
 no APK, pedidos `/api/` só para a API de produção, ranking/contas a funcionar com a API falsa
 e, sem rede, erro visível com o jogo a continuar),
-biblioteca de áudio PT-PT (`tests/audio.spec.ts`: manifests por jogo, MP3, fallbacks TTS,
-`quiet()`, cache do service worker, prefetch do jogo, reprodução offline da cache, velocidade
-`playbackRate`/`rate` e mudo), idioma nas definições e por omissão pelo browser
+biblioteca de áudio PT-PT e EN (`tests/audio.spec.ts`: inventário EN, manifests por jogo e
+por idioma, MP3, fallbacks TTS, `quiet()`, cache do service worker, prefetch do jogo,
+reprodução offline da cache, velocidade `playbackRate`/`rate`, mudo, troca PT↔EN da
+biblioteca sem recarregar e axe em EN), idioma nas definições e por omissão pelo browser
 (`tests/i18n.spec.ts`: bandeiras fora do topo e dentro do painel, troca no painel com
 foco/scroll/persistência, teclado, browser `en-US` → inglês e `pt-PT`/`fr-FR`/`es-ES` →
 português, `?lang` com prioridade), PWA (manifest,
 ícones, service worker) e acessibilidade com `@axe-core/playwright` em todos os
 viewports.
 
-A suite tem **226 testes por viewport** — **678 no total** com mobile, tablet e
+A suite tem **234 testes por viewport** — **702 no total** com mobile, tablet e
 desktop —, todos verdes na última execução completa.
 
 O E2E ao vivo contra um deployment de preview (API real e Neon real) vive em
@@ -441,7 +442,8 @@ como antes. Os detalhes da sincronização estão em
 [`docs/ranking.md`](docs/ranking.md).
 
 No painel, a secção **Áudio** escolhe entre **Áudio da biblioteca** (por omissão: as
-gravações PT-PT em `assets/audio/pt/`, com fallback para a voz do aparelho) e **Voz do
+gravações em `assets/audio/pt/` em português e `assets/audio/en/` em inglês — voz Edge TTS
+`en-GB-SoniaNeural`, com fallback para a voz do aparelho) e **Voz do
 aparelho (TTS)** (`speechSynthesis`). O estado vive em `S.audio` (`'lib'` | `'tts'`),
 valida-se em `limpa()` e vale logo na fala seguinte — ver [`docs/audio.md`](docs/audio.md).
 O service worker guarda o áudio numa cache própria (`sabichao-audio`) que sobrevive aos bumps
@@ -488,7 +490,7 @@ no próximo `save()`/arranque.
 
 O jogo é usado por crianças e por pais, muitas vezes em tablets, por isso a
 interface segue as WCAG 2.2 AA no que o axe consegue verificar automaticamente
-(`docs/audit/axe-playwright-*.json`: **0 violações** nos 120 relatórios — página
+(`docs/audit/axe-playwright-*.json`: **0 violações** nos 126 relatórios — página
 inicial sem bandeiras, roda dentada e conta de adulto, painel dos pais com a secção
 Idioma, secção Conta online (sem conta e com conta ligada), diálogos de criar conta e
 entrar, ranking com dados, vazio e erro, os três passos do questionário
