@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T05:25:00.522Z",
+  "timestamp": "2026-12-18T01:47:19.918Z",
   "url": "http://localhost:4173/#ler",
   "toolOptions": {
     "runOnly": {
@@ -1005,7 +1005,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"lerAlvo\" data-palavra=\"bola\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span></div>",
+          "html": "<div class=\"lerAlvo\" data-palavra=\"sol\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span></div>",
           "target": [
             ".lerAlvo"
           ]
@@ -1045,9 +1045,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"bola\" data-palavra=\"bola\" data-certo=\"1\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\">",
           "target": [
-            "button[aria-label=\"bola\"]"
+            "button[aria-label=\"sino\"]"
           ]
         },
         {
@@ -1085,9 +1085,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-certo=\"0\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">l</span><span class=\"lerLetra\" style=\"--i:1\">u</span><span class=\"lerLetra\" style=\"--i:2\">a</span></span></button>",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            "button[aria-label=\"lua\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -1165,7 +1165,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Bola.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -1255,7 +1255,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div class=\"lerAlvo\" data-palavra=\"bola\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span></div>",
+          "html": "<div class=\"lerAlvo\" data-palavra=\"sol\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span></div>",
           "target": [
             ".lerAlvo"
           ]
@@ -1273,9 +1273,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"bola\" data-palavra=\"bola\" data-certo=\"1\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\">",
           "target": [
-            "button[aria-label=\"bola\"]"
+            "button[aria-label=\"sino\"]"
           ]
         },
         {
@@ -1291,9 +1291,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-certo=\"0\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">l</span><span class=\"lerLetra\" style=\"--i:1\">u</span><span class=\"lerLetra\" style=\"--i:2\">a</span></span></button>",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            "button[aria-label=\"lua\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -1327,7 +1327,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Bola.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -1363,7 +1363,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"lerAlvo\" data-palavra=\"bola\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span></div>",
+          "html": "<div class=\"lerAlvo\" data-palavra=\"sol\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span></div>",
           "target": [
             ".lerAlvo"
           ]
@@ -1381,7 +1381,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Bola.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -2623,7 +2623,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">⚽</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">☀️</span>",
           "target": [
             ".emoji"
           ]
@@ -2937,7 +2937,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"lerAlvo\" data-palavra=\"bola\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span></div>",
+          "html": "<div class=\"lerAlvo\" data-palavra=\"sol\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span></div>",
           "target": [
             ".lerAlvo"
           ]
@@ -2955,9 +2955,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"bola\" data-palavra=\"bola\" data-certo=\"1\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\">",
           "target": [
-            "button[aria-label=\"bola\"]"
+            "button[aria-label=\"sino\"]"
           ]
         },
         {
@@ -2973,9 +2973,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-certo=\"0\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">l</span><span class=\"lerLetra\" style=\"--i:1\">u</span><span class=\"lerLetra\" style=\"--i:2\">a</span></span></button>",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            "button[aria-label=\"lua\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -3009,7 +3009,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Bola.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -3045,7 +3045,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"lerAlvo\" data-palavra=\"bola\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span></div>",
+          "html": "<div class=\"lerAlvo\" data-palavra=\"sol\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span></div>",
           "target": [
             ".lerAlvo"
           ]
@@ -3063,7 +3063,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Bola.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -3113,7 +3113,7 @@
             }
           ],
           "impact": null,
-          "html": "<div class=\"lerAlvo\" data-palavra=\"bola\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span></div>",
+          "html": "<div class=\"lerAlvo\" data-palavra=\"sol\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span></div>",
           "target": [
             ".lerAlvo"
           ]
@@ -3145,7 +3145,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Bola.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -3291,7 +3291,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div class=\"lerAlvo\" data-palavra=\"bola\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span></div>",
+          "html": "<div class=\"lerAlvo\" data-palavra=\"sol\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span></div>",
           "target": [
             ".lerAlvo"
           ]
@@ -3323,9 +3323,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"bola\" data-palavra=\"bola\" data-certo=\"1\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\">",
           "target": [
-            "button[aria-label=\"bola\"]"
+            "button[aria-label=\"sino\"]"
           ]
         },
         {
@@ -3355,9 +3355,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-certo=\"0\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">l</span><span class=\"lerLetra\" style=\"--i:1\">u</span><span class=\"lerLetra\" style=\"--i:2\">a</span></span></button>",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            "button[aria-label=\"lua\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -3419,7 +3419,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Bola.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -3509,7 +3509,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"lerAlvo\" data-palavra=\"bola\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span></div>",
+          "html": "<div class=\"lerAlvo\" data-palavra=\"sol\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span></div>",
           "target": [
             ".lerAlvo"
           ]
@@ -3527,9 +3527,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"bola\" data-palavra=\"bola\" data-certo=\"1\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\">",
           "target": [
-            "button[aria-label=\"bola\"]"
+            "button[aria-label=\"sino\"]"
           ]
         },
         {
@@ -3545,9 +3545,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-certo=\"0\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">l</span><span class=\"lerLetra\" style=\"--i:1\">u</span><span class=\"lerLetra\" style=\"--i:2\">a</span></span></button>",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            "button[aria-label=\"lua\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -3581,7 +3581,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Bola.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Lê e escolhe a palavra que está na imagem. Sol.</div>",
           "target": [
             "#vivo"
           ]
@@ -3662,9 +3662,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"lerLetra\" style=\"--i:0\">b</span>",
+          "html": "<span class=\"lerLetra\" style=\"--i:0\">s</span>",
           "target": [
-            "button[aria-label=\"bola\"] > .lerPalavra > .lerLetra:nth-child(1)"
+            "button[aria-label=\"sino\"] > .lerPalavra > .lerLetra:nth-child(1)"
           ]
         },
         {
@@ -3694,9 +3694,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"lerLetra\" style=\"--i:1\">o</span>",
+          "html": "<span class=\"lerLetra\" style=\"--i:1\">i</span>",
           "target": [
-            "button[aria-label=\"bola\"] > .lerPalavra > .lerLetra:nth-child(2)"
+            "button[aria-label=\"sino\"] > .lerPalavra > .lerLetra:nth-child(2)"
           ]
         },
         {
@@ -3726,9 +3726,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"lerLetra\" style=\"--i:2\">l</span>",
+          "html": "<span class=\"lerLetra\" style=\"--i:2\">n</span>",
           "target": [
-            "button[aria-label=\"bola\"] > .lerPalavra > .lerLetra:nth-child(3)"
+            "button[aria-label=\"sino\"] > .lerPalavra > .lerLetra:nth-child(3)"
           ]
         },
         {
@@ -3758,7 +3758,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"lerLetra\" style=\"--i:3\">a</span>",
+          "html": "<span class=\"lerLetra\" style=\"--i:3\">o</span>",
           "target": [
             ".lerLetra:nth-child(4)"
           ]
@@ -3790,9 +3790,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"lerLetra\" style=\"--i:0\">l</span>",
+          "html": "<span class=\"lerLetra\" style=\"--i:0\">s</span>",
           "target": [
-            "button[aria-label=\"lua\"] > .lerPalavra > .lerLetra:nth-child(1)"
+            "button[aria-label=\"sol\"] > .lerPalavra > .lerLetra:nth-child(1)"
           ]
         },
         {
@@ -3822,9 +3822,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"lerLetra\" style=\"--i:1\">u</span>",
+          "html": "<span class=\"lerLetra\" style=\"--i:1\">o</span>",
           "target": [
-            "button[aria-label=\"lua\"] > .lerPalavra > .lerLetra:nth-child(2)"
+            "button[aria-label=\"sol\"] > .lerPalavra > .lerLetra:nth-child(2)"
           ]
         },
         {
@@ -3854,9 +3854,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"lerLetra\" style=\"--i:2\">a</span>",
+          "html": "<span class=\"lerLetra\" style=\"--i:2\">l</span>",
           "target": [
-            "button[aria-label=\"lua\"] > .lerPalavra > .lerLetra:nth-child(3)"
+            "button[aria-label=\"sol\"] > .lerPalavra > .lerLetra:nth-child(3)"
           ]
         }
       ]
@@ -3956,9 +3956,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"bola\" data-palavra=\"bola\" data-certo=\"1\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\">",
           "target": [
-            "button[aria-label=\"bola\"]"
+            "button[aria-label=\"sino\"]"
           ]
         },
         {
@@ -3981,9 +3981,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-certo=\"0\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">l</span><span class=\"lerLetra\" style=\"--i:1\">u</span><span class=\"lerLetra\" style=\"--i:2\">a</span></span></button>",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            "button[aria-label=\"lua\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -4773,9 +4773,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"bola\" data-palavra=\"bola\" data-certo=\"1\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\">",
           "target": [
-            "button[aria-label=\"bola\"]"
+            "button[aria-label=\"sino\"]"
           ]
         },
         {
@@ -4791,9 +4791,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-certo=\"0\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">l</span><span class=\"lerLetra\" style=\"--i:1\">u</span><span class=\"lerLetra\" style=\"--i:2\">a</span></span></button>",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            "button[aria-label=\"lua\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -4938,7 +4938,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"lerAlvo\" data-palavra=\"bola\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span></div>",
+          "html": "<div class=\"lerAlvo\" data-palavra=\"sol\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span></div>",
           "target": [
             ".lerAlvo"
           ]
@@ -4956,9 +4956,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"bola\" data-palavra=\"bola\" data-certo=\"1\">",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\">",
           "target": [
-            "button[aria-label=\"bola\"]"
+            "button[aria-label=\"sino\"]"
           ]
         },
         {
@@ -4974,9 +4974,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-certo=\"0\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">l</span><span class=\"lerLetra\" style=\"--i:1\">u</span><span class=\"lerLetra\" style=\"--i:2\">a</span></span></button>",
+          "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
           "target": [
-            "button[aria-label=\"lua\"]"
+            "button[aria-label=\"sol\"]"
           ]
         },
         {
@@ -5033,7 +5033,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div class=\"lerAlvo\" data-palavra=\"bola\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">⚽</span></div>",
+          "html": "<div class=\"lerAlvo\" data-palavra=\"sol\" data-nivel=\"1\" role=\"img\" aria-label=\"Imagem para ler\"><span class=\"emoji\" aria-hidden=\"true\">☀️</span></div>",
           "target": [
             ".lerAlvo"
           ]
@@ -5274,9 +5274,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"bola\" data-palavra=\"bola\" data-certo=\"1\">",
+                  "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\">",
                   "target": [
-                    "button[aria-label=\"bola\"]"
+                    "button[aria-label=\"sino\"]"
                   ]
                 }
               ],
@@ -5287,9 +5287,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"lerLetra\" style=\"--i:0\">b</span>",
+          "html": "<span class=\"lerLetra\" style=\"--i:0\">s</span>",
           "target": [
-            "button[aria-label=\"bola\"] > .lerPalavra > .lerLetra:nth-child(1)"
+            "button[aria-label=\"sino\"] > .lerPalavra > .lerLetra:nth-child(1)"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },
@@ -5306,9 +5306,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"bola\" data-palavra=\"bola\" data-certo=\"1\">",
+                  "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\">",
                   "target": [
-                    "button[aria-label=\"bola\"]"
+                    "button[aria-label=\"sino\"]"
                   ]
                 }
               ],
@@ -5319,9 +5319,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"lerLetra\" style=\"--i:1\">o</span>",
+          "html": "<span class=\"lerLetra\" style=\"--i:1\">i</span>",
           "target": [
-            "button[aria-label=\"bola\"] > .lerPalavra > .lerLetra:nth-child(2)"
+            "button[aria-label=\"sino\"] > .lerPalavra > .lerLetra:nth-child(2)"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },
@@ -5338,9 +5338,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"bola\" data-palavra=\"bola\" data-certo=\"1\">",
+                  "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\">",
                   "target": [
-                    "button[aria-label=\"bola\"]"
+                    "button[aria-label=\"sino\"]"
                   ]
                 }
               ],
@@ -5351,9 +5351,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"lerLetra\" style=\"--i:2\">l</span>",
+          "html": "<span class=\"lerLetra\" style=\"--i:2\">n</span>",
           "target": [
-            "button[aria-label=\"bola\"] > .lerPalavra > .lerLetra:nth-child(3)"
+            "button[aria-label=\"sino\"] > .lerPalavra > .lerLetra:nth-child(3)"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },
@@ -5370,9 +5370,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"bola\" data-palavra=\"bola\" data-certo=\"1\">",
+                  "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sino\" data-palavra=\"sino\" data-certo=\"0\">",
                   "target": [
-                    "button[aria-label=\"bola\"]"
+                    "button[aria-label=\"sino\"]"
                   ]
                 }
               ],
@@ -5383,7 +5383,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"lerLetra\" style=\"--i:3\">a</span>",
+          "html": "<span class=\"lerLetra\" style=\"--i:3\">o</span>",
           "target": [
             ".lerLetra:nth-child(4)"
           ],
@@ -5402,9 +5402,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-certo=\"0\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">l</span><span class=\"lerLetra\" style=\"--i:1\">u</span><span class=\"lerLetra\" style=\"--i:2\">a</span></span></button>",
+                  "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
                   "target": [
-                    "button[aria-label=\"lua\"]"
+                    "button[aria-label=\"sol\"]"
                   ]
                 }
               ],
@@ -5415,9 +5415,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"lerLetra\" style=\"--i:0\">l</span>",
+          "html": "<span class=\"lerLetra\" style=\"--i:0\">s</span>",
           "target": [
-            "button[aria-label=\"lua\"] > .lerPalavra > .lerLetra:nth-child(1)"
+            "button[aria-label=\"sol\"] > .lerPalavra > .lerLetra:nth-child(1)"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },
@@ -5434,9 +5434,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-certo=\"0\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">l</span><span class=\"lerLetra\" style=\"--i:1\">u</span><span class=\"lerLetra\" style=\"--i:2\">a</span></span></button>",
+                  "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
                   "target": [
-                    "button[aria-label=\"lua\"]"
+                    "button[aria-label=\"sol\"]"
                   ]
                 }
               ],
@@ -5447,9 +5447,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"lerLetra\" style=\"--i:1\">u</span>",
+          "html": "<span class=\"lerLetra\" style=\"--i:1\">o</span>",
           "target": [
-            "button[aria-label=\"lua\"] > .lerPalavra > .lerLetra:nth-child(2)"
+            "button[aria-label=\"sol\"] > .lerPalavra > .lerLetra:nth-child(2)"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },
@@ -5466,9 +5466,9 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"lua\" data-palavra=\"lua\" data-certo=\"0\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">l</span><span class=\"lerLetra\" style=\"--i:1\">u</span><span class=\"lerLetra\" style=\"--i:2\">a</span></span></button>",
+                  "html": "<button class=\"carta lerOpt\" type=\"button\" aria-label=\"sol\" data-palavra=\"sol\" data-certo=\"1\"><span class=\"lerPalavra\"><span class=\"lerLetra\" style=\"--i:0\">s</span><span class=\"lerLetra\" style=\"--i:1\">o</span><span class=\"lerLetra\" style=\"--i:2\">l</span></span></button>",
                   "target": [
-                    "button[aria-label=\"lua\"]"
+                    "button[aria-label=\"sol\"]"
                   ]
                 }
               ],
@@ -5479,9 +5479,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"lerLetra\" style=\"--i:2\">a</span>",
+          "html": "<span class=\"lerLetra\" style=\"--i:2\">l</span>",
           "target": [
-            "button[aria-label=\"lua\"] > .lerPalavra > .lerLetra:nth-child(3)"
+            "button[aria-label=\"sol\"] > .lerPalavra > .lerLetra:nth-child(3)"
           ],
           "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
         },
@@ -5511,7 +5511,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Lê e escolhe a palavra que está na imagem. Bola.</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Lê e escolhe a palavra que está na imagem. Sol.</p>",
           "target": [
             "#legenda"
           ],

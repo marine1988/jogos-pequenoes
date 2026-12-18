@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T05:14:14.284Z",
+  "timestamp": "2026-12-18T01:35:41.757Z",
   "url": "http://localhost:4173/#palmas",
   "toolOptions": {
     "runOnly": {
@@ -1227,7 +1227,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: car-ro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mão.</div>",
           "target": [
             "#vivo"
           ]
@@ -1407,7 +1407,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: car-ro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mão.</div>",
           "target": [
             "#vivo"
           ]
@@ -1443,7 +1443,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: car-ro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mão.</div>",
           "target": [
             "#vivo"
           ]
@@ -2685,7 +2685,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"emoji\" aria-hidden=\"true\">🚗</span>",
+          "html": "<span class=\"emoji\" aria-hidden=\"true\">✋</span>",
           "target": [
             ".emoji"
           ]
@@ -3409,7 +3409,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: car-ro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mão.</div>",
           "target": [
             "#vivo"
           ]
@@ -3445,7 +3445,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: car-ro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mão.</div>",
           "target": [
             "#vivo"
           ]
@@ -3495,7 +3495,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: car-ro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mão.</div>",
           "target": [
             "#vivo"
           ]
@@ -3801,7 +3801,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: car-ro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mão.</div>",
           "target": [
             "#vivo"
           ]
@@ -3981,7 +3981,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: car-ro.</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Ouve outra vez: mão.</div>",
           "target": [
             "#vivo"
           ]
@@ -5473,7 +5473,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"palmasPalavra\" data-palavra=\"carro\" data-silabas=\"2\"><span class=\"emoji\" aria-hidden=\"true\">🚗</span><span class=\"palavra-p\">carro</span><span class=\"silabas\">car · ro</span></div>",
+                  "html": "<div class=\"palmasPalavra\" data-palavra=\"mão\" data-silabas=\"1\"><span class=\"emoji\" aria-hidden=\"true\">✋</span><span class=\"palavra-p\">mão</span><span class=\"silabas\">mão</span></div>",
                   "target": [
                     ".palmasPalavra"
                   ]
@@ -5486,7 +5486,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"palavra-p\">carro</span>",
+          "html": "<span class=\"palavra-p\">mão</span>",
           "target": [
             ".palavra-p"
           ],
@@ -5518,7 +5518,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Ouve outra vez: car-ro.</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Ouve outra vez: mão.</p>",
           "target": [
             "#legenda"
           ],

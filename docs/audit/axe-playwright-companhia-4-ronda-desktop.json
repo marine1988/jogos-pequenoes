@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T05:35:51.600Z",
+  "timestamp": "2026-12-18T01:59:11.472Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"banana\"><span class=\"emoji\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dente\"><span class=\"emoji\">🦷</span><span class=\"palavra\"><b>d</b>ente</span></button>",
           "target": [
-            "button[aria-label=\"abelha\"]"
+            "button[aria-label=\"dente\"]"
           ]
         },
         {
@@ -1107,9 +1107,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"nove\"><span class=\"emoji\">9️⃣</span><span class=\"palavra\"><b>n</b>ove</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"palhaço\"><span class=\"emoji\">🤡</span><span class=\"palavra\"><b>p</b>alhaço</span></button>",
           "target": [
-            "button[aria-label=\"nove\"]"
+            "button[aria-label=\"palhaço\"]"
           ]
         },
         {
@@ -1187,7 +1187,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra B. B, como em baleia. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra P. P, como em peixe. Qual destes começa por P?</div>",
           "target": [
             "#vivo"
           ]
@@ -1277,9 +1277,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"banana\"><span class=\"emoji\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -1295,9 +1295,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dente\"><span class=\"emoji\">🦷</span><span class=\"palavra\"><b>d</b>ente</span></button>",
           "target": [
-            "button[aria-label=\"abelha\"]"
+            "button[aria-label=\"dente\"]"
           ]
         },
         {
@@ -1313,9 +1313,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"nove\"><span class=\"emoji\">9️⃣</span><span class=\"palavra\"><b>n</b>ove</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"palhaço\"><span class=\"emoji\">🤡</span><span class=\"palavra\"><b>p</b>alhaço</span></button>",
           "target": [
-            "button[aria-label=\"nove\"]"
+            "button[aria-label=\"palhaço\"]"
           ]
         },
         {
@@ -1349,7 +1349,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra B. B, como em baleia. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra P. P, como em peixe. Qual destes começa por P?</div>",
           "target": [
             "#vivo"
           ]
@@ -1385,7 +1385,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra B. B, como em baleia. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra P. P, como em peixe. Qual destes começa por P?</div>",
           "target": [
             "#vivo"
           ]
@@ -3101,9 +3101,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"banana\"><span class=\"emoji\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -3119,9 +3119,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dente\"><span class=\"emoji\">🦷</span><span class=\"palavra\"><b>d</b>ente</span></button>",
           "target": [
-            "button[aria-label=\"abelha\"]"
+            "button[aria-label=\"dente\"]"
           ]
         },
         {
@@ -3137,9 +3137,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"nove\"><span class=\"emoji\">9️⃣</span><span class=\"palavra\"><b>n</b>ove</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"palhaço\"><span class=\"emoji\">🤡</span><span class=\"palavra\"><b>p</b>alhaço</span></button>",
           "target": [
-            "button[aria-label=\"nove\"]"
+            "button[aria-label=\"palhaço\"]"
           ]
         },
         {
@@ -3173,7 +3173,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra B. B, como em baleia. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra P. P, como em peixe. Qual destes começa por P?</div>",
           "target": [
             "#vivo"
           ]
@@ -3209,7 +3209,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra B. B, como em baleia. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra P. P, como em peixe. Qual destes começa por P?</div>",
           "target": [
             "#vivo"
           ]
@@ -3259,7 +3259,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra B. B, como em baleia. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra P. P, como em peixe. Qual destes começa por P?</div>",
           "target": [
             "#vivo"
           ]
@@ -3405,9 +3405,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"banana\"><span class=\"emoji\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -3437,9 +3437,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dente\"><span class=\"emoji\">🦷</span><span class=\"palavra\"><b>d</b>ente</span></button>",
           "target": [
-            "button[aria-label=\"abelha\"]"
+            "button[aria-label=\"dente\"]"
           ]
         },
         {
@@ -3469,9 +3469,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"nove\"><span class=\"emoji\">9️⃣</span><span class=\"palavra\"><b>n</b>ove</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"palhaço\"><span class=\"emoji\">🤡</span><span class=\"palavra\"><b>p</b>alhaço</span></button>",
           "target": [
-            "button[aria-label=\"nove\"]"
+            "button[aria-label=\"palhaço\"]"
           ]
         },
         {
@@ -3533,7 +3533,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra B. B, como em baleia. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra P. P, como em peixe. Qual destes começa por P?</div>",
           "target": [
             "#vivo"
           ]
@@ -3623,9 +3623,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"banana\"><span class=\"emoji\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -3641,9 +3641,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dente\"><span class=\"emoji\">🦷</span><span class=\"palavra\"><b>d</b>ente</span></button>",
           "target": [
-            "button[aria-label=\"abelha\"]"
+            "button[aria-label=\"dente\"]"
           ]
         },
         {
@@ -3659,9 +3659,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"nove\"><span class=\"emoji\">9️⃣</span><span class=\"palavra\"><b>n</b>ove</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"palhaço\"><span class=\"emoji\">🤡</span><span class=\"palavra\"><b>p</b>alhaço</span></button>",
           "target": [
-            "button[aria-label=\"nove\"]"
+            "button[aria-label=\"palhaço\"]"
           ]
         },
         {
@@ -3695,7 +3695,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra B. B, como em baleia. Qual destes começa por B?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Vez do Xavier. Letra P. P, como em peixe. Qual destes começa por P?</div>",
           "target": [
             "#vivo"
           ]
@@ -3846,9 +3846,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"banana\"><span class=\"emoji\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -3871,9 +3871,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dente\"><span class=\"emoji\">🦷</span><span class=\"palavra\"><b>d</b>ente</span></button>",
           "target": [
-            "button[aria-label=\"abelha\"]"
+            "button[aria-label=\"dente\"]"
           ]
         },
         {
@@ -3896,9 +3896,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"nove\"><span class=\"emoji\">9️⃣</span><span class=\"palavra\"><b>n</b>ove</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"palhaço\"><span class=\"emoji\">🤡</span><span class=\"palavra\"><b>p</b>alhaço</span></button>",
           "target": [
-            "button[aria-label=\"nove\"]"
+            "button[aria-label=\"palhaço\"]"
           ]
         },
         {
@@ -4817,9 +4817,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"banana\"><span class=\"emoji\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -4835,9 +4835,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"abelha\"><span class=\"emoji\">🐝</span><span class=\"palavra\"><b>a</b>belha</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"dente\"><span class=\"emoji\">🦷</span><span class=\"palavra\"><b>d</b>ente</span></button>",
           "target": [
-            "button[aria-label=\"abelha\"]"
+            "button[aria-label=\"dente\"]"
           ]
         },
         {
@@ -4853,9 +4853,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"nove\"><span class=\"emoji\">9️⃣</span><span class=\"palavra\"><b>n</b>ove</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"palhaço\"><span class=\"emoji\">🤡</span><span class=\"palavra\"><b>p</b>alhaço</span></button>",
           "target": [
-            "button[aria-label=\"nove\"]"
+            "button[aria-label=\"palhaço\"]"
           ]
         },
         {
@@ -5248,7 +5248,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">B<small>b</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">P<small>p</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -5261,7 +5261,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">B<small>b</small></span>",
+          "html": "<span class=\"letra\">P<small>p</small></span>",
           "target": [
             ".letra"
           ],
@@ -5280,7 +5280,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">B<small>b</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">P<small>p</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -5293,7 +5293,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>b</small>",
+          "html": "<small>p</small>",
           "target": [
             "small"
           ],
@@ -5325,7 +5325,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Letra B. B, como em baleia. Qual destes começa por B?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Vez do Xavier. Letra P. P, como em peixe. Qual destes começa por P?</p>",
           "target": [
             "#legenda"
           ],
@@ -5362,9 +5362,9 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"banana\"><span class=\"emoji\">🍌</span><span class=\"palavra\"><b>b</b>anana</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"banana\"]"
+            "button[aria-label=\"bolo\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

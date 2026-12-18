@@ -17,20 +17,25 @@ Nada é pedido a APIs externas em runtime: o jogo só lê ficheiros estáticos d
 
 ## Inventário (`tools/audio/phrases_pt.json`)
 
-Fonte de verdade das frases a gerar: 16 categorias, **6 798 entradas**, **6 797 frases únicas**
+Fonte de verdade das frases a gerar: 17 categorias, **6 842 entradas**, **6 841 frases únicas**
 (1 frase repetida entre categorias), já depois de resolver `[texto|fala]` → fala e `{L}` → nome
 da letra.
 
 | Categoria | Frases | | Categoria | Frases |
 | --- | ---: | --- | --- | ---: |
 | `A_fixas` | 18 | | `I_formas` | 35 |
-| `B_letras` | 965 | | `J_palmas` | 515 |
-| `C_juntar` | 325 | | `K_comeca` | 116 |
-| `D_contar` | 482 | | `L_rimar` | 392 |
-| `E_numeros` | 1 108 | | `M_ler` | 76 |
-| `F_somar` | 600 | | `N_pontinhos` | 21 |
-| `G_mais` | 1 716 | | `O_falta` | 393 |
-| `H_memoria` | 16 | | `Z_numeros` | 20 |
+| `A_voz_pais` | 44 | | `J_palmas` | 515 |
+| `B_letras` | 965 | | `K_comeca` | 116 |
+| `C_juntar` | 325 | | `L_rimar` | 392 |
+| `D_contar` | 482 | | `M_ler` | 76 |
+| `E_numeros` | 1 108 | | `N_pontinhos` | 21 |
+| `F_somar` | 600 | | `O_falta` | 393 |
+| `G_mais` | 1 716 | | `Z_numeros` | 20 |
+| `H_memoria` | 16 | | | |
+
+`A_voz_pais` (44 frases, JGP-43): `letraFrase(v)` = «`<v>. Letra <v>.`» para cada forma falada
+de `NAMES` e `ALT` em `assets/app.js` (á, ah, a, bê, bé, …, vê, vé). É o que o botão «ouvir
+letra» do painel dos pais diz ao escolher a letra e ao testar uma forma (`falar(...)`).
 
 **Fora do inventário — fica sempre em TTS (fallback):**
 
@@ -72,10 +77,11 @@ mono 32 kbps**).
 
 ### Estado atual da biblioteca
 
-- `assets/audio/pt/manifest.json`: **6 797 entradas** (exatamente as 6 797 frases únicas do
+- `assets/audio/pt/manifest.json`: **6 841 entradas** (exatamente as 6 841 frases únicas do
   inventário; chaves = `sha1(frase)`, sem colisões);
-- **6 797 ficheiros MP3** em `assets/audio/pt/`, **85 876 512 bytes** (~85,9 MB);
-- duração estimada a 32 kbps: ~5,96 h; manifest com 734 079 bytes.
+- **6 841 ficheiros MP3** em `assets/audio/pt/`, **76 502 880 bytes** (~76,5 MB);
+- duração estimada a 32 kbps: ~5,31 h; manifest com 738 831 bytes.
+- JGP-43: +44 frases `A_voz_pais` (letraFrase) geradas com VoiceStudio/OmniVoice (~81 s).
 
 ## Integração na app (`assets/app.js`)
 
@@ -97,8 +103,9 @@ mono 32 kbps**).
 - `falar(t)` (teste de voz das letras, no painel dos pais) usa a biblioteca se a frase existir,
   com o mesmo fallback.
 - Caminhos relativos (`assets/audio/pt/…`) para funcionar no APK (WebView sobre
-  `http://127.0.0.1:<porta>`). No APK os 6 797 MP3 + manifest vão embutidos no bundle
-  (`pubspec.yaml`: `assets/web/assets/audio/pt/`).
+  `http://127.0.0.1:<porta>`). No APK os MP3 + manifest vão embutidos no bundle
+  (`pubspec.yaml`: `assets/web/assets/audio/pt/`); desde JGP-43 `android-app/assets/web/` tem
+  os 6 841 MP3 (a 1.0.3 ainda embute 6 797 até ao rebuild do APK, card próprio).
 
 ## Opção de áudio no painel dos pais
 
@@ -114,8 +121,10 @@ mono 32 kbps**).
 - `CACHE` sobe a cada alteração ao site: **`sabichao-v18`** na biblioteca de áudio,
   **`sabichao-v19`** com a roda dentada, a conta de adulto e a opção de áudio,
   **`sabichao-v20`** com o idioma nas definições e o idioma inicial pelo browser,
-  **`sabichao-v21`** com o ranking público e as contas online (`/api/` nunca entra na cache).
-- Os 6 797 MP3 **não** entram no `ASSETS` de precache: o handler de `fetch` (cache-first)
+  **`sabichao-v21`** com o ranking público e as contas online (`/api/` nunca entra na cache),
+  **`sabichao-v22`** com a biblioteca PT-PT regenerada (OmniVoice),
+  **`sabichao-v23`** com as 44 frases `A_voz_pais` (JGP-43).
+- Os 6 841 MP3 **não** entram no `ASSETS` de precache: o handler de `fetch` (cache-first)
   guarda cada ficheiro de `assets/audio/pt/` à medida que é pedido, incluindo o
   `manifest.json`. O jogo continua a abrir offline e os áudios já ouvidos ficam em cache.
 
@@ -140,11 +149,14 @@ a 1.0.2 está no JGP-35).
 
 ## Testes (`tests/audio.spec.ts`)
 
-13 testes × 3 viewports (mobile/tablet/desktop):
+15 testes × 3 viewports (mobile/tablet/desktop):
 
-- o manifest cobre exatamente as 6 797 frases do inventário (chaves `sha1`, sem colisões) e
+- o manifest cobre exatamente as 6 841 frases do inventário (chaves `sha1`, sem colisões) e
   todos os ficheiros existem, com tamanho > 500 bytes;
-- em disco: 6 797 MP3 sem órfãos, amostra ≥20 mono 32 kbps, `docs/audio.md` com as contagens;
+- em disco: 6 841 MP3 sem órfãos, amostra ≥20 mono 32 kbps, `docs/audio.md` com as contagens;
+- as 44 frases `letraFrase` (`<v>. Letra <v>.`) para as formas faladas de `NAMES` e `ALT`
+  existem no manifest e em disco (JGP-43);
+- o botão «ouvir letra» do painel dos pais toca o MP3 da biblioteca e não cai no TTS;
 - amostra de 24 ficheiros carrega e toca (`duration > 0.1`);
 - com áudio disponível, `say` cria `Audio` com o URL certo e **não** chama `speechSynthesis`;
 - frase fora do manifest (nome de jogador) cai em `speechSynthesis`;
@@ -152,7 +164,7 @@ a 1.0.2 está no JGP-35).
   caem em `speechSynthesis`;
 - `quiet()` para o áudio em curso e não sobrepõe falas;
 - o service worker guarda um MP3 em cache on-demand (`caches.match` depois de o pedir);
-- ronda com áudio só faz pedidos same-origin e o SW `sabichao-v22` guarda o MP3 on-demand;
+- ronda com áudio só faz pedidos same-origin e o SW `sabichao-v23` guarda o MP3 on-demand;
 - axe 0 violações e 0 erros de consola no início e num jogo (relatórios em
   `docs/audit/axe-playwright-audio-{home,jogo}-<viewport>.json`).
 
@@ -173,7 +185,7 @@ env -u PYTHONPATH npx playwright test tests/audio.spec.ts
 2. **VoiceStudio (PT-PT, o caminho certo):** `vs_gpu.py --lease 300 with -- python3 tools/audio/gen_audio_omnivoice.py --workers 2`
    (idempotente: só gera os ficheiros que faltam; usar `--force` para refazer; o manifest é
    reescrito no fim; progresso em `~/.hermes/cache/scratch/sabichao-omni-progress.json`).
-   Requer GPU: o `vs_gpu.py with` para o llama-swap e arranca o VoiceStudio (≈2 h para 6 797).
+   Requer GPU: o `vs_gpu.py with` para o llama-swap e arranca o VoiceStudio (≈2 h para 6 841).
    O antigo `gen_audio.py` (llama-swap `voxcpm2-tts`) **só serve para pt-BR** — não usar para PT-PT.
 3. Confirmar o manifest e os ficheiros: `python3 tools/audio/gen_audio_omnivoice.py` sem trabalho
    pendente imprime a contagem final.

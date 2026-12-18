@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T05:14:40.301Z",
+  "timestamp": "2026-12-18T01:36:21.626Z",
   "url": "http://localhost:4173/#letras",
   "toolOptions": {
     "runOnly": {
@@ -1027,9 +1027,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -1067,9 +1067,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"igreja\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -1147,7 +1147,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ioiô. Qual destes começa por I?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
           "target": [
             "#vivo"
           ]
@@ -1237,9 +1237,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -1255,9 +1255,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"igreja\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -1291,7 +1291,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ioiô. Qual destes começa por I?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
           "target": [
             "#vivo"
           ]
@@ -1327,7 +1327,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ioiô. Qual destes começa por I?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
           "target": [
             "#vivo"
           ]
@@ -2851,9 +2851,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -2869,9 +2869,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"igreja\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -2905,7 +2905,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ioiô. Qual destes começa por I?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
           "target": [
             "#vivo"
           ]
@@ -2941,7 +2941,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ioiô. Qual destes começa por I?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
           "target": [
             "#vivo"
           ]
@@ -2991,7 +2991,7 @@
             }
           ],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ioiô. Qual destes começa por I?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
           "target": [
             "#vivo"
           ]
@@ -3137,9 +3137,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -3169,9 +3169,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"igreja\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -3233,7 +3233,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ioiô. Qual destes começa por I?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
           "target": [
             "#vivo"
           ]
@@ -3323,9 +3323,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -3341,9 +3341,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"igreja\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -3377,7 +3377,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra I. I, como em ioiô. Qual destes começa por I?</div>",
+          "html": "<div id=\"vivo\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" class=\"sr-only\">Letra B. B, como em banana. Qual destes começa por B?</div>",
           "target": [
             "#vivo"
           ]
@@ -3528,9 +3528,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -3553,9 +3553,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"igreja\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -4406,9 +4406,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"igreja\"]"
           ]
         },
         {
@@ -4424,9 +4424,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
           "target": [
-            "button[aria-label=\"igreja\"]"
+            "button[aria-label=\"bolo\"]"
           ]
         },
         {
@@ -4683,7 +4683,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">I<small>i</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">B<small>b</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4696,7 +4696,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<span class=\"letra\">I<small>i</small></span>",
+          "html": "<span class=\"letra\">B<small>b</small></span>",
           "target": [
             ".letra"
           ],
@@ -4715,7 +4715,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">I<small>i</small></span></div>",
+                  "html": "<div class=\"lente\" id=\"lente\"><span class=\"letra\">B<small>b</small></span></div>",
                   "target": [
                     "#lente"
                   ]
@@ -4728,7 +4728,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<small>i</small>",
+          "html": "<small>b</small>",
           "target": [
             "small"
           ],
@@ -4760,7 +4760,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p class=\"legenda\" id=\"legenda\">Letra I. I, como em ioiô. Qual destes começa por I?</p>",
+          "html": "<p class=\"legenda\" id=\"legenda\">Letra B. B, como em banana. Qual destes começa por B?</p>",
           "target": [
             "#legenda"
           ],
@@ -4797,9 +4797,28 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<button class=\"carta\" type=\"button\" aria-label=\"noite\"><span class=\"emoji\">🌃</span><span class=\"palavra\"><b>n</b>oite</span></button>",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"igreja\"><span class=\"emoji\">⛪</span><span class=\"palavra\"><b>i</b>greja</span></button>",
           "target": [
-            "button[aria-label=\"noite\"]"
+            "button[aria-label=\"igreja\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Unable to determine if the visible text is part of the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button class=\"carta\" type=\"button\" aria-label=\"bolo\"><span class=\"emoji\">🎂</span><span class=\"palavra\"><b>b</b>olo</span></button>",
+          "target": [
+            "button[aria-label=\"bolo\"]"
           ],
           "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
         }

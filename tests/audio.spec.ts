@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { falado, gotoHome, startGame, stubVoz, swCacheVersion } from './helpers'
+import { falado, gotoHome, openParents, startGame, stubVoz, swCacheVersion } from './helpers'
 
 /**
  * Biblioteca de áudio PT-PT gravada (JGP-32).
@@ -22,7 +22,7 @@ const MANIFEST = JSON.parse(
 ) as Record<string, string>
 
 const sha1 = (t: string) => createHash('sha1').update(t, 'utf8').digest('hex')
-const EMPTY = 6797 // frases únicas PT-PT do inventário
+const EMPTY = 6841 // frases únicas PT-PT do inventário
 
 const KEY_MUITO_BEM = sha1('Muito bem!')
 
@@ -154,7 +154,53 @@ test.describe('Biblioteca de áudio PT-PT', () => {
     )
   })
 
-  test('em disco: 6 797 MP3 sem órfãos, amostra ≥20 mono 32 kbps, docs/audio.md com contagens', () => {
+  test('voz dos pais: as 44 frases letraFrase (NAMES ∪ ALT) estão no manifest e em disco', () => {
+    const app = readFileSync(join(process.cwd(), 'assets', 'app.js'), 'utf8')
+    const bloco = (nome: string): string => {
+      const m = new RegExp(`const ${nome}=\{([\\s\\S]*?)\};`).exec(app)
+      expect(m, `const ${nome} em assets/app.js`).not.toBeNull()
+      return m![1]
+    }
+    const formas = [
+      ...new Set(
+        ['NAMES', 'ALT'].flatMap((n) =>
+          Array.from(bloco(n).matchAll(/'([^']*)'/g), (x) => x[1]),
+        ),
+      ),
+    ]
+    expect(formas.length, 'formas faladas em NAMES ∪ ALT').toBe(44)
+    for (const f of formas) {
+      const frase = `${f}. Letra ${f}.`
+      const rel = MANIFEST[sha1(frase)]
+      expect(rel, `letraFrase em falta no manifest: «${frase}»`).toBeTruthy()
+      expect(existsSync(join(process.cwd(), rel)), `MP3 em falta: ${rel}`).toBe(true)
+    }
+    expect(MANIFEST[sha1('á. Letra á.')], 'NAMES.A → á. Letra á.').toBeTruthy()
+    expect(MANIFEST[sha1('ah. Letra ah.')], 'ALT.A → ah. Letra ah.').toBeTruthy()
+  })
+
+  test('«ouvir letra» no painel dos pais toca o MP3 da biblioteca, não o TTS', async ({
+    page,
+  }) => {
+    await stubVoz(page)
+    await stubAudio(page, { autoEnd: true })
+    await gotoHome(page)
+    await waitManifest(page)
+    await openParents(page)
+
+    await page.locator('#vl button[data-foco="vz-A"]').click()
+    const a = await audios(page)
+    expect(a.length, 'new Audio() chamado pelo botão da letra').toBe(1)
+    expect(a[0].src).toBe(`assets/audio/pt/${sha1('á. Letra á.')}.mp3`)
+
+    await page.locator('#vozOps button.acao', { hasText: 'ah' }).click()
+    const b = await audios(page)
+    expect(b.length, 'new Audio() chamado pela forma ALT').toBe(2)
+    expect(b[1].src).toBe(`assets/audio/pt/${sha1('ah. Letra ah.')}.mp3`)
+    expect(await falado(page), 'TTS do aparelho não deve ser chamado').toEqual([])
+  })
+
+  test('em disco: 6 841 MP3 sem órfãos, amostra ≥20 mono 32 kbps, docs/audio.md com contagens', () => {
     const dir = join(process.cwd(), 'assets', 'audio', 'pt')
     const emDisco = readdirSync(dir)
     const mp3 = emDisco.filter((f) => f.endsWith('.mp3'))
@@ -220,7 +266,7 @@ test.describe('Biblioteca de áudio PT-PT', () => {
     )
 
     const doc = readFileSync(join(process.cwd(), 'docs', 'audio.md'), 'utf8')
-    for (const marca of ['6 797', '85 876 512', '32 kbps', 'manifest.json']) {
+    for (const marca of ['6 841', '76 502 880', '32 kbps', 'manifest.json']) {
       expect(doc, `docs/audio.md contém «${marca}»`).toContain(marca)
     }
   })
