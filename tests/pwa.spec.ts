@@ -10,7 +10,7 @@ const nextCache = (v: string): string => v.replace(/^sabichao-v(\d+)$/, (_, n) =
 
 test.describe('Service worker — cache de áudio persistente (JGP-45)', () => {
   test('bump de CACHE (duas versões) mantém sabichao-audio e migra o áudio da cache de casca', async () => {
-    expect(SW_CACHE, 'CACHE em sw.js').toBe('sabichao-v25')
+    expect(SW_CACHE, 'CACHE em sw.js').toBe('sabichao-v26')
     expect(AUDIO_CACHE, 'cache de áudio dedicada').toBe('sabichao-audio')
 
     const store = newStore()

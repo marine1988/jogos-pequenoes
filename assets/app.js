@@ -372,6 +372,8 @@ const ui={
   audioH:'Áudio',
   audioP:'A biblioteca usa vozes gravadas em português de Portugal; a voz do aparelho usa a voz instalada no telemóvel ou no computador.',
   audioLib:'Áudio da biblioteca',audioTts:'Voz do aparelho (TTS)',
+  velAria:'Velocidade da fala',velNormal:'Normal',velDevagar:'Devagar',
+  mudo:'Silenciar',mudoAria:'Silenciar o som e a voz',mudoJogoAria:'Silenciar o som e a voz',
   langH:'Idioma',langP:'Muda a língua dos jogos e dos textos. Fica guardado neste aparelho.',
   rondasH:'Rondas por sessão',apagar:'Apagar progresso',apagarConf:'Confirmar: apagar tudo?',
   syncAparelho:'As definições e o progresso ficam guardados neste aparelho.',
@@ -812,6 +814,8 @@ const ui={
   audioH:'Audio',
   audioP:'The library uses recorded voices; the device voice uses the voice installed on the phone or computer.',
   audioLib:'Library audio',audioTts:'Device voice (TTS)',
+  velAria:'Speech speed',velNormal:'Normal',velDevagar:'Slow',
+  mudo:'Mute',mudoAria:'Mute sound and voice',mudoJogoAria:'Mute sound and voice',
   langH:'Language',langP:'Changes the language of the games and the texts. It is saved on this device.',
   rondasH:'Rounds per session',apagar:'Erase progress',apagarConf:'Confirm: erase everything?',
   syncAparelho:'Settings and progress are saved on this device.',
@@ -1491,7 +1495,7 @@ function fixP(p,i){
       g.level=Math.min(Math.max(1,g.level|0),mx);g.fixed=Math.min(Math.max(0,g.fixed|0),mx);g.up=g.up|0;g.down=g.down|0;g.m=g.m||{}})});
   return p;
 }
-const def=()=>({t:0,players:[fixP({},0),fixP({},1)],letters:PACKS.pt.letras0.slice(),lettersEn:PACKS.en.letras0.slice(),rounds:8,faixa:'5-6',audio:'lib',lastGame:''});
+const def=()=>({t:0,players:[fixP({},0),fixP({},1)],letters:PACKS.pt.letras0.slice(),lettersEn:PACKS.en.letras0.slice(),rounds:8,faixa:'5-6',audio:'lib',velocidade:'normal',mudo:false,lastGame:''});
 /* valida e completa um estado lido do aparelho ou da conta; devolve null se não servir */
 function limpa(r){try{
   if(r&&Array.isArray(r.players)&&r.players.length&&Array.isArray(r.letters)){
@@ -1507,6 +1511,8 @@ function limpa(r){try{
     r.rounds=[6,8,10].includes(r.rounds)?r.rounds:8;r.t=+r.t||1;
     r.faixa=FAIXAS.includes(r.faixa)?r.faixa:'5-6';
     r.audio=r.audio==='tts'?'tts':'lib';
+    r.velocidade=r.velocidade==='devagar'?'devagar':'normal';
+    r.mudo=r.mudo===true;
     r.lastGame=GIDS.includes(r.lastGame)?r.lastGame:'';
     if(r.letters.length>=3)return r}}catch(e){}
   return null}
@@ -1535,7 +1541,11 @@ function findVoice(){if(!synth)return;let vs=[];try{vs=synth.getVoices()||[]}cat
 if(synth){try{synth.addEventListener('voiceschanged',findVoice)}catch(e){}}
 let avisoT=null;
 function avisoVoz(){clearTimeout(avisoT);$('semvoz').hidden=true;avisoT=setTimeout(()=>{$('semvoz').hidden=!!voice},2500)}
-function fala(t){const u=new SpeechSynthesisUtterance(t);u.lang=(voice&&voice.lang)||P.fala;if(voice)u.voice=voice;u.rate=.85;return u}
+/* Velocidade da fala (JGP-46): «devagar» atrasa o MP3 (playbackRate 0.8) e o TTS
+   (0.85 × 0.8 = 0.68). «normal» mantém 1× e 0.85. A velocidade e o mudo vivem em S. */
+const VEL_DEVAGAR=.8,VEL_TTS=.85;
+const velocidadeAudio=()=>S.velocidade==='devagar'?VEL_DEVAGAR:1;
+function fala(t){const u=new SpeechSynthesisUtterance(t);u.lang=(voice&&voice.lang)||P.fala;if(voice)u.voice=voice;u.rate=VEL_TTS*velocidadeAudio();return u}
 /* Biblioteca de áudio PT-PT gravada (gerada fora do jogo por tools/audio/gen_audio.py):
    assets/audio/pt/<sha1(frase)>.mp3 + manifest dividido por jogo (JGP-44):
    manifest.comum.json (frases fixas, voz dos pais e partilhadas — carrega no arranque) e
@@ -1673,6 +1683,8 @@ function say(msg,min){
     to=setTimeout(fin,(min<900?700:1500)+speak.length*85);
     try{synth&&synth.cancel()}catch(e){}
     pararAudio();
+    /* mudo (JGP-46): mantém a legenda e a região aria-live, mas não toca nada; resolve no min */
+    if(S.mudo){fin();return}
     const tts=()=>{if(done||id!==sayId||!synth)return;
       try{const u=fala(speak);
         u.onend=()=>{if(id===sayId)fin()};u.onerror=()=>{if(id===sayId)fin()};synth.speak(u)}catch(e){}};
@@ -1684,13 +1696,15 @@ function say(msg,min){
       if(url){
         try{
           const a=new Audio(url);audioAtual=a;
+          const vel=velocidadeAudio();
+          try{a.playbackRate=vel}catch(e){}
           const solta=()=>{if(audioAtual===a)audioAtual=null};
           a.onended=()=>{solta();if(id===sayId)fin()};
           a.onerror=()=>{solta();if(id===sayId)tts()};
-          a.onloadedmetadata=()=>{/* timeout de segurança = duração + 1 s */
+          a.onloadedmetadata=()=>{/* timeout de segurança = duração (já com a velocidade) + 1 s */
             clearTimeout(to);
             const d=(isFinite(a.duration)&&a.duration>0)?a.duration:speak.length*.09+1;
-            seg=setTimeout(()=>{if(id===sayId){solta();fin()}},d*1000+1000);
+            seg=setTimeout(()=>{if(id===sayId){solta();fin()}},d/vel*1000+1000);
           };
           const p=a.play();
           if(p&&p.then)p.then(null,()=>{solta();if(id===sayId)tts()});
@@ -1705,10 +1719,12 @@ function say(msg,min){
 /* diz um texto sem mexer na legenda do jogo (para o teste de voz dos pais) */
 function falar(t){
   sayId++;try{synth&&synth.cancel()}catch(e){}pararAudio();
+  if(S.mudo)return;
   const url=audioDaFrase(t);
   if(url){
     try{
       const a=new Audio(url);audioAtual=a;
+      try{a.playbackRate=velocidadeAudio()}catch(e){}
       let caiu=false;
       const solta=()=>{if(audioAtual===a)audioAtual=null};
       const tts=()=>{if(caiu)return;caiu=true;solta();if(!synth)return;try{synth.speak(fala(t))}catch(e){}};
@@ -1877,6 +1893,7 @@ function aplicaTextos(){const u=P.ui;
   document.documentElement.lang=P.html;
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=u[e.dataset.t]});
   document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',u[e.dataset.ta]));
+  aplicarMudo();
   $('lingua').querySelectorAll('button[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
   $('lingua').setAttribute('aria-label',u.idiomaAria);
   $('apagar').textContent=u.apagar;$('apagar').dataset.c='';
@@ -3038,6 +3055,8 @@ function renderPais(foco){
     gl.append(b)});
   document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===S.rounds));
   document.querySelectorAll('[data-audio]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.audio===S.audio));
+  document.querySelectorAll('[data-vel]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vel===S.velocidade));
+  aplicarMudo();
   const ap=$('apagar');ap.textContent=u.apagar;ap.dataset.c='';
   renderVoz();
   renderContaOnline();
@@ -3076,6 +3095,22 @@ document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>
 /* Áudio: biblioteca gravada (por omissão) ou voz do aparelho (TTS). Vale para a fala seguinte. */
 document.querySelectorAll('[data-audio]').forEach(b=>b.addEventListener('click',()=>{
   S.audio=b.dataset.audio==='tts'?'tts':'lib';save();renderPais('[data-audio="'+b.dataset.audio+'"]')}));
+/* Velocidade da fala (JGP-46): normal (1×) ou devagar (0.8× no MP3 e 0.68 no TTS). */
+document.querySelectorAll('[data-vel]').forEach(b=>b.addEventListener('click',()=>{
+  S.velocidade=b.dataset.vel==='devagar'?'devagar':'normal';save();
+  renderPais('[data-vel="'+b.dataset.vel+'"]')}));
+/* Mudo (JGP-46): cala o áudio gravado e o TTS mas mantém a legenda e a região aria-live.
+   O mesmo estado vale para o botão do painel dos pais e o do topo do ecrã do jogo. */
+function aplicarMudo(){
+  const on=S.mudo?'true':'false';
+  document.querySelectorAll('[data-mudo]').forEach(b=>b.setAttribute('aria-pressed',on));
+}
+function alternarMudo(){
+  S.mudo=!S.mudo;save();
+  if(S.mudo)quiet();
+  aplicarMudo();
+}
+document.querySelectorAll('[data-mudo]').forEach(b=>b.addEventListener('click',alternarMudo));
 /* apaga o progresso dos dois idiomas; os níveis fixados pelos pais mantêm-se */
 $('apagar').addEventListener('click',e=>{const b=e.currentTarget;
   if(!b.dataset.c){b.dataset.c='1';b.textContent=P.ui.apagarConf;return}

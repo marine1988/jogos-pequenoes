@@ -8,7 +8,7 @@
    - AUDIO_CACHE ('sabichao-audio'): biblioteca de áudio (manifests e MP3), conteúdo
      endereçado por sha1 e imutável — NUNCA é apagada num bump de CACHE. As entradas de
      áudio que estavam nas caches versionadas antigas são migradas para aqui no activate. */
-const CACHE = 'sabichao-v25';
+const CACHE = 'sabichao-v26';
 const AUDIO_CACHE = 'sabichao-audio';
 const ASSETS = [
   './',

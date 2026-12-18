@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { falado, GAMES, gotoHome, openParents, startGame, stubVoz, swCacheVersion } from './helpers'
+import { falado, GAMES, gotoHome, openParents, startGame, stubVoz, swCacheVersion, taxas } from './helpers'
 
 /**
  * Biblioteca de áudio PT-PT gravada (JGP-32) e manifests por jogo (JGP-44).
@@ -91,6 +91,7 @@ async function stubAudio(
       src: string
       duration: number
       paused: boolean
+      playbackRate: number
       onended: (() => void) | null
       onerror: (() => void) | null
       onloadedmetadata: (() => void) | null
@@ -101,6 +102,7 @@ async function stubAudio(
       this.src = src ?? ''
       this.duration = 1.5
       this.paused = true
+      this.playbackRate = 1
       this.onended = null
       this.onerror = null
       this.onloadedmetadata = null
@@ -131,6 +133,7 @@ type AudioSpy = {
   src: string
   paused: boolean
   duration: number
+  playbackRate: number
 }
 async function audios(page: Page): Promise<AudioSpy[]> {
   return page.evaluate(
@@ -847,6 +850,122 @@ test.describe('Biblioteca de áudio PT-PT', () => {
 
     expect(toca.erro, `offline: ${rel} tem de tocar da cache`).toBe('')
     expect(toca.duration, 'duração do MP3 em cache').toBeGreaterThan(0.1)
+  })
+
+  test.describe('velocidade da fala e mudo (JGP-46)', () => {
+    test('devagar aplica playbackRate 0.8 no MP3 e rate 0.68 no TTS; normal repõe 1 e 0.85', async ({
+      page,
+    }) => {
+      await stubVoz(page)
+      await stubAudio(page, { autoEnd: true })
+      await gotoHome(page)
+      await waitManifest(page)
+
+      // normal (por omissão): MP3 a 1× e TTS a 0.85
+      await dizer(page, 'Muito bem!', 80)
+      await expect.poll(async () => (await audios(page)).length, { timeout: 5_000 }).toBe(1)
+      expect((await audios(page))[0].playbackRate, 'normal: 1×').toBe(1)
+
+      await page.evaluate(() => {
+        const s = (0, eval)('S') as { velocidade?: string }
+        s.velocidade = 'devagar'
+      })
+      await dizer(page, 'Muito bem!', 80)
+      await expect.poll(async () => (await audios(page)).length, { timeout: 5_000 }).toBe(2)
+      expect((await audios(page))[1].playbackRate, 'devagar: 0.8×').toBeCloseTo(0.8, 5)
+
+      // TTS: 0.85 × 0.8 = 0.68 com «devagar»
+      await page.evaluate(() => {
+        const s = (0, eval)('S') as { audio?: string }
+        s.audio = 'tts'
+      })
+      await dizer(page, 'Muito bem!', 80)
+      await expect.poll(async () => (await falado(page)).length, { timeout: 5_000 }).toBe(1)
+      expect((await taxas(page)).at(-1), 'devagar: rate 0.68').toBeCloseTo(0.68, 5)
+
+      // e volta a 0.85 com «normal»
+      await page.evaluate(() => {
+        const s = (0, eval)('S') as { velocidade?: string }
+        s.velocidade = 'normal'
+      })
+      await dizer(page, 'Muito bem!', 80)
+      await expect.poll(async () => (await falado(page)).length, { timeout: 5_000 }).toBe(2)
+      expect((await taxas(page)).at(-1), 'normal: rate 0.85').toBeCloseTo(0.85, 5)
+    })
+
+    test('velocidade devagar aplica-se também a falar() (MP3 e TTS)', async ({ page }) => {
+      await stubVoz(page)
+      await stubAudio(page, { autoEnd: true })
+      await gotoHome(page)
+      await waitManifest(page)
+
+      await page.evaluate(() => {
+        const s = (0, eval)('S') as { velocidade?: string }
+        s.velocidade = 'devagar'
+        const falar = (0, eval)('falar') as (t: string) => void
+        falar('Muito bem!')
+      })
+      await expect.poll(async () => (await audios(page)).length, { timeout: 5_000 }).toBe(1)
+      expect((await audios(page))[0].playbackRate, 'falar(): 0.8×').toBeCloseTo(0.8, 5)
+
+      await page.evaluate(() => {
+        const s = (0, eval)('S') as { audio?: string }
+        s.audio = 'tts'
+        const falar = (0, eval)('falar') as (t: string) => void
+        falar('Muito bem!')
+      })
+      await expect.poll(async () => (await falado(page)).length, { timeout: 5_000 }).toBe(1)
+      expect((await taxas(page)).at(-1), 'falar() TTS: 0.68').toBeCloseTo(0.68, 5)
+    })
+
+    test('mudo: say não cria Audio nem chama speechSynthesis, mantém legenda e aria-live e resolve no min', async ({
+      page,
+    }) => {
+      await stubVoz(page)
+      await stubAudio(page, { autoEnd: true })
+      await gotoHome(page)
+      await waitManifest(page)
+
+      const r = await page.evaluate(async () => {
+        const s = (0, eval)('S') as { mudo?: boolean }
+        s.mudo = true
+        const say = (0, eval)('say') as (t: string, min?: number) => Promise<void>
+        const t0 = performance.now()
+        await say('Muito bem!', 350)
+        return {
+          ms: performance.now() - t0,
+          legenda: document.getElementById('legenda')?.textContent,
+          vivo: document.getElementById('vivo')?.textContent,
+        }
+      })
+      expect(r.legenda, 'legenda mantida com mudo').toBe('Muito bem!')
+      expect(r.vivo, 'aria-live mantido com mudo').toBe('Muito bem!')
+      expect(r.ms, 'say resolve no mínimo').toBeGreaterThanOrEqual(300)
+      expect(r.ms, 'say não espera pelo timeout longo').toBeLessThan(1_500)
+
+      await page.waitForTimeout(150)
+      expect((await audios(page)).length, 'mudo não cria Audio').toBe(0)
+      expect(await falado(page), 'mudo não chama speechSynthesis').toEqual([])
+    })
+
+    test('mudo: falar não toca MP3 nem TTS', async ({ page }) => {
+      await stubVoz(page)
+      await stubAudio(page, { autoEnd: true })
+      await gotoHome(page)
+      await waitManifest(page)
+
+      await page.evaluate(() => {
+        const s = (0, eval)('S') as { mudo?: boolean; audio?: string }
+        s.mudo = true
+        const falar = (0, eval)('falar') as (t: string) => void
+        falar('Muito bem!')
+        s.audio = 'tts'
+        falar('Muito bem!')
+      })
+      await page.waitForTimeout(250)
+      expect((await audios(page)).length, 'falar com mudo não cria Audio').toBe(0)
+      expect(await falado(page), 'falar com mudo não chama TTS').toEqual([])
+    })
   })
 
   test('axe 0 violações e 0 erros de consola (início e jogo)', async ({ page }, testInfo) => {

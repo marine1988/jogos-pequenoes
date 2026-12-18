@@ -188,8 +188,9 @@ export async function completarOnb(
  */
 export async function stubVoz(page: Page, o: { bloquear?: boolean } = {}): Promise<void> {
   await page.addInitScript(({ bloquear }) => {
-    const w = window as unknown as { __falado: string[] }
+    const w = window as unknown as { __falado: string[]; __rates: number[] }
     w.__falado = []
+    w.__rates = []
     Object.defineProperty(window, 'Audio', {
       value: function (this: { src: string; pause: () => void; play: () => Promise<void> }, src?: string) {
         this.src = src ?? ''
@@ -200,8 +201,9 @@ export async function stubVoz(page: Page, o: { bloquear?: boolean } = {}): Promi
       writable: true,
     })
     const stub = {
-      speak(u: { text: string; onend?: () => void }) {
+      speak(u: { text: string; rate?: number; onend?: () => void }) {
         w.__falado.push(u.text)
+        w.__rates.push(typeof u.rate === 'number' ? u.rate : 1)
         if (!bloquear) setTimeout(() => u.onend?.(), 0)
       },
       cancel() {},
@@ -225,6 +227,11 @@ export async function stubVoz(page: Page, o: { bloquear?: boolean } = {}): Promi
 /** Tudo o que a voz "disse" desde o início da página. */
 export async function falado(page: Page): Promise<string[]> {
   return page.evaluate(() => (window as unknown as { __falado: string[] }).__falado ?? [])
+}
+
+/** Taxas (u.rate) de cada fala TTS, pela mesma ordem de `falado()`. */
+export async function taxas(page: Page): Promise<number[]> {
+  return page.evaluate(() => (window as unknown as { __rates: number[] }).__rates ?? [])
 }
 
 /** Entra num jogo pelo ecrã de modo, escolhe «Com companhia» e começa com os jogadores selecionados. */

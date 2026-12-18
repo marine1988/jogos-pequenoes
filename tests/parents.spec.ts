@@ -9,19 +9,23 @@ import {
   mockApi,
   openParents,
   responderConta,
+  startGame,
   stubVoz,
 } from './helpers'
 
 /** Conta os `new Audio()` da biblioteca e termina logo a reprodução (sem som real). */
 async function stubAudio(page: Page): Promise<void> {
   await page.addInitScript(() => {
-    const w = window as unknown as { __audios: { src: string; paused: boolean }[] }
+    const w = window as unknown as {
+      __audios: { src: string; paused: boolean; playbackRate: number }[]
+    }
     w.__audios = []
     Object.defineProperty(window, 'Audio', {
       value: function (
         this: {
           src: string
           paused: boolean
+          playbackRate: number
           pause: () => void
           play: () => Promise<void>
           onended?: () => void
@@ -32,6 +36,7 @@ async function stubAudio(page: Page): Promise<void> {
       ) {
         this.src = src ?? ''
         this.paused = false
+        this.playbackRate = 1
         w.__audios.push(this)
         this.pause = () => {
           this.paused = true
@@ -222,6 +227,129 @@ test.describe('Painel dos pais', () => {
     // (o reload recomeça a contagem de `new Audio()`: esta é a 1.ª depois de recarregar)
     await expect.poll(async () => (await audios(page)).length, { timeout: 5_000 }).toBe(1)
     expect(await falado(page), 'não deve chamar o TTS no modo biblioteca').toHaveLength(0)
+  })
+
+  test('velocidade da fala e silenciar: UI, aria-pressed, teclado, persistência e efeito real', async ({
+    page,
+  }) => {
+    await stubVoz(page)
+    await stubAudio(page)
+    await gotoHome(page)
+    await waitManifest(page)
+    await openParents(page)
+
+    const normal = page.locator('#velSeg [data-vel="normal"]')
+    const devagar = page.locator('#velSeg [data-vel="devagar"]')
+    const mudo = page.locator('#pais [data-mudo]')
+    await expect(page.locator('#velSeg')).toHaveAccessibleName('Velocidade da fala')
+    await expect(normal).toHaveText('Normal')
+    await expect(devagar).toHaveText('Devagar')
+    await expect(normal, 'normal é o valor por omissão').toHaveAttribute('aria-pressed', 'true')
+    await expect(devagar).toHaveAttribute('aria-pressed', 'false')
+    await expect(mudo).toHaveText('Silenciar')
+    await expect(mudo).toHaveAccessibleName('Silenciar o som e a voz')
+    await expect(mudo).toHaveAttribute('aria-pressed', 'false')
+    expect(await page.evaluate(() => (0, eval)('S.velocidade'))).toBe('normal')
+    expect(await page.evaluate(() => (0, eval)('S.mudo'))).toBe(false)
+
+    // «devagar»: aria-pressed, estado e localStorage
+    await devagar.click()
+    await expect(devagar).toHaveAttribute('aria-pressed', 'true')
+    await expect(normal).toHaveAttribute('aria-pressed', 'false')
+    expect(await page.evaluate(() => (0, eval)('S.velocidade'))).toBe('devagar')
+    expect(
+      await page.evaluate(() => JSON.parse(localStorage.getItem('caca-letras-v1') ?? 'null')?.velocidade),
+    ).toBe('devagar')
+
+    // teclado: Enter em «Normal» volta a normal; Espaço em «Devagar» volta a devagar
+    await normal.focus()
+    await page.keyboard.press('Enter')
+    await expect(normal).toHaveAttribute('aria-pressed', 'true')
+    expect(await page.evaluate(() => (0, eval)('S.velocidade'))).toBe('normal')
+    await devagar.focus()
+    await page.keyboard.press('Space')
+    await expect(devagar).toHaveAttribute('aria-pressed', 'true')
+    expect(await page.evaluate(() => (0, eval)('S.velocidade'))).toBe('devagar')
+
+    // mudo pelo teclado: fica premido, grava em S e no localStorage
+    await mudo.focus()
+    await page.keyboard.press('Enter')
+    await expect(mudo).toHaveAttribute('aria-pressed', 'true')
+    await expect(mudo).toBeFocused()
+    expect(await page.evaluate(() => (0, eval)('S.mudo'))).toBe(true)
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('caca-letras-v1') ?? 'null')?.mudo)).toBe(true)
+
+    // com mudo, say mantém legenda e aria-live mas não toca MP3 nem TTS
+    await page.locator('#fecharPais').click()
+    await dizer(page, 'Muito bem!')
+    await expect(page.locator('#legenda')).toHaveText('Muito bem!')
+    await expect(page.locator('#vivo')).toHaveText('Muito bem!')
+    await page.waitForTimeout(1100)
+    expect(await audios(page), 'mudo não cria Audio').toEqual([])
+    expect(await falado(page), 'mudo não chama TTS').toEqual([])
+
+    // persiste após recarregar (estado e botões)
+    await page.reload({ waitUntil: 'load' })
+    await expect(page.locator('#inicio')).toBeVisible()
+    expect(await page.evaluate(() => (0, eval)('S.velocidade'))).toBe('devagar')
+    expect(await page.evaluate(() => (0, eval)('S.mudo'))).toBe(true)
+    await openParents(page)
+    await expect(page.locator('#velSeg [data-vel="devagar"]')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#velSeg [data-vel="normal"]')).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('#pais [data-mudo]')).toHaveAttribute('aria-pressed', 'true')
+
+    // textos em inglês
+    await page.locator('#lingua [data-lang="en"]').click()
+    await expect(page.locator('#velSeg')).toHaveAccessibleName('Speech speed')
+    await expect(normal).toHaveText('Normal')
+    await expect(devagar).toHaveText('Slow')
+    await expect(mudo).toHaveText('Mute')
+    await expect(mudo).toHaveAccessibleName('Mute sound and voice')
+
+    // voltar a PT, tirar o mudo e confirmar que a biblioteca volta a tocar
+    await page.locator('#lingua [data-lang="pt"]').click()
+    await page.locator('#pais [data-mudo]').click()
+    await expect(mudo).toHaveAttribute('aria-pressed', 'false')
+    await page.locator('#fecharPais').click()
+    await dizer(page, 'Muito bem!')
+    await expect.poll(async () => (await audios(page)).length, { timeout: 5_000 }).toBe(1)
+  })
+
+  test('botão de silenciar no ecrã do jogo: ≥44 px, aria-pressed e sincronizado com o painel', async ({
+    page,
+  }) => {
+    await stubVoz(page)
+    await stubAudio(page)
+    await gotoHome(page)
+    await waitManifest(page)
+    await startGame(page, 'letras')
+
+    const b = page.locator('#mudoJogo')
+    await expect(b).toBeVisible()
+    await expect(b).toHaveAccessibleName('Silenciar o som e a voz')
+    await expect(b).toHaveAttribute('aria-pressed', 'false')
+    const caixa = await b.boundingBox()
+    expect(caixa!.width, 'alvo ≥44 px de largura').toBeGreaterThanOrEqual(44)
+    expect(caixa!.height, 'alvo ≥44 px de altura').toBeGreaterThanOrEqual(44)
+
+    await b.click()
+    await expect(b).toHaveAttribute('aria-pressed', 'true')
+    expect(await page.evaluate(() => (0, eval)('S.mudo'))).toBe(true)
+
+    // o painel dos pais mostra o mesmo estado e destrava-o
+    await page.locator('#casa').click()
+    await expect(page.locator('#menu')).toBeVisible()
+    await page.locator('#menuVoltar').click()
+    await expect(page.locator('#inicio')).toBeVisible()
+    await openParents(page)
+    await expect(page.locator('#pais [data-mudo]')).toHaveAttribute('aria-pressed', 'true')
+    await page.locator('#pais [data-mudo]').click()
+    await expect(page.locator('#pais [data-mudo]')).toHaveAttribute('aria-pressed', 'false')
+    await page.locator('#fecharPais').click()
+
+    // ao entrar outra vez no jogo o botão reflete o estado (sem mudo)
+    await startGame(page, 'letras')
+    await expect(page.locator('#mudoJogo')).toHaveAttribute('aria-pressed', 'false')
   })
 
   test('textos PT/EN da roda dentada, conta de adulto e opção de áudio; Cancelar e Escape fecham', async ({
