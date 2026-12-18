@@ -13,7 +13,8 @@ idades têm) e ajusta a dificuldade — sem contas e sem servidor. Tem voz (sín
 do próprio browser), dois idiomas (PT/EN, com o idioma do browser como ponto de partida e
 a escolha nas definições), painel dos pais (roda dentada no topo do ecrã inicial, com uma
 conta de adulto à entrada) com idioma, jogadores, níveis, letras, voz, áudio (biblioteca
-gravada ou voz do aparelho) e número de rondas, e vários jogadores no mesmo aparelho.
+gravada ou voz do aparelho, velocidade da fala normal/devagar e botão de silenciar) e número de
+rondas, e vários jogadores no mesmo aparelho.
 
 Os seis jogos de apoio à aprendizagem da Fase 1 (Bater Palmas, Começa Por…, Rimar,
 Lê e Escolhe, Pontinhos e Qual Falta?) seguem o plano e as ideias de
@@ -122,14 +123,15 @@ erro)), **APK Android** (`tests/apk-api.spec.ts`: o shim de `fetch` do WebView i
 no APK, pedidos `/api/` só para a API de produção, ranking/contas a funcionar com a API falsa
 e, sem rede, erro visível com o jogo a continuar),
 biblioteca de áudio PT-PT (`tests/audio.spec.ts`: manifests por jogo, MP3, fallbacks TTS,
-`quiet()`, cache do service worker, prefetch do jogo e reprodução offline da cache), idioma nas definições e por omissão pelo browser
+`quiet()`, cache do service worker, prefetch do jogo, reprodução offline da cache, velocidade
+`playbackRate`/`rate` e mudo), idioma nas definições e por omissão pelo browser
 (`tests/i18n.spec.ts`: bandeiras fora do topo e dentro do painel, troca no painel com
 foco/scroll/persistência, teclado, browser `en-US` → inglês e `pt-PT`/`fr-FR`/`es-ES` →
 português, `?lang` com prioridade), PWA (manifest,
 ícones, service worker) e acessibilidade com `@axe-core/playwright` em todos os
 viewports.
 
-A suite tem **220 testes por viewport** — **660 no total** com mobile, tablet e
+A suite tem **226 testes por viewport** — **678 no total** com mobile, tablet e
 desktop —, todos verdes na última execução completa.
 
 O E2E ao vivo contra um deployment de preview (API real e Neon real) vive em
@@ -445,6 +447,13 @@ valida-se em `limpa()` e vale logo na fala seguinte — ver [`docs/audio.md`](do
 O service worker guarda o áudio numa cache própria (`sabichao-audio`) que sobrevive aos bumps
 de `CACHE`; ao entrar num jogo, os MP3 desse jogo são prefetched em segundo plano (sem bloquear
 o jogo, e sem prefetch em ligações poupadas ou 2g).
+
+Na mesma secção **Áudio** escolhe-se a **velocidade da fala** (`S.velocidade`: `Normal` ou
+`Devagar` — `playbackRate = 0.8` no MP3 e `u.rate = 0.68` no TTS; `Normal` mantém `1×`/`0.85`)
+e o botão **Silenciar** (`S.mudo`: não toca MP3 nem TTS, mas mantém a legenda e a região
+`aria-live`; o `say()` resolve no `min`). Há também um botão redondo de silenciar no topo do
+ecrã do jogo (`#mudoJogo`), com o mesmo estado e `aria-pressed` sincronizado com o painel
+(JGP-46; `CACHE` `sabichao-v26`).
 
 ## Idioma: nas definições e pelo browser
 

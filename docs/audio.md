@@ -180,6 +180,30 @@ que correspondem 1-a-1 aos jogos (`tools/audio/split_manifest.py`, idempotente):
 - `say()`/`falar()` consultam `S.audio` em cada fala: `'tts'` salta a biblioteca; `'lib'` usa
   o MP3 com fallback TTS. O efeito é imediato na fala seguinte.
 
+## Velocidade da fala e mudo (JGP-46)
+
+- `S.velocidade`: `'normal'` (por omissão) | `'devagar'`, validado em `limpa()` e persistido em
+  `localStorage`. «Devagar» aplica **`playbackRate = 0.8`** ao `Audio` da biblioteca
+  (`velocidadeAudio()`) e **`u.rate = 0.85 × 0.8 = 0.68`** ao TTS (`fala()`); «normal» mantém
+  `1×` e `0.85`. O timeout de segurança do `say()` passa a dividir a duração pela velocidade
+  (`d / 0.8 + 1 s`) para não cortar um MP3 lido devagar. Vale em `say()` e `falar()`.
+- `S.mudo`: `true|false` (por omissão `false`). Quando está ligado, `say()` e `falar()` não
+  criam `Audio` nem chamam `speechSynthesis`; `say()` mantém a legenda (`#legenda`) e a região
+  `aria-live` (`#vivo`) e resolve no `min` (como o caminho TTS), e `quiet()` continua a parar
+  qualquer áudio em curso ao ligar o mudo.
+- UI: no `#pais` (secção **Áudio**) há o grupo segmentado `#velSeg` (`[data-vel="normal"]` /
+  `[data-vel="devagar"]`, `aria-pressed`, `aria-label` «Velocidade da fala» / «Speech speed») e
+  o botão `#mudoBtn` (`[data-mudo]`, `Silenciar` / `Mute`, `aria-pressed`, `aria-label`
+  «Silenciar o som e a voz» / «Mute sound and voice»). No topo do ecrã do jogo (#jogo) existe
+  ainda o botão redondo `#mudoJogo` (`[data-mudo]`, ícone `#i-mudo`, 52×52 / 44×44, ao lado de
+  `#ajuda`), com o mesmo estado `S.mudo` sincronizado com o painel; ambos os botões são
+  `<button>` nativos, por isso Enter/Espaço alternam e o foco visível mantém-se.
+- Testes: `tests/audio.spec.ts` (4 testes novos: `playbackRate`/`rate` em `say()` e `falar()`,
+  mudo em `say()`/`falar()` com legenda, `aria-live` e resolução no `min`) e
+  `tests/parents.spec.ts` (2 testes novos: UI PT/EN, `aria-pressed`, teclado, persistência e
+  efeito real; botão do jogo ≥44 px sincronizado com o painel). `tests/helpers.ts` `stubVoz()`
+  regista agora `u.rate` (`taxas()`).
+
 ## Service Worker (`sw.js`)
 
 - Duas caches: **`CACHE`** (`sabichao-vN`) só com a casca versionada (HTML/CSS/JS/fontes/ícones
@@ -191,8 +215,9 @@ que correspondem 1-a-1 aos jogos (`tools/audio/split_manifest.py`, idempotente):
   na cache), **`sabichao-v22`** com a biblioteca PT-PT regenerada (OmniVoice),
   **`sabichao-v23`** com as 44 frases `A_voz_pais` (JGP-43), **`sabichao-v24`** com os manifests
   por jogo (`manifest.comum.json` entra no `ASSETS` de precache, 6 699 B; os
-  `manifest.<jogo>.json` e os MP3 ficam em cache on-demand) e **`sabichao-v25`** com a cache de
-  áudio persistente e o prefetch do jogo (JGP-45).
+  `manifest.<jogo>.json` e os MP3 ficam em cache on-demand), **`sabichao-v25`** com a cache de
+  áudio persistente e o prefetch do jogo (JGP-45) e **`sabichao-v26`** com a velocidade da fala
+  e o botão de silenciar (JGP-46).
 - No `activate`, as versões antigas de `CACHE` são apagadas, mas **`sabichao-audio` nunca é**;
   o áudio que estava nas caches versionadas antigas (v24 e anteriores guardavam os MP3 na cache
   de casca) é copiado para `sabichao-audio` antes de a cache velha ser apagada.
@@ -232,7 +257,8 @@ a 1.0.2 está no JGP-35).
 
 ## Testes (`tests/audio.spec.ts`)
 
-25 testes × 3 viewports (mobile/tablet/desktop) — JGP-44 acrescentou 6 e JGP-45 acrescentou 4:
+29 testes × 3 viewports (mobile/tablet/desktop) — JGP-44 acrescentou 6, JGP-45 acrescentou 4 e
+JGP-46 acrescentou 4:
 
 - o manifest comum cobre exatamente as 6 841 frases do inventário (chaves `sha1`, sem colisões) e
   todos os ficheiros existem, com tamanho > 500 bytes;
@@ -265,14 +291,18 @@ a 1.0.2 está no JGP-35).
   (`goHome`) para os pedidos; com `saveData` ou `effectiveType: '2g'` não há prefetch (com `4g`
   há); offline depois do prefetch, um elemento `<audio>` real carrega uma frase do jogo a partir
   da cache (`duration > 0.1`);
-- ronda com áudio só faz pedidos same-origin, o SW `sabichao-v25` guarda o MP3 na cache de
+- **velocidade e mudo (JGP-46)**: «devagar» aplica `playbackRate = 0.8` no MP3 e `u.rate = 0.68`
+  no TTS em `say()` e `falar()`; «normal» repõe `1×` e `0.85`; com `S.mudo` `say()` não cria
+  `Audio` nem chama `speechSynthesis`, mantém legenda e `aria-live` e resolve no `min`; `falar()`
+  também não toca nada;
+- ronda com áudio só faz pedidos same-origin, o SW `sabichao-v26` guarda o MP3 na cache de
   áudio, e o `manifest.json` completo nunca é pedido;
 - axe 0 violações e 0 erros de consola no início e num jogo (relatórios em
   `docs/audit/axe-playwright-audio-{home,jogo}-<viewport>.json`).
 
 `tests/pwa.spec.ts` cobre o próprio `sw.js` (JGP-45, harness Node `tests/sw-harness.ts` que corre
 o ficheiro real com Cache Storage/`fetch` simulados, 3 testes novos): bump de `CACHE` entre duas
-versões (v25→v26→v27) preserva `sabichao-audio`, migra o áudio que estava nas caches de casca
+versões (v26→v27→v28) preserva `sabichao-audio`, migra o áudio que estava nas caches de casca
 antigas e apaga-as; `Range` pede o ficheiro inteiro sem `Range`, guarda o 200 em
 `sabichao-audio`, serve cache-first; um 206 parcial não é guardado; uma entrada antiga na
 `CACHE` de casca continua a ser servida; `/api/` não é intercetado.
