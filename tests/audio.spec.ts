@@ -693,6 +693,162 @@ test.describe('Biblioteca de áudio PT-PT', () => {
     expect(erros, 'erros de consola').toEqual([])
   })
 
+  test('prefetch (JGP-45): entrar num jogo pede em fundo as frases do seu manifest, só same-origin', async ({
+    page,
+  }) => {
+    await stubVoz(page)
+    await stubAudio(page, { autoEnd: true })
+    const pedidos: { url: string; origem: string; range: boolean }[] = []
+    page.on('request', (r) => {
+      const u = new URL(r.url())
+      pedidos.push({ url: u.href, origem: u.origin, range: r.headers()['range'] !== undefined })
+    })
+    await gotoHome(page)
+    await waitManifest(page)
+    const base = new URL(page.url()).origin
+
+    await startGame(page, 'formas')
+    const formas = urlsDoParcial('formas')
+    expect(formas.size, 'formas tem frases no manifest').toBe(35)
+
+    // com o Audio em stub, os únicos pedidos de MP3 são os do prefetch (fetch sem Range)
+    const mp3 = () =>
+      pedidos
+        .filter((p) => /\/assets\/audio\/pt\/[0-9a-f]{40}\.mp3$/.test(new URL(p.url).pathname))
+        .map((p) => new URL(p.url).pathname.slice(1))
+    await expect
+      .poll(() => formas.size > 0 && [...formas].every((rel) => mp3().includes(rel)), {
+        timeout: 20_000,
+      })
+      .toBe(true)
+
+    const vistos = new Set(mp3())
+    for (const rel of formas) expect(vistos.has(rel), `prefetch em falta: ${rel}`).toBe(true)
+    for (const rel of vistos) expect(formas.has(rel), `prefetch fora do manifest: ${rel}`).toBe(true)
+    expect(
+      pedidos.filter((p) => p.origem === base && mp3().length > 0).length,
+      'há pedidos do próprio site',
+    ).toBeGreaterThan(0)
+    expect(
+      pedidos.filter((p) => p.origem !== base),
+      `pedidos fora do próprio site:\n${pedidos.filter((p) => p.origem !== base).map((p) => p.url).join('\n')}`,
+    ).toEqual([])
+    expect(
+      pedidos.filter((p) => /\/assets\/audio\/pt\/[0-9a-f]{40}\.mp3$/.test(p.url) && p.range),
+      'o prefetch não usa Range',
+    ).toEqual([])
+    // o jogo não é bloqueado: a ronda está à vista
+    await expect(page.locator('#opcoes .carta').first()).toBeVisible()
+  })
+
+  test('prefetch (JGP-45): sai do jogo → para de pedir', async ({ page }) => {
+    await stubVoz(page)
+    await stubAudio(page, { autoEnd: true })
+    const pedidos: string[] = []
+    page.on('request', (r) => {
+      if (/\/assets\/audio\/pt\/[0-9a-f]{40}\.mp3$/.test(new URL(r.url()).pathname)) pedidos.push(r.url())
+    })
+    await gotoHome(page)
+    await waitManifest(page)
+
+    await startGame(page, 'somar') // 600 frases: o prefetch fica claramente em curso
+    await expect.poll(() => pedidos.length, { timeout: 5_000 }).toBeGreaterThan(5)
+
+    await page.evaluate(() => (0, eval)('goHome')())
+    await expect(page.locator('#inicio')).toBeVisible()
+    await page.waitForTimeout(150)
+    const n = pedidos.length
+    await page.waitForTimeout(800)
+    expect(pedidos.length, 'pararPrefetch ao fechar o jogo').toBe(n)
+  })
+
+  test('prefetch (JGP-45): não prefetcha com saveData ou effectiveType 2g', async ({ page }) => {
+    await page.addInitScript(() => {
+      const conn = { saveData: true, effectiveType: '4g' }
+      Object.defineProperty(navigator, 'connection', { value: conn, configurable: true, writable: true })
+      ;(window as unknown as { __conn: typeof conn }).__conn = conn
+    })
+    await stubVoz(page)
+    await stubAudio(page, { autoEnd: true })
+    const pedidos: string[] = []
+    page.on('request', (r) => {
+      if (/\/assets\/audio\/pt\/[0-9a-f]{40}\.mp3$/.test(new URL(r.url()).pathname)) pedidos.push(r.url())
+    })
+    await gotoHome(page)
+    await waitManifest(page)
+
+    await startGame(page, 'formas')
+    await page.waitForTimeout(700)
+    expect(pedidos, 'saveData → sem prefetch').toEqual([])
+
+    await page.evaluate(() => {
+      ;(0, eval)('goHome')()
+      const c = (window as unknown as { __conn: { saveData: boolean; effectiveType: string } }).__conn
+      c.saveData = false
+      c.effectiveType = '2g'
+    })
+    await expect(page.locator('#inicio')).toBeVisible()
+    await startGame(page, 'formas')
+    await page.waitForTimeout(700)
+    expect(pedidos, '2g → sem prefetch').toEqual([])
+
+    await page.evaluate(() => {
+      ;(0, eval)('goHome')()
+      const c = (window as unknown as { __conn: { saveData: boolean; effectiveType: string } }).__conn
+      c.effectiveType = '4g'
+    })
+    await expect(page.locator('#inicio')).toBeVisible()
+    await startGame(page, 'formas')
+    await expect.poll(() => pedidos.length, { timeout: 8_000 }).toBeGreaterThan(0)
+  })
+
+  test('prefetch (JGP-45): offline depois do prefetch, uma frase do jogo toca da cache do SW', async ({
+    page,
+    context,
+  }) => {
+    await stubVoz(page)
+    await gotoHome(page)
+    await waitManifest(page)
+    await page.evaluate(() => navigator.serviceWorker.ready)
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller, undefined, {
+      timeout: 20_000,
+    })
+
+    await startGame(page, 'formas')
+    const rels = [...urlsDoParcial('formas')]
+    const naCache = () =>
+      page.evaluate(async (urls) => {
+        const c = await caches.open('sabichao-audio')
+        let n = 0
+        for (const u of urls) if (await c.match(new URL(u, location.href).href, { ignoreSearch: true })) n++
+        return n
+      }, rels)
+    await expect.poll(naCache, { timeout: 20_000 }).toBe(rels.length)
+
+    await context.setOffline(true)
+    const frase = FRASES.find((f) => PARCIAIS.formas[sha1(f)])!
+    expect(frase, 'frase do jogo formas').toBeTruthy()
+    const rel = PARCIAIS.formas[sha1(frase)]
+    expect(rels, 'URL do prefetch').toContain(rel)
+
+    const toca = await page.evaluate(async (r) => {
+      return await new Promise<{ duration: number; erro: string }>((res) => {
+        // elemento real (o stubVoz troca window.Audio por um espião de TTS)
+        const a = document.createElement('audio')
+        a.preload = 'auto'
+        const fim = (erro = '') => res({ duration: a.duration, erro })
+        a.onerror = () => fim('erro de carregamento')
+        a.onloadedmetadata = () => fim()
+        a.src = new URL(r, location.href).href
+        a.load()
+        setTimeout(() => fim('timeout'), 8000)
+      })
+    }, rel)
+
+    expect(toca.erro, `offline: ${rel} tem de tocar da cache`).toBe('')
+    expect(toca.duration, 'duração do MP3 em cache').toBeGreaterThan(0.1)
+  })
+
   test('axe 0 violações e 0 erros de consola (início e jogo)', async ({ page }, testInfo) => {
     const erros: string[] = []
     page.on('console', (m) => {

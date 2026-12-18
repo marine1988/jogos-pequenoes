@@ -122,14 +122,14 @@ erro)), **APK Android** (`tests/apk-api.spec.ts`: o shim de `fetch` do WebView i
 no APK, pedidos `/api/` só para a API de produção, ranking/contas a funcionar com a API falsa
 e, sem rede, erro visível com o jogo a continuar),
 biblioteca de áudio PT-PT (`tests/audio.spec.ts`: manifests por jogo, MP3, fallbacks TTS,
-`quiet()`, cache do service worker), idioma nas definições e por omissão pelo browser
+`quiet()`, cache do service worker, prefetch do jogo e reprodução offline da cache), idioma nas definições e por omissão pelo browser
 (`tests/i18n.spec.ts`: bandeiras fora do topo e dentro do painel, troca no painel com
 foco/scroll/persistência, teclado, browser `en-US` → inglês e `pt-PT`/`fr-FR`/`es-ES` →
 português, `?lang` com prioridade), PWA (manifest,
 ícones, service worker) e acessibilidade com `@axe-core/playwright` em todos os
 viewports.
 
-A suite tem **213 testes por viewport** — **639 no total** com mobile, tablet e
+A suite tem **220 testes por viewport** — **660 no total** com mobile, tablet e
 desktop —, todos verdes na última execução completa.
 
 O E2E ao vivo contra um deployment de preview (API real e Neon real) vive em
@@ -442,6 +442,9 @@ No painel, a secção **Áudio** escolhe entre **Áudio da biblioteca** (por omi
 gravações PT-PT em `assets/audio/pt/`, com fallback para a voz do aparelho) e **Voz do
 aparelho (TTS)** (`speechSynthesis`). O estado vive em `S.audio` (`'lib'` | `'tts'`),
 valida-se em `limpa()` e vale logo na fala seguinte — ver [`docs/audio.md`](docs/audio.md).
+O service worker guarda o áudio numa cache própria (`sabichao-audio`) que sobrevive aos bumps
+de `CACHE`; ao entrar num jogo, os MP3 desse jogo são prefetched em segundo plano (sem bloquear
+o jogo, e sem prefetch em ligações poupadas ou 2g).
 
 ## Idioma: nas definições e pelo browser
 

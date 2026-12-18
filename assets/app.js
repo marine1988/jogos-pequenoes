@@ -1544,13 +1544,13 @@ function fala(t){const u=new SpeechSynthesisUtterance(t);u.lang=(voice&&voice.la
    áudio falhar, ou o modo for «voz do aparelho» (S.audio==='tts'), a fala volta ao TTS do
    aparelho (speechSynthesis). A biblioteca é só PT-PT. */
 let AUDIO={},audioAtual=null;
-const MANIFESTS={},MANIFEST_OK={},MANIFEST_TIMEOUT=800;
+const MANIFESTS={},MANIFEST_RAW={},MANIFEST_OK={},MANIFEST_TIMEOUT=800;
 function loadManifest(nome){
   if(MANIFESTS[nome])return MANIFESTS[nome];
   const url='assets/audio/pt/manifest.'+nome+'.json';
   const p=(typeof fetch==='function'?fetch(url):Promise.reject())
     .then(r=>r&&r.ok?r.json():null)
-    .then(m=>{if(m&&typeof m==='object'){for(const h in m)if(typeof m[h]==='string')AUDIO[h]=m[h];MANIFEST_OK[nome]=true;return true}return false})
+    .then(m=>{if(m&&typeof m==='object'){MANIFEST_RAW[nome]=m;for(const h in m)if(typeof m[h]==='string')AUDIO[h]=m[h];MANIFEST_OK[nome]=true;return true}return false})
     .catch(()=>false);
   MANIFESTS[nome]=p;
   return p;
@@ -1567,6 +1567,62 @@ function manifestReady(jogo){
   ]);
 }
 loadManifest('comum');
+/* Prefetch do áudio do jogo (JGP-45): depois de o manifest do jogo chegar, pede os MP3
+   em segundo plano (3 em paralelo, por ociosidade) para o service worker os guardar na
+   cache persistente sabichao-audio — sem atraso na 1.ª vez e disponíveis offline.
+   Não bloqueia o jogo nem o `min` de say(); falhas são ignoradas; para quando o jogo
+   fecha ou se abre outro. Não prefetcha em ligações poupadas/2g. */
+let PRE={tok:0,id:0};
+function pararPrefetch(){
+  PRE.tok++;
+  try{if(PRE.id)cancelIdleCallback(PRE.id)}catch(e){}
+  try{if(PRE.id)clearTimeout(PRE.id)}catch(e){}
+  PRE.id=0;
+}
+function prefetchPermitido(){
+  if(typeof fetch!=='function'||typeof caches==='undefined')return false;
+  try{if(!/^https?:$/.test(location.protocol))return false}catch(e){return false}
+  try{
+    const c=navigator.connection;
+    if(c&&(c.saveData===true||/^(slow-)?2g$/.test(c.effectiveType||'')))return false;
+  }catch(e){}
+  return true;
+}
+function prefetchJogo(jogo){
+  if(!jogo||!GIDS.includes(jogo))return;
+  pararPrefetch();
+  if(!prefetchPermitido())return;
+  const tok=PRE.tok;
+  const depois=()=>{
+    if(tok!==PRE.tok||!G||G.game!==jogo)return;
+    const m=MANIFEST_RAW[jogo];if(!m)return;
+    const fila=[],vistos={};
+    for(const h in m){
+      const rel=m[h];
+      if(typeof rel==='string'&&!vistos[rel]){vistos[rel]=1;fila.push(rel)}
+    }
+    let ativos=0;
+    const ocioso=fn=>{
+      if(tok!==PRE.tok)return;
+      if(typeof requestIdleCallback==='function'){
+        try{PRE.id=requestIdleCallback(fn,{timeout:1000});return}catch(e){}
+      }
+      PRE.id=setTimeout(fn,0);
+    };
+    const bomba=()=>{
+      if(tok!==PRE.tok)return;
+      while(ativos<3&&fila.length){
+        const url=fila.shift();ativos++;
+        let p;
+        try{p=fetch(url)}catch(e){p=Promise.reject(e)}
+        p.catch(()=>{}).then(()=>{ativos--;if(tok===PRE.tok)bomba()});
+      }
+    };
+    ocioso(bomba);
+  };
+  const p=loadManifest(jogo);
+  if(p&&typeof p.then==='function')p.then(depois,depois);else depois();
+}
 /* SHA-1 síncrono de texto→hex (crypto.subtle não existe em file:// no APK) */
 function sha1Hex(str){
   try{
@@ -1730,7 +1786,7 @@ function renderHome(){
 /* Ecrã de modo: escolher o jogo leva primeiro a «Quem vai jogar?» (sozinho ou com companhia) */
 function openModo(k,silent){
   if(!GIDS.includes(k))k='letras';
-  quiet();G=null;TOK++;PEND=k;
+  pararPrefetch();quiet();G=null;TOK++;PEND=k;
   S.lastGame=k;save();
   tema(k);setHash(k);
   $('modoJogo').textContent=meta(k).nome;
@@ -1848,10 +1904,10 @@ function setHash(k){try{
 function tema(k){const st=document.body.style,c=k&&GAMES[k]?GAMES[k].cor:null;
   ['--noite','--colina1','--colina2','--acento'].forEach((v,i)=>{if(c)st.setProperty(v,c[i]);else st.removeProperty(v)})}
 function setQuem(){const q=$('quem');q.innerHTML=avHTML(S.players[CUR].av);q.append(nomeJ(CUR))}
-function goHome(){quiet();G=null;PEND=null;QUEM=null;TOK++;tema(null);setHash('');renderHome();
+function goHome(){pararPrefetch();quiet();G=null;PEND=null;QUEM=null;TOK++;tema(null);setHash('');renderHome();
   $('placarJogo').hidden=true;$('placarJogo').innerHTML='';$('estrelas').hidden=false;$('nivel').disabled=false;show('inicio')}
 function chooseGame(k,silent){
-  quiet();G=null;TOK++;PEND=k;S.lastGame=k;save();tema(k);setHash(k);
+  pararPrefetch();quiet();G=null;TOK++;PEND=k;S.lastGame=k;save();tema(k);setHash(k);
   if(GIDS.includes(k))loadManifest(k);
   if(S.players.length===1){CUR=0;return startGame(k)}
   const t=meta(k);$('escolhaJogo').textContent=t.nome;
@@ -1930,7 +1986,7 @@ function startGame(game){PEND=game;tema(game);setHash(game);
   $('jogoTitulo').textContent=meta(game).nome;
   $('estrelas').hidden=false;$('nivel').disabled=false;
   $('placarJogo').hidden=true;$('placarJogo').innerHTML='';
-  setQuem();show('jogo');nextRound()}
+  setQuem();show('jogo');prefetchJogo(game);nextRound()}
 function resetRonda(){
   G.tries=0;G.locked=false;G.count=0;G.onOk=null;G.onWrong=null;G.okCard=null;
   G.fimTitulo=null;G.fimFala=null;G.tok=++TOK;
@@ -1971,6 +2027,7 @@ function startCompanhia(game,jog){
   $('estrelas').hidden=true;$('nivel').disabled=true;
   setQuem();drawNivel();drawPlacar();
   show('jogo');
+  prefetchJogo(game);
   if(game==='memoria'){
     /* tabuleiro partilhado: nível mais baixo entre os jogadores, par = ponto e mantém a vez */
     const minL=Math.min(...jog.map(pi=>{const g=gsDe(S.players[pi],game);return g.fixed||g.level}));
@@ -2492,7 +2549,7 @@ function abrirOnb(){
     nomes:S.players.map(p=>p.name||''),
     sexos:S.players.map(p=>p.sexo||'m'),
     faixas:S.players.map(p=>FAIXAS.includes(p.faixa)?p.faixa:(S.faixa||'5-6'))};
-  quiet();G=null;PEND=null;TOK++;tema(null);setHash('');
+  quiet();pararPrefetch();G=null;PEND=null;TOK++;tema(null);setHash('');
   show('onboarding');renderOnb(1);
 }
 function onbPasso(){if(ONBST<3)return renderOnb(ONBST+1);aplicarOnb(ONBD)}
@@ -2613,7 +2670,7 @@ function cargaRank(){
   });
 }
 function openRanking(silent){
-  quiet();G=null;PEND=null;QUEM=null;TOK++;tema(null);setHash('ranking');
+  pararPrefetch();quiet();G=null;PEND=null;QUEM=null;TOK++;tema(null);setHash('ranking');
   renderRankSelect();$('rankJogo').value='geral';
   show('ranking');
   cargaRank();

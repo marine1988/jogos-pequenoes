@@ -182,18 +182,34 @@ que correspondem 1-a-1 aos jogos (`tools/audio/split_manifest.py`, idempotente):
 
 ## Service Worker (`sw.js`)
 
-- `CACHE` sobe a cada alteração ao site: **`sabichao-v18`** na biblioteca de áudio,
-  **`sabichao-v19`** com a roda dentada, a conta de adulto e a opção de áudio,
-  **`sabichao-v20`** com o idioma nas definições e o idioma inicial pelo browser,
-  **`sabichao-v21`** com o ranking público e as contas online (`/api/` nunca entra na cache),
-  **`sabichao-v22`** com a biblioteca PT-PT regenerada (OmniVoice),
-  **`sabichao-v23`** com as 44 frases `A_voz_pais` (JGP-43),
-  **`sabichao-v24`** com os manifests por jogo (`manifest.comum.json` entra no `ASSETS` de
-  precache, 6 699 B; os `manifest.<jogo>.json` e os MP3 ficam em cache on-demand).
+- Duas caches: **`CACHE`** (`sabichao-vN`) só com a casca versionada (HTML/CSS/JS/fontes/ícones
+  e `manifest.comum.json`) e **`sabichao-audio`** (JGP-45) para a biblioteca de áudio
+  (`/assets/audio/…`, conteúdo endereçado por sha1, imutável). `CACHE` sobe a cada alteração ao
+  site: **`sabichao-v18`** na biblioteca de áudio, **`sabichao-v19`** com a roda dentada, a conta
+  de adulto e a opção de áudio, **`sabichao-v20`** com o idioma nas definições e o idioma inicial
+  pelo browser, **`sabichao-v21`** com o ranking público e as contas online (`/api/` nunca entra
+  na cache), **`sabichao-v22`** com a biblioteca PT-PT regenerada (OmniVoice),
+  **`sabichao-v23`** com as 44 frases `A_voz_pais` (JGP-43), **`sabichao-v24`** com os manifests
+  por jogo (`manifest.comum.json` entra no `ASSETS` de precache, 6 699 B; os
+  `manifest.<jogo>.json` e os MP3 ficam em cache on-demand) e **`sabichao-v25`** com a cache de
+  áudio persistente e o prefetch do jogo (JGP-45).
+- No `activate`, as versões antigas de `CACHE` são apagadas, mas **`sabichao-audio` nunca é**;
+  o áudio que estava nas caches versionadas antigas (v24 e anteriores guardavam os MP3 na cache
+  de casca) é copiado para `sabichao-audio` antes de a cache velha ser apagada.
 - Os 6 841 MP3 **não** entram no `ASSETS` de precache: o handler de `fetch` (cache-first)
-  guarda cada ficheiro de `assets/audio/pt/` à medida que é pedido, incluindo os
-  `manifest.<jogo>.json`. O jogo continua a abrir offline (com o comum em precache) e os áudios
-  já ouvidos ficam em cache.
+  procura primeiro em `sabichao-audio` e depois na `CACHE` de casca (compatibilidade), e guarda
+  as respostas 200 inteiras do site em `sabichao-audio` (áudio) ou em `CACHE` (casca). O
+  elemento `<audio>` pede com `Range`: se não estiver em cache, o SW vai à rede **sem `Range`**
+  (um 206 parcial não entra no Cache Storage) e guarda o 200. `/api/` nunca é intercetado nem
+  guardado. O jogo continua a abrir offline (com o comum em precache) e o áudio ouvido fica em
+  cache mesmo depois de bumps de `CACHE`.
+- **Prefetch ao entrar num jogo (JGP-45):** depois de o `manifest.<jogo>.json` chegar,
+  `prefetchJogo(jogo)` em `assets/app.js` pede em fundo os MP3 desse manifest com `fetch(url)`
+  (sem `Range`), 3 em paralelo e arranque por `requestIdleCallback` (fallback `setTimeout`); o
+  SW guarda-os em `sabichao-audio`. Não bloqueia o jogo nem o `min` de `say()`, falhas são
+  ignoradas, para quando o jogo fecha (`goHome`/`chooseGame`/`openModo`/`openRanking`/`abrirOnb`)
+  ou se abre outro jogo, e não corre com `navigator.connection.saveData` ou `effectiveType`
+  `2g`/`slow-2g`.
 
 ## Android
 
@@ -216,7 +232,7 @@ a 1.0.2 está no JGP-35).
 
 ## Testes (`tests/audio.spec.ts`)
 
-21 testes × 3 viewports (mobile/tablet/desktop) — JGP-44 acrescentou 6:
+25 testes × 3 viewports (mobile/tablet/desktop) — JGP-44 acrescentou 6 e JGP-45 acrescentou 4:
 
 - o manifest comum cobre exatamente as 6 841 frases do inventário (chaves `sha1`, sem colisões) e
   todos os ficheiros existem, com tamanho > 500 bytes;
@@ -244,10 +260,22 @@ a 1.0.2 está no JGP-35).
   `speechSynthesis`;
 - `quiet()` para o áudio em curso e não sobrepõe falas;
 - o service worker guarda um MP3 em cache on-demand (`caches.match` depois de o pedir);
-- ronda com áudio só faz pedidos same-origin, o SW `sabichao-v24` guarda o MP3 on-demand, e o
-  `manifest.json` completo nunca é pedido;
+- **prefetch (JGP-45)**: entrar num jogo (`formas`, 35 frases) pede em fundo exatamente os MP3
+  do seu manifest (fetch sem `Range`), sem pedidos externos e sem bloquear a ronda; sair do jogo
+  (`goHome`) para os pedidos; com `saveData` ou `effectiveType: '2g'` não há prefetch (com `4g`
+  há); offline depois do prefetch, um elemento `<audio>` real carrega uma frase do jogo a partir
+  da cache (`duration > 0.1`);
+- ronda com áudio só faz pedidos same-origin, o SW `sabichao-v25` guarda o MP3 na cache de
+  áudio, e o `manifest.json` completo nunca é pedido;
 - axe 0 violações e 0 erros de consola no início e num jogo (relatórios em
   `docs/audit/axe-playwright-audio-{home,jogo}-<viewport>.json`).
+
+`tests/pwa.spec.ts` cobre o próprio `sw.js` (JGP-45, harness Node `tests/sw-harness.ts` que corre
+o ficheiro real com Cache Storage/`fetch` simulados, 3 testes novos): bump de `CACHE` entre duas
+versões (v25→v26→v27) preserva `sabichao-audio`, migra o áudio que estava nas caches de casca
+antigas e apaga-as; `Range` pede o ficheiro inteiro sem `Range`, guarda o 200 em
+`sabichao-audio`, serve cache-first; um 206 parcial não é guardado; uma entrada antiga na
+`CACHE` de casca continua a ser servida; `/api/` não é intercetado.
 
 Os testes que atrasam/abortam manifests usam `test.use({ serviceWorkers: 'block' })`: com o SW
 a controlar a página, `page.route` não vê os pedidos que ele faz (cache-first).
@@ -275,7 +303,9 @@ env -u PYTHONPATH npx playwright test tests/audio.spec.ts
    pendente imprime a contagem final.
 4. **Dividir o manifest por jogo (JGP-44):** `python3 tools/audio/split_manifest.py` (idempotente;
    `--check` valida) e `python3 -m unittest discover -s tools/audio -p 'test_*.py'`.
-5. Subir `CACHE` em `sw.js` se a biblioteca mudou de forma visível (frases novas/regravadas).
+5. Subir `CACHE` em `sw.js` se a biblioteca mudou de forma visível (frases novas/regravadas) e
+   sempre que `app.js`/`sw.js` mudam de comportamento; `sabichao-audio` não é versionada nem
+   apagada nos bumps.
 6. `python3 android-app/tool/sync_web_assets.py` e `--check` (o APK embute a biblioteca — rebuild
    do APK se a biblioteca mudou).
 7. QA: `env -u PYTHONPATH npx playwright test tests/audio.spec.ts` e a suite completa.
