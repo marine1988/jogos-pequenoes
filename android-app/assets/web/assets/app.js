@@ -1546,26 +1546,32 @@ function avisoVoz(){clearTimeout(avisoT);$('semvoz').hidden=true;avisoT=setTimeo
 const VEL_DEVAGAR=.8,VEL_TTS=.85;
 const velocidadeAudio=()=>S.velocidade==='devagar'?VEL_DEVAGAR:1;
 function fala(t){const u=new SpeechSynthesisUtterance(t);u.lang=(voice&&voice.lang)||P.fala;if(voice)u.voice=voice;u.rate=VEL_TTS*velocidadeAudio();return u}
-/* Biblioteca de áudio PT-PT gravada (gerada fora do jogo por tools/audio/gen_audio.py):
-   assets/audio/pt/<sha1(frase)>.mp3 + manifest dividido por jogo (JGP-44):
+/* Biblioteca de áudio gravada (gerada fora do jogo por tools/audio/gen_audio*.py):
+   assets/audio/<idioma>/<sha1(frase)>.mp3 + manifest dividido por jogo (JGP-44):
    manifest.comum.json (frases fixas, voz dos pais e partilhadas — carrega no arranque) e
    manifest.<jogo>.json (só é pedido quando o jogo abre; ver tools/audio/split_manifest.py).
-   AUDIO junta as entradas dos manifests carregados. Se a frase não existir no manifest, ou o
-   áudio falhar, ou o modo for «voz do aparelho» (S.audio==='tts'), a fala volta ao TTS do
-   aparelho (speechSynthesis). A biblioteca é só PT-PT. */
+   JGP-47: cada idioma tem a sua biblioteca (assets/audio/pt/ e assets/audio/en/); o idioma
+   ativo (LANG/P.id) escolhe a pasta. AUDIO junta as entradas dos manifests carregados desse
+   idioma. Se a frase não existir no manifest, ou o áudio falhar, ou o modo for «voz do
+   aparelho» (S.audio==='tts'), a fala volta ao TTS do aparelho (speechSynthesis). */
 let AUDIO={},audioAtual=null;
 const MANIFESTS={},MANIFEST_RAW={},MANIFEST_OK={},MANIFEST_TIMEOUT=800;
+/* chave composta idioma|nome: o idioma muda sem recarregar (setLang) e os parciais de cada
+   idioma ficam em cache separados; os já carregados não se repetem ao voltar atrás. */
+const mkey=(nome,lang)=>(lang||LANG)+'|'+nome;
 function loadManifest(nome){
-  if(MANIFESTS[nome])return MANIFESTS[nome];
-  const url='assets/audio/pt/manifest.'+nome+'.json';
+  const k=mkey(nome);
+  if(MANIFESTS[k])return MANIFESTS[k];
+  const lang=LANG;
+  const url='assets/audio/'+lang+'/manifest.'+nome+'.json';
   const p=(typeof fetch==='function'?fetch(url):Promise.reject())
     .then(r=>r&&r.ok?r.json():null)
-    .then(m=>{if(m&&typeof m==='object'){MANIFEST_RAW[nome]=m;for(const h in m)if(typeof m[h]==='string')AUDIO[h]=m[h];MANIFEST_OK[nome]=true;return true}return false})
+    .then(m=>{if(m&&typeof m==='object'){MANIFEST_RAW[k]=m;if(lang===LANG)for(const h in m)if(typeof m[h]==='string')AUDIO[h]=m[h];MANIFEST_OK[k]=true;return true}return false})
     .catch(()=>false);
-  MANIFESTS[nome]=p;
+  MANIFESTS[k]=p;
   return p;
 }
-const manifestPronto=jogo=>!!MANIFEST_OK.comum&&(!jogo||!GIDS.includes(jogo)||!!MANIFEST_OK[jogo]);
+const manifestPronto=jogo=>!!MANIFEST_OK[mkey('comum')]&&(!jogo||!GIDS.includes(jogo)||!!MANIFEST_OK[mkey(jogo)]);
 /* espera pelo manifest do jogo (e pelo comum) com timeout curto: resolve sempre, nunca rejeita.
    Sem isto a 1.ª frase de um jogo apanhava AUDIO ainda vazio e caía no TTS do aparelho. */
 function manifestReady(jogo){
@@ -1577,6 +1583,18 @@ function manifestReady(jogo){
   ]);
 }
 loadManifest('comum');
+/* Mudar de idioma (setLang): troca a biblioteca ativa para a do novo idioma. Os manifests já
+   carregados ficam em MANIFEST_RAW (chave idioma|nome); só se pede o comum se ainda não vier. */
+function trocaIdiomaAudio(){
+  pararPrefetch();pararAudio();
+  AUDIO={};
+  for(const k in MANIFEST_RAW){
+    if(!k.startsWith(LANG+'|'))continue;
+    const m=MANIFEST_RAW[k];
+    for(const h in m)if(typeof m[h]==='string')AUDIO[h]=m[h];
+  }
+  if(!MANIFEST_OK[mkey('comum')])loadManifest('comum');
+}
 /* Prefetch do áudio do jogo (JGP-45): depois de o manifest do jogo chegar, pede os MP3
    em segundo plano (3 em paralelo, por ociosidade) para o service worker os guardar na
    cache persistente sabichao-audio — sem atraso na 1.ª vez e disponíveis offline.
@@ -1605,7 +1623,7 @@ function prefetchJogo(jogo){
   const tok=PRE.tok;
   const depois=()=>{
     if(tok!==PRE.tok||!G||G.game!==jogo)return;
-    const m=MANIFEST_RAW[jogo];if(!m)return;
+    const m=MANIFEST_RAW[mkey(jogo)];if(!m)return;
     const fila=[],vistos={};
     for(const h in m){
       const rel=m[h];
@@ -1904,6 +1922,7 @@ function aplicaTextos(){const u=P.ui;
    em uso, e redesenha o painel (que fica aberto) com o foco no botão escolhido. */
 function setLang(l){
   LANG=l==='en'?'en':'pt';P=PACKS[LANG];PRON=loadPron();VSEL=null;
+  trocaIdiomaAudio();
   try{localStorage.setItem(LKEY,LANG)}catch(e){}
   quiet();aplicaTextos();findVoice();avisoVoz();renderHome();
   if(!$('pais').hidden)renderPais('[data-lang="'+LANG+'"]');

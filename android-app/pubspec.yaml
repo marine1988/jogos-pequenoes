@@ -36,6 +36,7 @@ flutter:
     # A biblioteca de áudio PT-PT (6 797 MP3 + manifest.json): cada diretório é
     # listado à parte porque o Flutter não desce a subdiretórios automaticamente.
     - assets/web/assets/audio/pt/
+    - assets/web/assets/audio/en/
 
 # Ícone: assets/icon-full.png (assets/icon-512.png do site achatado sobre #1B2A4A
 # para preencher o quadrado; o launcher aplica a máscara). Regenerar com:
