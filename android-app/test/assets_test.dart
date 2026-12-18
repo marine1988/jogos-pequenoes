@@ -132,6 +132,35 @@ void main() {
     expect(audio.buffer.asUint8List(audio.offsetInBytes, audio.lengthInBytes), onDisk);
   });
 
+  test('a biblioteca de áudio EN está em assets/web e no bundle Flutter', () async {
+    // manifest EN no disco: 7 432 entradas = 7 432 MP3 existentes (>500 bytes)
+    final manifest =
+        jsonDecode(File('assets/web/assets/audio/en/manifest.json').readAsStringSync())
+            as Map<String, dynamic>;
+    expect(manifest.length, 7432, reason: 'entradas do manifest EN');
+    for (final entry in manifest.entries) {
+      final rel = entry.value as String;
+      expect(rel, startsWith('assets/audio/en/'), reason: 'caminho relativo ao site');
+      final f = File('assets/web/$rel');
+      expect(f.existsSync(), isTrue, reason: 'falta assets/web/$rel');
+      expect(f.lengthSync(), greaterThan(500), reason: '$rel vazio');
+    }
+    // no bundle Flutter (é isto que vai para o APK): manifests por jogo EN + um MP3 real
+    final comum = jsonDecode(
+      await rootBundle.loadString('assets/web/assets/audio/en/manifest.comum.json'),
+    ) as Map<String, dynamic>;
+    expect(comum.length, 94, reason: 'manifest comum EN no bundle');
+    final letras = jsonDecode(
+      await rootBundle.loadString('assets/web/assets/audio/en/manifest.letras.json'),
+    ) as Map<String, dynamic>;
+    expect(letras.length, 1247, reason: 'manifest de letras EN no bundle');
+    final chave = manifest.keys.first;
+    final audio = await rootBundle.load('assets/web/${manifest[chave]}');
+    final onDisk = File('assets/web/${manifest[chave]}').readAsBytesSync();
+    expect(audio.lengthInBytes, onDisk.length, reason: 'MP3 EN do bundle difere do disco');
+    expect(audio.buffer.asUint8List(audio.offsetInBytes, audio.lengthInBytes), onDisk);
+  });
+
   test('o shim de API vai no bundle e manda /api/ para produção', () async {
     final shim = await rootBundle.loadString('assets/api_shim.js');
     expect(shim, contains('__SABICHAO_API_SHIM__'));

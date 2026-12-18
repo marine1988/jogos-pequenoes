@@ -1,5 +1,155 @@
 # QA — App Android (Flutter) + APK
 
+## APK 1.0.4 — bibliotecas de áudio PT-PT (6 841) e EN (7 432) (JGP-49, 2026-12-18)
+
+Rebuild a partir de `HEAD` `d20f2f4c` (`main`: JGP-47 — biblioteca de áudio EN em
+`assets/audio/en/` com 7 432 MP3, inventário `tools/audio/phrases_en.json`, manifests por
+idioma/jogo, `sw.js` `CACHE` `sabichao-v27`, `pubspec.yaml` com `assets/web/assets/audio/en/` e
+`sabichao-audio` no SW; 702 testes Playwright verdes e 126 relatórios axe com 0 violações no
+JGP-47). O site não mudou neste card: o diff tocou `android-app/` (`pubspec.yaml` versão 1.0.4+5
+e comentário dos assets, `test/assets_test.dart` com o teste da biblioteca EN) e `docs/`. Sem
+dispositivo nem emulador, como nas entregas anteriores: verificação estática + Dart/Node +
+inspeção/hashes do APK.
+
+### O que mudou
+
+- `android-app/pubspec.yaml`: `version: 1.0.4+5` (versionCode 5); comentário dos assets atualizado
+  (PT 6 841 + EN 7 432 MP3, `manifest.json` e `manifest.<nome>.json`). Os assets já tinham sido
+  sincronizados pelo JGP-47 (`sync_web_assets.py --check` OK) e são os atuais do site.
+- `android-app/test/assets_test.dart`: teste novo `a biblioteca de áudio EN está em assets/web e
+  no bundle Flutter` — manifest EN com 7 432 entradas, cada MP3 em `assets/web/` >500 B,
+  `manifest.comum.json` (94) e `manifest.letras.json` (1 247) lidos do `rootBundle`, e um MP3 EN
+  do bundle byte a byte igual ao disco.
+- `docs/audio.md` (secção Android), `docs/android-app.md`, `android-app/README.md`, `README.md`
+  e este ficheiro: versão/APK 1.0.4, tamanho, hashes e contagens atualizadas.
+
+### Ambiente
+
+- Flutter 3.50.3 stable (Dart 3.14.3), OpenJDK 17.0.21.1 (Temurin)
+- Android SDK: `platform-tools` 37.0.3, `platforms;android-36`, `build-tools;36.0.0`
+- AGP 9.3.1, Gradle 9.5.0, Kotlin 2.4.20, Node v22
+- Disco: **9,1 GB livres antes do build** (91 % usado; `android-app/build/` da 1.0.3 já existia,
+  build incremental) e 8,1 GB depois
+- NDK `28.2.13676358` com os 74 symlinks `llvm-*` para `~/tools/llvm21deb/root` (como nas
+  entregas anteriores)
+
+### Assets e análise
+
+```
+$ python3 android-app/tool/sync_web_assets.py --check
+assets/web OK — 14317 ficheiros, 214038733 bytes, iguais ao site
+(exit 0)
+
+$ flutter analyze
+Analyzing android-app...
+No issues found! (ran in 3.0s)
+
+$ flutter test
+00:04 +39: All tests passed!
+```
+
+- `assets/web/` embutido: **14 317 ficheiros, 214 038 733 bytes** — `index.html`,
+  `manifest.webmanifest`, `sw.js` e `assets/**` (PT: 6 841 MP3 + 16 JSON; EN: 7 432 MP3 + 16 JSON).
+- 39 testes `flutter test` (38 anteriores + o teste novo da biblioteca EN; os 22 testes Node dos
+  shims — 13 do TTS + 9 da API — correm dentro do `flutter test`).
+- `git status` antes do commit: `android-app/pubspec.yaml`,
+  `android-app/test/assets_test.dart` e 5 docs (`README.md`, `android-app/README.md`,
+  `docs/android-app.md`, `docs/audio.md`, `docs/audit/android-app-qa.md`). Nada mais.
+
+### Build
+
+```
+$ flutter build apk --release
+Running Gradle task 'assembleRelease'...
+✓ Built build/app/outputs/flutter-apk/app-release.apk (261.5MB)
+```
+
+Gradle `assembleRelease` incremental em **84,5 s** (aviso KGP do `flutter_tts` já conhecido das
+entregas anteriores; `MaterialIcons-Regular.otf` tree-shaken 1645184 → 1264 B). O APK quase
+duplica de tamanho face à 1.0.3 porque junta a biblioteca EN (134,0 MB de MP3 guardados sem
+compressão no zip) à PT atual.
+
+### APK
+
+```
+$ ls -l dist/sabichao-android-1.0.4.apk
+-rw-rw-r-- 1 roger roger 261549003 Dec 18 06:37 dist/sabichao-android-1.0.4.apk
+
+$ sha256sum dist/sabichao-android-1.0.4.apk
+4404bb4e4944f79dee6dc6140421aa808d07cd824ce8d3f7e0abcc53f1ee93ea  dist/sabichao-android-1.0.4.apk
+```
+
+`aapt2 dump badging` (build-tools 36.0.0):
+
+```
+package: name='pt.sabichao.app' versionCode='5' versionName='1.0.4' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'24'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='pt.sabichao.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Sabichão'
+```
+
+`apksigner verify --print-certs -v`:
+
+```
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: c59d75595b671c5a9e6bb35d318eca82757a20bab4d42998536cdba792ae8f2b
+```
+
+(mesma keystore debug da 1.0.0–1.0.3)
+
+### Conteúdo do APK (assets/web igual ao site, byte a byte)
+
+Verificação com `~/.hermes/cache/scratch/jgp49_verify_apk.py` → `jgp49-apk-verify.json`
+(`"ok": true`) e log em `jgp49-apk-verify.log`.
+
+- ZIP: **14 690 entradas** (263 094 332 B descomprimidos / 257 667 961 B comprimidos); `.so`
+  strippados: `arm64-v8a/libflutter.so` 11 346 624 B + `libapp.so` 3 867 608 B;
+  `armeabi-v7a/libflutter.so` 8 458 756 B + `libapp.so` 4 244 040 B; `x86_64/libflutter.so`
+  12 467 696 B + `libapp.so` 3 998 680 B.
+- `assets/flutter_assets/assets/web/`: **14 317 ficheiros, 214 038 733 B** — os mesmos 14 317 do
+  site (`index.html`, `manifest.webmanifest`, `sw.js` e `assets/**`): **0 em falta, 0 extra,
+  0 diferenças**; para cada um, tamanho + CRC32 do ZIP + SHA-256 do conteúdo iguais ao site.
+- **Biblioteca PT:** `assets/flutter_assets/assets/web/assets/audio/pt/manifest.json` (738 831 B,
+  idêntico ao do site, **6 841 chaves**) + **6 841 MP3** (76 502 880 B) — os 6 841 com CRC32 no
+  ZIP e MD5 iguais aos do site, guardados sem compressão (`ZIP_STORED`), 0 órfãos;
+  **16 JSON** (`manifest.json` + 15 parciais) no APK, todos idênticos aos do site.
+- **Biblioteca EN:** `assets/flutter_assets/assets/web/assets/audio/en/manifest.json` (802 659 B,
+  idêntico ao do site, **7 432 chaves**) + **7 432 MP3** (134 008 800 B) — os 7 432 com CRC32 no
+  ZIP e MD5 iguais aos do site, guardados sem compressão (`ZIP_STORED`), 0 órfãos;
+  **16 JSON** (`manifest.json` + 15 parciais) no APK, todos idênticos aos do site.
+- `AssetManifest.bin` lista os assets; o `flutter test` carrega os manifests (PT e EN) e um MP3 de
+  cada biblioteca do `rootBundle`, byte a byte iguais ao disco.
+- Shims em `assets/flutter_assets/assets/`: `api_shim.js` 2 554 B sha256
+  `cd5f3aa7d0cd04c1f9c230eba28a583c60bda407699331107cca6ad0e1ce66c7` e `tts_shim.js` 7 919 B
+  sha256 `c96158ae17255363c6f896028dbfe53ae7d93c054dd4a75a7cca3dd953246a42` — iguais aos
+  ficheiros fonte em `android-app/assets/`.
+- Conteúdo:
+  - `sw.js` embutido: `const CACHE = 'sabichao-v27'`;
+  - `app.js`: base da API relativa, `openRanking`, `/api/ranking?jogo=`, `/api/conta`,
+    `/api/entrar`, `/api/pontuacao`, `loadManifest` por idioma
+    (`'assets/audio/'+lang+'/manifest.'+nome+'.json'`), `MANIFEST_TIMEOUT`/`manifestReady`,
+    `trocaIdiomaAudio`, `prefetchJogo`, `S.audio`/`S.velocidade`/`S.mudo`;
+  - `index.html`: `#config`, `#rankBtn`, `#lingua` (`data-lang="pt"`/`"en"`), `#contaOnline`,
+    `#ranking` + `#rankJogo`, `#velSeg`, `#mudoBtn`, `#mudoJogo`.
+
+### Não testado
+
+Instalação/execução em Android real ou emulador (sem dispositivo; emulador não instalado por
+disco), como nas entregas 1.0.0–1.0.3: TTS nativo e ciclo de vida do WebView validados por código
++ testes Dart/Node. A biblioteca de áudio foi verificada no APK (hashes de todos os ficheiros e
+manifestos) e no bundle (`rootBundle`, PT e EN), não com reprodução num telemóvel. A QA Playwright
+não foi repetida neste card porque nenhum ficheiro do site mudou face a `d20f2f4c` (JGP-47 deixou
+a suite completa em 702 passed e 126 relatórios axe com 0 violações).
+
 ## APK 1.0.3 — biblioteca de áudio PT-PT regenerada com OmniVoice (JGP-42, 2026-12-17)
 
 Rebuild a partir de `HEAD` `62d189de` (`main`: biblioteca de áudio PT-PT regenerada com

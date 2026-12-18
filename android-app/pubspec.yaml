@@ -1,7 +1,7 @@
 name: sabichao
 description: "Sabichão — app Android (Flutter + WebView) com os catorze minijogos do site, voz nativa e uso offline."
 publish_to: 'none'
-version: 1.0.3+4
+version: 1.0.4+5
 
 environment:
   sdk: ^3.14.3
@@ -33,8 +33,9 @@ flutter:
     - assets/web/
     - assets/web/assets/
     - assets/web/assets/fonts/
-    # A biblioteca de áudio PT-PT (6 797 MP3 + manifest.json): cada diretório é
-    # listado à parte porque o Flutter não desce a subdiretórios automaticamente.
+    # Bibliotecas de áudio PT-PT (6 841 MP3) e EN (7 432 MP3) + manifests por
+    # idioma/jogo (manifest.json e manifest.<nome>.json): cada diretório é listado
+    # à parte porque o Flutter não desce a subdiretórios automaticamente.
     - assets/web/assets/audio/pt/
     - assets/web/assets/audio/en/
 

@@ -282,9 +282,10 @@ parciais EN estão na tabela da [Biblioteca EN](#biblioteca-en-inglês-jgp-47).
 - Caminhos relativos (`assets/audio/pt/…`) para funcionar no APK (WebView sobre
   `http://127.0.0.1:<porta>`). Em `file://` sem `fetch`, `loadManifest` falha em silêncio
   (`.catch(()=>false)`) e tudo cai em TTS. No APK os MP3 + todos os manifests vão embutidos no
-  bundle (`pubspec.yaml`: `assets/web/assets/audio/pt/`, que inclui os `manifest.*.json`);
-  desde JGP-43 `android-app/assets/web/` tem os 6 841 MP3 (a 1.0.3 ainda embute 6 797 até ao
-  rebuild do APK, card próprio).
+  bundle (`pubspec.yaml`: `assets/web/assets/audio/pt/` e `assets/web/assets/audio/en/`, que
+  incluem os `manifest.*.json`); desde JGP-43 `android-app/assets/web/` tem os 6 841 MP3 PT (e
+  desde JGP-47 os 7 432 MP3 EN) — o APK 1.0.4 (JGP-49) já embute as duas bibliotecas atuais (a
+  1.0.3 embutia 6 797 PT e nenhum EN).
 
 ## Opção de áudio no painel dos pais
 
@@ -354,25 +355,33 @@ parciais EN estão na tabela da [Biblioteca EN](#biblioteca-en-inglês-jgp-47).
 
 ## Android
 
-`python3 android-app/tool/sync_web_assets.py` copia `assets/` recursivamente, pelo que os MP3 e
-o manifest entram em `android-app/assets/web/`. Correr o sync depois de mexer no site e validar:
+`python3 android-app/tool/sync_web_assets.py` copia `assets/` recursivamente, pelo que os MP3
+(PT e EN) e os manifests entram em `android-app/assets/web/`. Correr o sync depois de mexer no
+site e validar:
 
 ```bash
 python3 android-app/tool/sync_web_assets.py
 python3 android-app/tool/sync_web_assets.py --check   # tem de sair 0
 ```
 
-O manifest e os MP3 PT são também **embutidos no APK** (desde a 1.0.2): `android-app/pubspec.yaml`
-declara `assets/web/assets/audio/pt/` **e, desde o JGP-47, `assets/web/assets/audio/en/`** (o Flutter só
-inclui diretórios listados um a um; não desce subdirectórios). O sync do JGP-47 copia o site inteiro:
-**14 317 ficheiros, 214 038 733 bytes** (PT + EN, manifests incluídos), `--check` OK. Na 1.0.3 os
-MP3 PT são os OmniVoice (124 426 065 bytes de APK; os MP3 ficam guardados sem compressão no zip).
-**O APK ainda não tem o áudio EN** — rebuild fica para card próprio (ver
-[`docs/audit/jgp-47-audio-en.md`](audit/jgp-47-audio-en.md)). Verificação da 1.0.3: 6 797 MP3 +
-`manifest.json` no APK com CRC32/MD5 iguais aos do site, `manifest` idêntico ao do site
-(6 797 chaves), `sw.js` com `CACHE` `sabichao-v22`, `flutter test` carrega o manifest e um
-MP3 do `rootBundle`; detalhes em [`docs/audit/android-app-qa.md`](audit/android-app-qa.md) (JGP-42;
-a 1.0.2 está no JGP-35).
+As **duas bibliotecas** (PT e EN) e os seus manifests são **embutidas no APK**: o
+`android-app/pubspec.yaml` declara `assets/web/assets/audio/pt/` (desde a 1.0.2) **e
+`assets/web/assets/audio/en/`** (desde o JGP-47), porque o Flutter só inclui diretórios listados
+um a um e não desce subdirectórios. O sync do JGP-47 copiou o site inteiro: **14 317 ficheiros,
+214 038 733 bytes** (PT + EN, manifests incluídos), `--check` OK.
+
+**APK 1.0.4 (JGP-49, 2026-12-18):** `dist/sabichao-android-1.0.4.apk`, **261 549 003 bytes**
+(~261,5 MB), sha256 `4404bb4e4944f79dee6dc6140421aa808d07cd824ce8d3f7e0abcc53f1ee93ea` — é o
+primeiro APK com as duas bibliotecas atuais: **6 841 MP3 PT** (76 502 880 B) + **16 JSON PT** e
+**7 432 MP3 EN** (134 008 800 B) + **16 JSON EN**, todos com CRC32 no ZIP e MD5/SHA-256 iguais
+aos do site e guardados sem compressão; `manifest.json` PT (738 831 B, 6 841 chaves) e EN
+(802 659 B, 7 432 chaves) idênticos aos do site; `sw.js` com `CACHE` `sabichao-v27`; os
+**14 317 ficheiros web** do APK iguais byte a byte ao site (0 em falta, 0 extra, 0 diferenças);
+`flutter test` **39 passed** (inclui o teste novo da biblioteca EN: manifest 7 432, `comum` 94,
+`letras` 1 247 e um MP3 EN lido do `rootBundle`). A 1.0.3 ainda tinha 6 797 MP3 PT e nenhum MP3
+EN (`sw.js` `sabichao-v22`, 124 426 065 B). Verificação detalhada (comandos, `aapt2`,
+`apksigner`, hashes): [`docs/audit/android-app-qa.md`](audit/android-app-qa.md) — secções JGP-49
+(1.0.4), JGP-42 (1.0.3) e JGP-35 (1.0.2).
 
 ## Testes (`tests/audio.spec.ts`)
 
@@ -475,6 +484,6 @@ env -u PYTHONPATH npx playwright test tests/audio.spec.ts
 6. Subir `CACHE` em `sw.js` se a biblioteca mudou de forma visível (frases novas/regravadas) e
    sempre que `app.js`/`sw.js` mudam de comportamento; `sabichao-audio` não é versionada nem
    apagada nos bumps (`sabichao-v27` no JGP-47).
-7. `python3 android-app/tool/sync_web_assets.py` e `--check` (o APK embute a biblioteca — rebuild
-   do APK se a biblioteca mudou; o áudio EN ainda não está no APK 1.0.3).
+7. `python3 android-app/tool/sync_web_assets.py` e `--check` (o APK embute as bibliotecas — rebuild
+   do APK se o áudio mudou; o APK 1.0.4 já tem PT 6 841 + EN 7 432).
 8. QA: `env -u PYTHONPATH npx playwright test tests/audio.spec.ts` e a suite completa.

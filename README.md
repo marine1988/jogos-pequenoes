@@ -56,14 +56,14 @@ também funciona, mas sem instalação como app.
 ## App Android
 
 Há uma app Android nativa em **Flutter** que embrulha o site num WebView, com os ficheiros
-embutidos no APK (incluindo a biblioteca de áudio PT-PT) e sem rede: voz nativa (`flutter_tts`)
+embutidos no APK (incluindo as bibliotecas de áudio PT-PT e EN) e sem rede: voz nativa (`flutter_tts`)
 com um shim de `speechSynthesis`, tema índigo, ícone do mocho e botão voltar que não sai da app
 por engano. As contas online e o ranking usam a API de produção por HTTPS (um shim de `fetch`
 no WebView reescreve `/api/…` para `https://sabichao-jogos.vercel.app`); sem rede mostram o erro
 habitual e o jogo continua. O código está em [`android-app/`](android-app/); decisões, build,
 instalação, assinatura e limitações em [`docs/android-app.md`](docs/android-app.md). O APK de
-sideload fica em `dist/sabichao-android-1.0.3.apk` (fora do git; ~124 MB com a biblioteca de
-áudio PT-PT). Os testes Playwright da web continuam a ser a fonte de verdade dos jogos.
+sideload fica em `dist/sabichao-android-1.0.4.apk` (fora do git; ~261 MB com as bibliotecas de
+áudio PT-PT e EN). Os testes Playwright da web continuam a ser a fonte de verdade dos jogos.
 
 Depois de alterar ficheiros do site, sincronizar a cópia embutida na app Android:
 
